@@ -21,7 +21,7 @@
 <p align="center">
   <a href="https://github.com/hashmathshaik/paper-evolve/actions/workflows/pages.yml"><img src="https://github.com/hashmathshaik/paper-evolve/actions/workflows/pages.yml/badge.svg" alt="Site build status"></a>
   <img src="https://img.shields.io/badge/papers-70%2C861-28756e" alt="70,861 papers">
-  <img src="https://img.shields.io/badge/connections-3%2C733-438078" alt="3,733 connections">
+  <img src="https://img.shields.io/badge/connections-4%2C722-438078" alt="4,722 connections">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7291a3" alt="MIT license"></a>
 </p>
 

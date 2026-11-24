@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1d63275991dae12434172130",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-ef5aa038ef3a86ce799aec5b",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "Fine-tuning large pre-trained language models on downstream tasks has become an important paradigm in NLP. However, common practice fine-tunes all of the parameters in a pre-trained model, which becomes prohibitive when a large number of downstream tasks are present. Therefore, many fine-tuning methods are proposed to learn incremental updates of pre-trained weights in a parameter efficient way, e.g., low-rank increments. These methods often evenly distribute the budget of incremental updates across all pre-trained weight matrices, and overlook the varying importance of different weight parameters. As a consequence, the fine-tuning performance is suboptimal. To bridge this gap, we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score. In particular, AdaLoRA parameterizes the incremental updates in the form of singular value decomposition. Such a novel approach allows us to effectively prune the singular values of unimportant updates, which is essentially to reduce their parameter budget but circumvent intensive exact SVD computations. We conduct extensive experiments with several pre-trained models on natural language processing, question answering, and natural language generation to validate the effectiveness of AdaLoRA. Results demonstrate that AdaLoRA manifests notable improvement over baselines, especially in the low budget settings. Our code is publicly available at https://github.com/QingruZhang/AdaLoRA ."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-ef5aa038ef3a86ce799aec5b",
+            "url": "https://openreview.net/forum?id=lq62uWRJjiY"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "d97a9c4284eaa031d64f20a7c15813eb53766843681701be24a881343ef4ea44"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1d63275991dae12434172130",
+        "task_sha256": "d97a9c4284eaa031d64f20a7c15813eb53766843681701be24a881343ef4ea44",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.92
+            },
+            {
+              "type": "Challenges",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "AdaLoRA keeps LoRA's low-rank incremental updates of frozen weights and addresses a specific limitation it names: LoRA fixes the same rank for every weight matrix. AdaLoRA allocates the rank budget adaptively across matrices according to their importance.",
+          "inherited": "Parameterizing the update of each pretrained weight matrix as a low-rank product while keeping the pretrained weights frozen.",
+          "changed": "The update is parameterized in SVD form and singular values are pruned by importance, so the rank differs across matrices under a global budget.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "LoRA still has limitations as it prespecifies the rank r of each incremental matrix"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Another line of research proposes to model the incremental update of the pre-trained weights in a parameter-efficient way, without modifying the model architecture (Zaken et al., 2021; Guo et al., 2020; Hu et al., 2022)."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-21T21:36:36.035322+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ef5aa038ef3a86ce799aec5b",
+              "paper_title": "Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+              "origin_url": "https://openreview.net/forum?id=lq62uWRJjiY",
+              "url": "https://arxiv.org/pdf/2303.10512",
+              "document_sha256": "7afe399a4d0c5cf37c956b0a8afb2294c2d2b289608162b4e49bddecc3b311ef",
+              "retrieved_at": "2026-11-21T21:36:39.384102+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "LoRA still has limitations as it prespecifies the rank r of each incremental matrix",
+              "text_sha256": "c66de2d268d4591541eada860eadc4a13d1c2e906fc882ccea6f8808cc3e60c4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ef5aa038ef3a86ce799aec5b",
+              "paper_title": "Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+              "origin_url": "https://openreview.net/forum?id=lq62uWRJjiY",
+              "url": "https://arxiv.org/pdf/2303.10512",
+              "document_sha256": "7afe399a4d0c5cf37c956b0a8afb2294c2d2b289608162b4e49bddecc3b311ef",
+              "retrieved_at": "2026-11-21T21:36:39.384102+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "Another line of research proposes to model the incremental update of the pre-trained weights in a parameter-efficient way, without modifying the model architecture (Zaken et al., 2021; Guo et al., 2020; Hu et al., 2022).",
+              "text_sha256": "0e599fa54f3d6895f84c5303e51386de65febe5fcf62dbd33724c3b8cd81acb7",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "120ce771a86057a9fa71fb78dbe57799a5ce3b813cb524d514fdda6c6135ef4a"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "a0bdec16aa2d14252ad16beb35159a32d6037061ad95e26ee85617a6d034ce16",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:25.894742+00:00"
+  }
+}

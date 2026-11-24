@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Time Series Forecasting and Temporal Analysis",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-968956154fd14ee5f9d4ff08",
+        "a": "paper-371a7cd45d8cb63cd2c7ee21",
+        "b": "paper-d138346cb7a92c46ff83ef73",
+        "state": {
+          "paper_a": {
+            "title": "Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Extending the forecasting time is a critical demand for real applications, such as extreme weather early warning and long-term energy consumption planning. This paper studies the long-term forecasting problem of time series. Prior Transformer-based models adopt various self-attention mechanisms to discover the long-range dependencies. However, intricate temporal patterns of the long-term future prohibit the model from finding reliable dependencies. Also, Transformers have to adopt the sparse versions of point-wise self-attentions for long series efficiency, resulting in the information utilization bottleneck. Going beyond Transformers, we design Autoformer as a novel decomposition architecture with an Auto-Correlation mechanism. We break with the pre-processing convention of series decomposition and renovate it as a basic inner block of deep models. This design empowers Autoformer with progressive decomposition capacities for complex time series. Further, inspired by the stochastic process theory, we design the Auto-Correlation mechanism based on the series periodicity, which conducts the dependencies discovery and representation aggregation at the sub-series level. Auto-Correlation outperforms self-attention in both efficiency and accuracy. In long-term forecasting, Autoformer yields state-of-the-art accuracy, with a 38% relative improvement on six benchmarks, covering five practical applications: energy, traffic, economics, weather and disease. Code is available at this repository: https://github.com/thuml/Autoformer."
+          },
+          "paper_b": {
+            "title": "FEDformer: Frequency Enhanced Decomposed Transformer for Long-term Series Forecasting",
+            "year": 2022,
+            "venue": "ICML",
+            "abstract": "Long-term time series forecasting is challenging since prediction accuracy tends to decrease dramatically with the increasing horizon. Although Transformer-based methods have significantly improved state-of-the-art results for long-term forecasting, they are not only computationally expensive but more importantly, are unable to capture the global view of time series (e.g. overall trend). To address these problems, we propose to combine Transformer with the seasonal-trend decomposition method, in which the decomposition method captures the global profile of time series while Transformers capture more detailed structures. To further enhance the performance of Transformer for long-term prediction, we exploit the fact that most time series tend to have a sparse representation in a well-known basis such as Fourier transform, and develop a frequency enhanced Transformer. Besides being more effective, the proposed method, termed as Frequency Enhanced Decomposed Transformer (FEDformer), is more efficient than standard Transformer with a linear complexity to the sequence length. Our empirical studies with six benchmark datasets show that compared with state-of-the-art methods, Fedformer can reduce prediction error by 14.8% and 22.6% for multivariate and univariate time series, respectively. Code is publicly available at https://github.com/MAZiqing/FEDformer."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-371a7cd45d8cb63cd2c7ee21",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/bcc0d400288793e8bdcd7c19a8ac0c2b-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-d138346cb7a92c46ff83ef73",
+            "url": "https://proceedings.mlr.press/v162/zhou22g.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Time Series Forecasting and Temporal Analysis"
+        },
+        "sha256": "a1cfeabfcb4a038ceb83ec7bb8af2a1eb01f3a0ccd3f3499a25f0e99d5af573b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-968956154fd14ee5f9d4ff08",
+        "task_sha256": "a1cfeabfcb4a038ceb83ec7bb8af2a1eb01f3a0ccd3f3499a25f0e99d5af573b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "FEDformer states that it uses the same decomposed encoder-decoder architecture as Autoformer and changes the blocks inside it, replacing auto-correlation with frequency-enhanced attention computed on a subset of Fourier or wavelet components.",
+          "inherited": "Autoformer's seasonal-trend decomposition encoder-decoder architecture for long-term forecasting.",
+          "changed": "The auto-correlation block is replaced by frequency enhanced blocks and attention in the Fourier or wavelet domain, with a mixture-of-experts decomposition.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Autoformer still follows residual and encoder-decoder structure but renovates Transformer into a decomposition forecasting architecture."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Since we use the decomposed encoder-decoder overall architecture as Autoformer, we think it is critical to emphasize the differences."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Autoformer (Wu et al., 2021) introduces an auto-correlation block in place of canonical attention to get the sub-series level attention"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-371a7cd45d8cb63cd2c7ee21",
+              "paper_title": "Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/bcc0d400288793e8bdcd7c19a8ac0c2b-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/bcc0d400288793e8bdcd7c19a8ac0c2b-Paper.pdf",
+              "document_sha256": "30210528d245019177122490b7c1cdd70c13f0d97e237e3153fbc4780b0889af",
+              "retrieved_at": "2026-11-21T21:43:12.107334+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "Autoformer still follows residual and encoder-decoder structure but renovates Transformer into a decomposition forecasting architecture.",
+              "text_sha256": "88bd233a0a9d0a3abd408e39e0f547f1c17660c54572855b52ff590b092654ab",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d138346cb7a92c46ff83ef73",
+              "paper_title": "FEDformer: Frequency Enhanced Decomposed Transformer for Long-term Series Forecasting",
+              "origin_url": "https://proceedings.mlr.press/v162/zhou22g.html",
+              "url": "https://proceedings.mlr.press/v162/zhou22g/zhou22g.pdf",
+              "document_sha256": "3cb462053b9a7d28fd7e6510ceff76381ca64cf2e304b24d9d2107629a06d318",
+              "retrieved_at": "2026-11-21T21:43:12.553518+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 9,
+              "text": "Since we use the decomposed encoder-decoder overall architecture as Autoformer, we think it is critical to emphasize the differences.",
+              "text_sha256": "31d15be7bec2be5f238ff0acde623bf6e1846349d0d808044587ebefe821375e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d138346cb7a92c46ff83ef73",
+              "paper_title": "FEDformer: Frequency Enhanced Decomposed Transformer for Long-term Series Forecasting",
+              "origin_url": "https://proceedings.mlr.press/v162/zhou22g.html",
+              "url": "https://proceedings.mlr.press/v162/zhou22g/zhou22g.pdf",
+              "document_sha256": "3cb462053b9a7d28fd7e6510ceff76381ca64cf2e304b24d9d2107629a06d318",
+              "retrieved_at": "2026-11-21T21:43:12.553518+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "Autoformer (Wu et al., 2021) introduces an auto-correlation block in place of canonical attention to get the sub-series level attention",
+              "text_sha256": "fd28c778a3b2688e19b93f6919419805b27f8cd39bcba24eced1c955c9e69fb4",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "391a9467b82f21e44fdf9fcc90a0be052a948f215b7484b61c5656b3e270e1d4"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "cc86b958dae7504b8a690e36d709f7df006b68fbcca8b19b886dfe177a21fe80",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:51.246070+00:00"
+  }
+}

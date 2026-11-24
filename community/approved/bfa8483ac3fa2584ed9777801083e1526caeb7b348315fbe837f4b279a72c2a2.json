@@ -1,0 +1,135 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-91b5357c7d616c697b03f17e",
+        "a": "paper-de9bd3c5a6ed3fac6f618186",
+        "b": "paper-1f488948e5f82be1241a4148",
+        "state": {
+          "paper_a": {
+            "title": "Generalization through Memorization: Nearest Neighbor Language Models",
+            "year": 2020,
+            "venue": "ICLR",
+            "abstract": "We introduce $k$NN-LMs, which extend a pre-trained neural language model (LM) by linearly interpolating it with a $k$-nearest neighbors ($k$NN) model. The nearest neighbors are computed according to distance in the pre-trained LM embedding space, and can be drawn from any text collection, including the original LM training data. Applying this augmentation to a strong Wikitext-103 LM, with neighbors drawn from the original training set, our $k$NN-LM achieves a new state-of-the-art perplexity of 15.79 - a 2.9 point improvement with no additional training. We also show that this approach has implications for efficiently scaling up to larger training sets and allows for effective domain adaptation, by simply varying the nearest neighbor datastore, again without further training. Qualitatively, the model is particularly helpful in predicting rare patterns, such as factual knowledge. Together, these results strongly suggest that learning similarity between sequences of text is easier than predicting the next word, and that nearest neighbor search is an effective approach for language modeling in the long tail."
+          },
+          "paper_b": {
+            "title": "Nearest Neighbor Machine Translation",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "We introduce $k$-nearest-neighbor machine translation ($k$NN-MT), which predicts tokens with a nearest neighbor classifier over a large datastore of cached examples, using representations from a neural translation model for similarity search. This approach requires no additional training and scales to give the decoder direct access to billions of examples at test time, resulting in a highly expressive model that consistently improves performance across many settings. Simply adding nearest neighbor search improves a state-of-the-art German-English translation model by 1.5 BLEU. $k$NN-MT allows a single model to be adapted to diverse domains by using a domain-specific datastore, improving results by an average of 9.2 BLEU over zero-shot transfer, and achieving new state-of-the-art results -- without training on these domains. A massively multilingual model can also be specialized for particular language pairs, with improvements of 3 BLEU for translating from English into German and Chinese. Qualitatively, $k$NN-MT is easily interpretable; it combines source and target context to retrieve highly relevant examples."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-de9bd3c5a6ed3fac6f618186",
+            "url": "https://openreview.net/forum?id=HklBjCEKvH"
+          },
+          "b": {
+            "paper_id": "paper-1f488948e5f82be1241a4148",
+            "url": "https://openreview.net/forum?id=7wCBOfJ8hJM"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "77ac688ae3756c9a30f4f6e21141f5ae864c72dce3dca95a8700d935fd26f114"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-91b5357c7d616c697b03f17e",
+        "task_sha256": "77ac688ae3756c9a30f4f6e21141f5ae864c72dce3dca95a8700d935fd26f114",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.95
+            },
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "kNN-MT states that it generalizes kNN-LM to conditional sequence generation: it reuses the interpolation of a trained model with nearest-neighbor retrieval over cached representations, now for machine translation, a task kNN-LM did not study.",
+          "inherited": "Interpolating a trained model's next-token distribution with a k-nearest-neighbor distribution retrieved from a datastore of cached representations.",
+          "changed": "The datastore keys depend on the source sentence as well as the target prefix, and the method is applied to translation with beam search.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce kNN-LMs, which extend a pre-trained neural language model (LM) by linearly interpolating it with a k-nearest neighbors (kNN) model."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "kNN-MT is a generalization of kNN-LM applied to conditional sequence generation, with a few important differences. First, the keys are not only conditioned on prior context, but also on the source sequence (here, in a different language)."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-de9bd3c5a6ed3fac6f618186",
+              "paper_title": "Generalization through Memorization: Nearest Neighbor Language Models",
+              "origin_url": "https://openreview.net/forum?id=HklBjCEKvH",
+              "url": "https://arxiv.org/pdf/1911.00172",
+              "document_sha256": "99ac2f40e34dd6f571943364774e585c9bb447468b80996d691d4ebcf64be228",
+              "retrieved_at": "2026-11-21T21:27:56.007997+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We introduce kNN-LMs, which extend a pre-trained neural language model (LM) by linearly interpolating it with a k-nearest neighbors (kNN) model.",
+              "text_sha256": "1088a9586e2616c51d9b7252d915c7f0d8a7bb464133db51e7193c407164ed63",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1f488948e5f82be1241a4148",
+              "paper_title": "Nearest Neighbor Machine Translation",
+              "origin_url": "https://openreview.net/forum?id=7wCBOfJ8hJM",
+              "url": "https://arxiv.org/pdf/2010.00710",
+              "document_sha256": "596839bb4f378902ea7e895e30f62be9e3f363b16d86dd7c253f7b25948f4a4d",
+              "retrieved_at": "2026-11-21T21:27:59.578839+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "kNN-MT is a generalization of kNN-LM applied to conditional sequence generation, with a few important differences. First, the keys are not only conditioned on prior context, but also on the source sequence (here, in a different language).",
+              "text_sha256": "089ddeff87973e649a0adbed0906aae8c7d1f1be4cbcf8e33fa3f4d04b894854",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "5f2c2fb2d4118a98cd930c853ca3ff717d65cae7faeda4e38141cfaf08add3f3"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "bfa8483ac3fa2584ed9777801083e1526caeb7b348315fbe837f4b279a72c2a2",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:49.993657+00:00"
+  }
+}

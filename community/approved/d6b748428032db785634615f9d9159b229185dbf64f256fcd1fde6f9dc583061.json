@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-f4e6c3ddcdcab097cac18907",
+        "a": "paper-e6cfd2e1d7d4c37b7bfcd7f1",
+        "b": "paper-5a4013b9640cd7f11d19264d",
+        "state": {
+          "paper_a": {
+            "title": "When to Trust Your Model: Model-Based Policy Optimization",
+            "year": 2019,
+            "venue": "NeurIPS",
+            "abstract": "Designing effective model-based reinforcement learning algorithms is difficult because the ease of data generation must be weighed against the bias of model-generated data. In this paper, we study the role of model usage in policy optimization both theoretically and empirically. We first formulate and analyze a model-based reinforcement learning algorithm with a guarantee of monotonic improvement at each step. In practice, this analysis is overly pessimistic and suggests that real off-policy data is always preferable to model-generated on-policy data, but we show that an empirical estimate of model generalization can be incorporated into such analysis to justify model usage. Motivated by this analysis, we then demonstrate that a simple procedure of using short model-generated rollouts branched from real data has the benefits of more complicated model-based algorithms without the usual pitfalls. In particular, this approach surpasses the sample efficiency of prior model-based methods, matches the asymptotic performance of the best model-free algorithms, and scales to horizons that cause other model-based methods to fail entirely."
+          },
+          "paper_b": {
+            "title": "MOPO: Model-based Offline Policy Optimization",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "Offline reinforcement learning (RL) refers to the problem of learning policies entirely from a batch of previously collected data. This problem setting is compelling, because it offers the promise of utilizing large, diverse, previously collected datasets to acquire policies without any costly or dangerous active exploration, but it is also exceptionally difficult, due to the distributional shift between the offline training data and the learned policy. While there has been significant progress in model-free offline RL, the most successful prior methods constrain the policy to the support of the data, precluding generalization to new states. In this paper, we observe that an existing model-based RL algorithm on its own already produces significant gains in the offline setting, as compared to model-free approaches, despite not being designed for this setting. However, although many standard model-based RL methods already estimate the uncertainty of their model, they do not by themselves provide a mechanism to avoid the issues associated with distributional shift in the offline setting. We therefore propose to modify existing model-based RL methods to address these issues by casting offline model-based RL into a penalized MDP framework. We theoretically show that, by using this penalized MDP, we are maximizing a lower bound of the return in the true MDP. Based on our theoretical results, we propose a new model-based offline RL algorithm that applies the variance of a Lipschitz-regularized model as a penalty to the reward function. We find that this algorithm outperforms both standard model-based RL methods and existing state-of-the-art model-free offline RL approaches on existing offline RL benchmarks, as well as two challenging continuous control tasks that require generalizing from data collected for a different task."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-e6cfd2e1d7d4c37b7bfcd7f1",
+            "url": "https://papers.nips.cc/paper_files/paper/2019/hash/5faf461eff3099671ad63c6f3f094f7f-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-5a4013b9640cd7f11d19264d",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/a322852ce0df73e204b7e67cbbef0d0a-Abstract.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "7b27477f7e40280028ae2cf072a11a696c56fb9b5862af59485ca0bd917d8332"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-f4e6c3ddcdcab097cac18907",
+        "task_sha256": "7b27477f7e40280028ae2cf072a11a696c56fb9b5862af59485ca0bd917d8332",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.92
+            },
+            {
+              "type": "Transfers",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "MOPO states that it modifies MBPO by adding a reward penalty based on estimated model error, taking the online model-based algorithm to the offline setting.",
+          "inherited": "The MBPO algorithm of training a policy on short rollouts from a learned dynamics model.",
+          "changed": "Adds an uncertainty-based reward penalty so the policy can be trained safely from a fixed offline dataset.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Our main contribution is a practical algorithm built on these insights, which we call model-based policy optimization (MBPO)"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "To do so, we modify MBPO to incorporate a reward penalty based on an estimate of the model error."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we evaluate two state-of-the-art off-policy model-based and model-free algorithms, MBPO [29] and SAC [27], in Figure 1."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-e6cfd2e1d7d4c37b7bfcd7f1",
+              "paper_title": "When to Trust Your Model: Model-Based Policy Optimization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2019/hash/5faf461eff3099671ad63c6f3f094f7f-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2019/file/5faf461eff3099671ad63c6f3f094f7f-Paper.pdf",
+              "document_sha256": "675f5b1fda804f3bcdd846eec04b7aeef08767888ea18778b0e722a37697b9f7",
+              "retrieved_at": "2026-11-22T03:15:15.550281+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Our main contribution is a practical algorithm built on these insights, which we call model-based policy optimization (MBPO)",
+              "text_sha256": "de42d77856f6255cf3f2bea2ad68257616e0bdc43ca62a1498ae4f7685395aa3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5a4013b9640cd7f11d19264d",
+              "paper_title": "MOPO: Model-based Offline Policy Optimization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/a322852ce0df73e204b7e67cbbef0d0a-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/a322852ce0df73e204b7e67cbbef0d0a-Paper.pdf",
+              "document_sha256": "0404b93e7c63648a68dfeded99763dde1622f66834d92dd19008881c6ac32fb4",
+              "retrieved_at": "2026-11-22T03:15:16.332789+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "To do so, we modify MBPO to incorporate a reward penalty based on an estimate of the model error.",
+              "text_sha256": "88f05cf3760ef8deb9acdc3cf3efee7b9fc446fbb083b65724e828084c0b08dd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5a4013b9640cd7f11d19264d",
+              "paper_title": "MOPO: Model-based Offline Policy Optimization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/a322852ce0df73e204b7e67cbbef0d0a-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/a322852ce0df73e204b7e67cbbef0d0a-Paper.pdf",
+              "document_sha256": "0404b93e7c63648a68dfeded99763dde1622f66834d92dd19008881c6ac32fb4",
+              "retrieved_at": "2026-11-22T03:15:16.332789+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "we evaluate two state-of-the-art off-policy model-based and model-free algorithms, MBPO [29] and SAC [27], in Figure 1.",
+              "text_sha256": "d756f5e9e074548529980b722030e0cd882edbdca1ce3c51e5d4718aa9389836",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "93a96ed002a9a2545407cfd59b4bedeed9944402f35f0627bbd307c8a9c7b438"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d6b748428032db785634615f9d9159b229185dbf64f256fcd1fde6f9dc583061",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:09.899750+00:00"
+  }
+}

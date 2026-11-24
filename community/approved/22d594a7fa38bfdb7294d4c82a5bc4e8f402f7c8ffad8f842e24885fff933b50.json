@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-c99c83100e378541a75e5d0f",
+        "a": "paper-ca1e18f81d42aa84f42d1455",
+        "b": "paper-b9f29df1c0ed0683c02766fc",
+        "state": {
+          "paper_a": {
+            "title": "Consistency Models",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Diffusion models have significantly advanced the fields of image, audio, and video generation, but they depend on an iterative sampling process that causes slow generation. To overcome this limitation, we propose consistency models, a new family of models that generate high quality samples by directly mapping noise to data. They support fast one-step generation by design, while still allowing multistep sampling to trade compute for sample quality. They also support zero-shot data editing, such as image inpainting, colorization, and super-resolution, without requiring explicit training on these tasks. Consistency models can be trained either by distilling pre-trained diffusion models, or as standalone generative models altogether. Through extensive experiments, we demonstrate that they outperform existing distillation techniques for diffusion models in one- and few-step sampling, achieving the new state-of-the-art FID of 3.55 on CIFAR-10 and 6.20 on ImageNet 64x64 for one-step generation. When trained in isolation, consistency models become a new family of generative models that can outperform existing one-step, non-adversarial generative models on standard benchmarks such as CIFAR-10, ImageNet 64x64 and LSUN 256x256."
+          },
+          "paper_b": {
+            "title": "Consistency Trajectory Models: Learning Probability Flow ODE Trajectory of Diffusion",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Consistency Models (CM) (Song et al., 2023) accelerate score-based diffusion model sampling at the cost of sample quality but lack a natural way to trade-off quality for speed. To address this limitation, we propose Consistency Trajectory Model (CTM), a generalization encompassing CM and score-based models as special cases. CTM trains a single neural network that can -- in a single forward pass -- output scores (i.e., gradients of log-density) and enables unrestricted traversal between any initial and final time along the Probability Flow Ordinary Differential Equation (ODE) in a diffusion process. CTM enables the efficient combination of adversarial training and denoising score matching loss to enhance performance and achieves new state-of-the-art FIDs for single-step diffusion model sampling on CIFAR-10 (FID 1.73) and ImageNet at 64x64 resolution (FID 1.92). CTM also enables a new family of sampling schemes, both deterministic and stochastic, involving long jumps along the ODE solution trajectories. It consistently improves sample quality as computational budgets increase, avoiding the degradation seen in CM. Furthermore, unlike CM, CTM's access to the score function can streamline the adoption of established controllable/conditional generation methods from the diffusion community. This access also enables the computation of likelihood. The code is available at https://github.com/sony/ctm."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ca1e18f81d42aa84f42d1455",
+            "url": "https://proceedings.mlr.press/v202/song23a.html"
+          },
+          "b": {
+            "paper_id": "paper-b9f29df1c0ed0683c02766fc",
+            "url": "https://openreview.net/forum?id=ymjI8feDTD"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "c4aa47bd8fcdc38a3ea7613fe03367f64e08b652cc99567c95f5d51bb658af22"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-c99c83100e378541a75e5d0f",
+        "task_sha256": "c4aa47bd8fcdc38a3ea7613fe03367f64e08b652cc99567c95f5d51bb658af22",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            },
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "Consistency Trajectory Models generalize consistency models, pointing out that the earlier models cannot trade speed for quality because their multistep sampling degrades as the number of evaluations grows.",
+          "inherited": "Learning a network that jumps along the probability flow ODE trajectory in a single evaluation.",
+          "changed": "Learns jumps between any two times on the trajectory, which covers both consistency models and score-based models and restores a speed-quality trade-off.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To overcome this limitation, we propose consistency models, a new family of models that generate high quality samples by directly mapping noise to data."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Consistency Models (CM) (Song et al., 2023) accelerate score-based diffusion model sampling at the cost of sample quality but lack a natural way to trade-off quality for speed. To address this limitation, we propose Consistency Trajectory Model (CTM)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "However, their multistep sampling approach (Song et al., 2023) exhibits degrading sample quality with increasing NFE"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ca1e18f81d42aa84f42d1455",
+              "paper_title": "Consistency Models",
+              "origin_url": "https://proceedings.mlr.press/v202/song23a.html",
+              "url": "https://proceedings.mlr.press/v202/song23a/song23a.pdf",
+              "document_sha256": "8f65127c770a8e8994777010ed36dfcf64fc38f840042778eef7fe8ab2c12e10",
+              "retrieved_at": "2026-11-22T03:09:54.029745+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To overcome this limitation, we propose consistency models, a new family of models that generate high quality samples by directly mapping noise to data.",
+              "text_sha256": "ff9fcd4297c0960a3935bebb6d0802200c9cc7aa86992938985ae24b6f88338b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b9f29df1c0ed0683c02766fc",
+              "paper_title": "Consistency Trajectory Models: Learning Probability Flow ODE Trajectory of Diffusion",
+              "origin_url": "https://openreview.net/forum?id=ymjI8feDTD",
+              "url": "https://arxiv.org/pdf/2310.02279",
+              "document_sha256": "f67917181b9258e17fce9bc8ba3cfa8baaed2238ceec2ed3bfcd8f699326a2ee",
+              "retrieved_at": "2026-11-22T03:09:57.601642+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Consistency Models (CM) (Song et al., 2023) accelerate score-based diffusion model sampling at the cost of sample quality but lack a natural way to trade-off quality for speed. To address this limitation, we propose Consistency Trajectory Model (CTM)",
+              "text_sha256": "4f0b0e042ba838408a68027893539ef9a4cac6bd1ac0c094398b183cde666a05",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b9f29df1c0ed0683c02766fc",
+              "paper_title": "Consistency Trajectory Models: Learning Probability Flow ODE Trajectory of Diffusion",
+              "origin_url": "https://openreview.net/forum?id=ymjI8feDTD",
+              "url": "https://arxiv.org/pdf/2310.02279",
+              "document_sha256": "f67917181b9258e17fce9bc8ba3cfa8baaed2238ceec2ed3bfcd8f699326a2ee",
+              "retrieved_at": "2026-11-22T03:09:57.601642+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "However, their multistep sampling approach (Song et al., 2023) exhibits degrading sample quality with increasing NFE",
+              "text_sha256": "4fd72943bfafe0bb36b8361857bea919de93a52c1feaeb62317bdbceb3bc09f1",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d23c3831962fac5e0edaf4dbc2a6b162f67fb84202cb5cf93f2a4fde1f260e50"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "22d594a7fa38bfdb7294d4c82a5bc4e8f402f7c8ffad8f842e24885fff933b50",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:00.651239+00:00"
+  }
+}

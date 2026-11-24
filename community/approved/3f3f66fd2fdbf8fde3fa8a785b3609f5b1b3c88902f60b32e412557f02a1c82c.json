@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-73f40cde9c024b18b7c5c111",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-49054af81d92e9f7017ca773",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "MeteoRA: Multiple-tasks Embedded LoRA for Large Language Models",
+            "year": 2025,
+            "venue": "ICLR",
+            "abstract": "The pretrain+fine-tune paradigm is foundational for deploying large language models (LLMs) across various downstream applications. Within this framework, Low-Rank Adaptation (LoRA) stands out for its parameter-efficient fine-tuning (PEFT), producing numerous reusable task-specific LoRA adapters. However, this approach requires explicit task intention selection, posing challenges for autonomous task sensing and switching during inference with multiple existing LoRA adapters embedded in a single LLM. In this work, we introduce MeteoRA (Multiple-tasks embedded LoRA), a scalable and efficient framework that reuses multiple task-specific LoRA adapters into the base LLM via a full-mode Mixture-of-Experts (MoE) architecture. This framework also includes novel MoE forward acceleration strategies to address the efficiency challenges of traditional MoE implementations. Our evaluation, using the LlaMA2-13B and LlaMA3-8B base models equipped with 28 existing LoRA adapters through MeteoRA, demonstrates equivalent performance with the traditional PEFT method. Moreover, the LLM equipped with MeteoRA achieves superior performance in handling composite tasks, effectively solving ten sequential problems in a single inference pass, thereby demonstrating the framework's enhanced capability for timely adapter switching."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-49054af81d92e9f7017ca773",
+            "url": "https://openreview.net/forum?id=yOOJwR15xg"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "3fafb61d2b9d5bbca798d26209089155f1fdebdd0446754123c7bd7ff6640762"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-73f40cde9c024b18b7c5c111",
+        "task_sha256": "3fafb61d2b9d5bbca798d26209089155f1fdebdd0446754123c7bd7ff6640762",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper embeds many of the earlier paper's LoRA adapters in one model with automatic task switching.",
+          "inherited": "Task-specific LoRA adapters.",
+          "changed": "A mixture-of-experts gate selects adapters per token.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "stands out as a noteworthy exemplar of PEFT, offering efficient fine-tuning by updating only the low-rank matrices while keeping the rest of base"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "a scalable and efficient framework that reuses multiple task-specific LoRA adapters into the base LLM via a full-mode"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:05:55.305278+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-49054af81d92e9f7017ca773",
+              "paper_title": "MeteoRA: Multiple-tasks Embedded LoRA for Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=yOOJwR15xg",
+              "url": "https://arxiv.org/pdf/2405.13053",
+              "document_sha256": "340f06877cebe01c3ba4f09167c0e5d91aead3459bc0bdce27f303e292f69f2d",
+              "retrieved_at": "2026-11-23T20:05:58.704664+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "stands out as a noteworthy exemplar of PEFT, offering efficient fine-tuning by updating only the low-rank matrices while keeping the rest of base",
+              "text_sha256": "f2de10f8a48605f514fadf2f84a48de7665a514adfc71bcf38e6805c9e0366a9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-49054af81d92e9f7017ca773",
+              "paper_title": "MeteoRA: Multiple-tasks Embedded LoRA for Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=yOOJwR15xg",
+              "url": "https://arxiv.org/pdf/2405.13053",
+              "document_sha256": "340f06877cebe01c3ba4f09167c0e5d91aead3459bc0bdce27f303e292f69f2d",
+              "retrieved_at": "2026-11-23T20:05:58.704664+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "a scalable and efficient framework that reuses multiple task-specific LoRA adapters into the base LLM via a full-mode",
+              "text_sha256": "ad3ec30f6c35b28b3f0bb7dc1a5e6c4b00482a1a2ed1625f43774838742af6c3",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "bb9d8d899fd6499ab0c397ed6b3b9e6aae84a45b3e716b83aae799a7c6f02bc8"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "3f3f66fd2fdbf8fde3fa8a785b3609f5b1b3c88902f60b32e412557f02a1c82c",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:43.169138+00:00"
+  }
+}

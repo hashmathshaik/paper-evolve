@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1b1101f17fae6cf8178ad8e2",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-04f3c98e50f0168a7df02f96",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "EMLoC: Emulator-based Memory-efficient Fine-tuning with LoRA Correction",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Open-source foundation models have seen rapid adoption and development, enabling powerful general-purpose capabilities across diverse domains. However, fine-tuning large foundation models for domain-specific or personalized tasks remains prohibitively expensive for most users due to the significant memory overhead beyond that of inference. We introduce EMLoC, an Emulator-based Memory-efficient fine-tuning framework with LoRA Correction, which enables model fine-tuning within the same memory budget required for inference. EMLoC constructs a task-specific light-weight emulator using activation-aware singular value decomposition (SVD) on a small downstream calibration set. Fine-tuning then is performed on this lightweight emulator via LoRA. To tackle the misalignment between the original model and the compressed emulator, we propose a novel compensation algorithm to correct the fine-tuned LoRA module, which thus can be merged into the original model for inference. EMLoC supports flexible compression ratios and standard training pipelines, making it adaptable to a wide range of applications. Extensive experiments demonstrate that EMLoC outperforms other baselines across multiple datasets and modalities. Moreover, without quantization, EMLoC enables fine-tuning of a 38B model, which originally required 95GB of memory, on a single 24GB consumer GPU—bringing efficient and practical model adaptation to individual users."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-04f3c98e50f0168a7df02f96",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/f2c6e459b95694a24ac69c469a4ee746-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "4b06ee6147dd33fd6b7df8ea0f2579ac3966b51eaaef5fa825f8766bb3f8b957"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1b1101f17fae6cf8178ad8e2",
+        "task_sha256": "4b06ee6147dd33fd6b7df8ea0f2579ac3966b51eaaef5fa825f8766bb3f8b957",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper trains the earlier paper's LoRA on a small emulator of the model and corrects it for use with the full model.",
+          "inherited": "LoRA low-rank adapters on a frozen model.",
+          "changed": "A task-specific emulator replaces the full model during training, followed by a correction.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We introduce EMLoC, an Emulator-based Memory-efficient fine-tuning framework with LoRA Correction, which enables model fine-tuning within the same memory budget required for inference."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Lora: Low-rank adaptation of large language"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:09:21.364068+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-04f3c98e50f0168a7df02f96",
+              "paper_title": "EMLoC: Emulator-based Memory-efficient Fine-tuning with LoRA Correction",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/f2c6e459b95694a24ac69c469a4ee746-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/f2c6e459b95694a24ac69c469a4ee746-Paper-Conference.pdf",
+              "document_sha256": "3ec95a7d63aac02c17c33de0cffeb2a5547bd14b66caa7d0f88f20acce3753bf",
+              "retrieved_at": "2026-11-23T20:09:22.408978+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "We introduce EMLoC, an Emulator-based Memory-efficient fine-tuning framework with LoRA Correction, which enables model fine-tuning within the same memory budget required for inference.",
+              "text_sha256": "c7744468dac6871ec92b4da7f71121b947711044f7f268d70a759bf305c4d8ef",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-04f3c98e50f0168a7df02f96",
+              "paper_title": "EMLoC: Emulator-based Memory-efficient Fine-tuning with LoRA Correction",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/f2c6e459b95694a24ac69c469a4ee746-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/f2c6e459b95694a24ac69c469a4ee746-Paper-Conference.pdf",
+              "document_sha256": "3ec95a7d63aac02c17c33de0cffeb2a5547bd14b66caa7d0f88f20acce3753bf",
+              "retrieved_at": "2026-11-23T20:09:22.408978+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 11,
+              "text": "Lora: Low-rank adaptation of large language",
+              "text_sha256": "31057519bf3526d2656302dc5b4f0b8b7c89c2f57095b9f7f9ed4a58ea71d599",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "983c850b07591463c600376dd28c367fe0f960f6fad56f12d1826b9c0b9d5332"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "0e6762d2d869dff0d9b3ac93bc0558908e3f8547ab24990413cd272011452c74",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:25.025806+00:00"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-afa7a0e4c40581debacb956e",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-f0fd516f3e8ff688e17f19a9",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Improving LoRA in Privacy-preserving Federated Learning",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Low-rank adaptation (LoRA) is one of the most popular task-specific parameter-efficient fine-tuning (PEFT) methods on pre-trained language models for its good performance and computational efficiency. LoRA injects a product of two trainable rank decomposition matrices over the top of each frozen pre-trained model module. However, when applied in the setting of privacy-preserving federated learning (FL), LoRA may become unstable due to the following facts: 1) the effects of data heterogeneity and multi-step local updates are non-negligible, 2) additive noise enforced on updating gradients to guarantee differential privacy (DP) can be amplified and 3) the final performance is susceptible to hyper-parameters. A key factor leading to these phenomena is the discordance between jointly optimizing the two low-rank matrices by local clients and separately aggregating them by the central server. Thus, this paper proposes an efficient and effective version of LoRA, Federated Freeze A LoRA (FFA-LoRA), to alleviate these challenges and further halve the communication cost of federated fine-tuning LLMs. The core idea of FFA-LoRA is to fix the randomly initialized non-zero matrices and only fine-tune the zero-initialized matrices. Compared to LoRA, FFA-LoRA is motivated by practical and theoretical benefits in privacy-preserved FL. Our experiments demonstrate that FFA-LoRA provides more consistent performance with better computational efficiency over vanilla LoRA in various FL tasks."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-f0fd516f3e8ff688e17f19a9",
+            "url": "https://openreview.net/forum?id=NLPzL6HWNl"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency"
+        },
+        "sha256": "8302e0dd5478cd9f4fdd3d019583914f1755fbb3ac0e41a725f515f68b1349ff"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-afa7a0e4c40581debacb956e",
+        "task_sha256": "8302e0dd5478cd9f4fdd3d019583914f1755fbb3ac0e41a725f515f68b1349ff",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "The later paper tailors the earlier paper's LoRA to privacy-preserving federated learning.",
+          "inherited": "The two low-rank LoRA matrices.",
+          "changed": "One matrix is frozen and only the zero-initialized one is trained and aggregated.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "such as Low-Rank Adaptation (LoRA) (Hu et al., 2021) have been developed and commonly adapted in many downstream tasks."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose a new method, FFA-LoRA, which tailors LoRA to increase its performance in these undesirable but unavoidable conditions in privacy-preserved FL."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:02:31.609195+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f0fd516f3e8ff688e17f19a9",
+              "paper_title": "Improving LoRA in Privacy-preserving Federated Learning",
+              "origin_url": "https://openreview.net/forum?id=NLPzL6HWNl",
+              "url": "https://arxiv.org/pdf/2403.12313",
+              "document_sha256": "8c69b08e409ec1751d10268a4c73463aa0b5d93d159086d329da94b2e801ff1c",
+              "retrieved_at": "2026-11-23T20:02:34.346440+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "such as Low-Rank Adaptation (LoRA) (Hu et al., 2021) have been developed and commonly adapted in many downstream tasks.",
+              "text_sha256": "8e573e7a9e39bafd62460c60b35cf1530b7f2d36a2327d7bb22f8023651806f3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f0fd516f3e8ff688e17f19a9",
+              "paper_title": "Improving LoRA in Privacy-preserving Federated Learning",
+              "origin_url": "https://openreview.net/forum?id=NLPzL6HWNl",
+              "url": "https://arxiv.org/pdf/2403.12313",
+              "document_sha256": "8c69b08e409ec1751d10268a4c73463aa0b5d93d159086d329da94b2e801ff1c",
+              "retrieved_at": "2026-11-23T20:02:34.346440+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "We propose a new method, FFA-LoRA, which tailors LoRA to increase its performance in these undesirable but unavoidable conditions in privacy-preserved FL.",
+              "text_sha256": "7d4cb25805d5444a60c6d77ad6248b6e07142a4b04aee7cabcc3306df126d91a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "daaae3241d29541c58b3ede45357bf86d438cf8fe3fd64ed2c37f22ae4bfbfe0"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "46b62a17a9c7d841aad84f7c2bd4a06abf302e17092efd36501486f4a95518b9",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:55.937189+00:00"
+  }
+}

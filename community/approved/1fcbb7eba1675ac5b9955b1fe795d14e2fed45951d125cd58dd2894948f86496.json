@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e1daa076200f0e9dbdf084a5",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-23aa204242172bd72a309ee3",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "DoRA: Weight-Decomposed Low-Rank Adaptation",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Among the widely used parameter-efficient fine-tuning (PEFT) methods, LoRA and its variants have gained considerable popularity because of avoiding additional inference costs. However, there still often exists an accuracy gap between these methods and full fine-tuning (FT). In this work, we first introduce a novel weight decomposition analysis to investigate the inherent differences between FT and LoRA. Aiming to resemble the learning capacity of FT from the findings, we propose Weight-Decomposed Low-Rank Adaptation (DoRA). DoRA decomposes the pre-trained weight into two components, magnitude and direction, for fine-tuning, specifically employing LoRA for directional updates to efficiently minimize the number of trainable parameters. By employing DoRA, we enhance both the learning capacity and training stability of LoRA while avoiding any additional inference overhead. DoRA consistently outperforms LoRA on fine-tuning LLaMA, LLaVA, and VL-BART on various downstream tasks, such as commonsense reasoning, visual instruction tuning, and image/video-text understanding. The code is available at https://github.com/NVlabs/DoRA."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-23aa204242172bd72a309ee3",
+            "url": "https://proceedings.mlr.press/v235/liu24bn.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "65a5fd991825e7d01bfff7cb1e0bd61aa6046c9cef02946ca6e9d3eca708f0d0"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e1daa076200f0e9dbdf084a5",
+        "task_sha256": "65a5fd991825e7d01bfff7cb1e0bd61aa6046c9cef02946ca6e9d3eca708f0d0",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.95
+            }
+          ],
+          "reason": "DoRA keeps LoRA's low-rank update of frozen pretrained weights and its mergeability at inference, and adds a decomposition of each weight into magnitude and direction to close the capacity gap it observes between LoRA and full fine-tuning.",
+          "inherited": "LoRA's low-rank matrices that update frozen pretrained weights and can be merged before inference with no added latency.",
+          "changed": "The pretrained weight is decomposed into magnitude and direction; the low-rank update is applied to the direction while the magnitude is trained separately.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Among these, LoRA (Hu et al., 2022), which does not change the model architecture, has become notably popular for its simplicity and efficacy. Nevertheless, there is still a capacity gap between LoRA and FT"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We introduce DoRA, a novel PEFT method that incorporates weight decomposition, achieving a learning capacity closely resembling FT without any additional inference latency over LoRA."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-21T21:27:15.475965+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-23aa204242172bd72a309ee3",
+              "paper_title": "DoRA: Weight-Decomposed Low-Rank Adaptation",
+              "origin_url": "https://proceedings.mlr.press/v235/liu24bn.html",
+              "url": "https://arxiv.org/pdf/2402.09353",
+              "document_sha256": "f048986e4d0b1c5b0a3f6c3c709ab245a5bcb993aa92704d6170304b413f08a4",
+              "retrieved_at": "2026-11-21T21:27:19.290404+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Among these, LoRA (Hu et al., 2022), which does not change the model architecture, has become notably popular for its simplicity and efficacy. Nevertheless, there is still a capacity gap between LoRA and FT",
+              "text_sha256": "5678bec25ed7d36b7317ebc2282353e15340bbebb8b0b5c0ffa27ad904fa8ad9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-23aa204242172bd72a309ee3",
+              "paper_title": "DoRA: Weight-Decomposed Low-Rank Adaptation",
+              "origin_url": "https://proceedings.mlr.press/v235/liu24bn.html",
+              "url": "https://arxiv.org/pdf/2402.09353",
+              "document_sha256": "f048986e4d0b1c5b0a3f6c3c709ab245a5bcb993aa92704d6170304b413f08a4",
+              "retrieved_at": "2026-11-21T21:27:19.290404+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "We introduce DoRA, a novel PEFT method that incorporates weight decomposition, achieving a learning capacity closely resembling FT without any additional inference latency over LoRA.",
+              "text_sha256": "16437aab49ce6a08f7a7994575eedd03da78468f31b01265e5bc911fd1a95c2b",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b070e1e715fa56501d38be2d8d9f7fd0eff108fa7b234f885dbb674e713efc9c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "1fcbb7eba1675ac5b9955b1fe795d14e2fed45951d125cd58dd2894948f86496",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:05.934444+00:00"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "3D Scene Reconstruction and Representation with Neural Methods",
+    "area": "3D Generation & Reconstruction",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-f8b664061376b1d35657f7da",
+        "a": "paper-785cfe4bcdfd846905cb8601",
+        "b": "paper-af8415970a442d3709e2f4f2",
+        "state": {
+          "paper_a": {
+            "title": "DreamFusion: Text-to-3D using 2D Diffusion",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "Recent breakthroughs in text-to-image synthesis have been driven by diffusion models trained on billions of image-text pairs. Adapting this approach to 3D synthesis would require large-scale datasets of labeled 3D data and efficient architectures for denoising 3D data, neither of which currently exist. In this work, we circumvent these limitations by using a pretrained 2D text-to-image diffusion model to perform text-to-3D synthesis. We introduce a loss based on probability density distillation that enables the use of a 2D diffusion model as a prior for optimization of a parametric image generator. Using this loss in a DeepDream-like procedure, we optimize a randomly-initialized 3D model (a Neural Radiance Field, or NeRF) via gradient descent such that its 2D renderings from random angles achieve a low loss. The resulting 3D model of the given text can be viewed from any angle, relit by arbitrary illumination, or composited into any 3D environment. Our approach requires no 3D training data and no modifications to the image diffusion model, demonstrating the effectiveness of pretrained image diffusion models as priors."
+          },
+          "paper_b": {
+            "title": "MVDream: Multi-view Diffusion for 3D Generation",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "We introduce MVDream, a diffusion model that is able to generate consistent multi-view images from a given text prompt. Learning from both 2D and 3D data, a multi-view diffusion model can achieve the generalizability of 2D diffusion models and the consistency of 3D renderings. We demonstrate that such a multi-view diffusion model is implicitly a generalizable 3D prior agnostic to 3D representations. It can be applied to 3D generation via Score Distillation Sampling, significantly enhancing the consistency and stability of existing 2D-lifting methods. It can also learn new concepts from a few 2D examples, akin to DreamBooth, but for 3D generation."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-785cfe4bcdfd846905cb8601",
+            "url": "https://openreview.net/forum?id=FjNys5c7VyY"
+          },
+          "b": {
+            "paper_id": "paper-af8415970a442d3709e2f4f2",
+            "url": "https://openreview.net/forum?id=FUgrjq2pbB"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "3D Scene Reconstruction and Representation with Neural Methods"
+        },
+        "sha256": "ff701a4c9a0673ab329941ca3d2f0c820c4c671acaea0a9fb34fbdba0829c6d2"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-f8b664061376b1d35657f7da",
+        "task_sha256": "ff701a4c9a0673ab329941ca3d2f0c820c4c671acaea0a9fb34fbdba0829c6d2",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "MVDream keeps DreamFusion's score distillation sampling for optimizing a 3D representation and changes the prior that is distilled: a diffusion model trained to generate consistent multi-view images replaces the single-view 2D model.",
+          "inherited": "Score distillation sampling, which uses a diffusion model's score to supervise the optimization of a 3D representation.",
+          "changed": "The 2D text-to-image prior is replaced by a multi-view diffusion model, addressing multi-view inconsistency in the generated 3D content.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce a loss based on probability density distillation that enables the use of a 2D diffusion model as a prior for optimization of a parametric image generator."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The key technique of such methods is the score distillation sampling (SDS) proposed by Poole et al. (2023), where the diffusion priors are used as score functions to supervise the optimization of a 3D representation."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "the multi-view diffusion model serves as 3D prior to optimize the 3D representation via Score Distillation Sampling (SDS)."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-785cfe4bcdfd846905cb8601",
+              "paper_title": "DreamFusion: Text-to-3D using 2D Diffusion",
+              "origin_url": "https://openreview.net/forum?id=FjNys5c7VyY",
+              "url": "https://arxiv.org/pdf/2209.14988",
+              "document_sha256": "4473f1693549e74ae651447936a959ce010ee988a943165a8df907c2e2d9fdcb",
+              "retrieved_at": "2026-11-21T21:51:58.964910+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We introduce a loss based on probability density distillation that enables the use of a 2D diffusion model as a prior for optimization of a parametric image generator.",
+              "text_sha256": "54ae76173402cac4627890614e37373d199abb4d7b4228fda64221c463f92df3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-af8415970a442d3709e2f4f2",
+              "paper_title": "MVDream: Multi-view Diffusion for 3D Generation",
+              "origin_url": "https://openreview.net/forum?id=FUgrjq2pbB",
+              "url": "https://arxiv.org/pdf/2308.16512",
+              "document_sha256": "635d2099f0f9732b46ec8b5af5ef304e94c8d2e354a3d8b08792cacfd0e05367",
+              "retrieved_at": "2026-11-21T21:52:03.002415+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "The key technique of such methods is the score distillation sampling (SDS) proposed by Poole et al. (2023), where the diffusion priors are used as score functions to supervise the optimization of a 3D representation.",
+              "text_sha256": "4a503c4b1e0909269bf948923a03b1a53ab23615d1b76375c8b3e679e67e938d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-af8415970a442d3709e2f4f2",
+              "paper_title": "MVDream: Multi-view Diffusion for 3D Generation",
+              "origin_url": "https://openreview.net/forum?id=FUgrjq2pbB",
+              "url": "https://arxiv.org/pdf/2308.16512",
+              "document_sha256": "635d2099f0f9732b46ec8b5af5ef304e94c8d2e354a3d8b08792cacfd0e05367",
+              "retrieved_at": "2026-11-21T21:52:03.002415+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "the multi-view diffusion model serves as 3D prior to optimize the 3D representation via Score Distillation Sampling (SDS).",
+              "text_sha256": "d21094d3de5ca21ced93450a74da2c4e210ccea0856e387286370aa64d413588",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "f1a4ffee9917d561107eb8f86a2b06cb92eafc575ce9cb96a34813d1c43e3738"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "09e3c932e2638c0e00d981c93da911c5e13483b05accc145a824aaad02ee53ec",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:10.706618+00:00"
+  }
+}

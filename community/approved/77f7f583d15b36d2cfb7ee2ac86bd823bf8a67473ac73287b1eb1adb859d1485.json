@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d4309e0ea139a112cb6c2d28",
+        "a": "paper-cffa978e93a6ea03434e77de",
+        "b": "paper-aea57493c8aa6e4872fa847e",
+        "state": {
+          "paper_a": {
+            "title": "Denoising Diffusion Implicit Models",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "Denoising diffusion probabilistic models (DDPMs) have achieved high quality image generation without adversarial training, yet they require simulating a Markov chain for many steps to produce a sample. To accelerate sampling, we present denoising diffusion implicit models (DDIMs), a more efficient class of iterative implicit probabilistic models with the same training procedure as DDPMs. In DDPMs, the generative process is defined as the reverse of a Markovian diffusion process. We construct a class of non-Markovian diffusion processes that lead to the same training objective, but whose reverse process can be much faster to sample from. We empirically demonstrate that DDIMs can produce high quality samples $10 \\times$ to $50 \\times$ faster in terms of wall-clock time compared to DDPMs, allow us to trade off computation for sample quality, and can perform semantically meaningful image interpolation directly in the latent space."
+          },
+          "paper_b": {
+            "title": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Diffusion probabilistic models (DPMs) are emerging powerful generative models. Despite their high-quality generation performance, DPMs still suffer from their slow sampling as they generally need hundreds or thousands of sequential function evaluations (steps) of large neural networks to draw a sample. Sampling from DPMs can be viewed alternatively as solving the corresponding diffusion ordinary differential equations (ODEs). In this work, we propose an exact formulation of the solution of diffusion ODEs. The formulation analytically computes the linear part of the solution, rather than leaving all terms to black-box ODE solvers as adopted in previous works. By applying change-of-variable, the solution can be equivalently simplified to an exponentially weighted integral of the neural network. Based on our formulation, we propose DPM-Solver, a fast dedicated high-order solver for diffusion ODEs with the convergence order guarantee. DPM-Solver is suitable for both discrete-time and continuous-time DPMs without any further training. Experimental results show that DPM-Solver can generate high-quality samples in only 10 to 20 function evaluations on various datasets. We achieve 4.70 FID in 10 function evaluations and 2.87 FID in 20 function evaluations on the CIFAR10 dataset, and a 4~16x speedup compared with previous state-of-the-art training-free samplers on various datasets."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-cffa978e93a6ea03434e77de",
+            "url": "https://openreview.net/forum?id=St1giarCHLP"
+          },
+          "b": {
+            "paper_id": "paper-aea57493c8aa6e4872fa847e",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/260a14acce2a89dad36adc8eefe7c59e-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "250e7748c5c775d7188e8bda5ca28dc4935f6c5fefc6ff18887417947152c01b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d4309e0ea139a112cb6c2d28",
+        "task_sha256": "250e7748c5c775d7188e8bda5ca28dc4935f6c5fefc6ff18887417947152c01b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.93
+            }
+          ],
+          "reason": "DPM-Solver shows that DDIM is recovered as its first-order case and generalizes that sampler to second- and third-order solvers of the diffusion ODE with convergence guarantees.",
+          "inherited": "DDIM's fast deterministic sampling from a pre-trained diffusion model without retraining.",
+          "changed": "Sampling is derived from a semi-linear ODE formulation, which yields higher-order solvers and an adaptive step size.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To accelerate sampling, we present denoising diffusion implicit models (DDIMs), a more efficient class of iterative implicit probabilistic models with the same training procedure as DDPMs."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "by showing that DDIM is a special case of DPM-Solver"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "However, the semi-linear ODE formulation of DPM-Solver allows for principled generalization to higher-order solvers and convergence order analysis."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-cffa978e93a6ea03434e77de",
+              "paper_title": "Denoising Diffusion Implicit Models",
+              "origin_url": "https://openreview.net/forum?id=St1giarCHLP",
+              "url": "https://arxiv.org/pdf/2010.02502",
+              "document_sha256": "07cb8796d7c100bf7c02bc575f16aab72c32630a8f85abd54ad45dc4f63e80fb",
+              "retrieved_at": "2026-11-21T21:30:24.643818+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To accelerate sampling, we present denoising diffusion implicit models (DDIMs), a more efficient class of iterative implicit probabilistic models with the same training procedure as DDPMs.",
+              "text_sha256": "4c2bb8a1245663bd34aa5dbe3e559edad215a66ef5af39d99fd173c1ef55dc40",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-aea57493c8aa6e4872fa847e",
+              "paper_title": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/260a14acce2a89dad36adc8eefe7c59e-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/260a14acce2a89dad36adc8eefe7c59e-Paper-Conference.pdf",
+              "document_sha256": "ab49ae982d82e683a62d9475284a3adfa53760cdbbf11431a32c82c84d7bd91d",
+              "retrieved_at": "2026-11-21T21:30:25.989250+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 7,
+              "text": "by showing that DDIM is a special case of DPM-Solver",
+              "text_sha256": "059342e1385ce5817c7ca64d07f044585b60ce64b5d78c775d4e094084e6a169",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-aea57493c8aa6e4872fa847e",
+              "paper_title": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/260a14acce2a89dad36adc8eefe7c59e-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/260a14acce2a89dad36adc8eefe7c59e-Paper-Conference.pdf",
+              "document_sha256": "ab49ae982d82e683a62d9475284a3adfa53760cdbbf11431a32c82c84d7bd91d",
+              "retrieved_at": "2026-11-21T21:30:25.989250+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 7,
+              "text": "However, the semi-linear ODE formulation of DPM-Solver allows for principled generalization to higher-order solvers and convergence order analysis.",
+              "text_sha256": "08f926a07b3ce2a0f07293de5d2695bebbf8bcbefa4ef2477f0989e636849a5b",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "7c9815e3a503220bc78c4c97064bae575302e0a1c73b2e81b329a1d18fcb05e0"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "77f7f583d15b36d2cfb7ee2ac86bd823bf8a67473ac73287b1eb1adb859d1485",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:03.168329+00:00"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Learning Physical Dynamics with Neural Differential Equations",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-32aafd9f27eb13810d3a105c",
+        "a": "paper-90c6955ec30d08152e0220e9",
+        "b": "paper-bb2f6f22788ed38636ccb53f",
+        "state": {
+          "paper_a": {
+            "title": "Message Passing Neural PDE Solvers",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "The numerical solution of partial differential equations (PDEs) is difficult, having led to a century of research so far. Recently, there have been pushes to build neural--numerical hybrid solvers, which piggy-backs the modern trend towards fully end-to-end learned systems. Most works so far can only generalize over a subset of properties to which a generic solver would be faced, including: resolution, topology, geometry, boundary conditions, domain discretization regularity, dimensionality, etc. In this work, we build a solver, satisfying these properties, where all the components are based on neural message passing, replacing all heuristically designed components in the computation graph with backprop-optimized neural function approximators. We show that neural message passing solvers representationally contain some classical methods, such as finite differences, finite volumes, and WENO schemes. In order to encourage stability in training autoregressive models, we put forward a method that is based on the principle of zero-stability, posing stability as a domain adaptation problem. We validate our method on various fluid-like flow problems, demonstrating fast, stable, and accurate performance across different domain topologies, equation parameters, discretizations, etc., in 1D and 2D."
+          },
+          "paper_b": {
+            "title": "PDE-Refiner: Achieving Accurate Long Rollouts with Neural PDE Solvers",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Time-dependent partial differential equations (PDEs) are ubiquitous in science and engineering. Recently, mostly due to the high computational cost of traditional solution techniques, deep neural network based surrogates have gained increased interest. The practical utility of such neural PDE solvers relies on their ability to provide accurate, stable predictions over long time horizons, which is a notoriously hard problem. In this work, we present a large-scale analysis of common temporal rollout strategies, identifying the neglect of non-dominant spatial frequency information, often associated with high frequencies in PDE solutions, as the primary pitfall limiting stable, accurate rollout performance. Based on these insights, we draw inspiration from recent advances in diffusion models to introduce PDE-Refiner; a novel model class that enables more accurate modeling of all frequency components via a multistep refinement process. We validate PDE-Refiner on challenging benchmarks of complex fluid dynamics, demonstrating stable and accurate rollouts that consistently outperform state-of-the-art models, including neural, numerical, and hybrid neural-numerical architectures. We further demonstrate that PDE-Refiner greatly enhances data efficiency, since the denoising objective implicitly induces a novel form of spectral data augmentation. Finally, PDE-Refiner's connection to diffusion models enables an accurate and efficient assessment of the model's predictive uncertainty, allowing us to estimate when the surrogate becomes inaccurate."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-90c6955ec30d08152e0220e9",
+            "url": "https://openreview.net/forum?id=vSix3HPYKSU"
+          },
+          "b": {
+            "paper_id": "paper-bb2f6f22788ed38636ccb53f",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/d529b943af3dba734f8a7d49efcb6d09-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Learning Physical Dynamics with Neural Differential Equations"
+        },
+        "sha256": "0d36f9f0fe26b62604a462a1a99b1ab0a55d477478e246ab7e645973034f3fc8"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-32aafd9f27eb13810d3a105c",
+        "task_sha256": "0d36f9f0fe26b62604a462a1a99b1ab0a55d477478e246ab7e645973034f3fc8",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper tests the earlier paper's pushforward trick for stable rollouts and reports that it does not improve long rollout accuracy.",
+          "inherited": "Autoregressive neural PDE solvers and the goal of stable long rollouts.",
+          "changed": "A diffusion-like refinement process models all frequency components instead of training-time rollout tricks.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose to numerically solve PDEs with an"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The pushforward trick [9] rolls out the model during training and randomly replaces ground truth inputs with model predictions. This trick does not improve performance in our setting, confirming previous results [8]."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "[9] Johannes Brandstetter, Daniel E. Worrall, and Max Welling. 2022. Message Passing Neural PDE Solvers."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-90c6955ec30d08152e0220e9",
+              "paper_title": "Message Passing Neural PDE Solvers",
+              "origin_url": "https://openreview.net/forum?id=vSix3HPYKSU",
+              "url": "https://arxiv.org/pdf/2202.03376",
+              "document_sha256": "ba8b573eb50a17284b61d78e04466f5594094ed0a43988f94dbaf9bf7c1f5cae",
+              "retrieved_at": "2026-11-23T19:23:37.533512+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose to numerically solve PDEs with an",
+              "text_sha256": "0d8550f923be65fd1b09d60652e50dcae91c0303300ab564126ee42031c44b17",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-bb2f6f22788ed38636ccb53f",
+              "paper_title": "PDE-Refiner: Achieving Accurate Long Rollouts with Neural PDE Solvers",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/d529b943af3dba734f8a7d49efcb6d09-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/d529b943af3dba734f8a7d49efcb6d09-Paper-Conference.pdf",
+              "document_sha256": "ec1270ff09efd0c1c096a86fdf07aa63bedae55cb37b76ba6058155599bda216",
+              "retrieved_at": "2026-11-23T19:23:38.617535+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 6,
+              "text": "The pushforward trick [9] rolls out the model during training and randomly replaces ground truth inputs with model predictions. This trick does not improve performance in our setting, confirming previous results [8].",
+              "text_sha256": "41d82d43006369c6fa49d68ba6f87f5d833131de22eea8b30c47909c713d0722",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-bb2f6f22788ed38636ccb53f",
+              "paper_title": "PDE-Refiner: Achieving Accurate Long Rollouts with Neural PDE Solvers",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/d529b943af3dba734f8a7d49efcb6d09-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/d529b943af3dba734f8a7d49efcb6d09-Paper-Conference.pdf",
+              "document_sha256": "ec1270ff09efd0c1c096a86fdf07aa63bedae55cb37b76ba6058155599bda216",
+              "retrieved_at": "2026-11-23T19:23:38.617535+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 11,
+              "text": "[9] Johannes Brandstetter, Daniel E. Worrall, and Max Welling. 2022. Message Passing Neural PDE Solvers.",
+              "text_sha256": "5209249b0145f9b9de4837879f7bfab81ff4e64655479af4d2fdd7856309ac80",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "9c0395136f69ffa000df2bb3c74644d964efa35eee44ba240ffd423e52e9c012"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "104a7279594f4ad866823b85abff57acce19615f51f7f95e602e73dc38f65a24",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:30.286589+00:00"
+  }
+}

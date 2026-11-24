@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Continual Learning with Memory and Plasticity",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-3cca3d79220fedc31bc94387",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-1af612dca3dc9437d854ccb6",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Turning the Tables: Enabling Backward Transfer via Causal-Aware LoRA in Continual Learning",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Current parameter-efficient fine-tuning (PEFT) methods have shown superior performance in continual learning. However, most existing PEFT-based methods focus on mitigating catastrophic forgetting by limiting modifications to the old task model caused by new tasks. This hinders backward knowledge transfer, as when new tasks have a strong positive correlation with old tasks, appropriately training on new tasks can transfer beneficial knowledge to old tasks. Critically, achieving backward knowledge transfer faces two fundamental challenges: (1) some parameters may be ineffective on task performance, which constrains the task solution space and model capacity; (2) since old task data are inaccessible, modeling task correlation via shared data is infeasible. To address these challenges, we propose CaLoRA, a novel \\textbf{c}ausal-\\textbf{a}ware \\textbf{lo}w-\\textbf{r}ank \\textbf{a}daptation framework that is the first PEFT-based continual learning work with backward knowledge transfer. Specifically, we first propose \\textbf{p}ar\\textbf{a}meter-level \\textbf{c}ounterfactual \\textbf{a}ttribution (PaCA) that estimates the causal effect of LoRA parameters via counterfactual reasoning, identifying effective parameters from a causal view. Second, we propose \\textbf{c}ross-t\\textbf{a}sk \\textbf{g}radient \\textbf{a}daptation (CaGA) to quantify task correlation by gradient projection and evaluate task affinity based on gradient similarity. By incorporating causal effect, task correlation, and affinity, CaGA adaptively adjusts task gradients, facilitating backward knowledge transfer without relying on data replay. Extensive experiments across multiple benchmarks and continual learning settings show that CaLoRA outperforms state-of-the-art methods. In particular, CaLoRA better mitigates catastrophic forgetting by enabling positive backward knowledge transfer."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-1af612dca3dc9437d854ccb6",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/7c22f3719c9699c0ea4fe47fb536ff82-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Continual Learning with Memory and Plasticity"
+        },
+        "sha256": "6a57f9570cfe1c30bd6e8d9e3235df36f62ac3e9fc4506a4889f096b681f977e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-3cca3d79220fedc31bc94387",
+        "task_sha256": "6a57f9570cfe1c30bd6e8d9e3235df36f62ac3e9fc4506a4889f096b681f977e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper makes the earlier paper's low-rank adaptation causal-aware so continual learning can improve earlier tasks.",
+          "inherited": "LoRA low-rank adapters on a frozen model.",
+          "changed": "Parameter-level attribution decides which old-task parameters to update.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "a novel causal-aware low-rank adaptation framework that is the first PEFT-based continual learning work with backward knowledge transfer."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Lora: Low-rank adaptation of large language"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:08:57.900330+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1af612dca3dc9437d854ccb6",
+              "paper_title": "Turning the Tables: Enabling Backward Transfer via Causal-Aware LoRA in Continual Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/7c22f3719c9699c0ea4fe47fb536ff82-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/7c22f3719c9699c0ea4fe47fb536ff82-Paper-Conference.pdf",
+              "document_sha256": "29ac222d437d6b26094c19580cf45807090e26f2c63b466f5d0338ad0351d7ae",
+              "retrieved_at": "2026-11-23T20:08:58.914929+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "a novel causal-aware low-rank adaptation framework that is the first PEFT-based continual learning work with backward knowledge transfer.",
+              "text_sha256": "4fa0f92eca9215d716425805c03d94dab235e0bb452c2db5c7b23e28bda460c4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1af612dca3dc9437d854ccb6",
+              "paper_title": "Turning the Tables: Enabling Backward Transfer via Causal-Aware LoRA in Continual Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/7c22f3719c9699c0ea4fe47fb536ff82-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/7c22f3719c9699c0ea4fe47fb536ff82-Paper-Conference.pdf",
+              "document_sha256": "29ac222d437d6b26094c19580cf45807090e26f2c63b466f5d0338ad0351d7ae",
+              "retrieved_at": "2026-11-23T20:08:58.914929+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 12,
+              "text": "Lora: Low-rank adaptation of large language",
+              "text_sha256": "31057519bf3526d2656302dc5b4f0b8b7c89c2f57095b9f7f9ed4a58ea71d599",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "ccaab406a781f577b786be01074b470748a9b060ac9a51c0cbe42de2bd8f8ecc"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "9544c3bfdc3f06164f94905fdf7935d536bf39013e635930286d60c66bd12f10",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:32.970620+00:00"
+  }
+}

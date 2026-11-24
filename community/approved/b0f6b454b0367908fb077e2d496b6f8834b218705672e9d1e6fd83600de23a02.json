@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-7678dacf389141b9222a5e69",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-035f74754c9ceff797277446",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "LoRA-Mixer: Coordinate Modular LoRA Experts Through Serial Attention Routing",
+            "year": 2026,
+            "venue": "ICLR",
+            "abstract": "Recent attempts to combine low-rank adaptation (LoRA) with mixture-of-experts (MoE) for multi-task adaptation of Large Language Models (LLMs) often replace whole attention/FFN layers with switch experts or append parallel expert branches, undermining parameter efficiency and limiting task specialization. We introduce LoRA-Mixer, a modular MoE framework that routes task-specific LoRA experts into the core projection matrices of the attention module, namely input and output linear layers, rather than primarily targeting FFN blocks. The design delivers fine-grained token-level specialization by fully exploiting the attention mechanism, while remaining drop-in compatible with Transformers and state-space models (SSMs), since linear projection layers are ubiquitous. To train robust routers from limited data while promoting stable, selective decisions and high expert reuse, LoRA-Mixer employs an adaptive Routing Specialization Loss (RSL) that jointly enforces global load balance and input-aware specialization via an entropy-shaping objective. The framework supports two regimes: (i) joint optimization of adapters and router with a differentiable hard-soft top-k routing scheme, and (ii) plug-and-play routing over frozen, pre-trained LoRA modules sourced from public repositories. Across 15 benchmarks, including MedQA, GSM8K, HumanEval, and GLUE, RSL-optimized LoRA-Mixer outperforms state-of-the-art routing and LoRA-MoE baselines while using 48 percent of their trainable parameters, with gains of 3.79, 2.90, and 3.95 percentage points on GSM8K, CoLA, and ARC-C, respectively. Cross-model transfer and adapter reuse experiments further demonstrate the approach's versatility and data efficiency. Our code is available at https://github.com/hustcselwb/LoRA-Mixer."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-035f74754c9ceff797277446",
+            "url": "https://openreview.net/forum?id=GMP1S4R6Ke"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "abb1246ae5c380f55a175fc74b90d9c9ea8a67258a6a97e8752865939dde911c"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-7678dacf389141b9222a5e69",
+        "task_sha256": "abb1246ae5c380f55a175fc74b90d9c9ea8a67258a6a97e8752865939dde911c",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper routes the earlier paper's LoRA modules as experts inside attention projections.",
+          "inherited": "LoRA low-rank adapters on a frozen model.",
+          "changed": "Serial attention routing coordinates task-specific experts.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Among them, Low-Rank Adaptation (LoRA) Hu et al. (2022); Tian et al. (2024) has demonstrated particular efficacy, operating through low-rank decomposition of updates to the pretrained weights"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "a modular MoE framework that routes task-specific LoRA experts into the core projection matrices of the attention module"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:11:57.643798+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-035f74754c9ceff797277446",
+              "paper_title": "LoRA-Mixer: Coordinate Modular LoRA Experts Through Serial Attention Routing",
+              "origin_url": "https://openreview.net/forum?id=GMP1S4R6Ke",
+              "url": "https://arxiv.org/pdf/2507.00029",
+              "document_sha256": "acd7eb2bd57cd14921ded4d1b5aeaafc4c1e38dacb87c46716f3233985c6d7fc",
+              "retrieved_at": "2026-11-23T20:12:08.708291+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Among them, Low-Rank Adaptation (LoRA) Hu et al. (2022); Tian et al. (2024) has demonstrated particular efficacy, operating through low-rank decomposition of updates to the pretrained weights",
+              "text_sha256": "f38e8d275793b3710cbb86b7e31b20e7b83d97c7e89e5b3c22a10a2d388eace0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-035f74754c9ceff797277446",
+              "paper_title": "LoRA-Mixer: Coordinate Modular LoRA Experts Through Serial Attention Routing",
+              "origin_url": "https://openreview.net/forum?id=GMP1S4R6Ke",
+              "url": "https://arxiv.org/pdf/2507.00029",
+              "document_sha256": "acd7eb2bd57cd14921ded4d1b5aeaafc4c1e38dacb87c46716f3233985c6d7fc",
+              "retrieved_at": "2026-11-23T20:12:08.708291+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "a modular MoE framework that routes task-specific LoRA experts into the core projection matrices of the attention module",
+              "text_sha256": "5f3bc1a44995571b8c620849defef7561465da44b393c9147cc8bffce0b8b84e",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "019c7304ef2fa34a98c1d87dcbd919ad145b89290bde86b1c7628842132b74e6"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b0f6b454b0367908fb077e2d496b6f8834b218705672e9d1e6fd83600de23a02",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:43.540941+00:00"
+  }
+}

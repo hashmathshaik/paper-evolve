@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e08fc477d2019394cd525e2f",
+        "a": "paper-5a4013b9640cd7f11d19264d",
+        "b": "paper-8395735d6fecb77eb353bb63",
+        "state": {
+          "paper_a": {
+            "title": "MOPO: Model-based Offline Policy Optimization",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "Offline reinforcement learning (RL) refers to the problem of learning policies entirely from a batch of previously collected data. This problem setting is compelling, because it offers the promise of utilizing large, diverse, previously collected datasets to acquire policies without any costly or dangerous active exploration, but it is also exceptionally difficult, due to the distributional shift between the offline training data and the learned policy. While there has been significant progress in model-free offline RL, the most successful prior methods constrain the policy to the support of the data, precluding generalization to new states. In this paper, we observe that an existing model-based RL algorithm on its own already produces significant gains in the offline setting, as compared to model-free approaches, despite not being designed for this setting. However, although many standard model-based RL methods already estimate the uncertainty of their model, they do not by themselves provide a mechanism to avoid the issues associated with distributional shift in the offline setting. We therefore propose to modify existing model-based RL methods to address these issues by casting offline model-based RL into a penalized MDP framework. We theoretically show that, by using this penalized MDP, we are maximizing a lower bound of the return in the true MDP. Based on our theoretical results, we propose a new model-based offline RL algorithm that applies the variance of a Lipschitz-regularized model as a penalty to the reward function. We find that this algorithm outperforms both standard model-based RL methods and existing state-of-the-art model-free offline RL approaches on existing offline RL benchmarks, as well as two challenging continuous control tasks that require generalizing from data collected for a different task."
+          },
+          "paper_b": {
+            "title": "Revisiting Design Choices in Offline Model Based Reinforcement Learning",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "Offline reinforcement learning enables agents to leverage large pre-collected datasets of environment transitions to learn control policies, circumventing the need for potentially expensive or unsafe online data collection. Significant progress has been made recently in offline model-based reinforcement learning, approaches which leverage a learned dynamics model. This typically involves constructing a probabilistic model, and using the model uncertainty to penalize rewards where there is insufficient data, solving for a pessimistic MDP that lower bounds the true MDP. Existing methods, however, exhibit a breakdown between theory and practice, whereby pessimistic return ought to be bounded by the total variation distance of the model from the true dynamics, but is instead implemented through a penalty based on estimated model uncertainty. This has spawned a variety of uncertainty heuristics, with little to no comparison between differing approaches. In this paper, we compare these heuristics, and design novel protocols to investigate their interaction with other hyperparameters, such as the number of models, or imaginary rollout horizon. Using these insights, we show that selecting these key hyperparameters using Bayesian Optimization produces superior configurations that are vastly different to those currently used in existing hand-tuned state-of-the-art methods, and result in drastically stronger performance."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-5a4013b9640cd7f11d19264d",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/a322852ce0df73e204b7e67cbbef0d0a-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-8395735d6fecb77eb353bb63",
+            "url": "https://openreview.net/forum?id=zz9hXVhf40"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "7c596db453ee8677fd9ef7128c7e4190a61ad859bf51acfcf90bcbff1a857c7f"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e08fc477d2019394cd525e2f",
+        "task_sha256": "7c596db453ee8677fd9ef7128c7e4190a61ad859bf51acfcf90bcbff1a857c7f",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            },
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper re-examines the earlier paper's design choices, such as its uncertainty penalty, and shows that different choices give large gains.",
+          "inherited": "The MOPO setup of training in a learned model with an uncertainty-penalized reward.",
+          "changed": "Penalty type, rollout horizon and ensemble settings are compared and tuned rather than taken as given.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Instead, we propose to modify the existing model-based RL"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "MOPO (Yu et al., 2020) follows the successful online RL algorithm MBPO (Janner et al., 2019) but trains inside a conservative MDP, penalizing the reward based on the maximum aleatoric uncertainty over the ensemble"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Tuning key hyperparameters (an approach we call Optimized) can lead to large gains over state-of-the-art methods (MOPO) on the D4RL benchmark"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-5a4013b9640cd7f11d19264d",
+              "paper_title": "MOPO: Model-based Offline Policy Optimization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/a322852ce0df73e204b7e67cbbef0d0a-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/a322852ce0df73e204b7e67cbbef0d0a-Paper.pdf",
+              "document_sha256": "0404b93e7c63648a68dfeded99763dde1622f66834d92dd19008881c6ac32fb4",
+              "retrieved_at": "2026-11-23T19:22:17.077059+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Instead, we propose to modify the existing model-based RL",
+              "text_sha256": "8f50889c9a421c1f99671a97011bd17b176b2d8e7e73f83b9e42802484922c23",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8395735d6fecb77eb353bb63",
+              "paper_title": "Revisiting Design Choices in Offline Model Based Reinforcement Learning",
+              "origin_url": "https://openreview.net/forum?id=zz9hXVhf40",
+              "url": "https://arxiv.org/pdf/2110.04135",
+              "document_sha256": "04068b4d3784973ec1a8edcfc9939c2ecc2e5d5a1e293cff769700798c3636c8",
+              "retrieved_at": "2026-11-23T19:22:17.550100+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "MOPO (Yu et al., 2020) follows the successful online RL algorithm MBPO (Janner et al., 2019) but trains inside a conservative MDP, penalizing the reward based on the maximum aleatoric uncertainty over the ensemble",
+              "text_sha256": "d12d5157cb06995af3de4963dfbf9315f74fb4a54a63af858ec31755ca54ab41",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8395735d6fecb77eb353bb63",
+              "paper_title": "Revisiting Design Choices in Offline Model Based Reinforcement Learning",
+              "origin_url": "https://openreview.net/forum?id=zz9hXVhf40",
+              "url": "https://arxiv.org/pdf/2110.04135",
+              "document_sha256": "04068b4d3784973ec1a8edcfc9939c2ecc2e5d5a1e293cff769700798c3636c8",
+              "retrieved_at": "2026-11-23T19:22:17.550100+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "Tuning key hyperparameters (an approach we call Optimized) can lead to large gains over state-of-the-art methods (MOPO) on the D4RL benchmark",
+              "text_sha256": "53b46ca8eab22c986c97e98d1660f92ddc2ab4ef62b87ff8c2731a154c50409a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b55a6944efc616715a2a809183ec70ea36be35bf22dc6bf3f61ebe2b00cfd3ec"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "4aae5bfeb58f897b1e6b9ef743459baaa720d3fda3cca7f467977a4d41263cca",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:05.752686+00:00"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d15b894ea1547b508eb6fb5c",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-ddd105eeae764cd7f73292be",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "LoRA+: Efficient Low Rank Adaptation of Large Models",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "In this paper, we show that Low Rank Adaptation (LoRA) as originally introduced in (Hu et al., 2021) leads to suboptimal finetuning of models with large width. This is due to the fact that adapter matrices A and B in LoRA are updated with the same learning rate in ADAM. Using scaling arguments for large width networks, we demonstrate that the same learning rate does not allow efficient feature learning. We then show that this suboptimality of LoRA can be corrected simply by setting different learning rates for the LoRA adapter matrices A and B with a well-chosen fixed ratio. We call this proposed algorithm LoRA+. In our extensive experiments, LoRA+ improves finetuning speed (up to ∼ 2X SpeedUp) and performance (1% − 2% improvements), at the same computational cost as LoRA. The code is available at https://github.com/nikhil-ghosh-berkeley/loraplus"
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-ddd105eeae764cd7f73292be",
+            "url": "https://proceedings.mlr.press/v235/hayou24a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "3811140e4bc29702679adb26f3911b316dad571b349018a740dbdd2a915512b7"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d15b894ea1547b508eb6fb5c",
+        "task_sha256": "3811140e4bc29702679adb26f3911b316dad571b349018a740dbdd2a915512b7",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.88
+            },
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "LoRA+ shows that LoRA as originally introduced is suboptimal for wide models because both adapter matrices use the same learning rate, and corrects it with different learning rates for the two matrices.",
+          "inherited": "The LoRA setup of training two low-rank adapter matrices on top of frozen weights.",
+          "changed": "Questions the shared learning rate and sets a larger learning rate for one adapter matrix, derived from an infinite-width analysis.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In this paper, we show that Low Rank Adaptation (LoRA) as originally introduced in (Hu et al., 2021) leads to suboptimal finetuning of models with large width (embedding dimension)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "This is due to the fact that adapter matrices A and B in LoRA are updated with the same learning rate."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-22T03:09:32.801860+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks.",
+              "text_sha256": "a255fb718a6b0d94cd022449a1a35d3406b9e3d1a1186f5daeb2ad55923fa5d5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ddd105eeae764cd7f73292be",
+              "paper_title": "LoRA+: Efficient Low Rank Adaptation of Large Models",
+              "origin_url": "https://proceedings.mlr.press/v235/hayou24a.html",
+              "url": "https://arxiv.org/pdf/2402.12354",
+              "document_sha256": "ee93deb531da2dc2fcc4db5aa7ff6f26c08c9e8a77853afe68d1940bb0b1d301",
+              "retrieved_at": "2026-11-22T03:09:36.833662+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "In this paper, we show that Low Rank Adaptation (LoRA) as originally introduced in (Hu et al., 2021) leads to suboptimal finetuning of models with large width (embedding dimension).",
+              "text_sha256": "b76451ffef5d977e7d3c8a16a3f95fac4d3d3c34c88c05d9c23a424be853ae45",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ddd105eeae764cd7f73292be",
+              "paper_title": "LoRA+: Efficient Low Rank Adaptation of Large Models",
+              "origin_url": "https://proceedings.mlr.press/v235/hayou24a.html",
+              "url": "https://arxiv.org/pdf/2402.12354",
+              "document_sha256": "ee93deb531da2dc2fcc4db5aa7ff6f26c08c9e8a77853afe68d1940bb0b1d301",
+              "retrieved_at": "2026-11-22T03:09:36.833662+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "This is due to the fact that adapter matrices A and B in LoRA are updated with the same learning rate.",
+              "text_sha256": "8f76389856eb50cc33bc8a541c552c560ba5571a21abf1780f055e1168ebc7bb",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "44d7450f306fc3a16ca4f70386220e604826a1e41da6a33fc0bc54e23004d170"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "26e6c934ae59fa8cd195b275cc45e2dbad69c76b407fe0244f06a02de68c3e98",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:02.448924+00:00"
+  }
+}

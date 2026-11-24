@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-4c1d3c731a19c63e712e0fee",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-eec61a066cf72c3e99c33763",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Evolutionary Negative Module Pruning for Better LoRA Merging",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "Merging multiple Low-Rank Adaptation (LoRA) experts into a single backbone is a promising approach for efficient multi-task deployment. While existing methods strive to alleviate interference via weight interpolation or subspace alignment, they rest upon the implicit assumption that all LoRA matrices contribute constructively to the merged model. In this paper, we uncover a critical bottleneck in current merging paradigms: the existence of \\textit{negative modules}—specific LoRA layers that inherently degrade global performance upon merging. We propose \\textbf{E}volutionary \\textbf{N}egative \\textbf{M}odule \\textbf{P}runing (\\textbf{ENMP}), a plug-and-play LoRA pruning method to locate and exclude these detrimental modules prior to merging. By leveraging an evolutionary search strategy, ENMP effectively navigates the discrete, non-differentiable landscape of module selection to identify optimal pruning configurations. Extensive evaluations demonstrate that ENMP consistently boosts the performance of existing merging algorithms, achieving a new state-of-the-art across both language and vision domains. Code is available at https://github.com/CaoAnda/ENMP-LoRAMerging."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-eec61a066cf72c3e99c33763",
+            "url": "https://aclanthology.org/2026.acl-long.1730/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "a0c5ffd9406ad247832436e41e858f9a88d9944dbb00535e7edd2b4b76a662e3"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-4c1d3c731a19c63e712e0fee",
+        "task_sha256": "a0c5ffd9406ad247832436e41e858f9a88d9944dbb00535e7edd2b4b76a662e3",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper improves merging of the earlier paper's LoRA adapters by pruning modules that hurt the merged model.",
+          "inherited": "LoRA low-rank adapters on a frozen model.",
+          "changed": "An evolutionary search removes negative modules before merging.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Among these, LoRA (Hu et al., 2022) is particularly dominant due to its minimal parameter footprint and robust convergence properties"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "specific LoRA layers that inherently degrade global performance upon merging."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:09:27.173537+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-eec61a066cf72c3e99c33763",
+              "paper_title": "Evolutionary Negative Module Pruning for Better LoRA Merging",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1730/",
+              "url": "https://aclanthology.org/2026.acl-long.1730.pdf",
+              "document_sha256": "bbd3f9a2f914956acead9675a8a75a6de4fba99a6bd2f8bb2a2b9893b34de695",
+              "retrieved_at": "2026-11-23T20:09:27.420368+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Among these, LoRA (Hu et al., 2022) is particularly dominant due to its minimal parameter footprint and robust convergence properties",
+              "text_sha256": "f48bb7f93f3b174e070fbb4238713b1d0ac12a49f0afadf5d50b6a00aa411713",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-eec61a066cf72c3e99c33763",
+              "paper_title": "Evolutionary Negative Module Pruning for Better LoRA Merging",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1730/",
+              "url": "https://aclanthology.org/2026.acl-long.1730.pdf",
+              "document_sha256": "bbd3f9a2f914956acead9675a8a75a6de4fba99a6bd2f8bb2a2b9893b34de695",
+              "retrieved_at": "2026-11-23T20:09:27.420368+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "specific LoRA layers that inherently degrade global performance upon merging.",
+              "text_sha256": "4d191712f87439a6d9f93735e5546523dde1a12cd8bc8ba7e5faef66ad659cf0",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "017f19bea79989de06698fc0b33aa3f30f4d84ebb7fdbab0e57ae4e4e06a0596"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7b7216217a97862f80fb235b07c1c0c2546b1dec32591b77f96c2edf361f0705",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:36.146043+00:00"
+  }
+}

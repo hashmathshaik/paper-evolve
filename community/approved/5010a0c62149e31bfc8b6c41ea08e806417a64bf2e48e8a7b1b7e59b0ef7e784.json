@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Differential Privacy in Machine Learning Algorithms",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1155bea114686f32150038b6",
+        "a": "paper-1c668ebf44ec59eed4e4a12b",
+        "b": "paper-06a107a7d39721405bb97a9f",
+        "state": {
+          "paper_a": {
+            "title": "Deep Leakage from Gradients",
+            "year": 2019,
+            "venue": "NeurIPS",
+            "abstract": "Passing gradient is a widely used scheme in modern multi-node learning system (e.g, distributed training, collaborative learning). In a long time, people used to believe that gradients are safe to share: i.e, the training set will not be leaked by gradient sharing. However, in this paper, we show that we can obtain the private training set from the publicly shared gradients. The leaking only takes few gradient steps to process and can obtain the original training set instead of look-alike alternatives. We name this leakage as \\textit{deep leakage from gradient} and practically validate the effectiveness of our algorithm on both computer vision and natural language processing tasks. We empirically show that our attack is much stronger than previous approaches and thereby and raise people's awareness to rethink the gradients' safety. We also discuss some possible strategies to defend this deep leakage."
+          },
+          "paper_b": {
+            "title": "Inverting Gradients - How easy is it to break privacy in federated learning?",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "The idea of federated learning is to collaboratively train a neural network on a server. Each user receives the current weights of the network and in turns sends parameter updates (gradients) based on local data. This protocol has been designed not only to train neural networks data-efficiently, but also to provide privacy benefits for users, as their input data remains on device and only parameter gradients are shared. But how secure is sharing parameter gradients? Previous attacks have provided a false sense of security, by succeeding only in contrived settings - even for a single image. However, by exploiting a magnitude-invariant loss along with optimization strategies based on adversarial attacks, we show that is is actually possible to faithfully reconstruct images at high resolution from the knowledge of their parameter gradients, and demonstrate that such a break of privacy is possible even for trained deep networks. We analyze the effects of architecture as well as parameters on the difficulty of reconstructing an input image and prove that any input to a fully connected layer can be reconstructed analytically independent of the remaining architecture. Finally we discuss settings encountered in practice and show that even averaging gradients over several iterations or several images does not protect the user's privacy in federated learning applications."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-1c668ebf44ec59eed4e4a12b",
+            "url": "https://papers.nips.cc/paper_files/paper/2019/hash/60a6c4002cc7b29142def8871531281a-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-06a107a7d39721405bb97a9f",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/c4ede56bbd98819ae6112b20ac6bf145-Abstract.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Differential Privacy in Machine Learning Algorithms"
+        },
+        "sha256": "c2625101d26d80f6ec6d4136c07936a7398fa14e301e8e4c2bb6a9504c1f0c4b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1155bea114686f32150038b6",
+        "task_sha256": "c2625101d26d80f6ec6d4136c07936a7398fa14e301e8e4c2bb6a9504c1f0c4b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper continues the gradient inversion attack of Deep Leakage from Gradients and extends it to deep networks, trained models and ImageNet-sized images, which the earlier attack could not recover.",
+          "inherited": "Reconstructing training inputs by optimizing dummy data to match shared gradients.",
+          "changed": "Uses a cosine-similarity objective with a total-variation prior and shows reconstruction for realistic architectures and federated averaging.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we demonstrate Deep Leakage from Gradients (DLG): sharing the gradients can leak private training data."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Note that previous attacks cannot recover either ImageNet-sized data [35] or attack trained models."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "[35] also discuss deeper architectures, but provide no tangible results."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-1c668ebf44ec59eed4e4a12b",
+              "paper_title": "Deep Leakage from Gradients",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2019/hash/60a6c4002cc7b29142def8871531281a-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2019/file/60a6c4002cc7b29142def8871531281a-Paper.pdf",
+              "document_sha256": "a433dc98fab5816499cc3efe6b7a1ec3679f388a230cd0b679eb5c6485637158",
+              "retrieved_at": "2026-11-22T03:27:12.054250+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we demonstrate Deep Leakage from Gradients (DLG): sharing the gradients can leak private training data.",
+              "text_sha256": "34ab2ae7939107493f9b97744915c1ebe92e20bffc685c17b0c0ee4b113531f5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-06a107a7d39721405bb97a9f",
+              "paper_title": "Inverting Gradients - How easy is it to break privacy in federated learning?",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/c4ede56bbd98819ae6112b20ac6bf145-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/c4ede56bbd98819ae6112b20ac6bf145-Paper.pdf",
+              "document_sha256": "1d5956b106e62c034c9fa53dec7a0f3ef91a5807324765bdb824158042253f45",
+              "retrieved_at": "2026-11-22T03:27:12.970226+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Note that previous attacks cannot recover either ImageNet-sized data [35] or attack trained models.",
+              "text_sha256": "d89b874dd6a0229670cb896c03949c386e4ba4f57e56a11066f8b4e1a345a422",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-06a107a7d39721405bb97a9f",
+              "paper_title": "Inverting Gradients - How easy is it to break privacy in federated learning?",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/c4ede56bbd98819ae6112b20ac6bf145-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/c4ede56bbd98819ae6112b20ac6bf145-Paper.pdf",
+              "document_sha256": "1d5956b106e62c034c9fa53dec7a0f3ef91a5807324765bdb824158042253f45",
+              "retrieved_at": "2026-11-22T03:27:12.970226+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "[35] also discuss deeper architectures, but provide no tangible results.",
+              "text_sha256": "8afa028cd950ecf2de1993d612cd923bdd9e537c9ca3674c15356f85ef899482",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "8ad19408cea5a505d32d8f571aa5523f74b87233167cfe3c37b64404d63194e9"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "5010a0c62149e31bfc8b6c41ea08e806417a64bf2e48e8a7b1b7e59b0ef7e784",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:22.641610+00:00"
+  }
+}

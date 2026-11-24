@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Learning Physical Dynamics with Neural Differential Equations",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-b15b12851a5f73f846307502",
+        "a": "paper-061423993914e3890e52e9eb",
+        "b": "paper-b01bc1d7a49811db294b298e",
+        "state": {
+          "paper_a": {
+            "title": "ClimaX: A foundation model for weather and climate",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Recent data-driven approaches based on machine learning aim to directly solve a downstream forecasting or projection task by learning a data-driven functional mapping using deep neural networks. However, these networks are trained using curated and homogeneous climate datasets for specific spatiotemporal tasks, and thus lack the generality of currently used computationally intensive physics-informed numerical models for weather and climate modeling. We develop and demonstrate ClimaX, a flexible and generalizable deep learning model for weather and climate science that can be trained using heterogeneous datasets spanning different variables, spatio-temporal coverage, and physical groundings. ClimaX extends the Transformer architecture with novel encoding and aggregation blocks that allow effective use of available compute and data while maintaining general utility. ClimaX is pretrained with a self-supervised learning objective on climate datasets derived from CMIP6. The pretrained ClimaX can then be fine-tuned to address a breadth of climate and weather tasks, including those that involve atmospheric variables and spatio-temporal scales unseen during pretraining. Compared to existing data-driven baselines, we show that this generality in ClimaX results in superior performance on benchmarks for weather forecasting and climate projections, even when pretrained at lower resolutions and compute budgets. Our source code is available at https://github.com/microsoft/ClimaX."
+          },
+          "paper_b": {
+            "title": "Scaling transformer neural networks for skillful and reliable medium-range weather forecasting",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Weather forecasting is a fundamental problem for anticipating and mitigating the impacts of climate change. Recently, data-driven approaches for weather forecasting based on deep learning have shown great promise, achieving accuracies that are competitive with operational systems. However, those methods often employ complex, customized architectures without sufficient ablation analysis, making it difficult to understand what truly contributes to their success. Here we introduce Stormer, a simple transformer model that achieves state-of-the art performance on weather forecasting with minimal changes to the standard transformer backbone. We identify the key components of Stormer through careful empirical analyses, including weather-specific embedding, randomized dynamics forecast, and pressure-weighted loss. At the core of Stormer is a randomized forecasting objective that trains the model to forecast the weather dynamics over varying time intervals. During inference, this allows us to produce multiple forecasts for a target lead time and combine them to obtain better forecast accuracy. On WeatherBench 2, Stormer performs competitively at short to medium-range forecasts and outperforms current methods beyond 7 days, while requiring orders-of-magnitude less training data and compute. Additionally, we demonstrate Stormer’s favorable scaling properties, showing consistent improvements in forecast accuracy with increases in model size and training tokens. Code and checkpoints are available at https://github.com/tung-nd/stormer."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-061423993914e3890e52e9eb",
+            "url": "https://proceedings.mlr.press/v202/nguyen23a.html"
+          },
+          "b": {
+            "paper_id": "paper-b01bc1d7a49811db294b298e",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/7f19b99e63762d20e9df91144056f1ee-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Learning Physical Dynamics with Neural Differential Equations"
+        },
+        "sha256": "940739d5a215d50925a1e766f3ba295411cfed3fb0298e682531c59d83888f6b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-b15b12851a5f73f846307502",
+        "task_sha256": "940739d5a215d50925a1e766f3ba295411cfed3fb0298e682531c59d83888f6b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "The later paper reuses the weather-specific embedding introduced by ClimaX and strengthens ClimaX's lead-time conditioning by applying it in every block.",
+          "inherited": "The ClimaX variable tokenization and aggregation, and lead-time conditioning of a Transformer.",
+          "changed": "Lead time enters through adaptive layer normalization in every block and the model is trained with a randomized dynamics forecasting objective.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose ClimaX, a foundation model for weather"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "A similar weather-specific embedding module was introduced by ClimaX [Ngu+23] to improve the model’s flexibility when handling diverse data sources with heterogeneous input variables."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Compared to ClimaX [Ngu+23] which only adds the lead time embedding to the tokens before the first attention layer, adaLN is applied to every transformer block, thus amplifying the conditioning signal."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-061423993914e3890e52e9eb",
+              "paper_title": "ClimaX: A foundation model for weather and climate",
+              "origin_url": "https://proceedings.mlr.press/v202/nguyen23a.html",
+              "url": "https://arxiv.org/pdf/2301.10343",
+              "document_sha256": "557079cd4fe9d4dac04be301cccca32420f5f63aee9f4cccbb1c2642ec3d174e",
+              "retrieved_at": "2026-11-23T01:32:56.029551+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 4,
+              "text": "We propose ClimaX, a foundation model for weather",
+              "text_sha256": "3736a27d9c4edd0ec496a5fd0dc989016d32401d8801d6da5b1c95105e03fd82",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b01bc1d7a49811db294b298e",
+              "paper_title": "Scaling transformer neural networks for skillful and reliable medium-range weather forecasting",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/7f19b99e63762d20e9df91144056f1ee-Abstract-Conference.html",
+              "url": "https://arxiv.org/pdf/2312.03876",
+              "document_sha256": "d4d726809d9d227be6c5bc2758e685c88c9e735a7328765d3bc03f541bf948c8",
+              "retrieved_at": "2026-11-23T01:32:57.829051+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 6,
+              "text": "A similar weather-specific embedding module was introduced by ClimaX [Ngu+23] to improve the model’s flexibility when handling diverse data sources with heterogeneous input variables.",
+              "text_sha256": "31a63ec6c0690c54df3b2f3c35706fc4361ff6be53ca084b42cb55d517258eba",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b01bc1d7a49811db294b298e",
+              "paper_title": "Scaling transformer neural networks for skillful and reliable medium-range weather forecasting",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/7f19b99e63762d20e9df91144056f1ee-Abstract-Conference.html",
+              "url": "https://arxiv.org/pdf/2312.03876",
+              "document_sha256": "d4d726809d9d227be6c5bc2758e685c88c9e735a7328765d3bc03f541bf948c8",
+              "retrieved_at": "2026-11-23T01:32:57.829051+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 6,
+              "text": "Compared to ClimaX [Ngu+23] which only adds the lead time embedding to the tokens before the first attention layer, adaLN is applied to every transformer block, thus amplifying the conditioning signal.",
+              "text_sha256": "3168a5339fe69eb85759a5599dc278ff06864505432b00adac95561fc95e213a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "ef5586e67e7952d1c727e118b6164221bf5206f92d1e123253c30eac79f99de0"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "de7325d076fa39a761513ea6fb7615c2983573acb7170bf7a9785cd8864cc7d7",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:56.391777+00:00"
+  }
+}

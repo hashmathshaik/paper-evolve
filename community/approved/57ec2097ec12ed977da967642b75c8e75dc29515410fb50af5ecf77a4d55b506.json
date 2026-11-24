@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-dcb445ad59d20abb02432b28",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-94874c30d2027abf5705e36e",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Train Small, Infer Large: Memory-Efficient LoRA Training for Large Language Models",
+            "year": 2025,
+            "venue": "ICLR",
+            "abstract": "Large Language Models (LLMs) have significantly advanced natural language processing with exceptional task generalization capabilities. Low-Rank Adaption (LoRA) offers a cost-effective fine-tuning solution, freezing the original model parameters and training only lightweight, low-rank adapter matrices. However, the memory footprint of LoRA is largely dominated by the original model parameters. To mitigate this, we propose LoRAM, a memory-efficient LoRA training scheme founded on the intuition that many neurons in over-parameterized LLMs have low training utility but are essential for inference. LoRAM presents a unique twist: it trains on a pruned (small) model to obtain pruned low-rank matrices, which are then recovered and utilized with the original (large) model for inference. Additionally, minimal-cost continual pre-training, performed by the model publishers in advance, aligns the knowledge discrepancy between pruned and original models. Our extensive experiments demonstrate the efficacy of LoRAM across various pruning strategies and downstream tasks. For a model with 70 billion parameters, LoRAM enables training on a GPU with only 20G HBM, replacing an A100-80G GPU for LoRA training and 15 GPUs for full fine-tuning. Specifically, QLoRAM implemented by structured pruning combined with 4-bit quantization, for LLaMA-3.1-70B (LLaMA-2-70B), reduces the parameter storage cost that dominates the memory usage in low-rank matrix training by 15.81$\\times$ (16.95$\\times$), while achieving dominant performance gains over both the original LLaMA-3.1-70B (LLaMA-2-70B) and LoRA-trained LLaMA-3.1-8B (LLaMA-2-13B). Code is available at https://github.com/junzhang-zj/LoRAM."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-94874c30d2027abf5705e36e",
+            "url": "https://openreview.net/forum?id=s7DkcgpRxL"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "3d45b890d4d6216e9994aa345ad78993e16609910f6002e43c3ef471db492f4e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-dcb445ad59d20abb02432b28",
+        "task_sha256": "3d45b890d4d6216e9994aa345ad78993e16609910f6002e43c3ef471db492f4e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "The later paper reduces the memory needed to train the earlier paper's LoRA by training on a pruned model.",
+          "inherited": "LoRA training with a frozen base model.",
+          "changed": "Adapters are trained on a pruned model and recovered for use with the full model.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "(LoRA) (Hu et al., 2022) and its variants"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "a novel scheme to reduce the memory overhead of LoRA fine-tuning for LLMs."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:05:25.387907+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-94874c30d2027abf5705e36e",
+              "paper_title": "Train Small, Infer Large: Memory-Efficient LoRA Training for Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=s7DkcgpRxL",
+              "url": "https://arxiv.org/pdf/2502.13533",
+              "document_sha256": "4aa4eebe9a6caae46d9902f48e08ae35e4afb2f5c5d3dc7da155e71db152ef6b",
+              "retrieved_at": "2026-11-23T20:05:54.389007+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "(LoRA) (Hu et al., 2022) and its variants",
+              "text_sha256": "b23234128af6dd08b7dd2839c50c04e10fc6ec796c2afcc73996fd8deb63a7ab",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-94874c30d2027abf5705e36e",
+              "paper_title": "Train Small, Infer Large: Memory-Efficient LoRA Training for Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=s7DkcgpRxL",
+              "url": "https://arxiv.org/pdf/2502.13533",
+              "document_sha256": "4aa4eebe9a6caae46d9902f48e08ae35e4afb2f5c5d3dc7da155e71db152ef6b",
+              "retrieved_at": "2026-11-23T20:05:54.389007+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "a novel scheme to reduce the memory overhead of LoRA fine-tuning for LLMs.",
+              "text_sha256": "f7af725da0809dae4bf8720e3a9d3f7b67d4373bd6c85ee60fb5c220337246c6",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "12cc56cd87134341a78c6fb118448a73375e0e82470effffb40acd045e357919"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "57ec2097ec12ed977da967642b75c8e75dc29515410fb50af5ecf77a4d55b506",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:05.035892+00:00"
+  }
+}

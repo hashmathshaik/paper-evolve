@@ -1,0 +1,135 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reasoning and Reward in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6eb4d60c9866ef00ebd218c6",
+        "a": "paper-a29003426865cc118bd54bfb",
+        "b": "paper-bde9a15c1152656a4afb12d9",
+        "state": {
+          "paper_a": {
+            "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "While large-scale unsupervised language models (LMs) learn broad world knowledge and some reasoning skills, achieving precise control of their behavior is difficult due to the completely unsupervised nature of their training. Existing methods for gaining such steerability collect human labels of the relative quality of model generations and fine-tune the unsupervised LM to align with these preferences, often with reinforcement learning from human feedback (RLHF). However, RLHF is a complex and often unstable procedure, first fitting a reward model that reflects the human preferences, and then fine-tuning the large unsupervised LM using reinforcement learning to maximize this estimated reward without drifting too far from the original model. In this paper, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training, essentially solving a classification problem on the human preference data. The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for fitting a reward model, sampling from the LM during fine-tuning, or performing significant hyperparameter tuning. Our experiments show that DPO can fine-tune LMs to align with human preferences as well as or better than existing methods. Notably, fine-tuning with DPO exceeds RLHF's ability to control sentiment of generations and improves response quality in summarization and single-turn dialogue while being substantially simpler to implement and train."
+          },
+          "paper_b": {
+            "title": "ORPO: Monolithic Preference Optimization without Reference Model",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "While recent preference alignment algorithms for language models have demonstrated promising results, supervised fine-tuning (SFT) remains imperative for achieving successful convergence. In this paper, we revisit SFT in the context of preference alignment, emphasizing that a minor penalty for the disfavored style is sufficient for preference alignment. Building on this foundation, we introduce a straightforward reference model-free monolithic odds ratio preference optimization algorithm, ORPO, eliminating the need for an additional preference alignment phase. We demonstrate, both empirically and theoretically, that the odds ratio is a sensible choice for contrasting favored and disfavored styles during SFT across diverse sizes from 125M to 7B. Specifically, fine-tuning Phi-2 (2.7B), Llama-2 (7B), and Mistral (7B) with ORPO on the UltraFeedback alone surpasses the performance of state-of-the-art language models including Llama-2 Chat and Zephyr with more than 7B and 13B parameters: achieving up to 12.20% on AlpacaEval 2.0 (Figure 1), and 7.32 in MT-Bench (Table 2). We release code and model checkpoints for Mistral-ORPO-\\alpha (7B) and Mistral-ORPO-\\beta (7B)."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a29003426865cc118bd54bfb",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-bde9a15c1152656a4afb12d9",
+            "url": "https://aclanthology.org/2024.emnlp-main.626/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reasoning and Reward in Large Language Models"
+        },
+        "sha256": "5d085bb5795e2608087a9d851aa10a38d6e60f61ac97fef37f36a46f0de133a0"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6eb4d60c9866ef00ebd218c6",
+        "task_sha256": "5d085bb5795e2608087a9d851aa10a38d6e60f61ac97fef37f36a46f0de133a0",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            },
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper says methods such as DPO need a reference model and a separate supervised warm-up phase, and proposes a single-stage alternative.",
+          "inherited": "Preference optimization directly on pairs of chosen and rejected responses.",
+          "changed": "An odds-ratio penalty is added to supervised fine-tuning, so no reference model is needed.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Direct Preference Optimization (DPO),"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "using techniques such as reinforcement learning with human feedback (Ziegler et al., 2020; Stiennon et al., 2022, RLHF) and direct preference optimization (Rafailov et al., 2023, DPO). Existing preference alignment methods typically consist of a multi-stage process, as shown in Figure 2, typically requiring a second reference model and a separate warm-up phase with supervised fine-tuning (SFT)"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a29003426865cc118bd54bfb",
+              "paper_title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
+              "document_sha256": "894386aafb8581f85644773b303dd7cd96377cafe5c23e1b6b442ac6f5884e7c",
+              "retrieved_at": "2026-11-23T19:21:20.290043+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "We propose Direct Preference Optimization (DPO),",
+              "text_sha256": "1355635cc5c431674fcfa5897644384e187bed9a833416d08f23cf51dbda2447",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-bde9a15c1152656a4afb12d9",
+              "paper_title": "ORPO: Monolithic Preference Optimization without Reference Model",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.626/",
+              "url": "https://aclanthology.org/2024.emnlp-main.626.pdf",
+              "document_sha256": "1cf45338e24cd276cb32c1ad212edadda75dcce7cd6944408a230856395999ca",
+              "retrieved_at": "2026-11-23T19:21:20.545846+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "using techniques such as reinforcement learning with human feedback (Ziegler et al., 2020; Stiennon et al., 2022, RLHF) and direct preference optimization (Rafailov et al., 2023, DPO). Existing preference alignment methods typically consist of a multi-stage process, as shown in Figure 2, typically requiring a second reference model and a separate warm-up phase with supervised fine-tuning (SFT)",
+              "text_sha256": "07ec5dfb9eebba402322ef15352f3536c2c74afd930ca39798c709228b75ddf2",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "a01c76dd57f657c7ee4c7bac6a9c1eb570441e42b228afe72dc1a4245c32fc85"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b5fdd48a29905a866bf5bd7904abc10703798cbc3a6b7db224c92550a8827fd0",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:42.202227+00:00"
+  }
+}

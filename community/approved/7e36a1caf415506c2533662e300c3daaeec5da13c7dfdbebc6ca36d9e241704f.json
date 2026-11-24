@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-004f25ed11fa02196a4ed0fb",
+        "a": "paper-5ec1956abe5b8e8967014472",
+        "b": "paper-763de4b3b094cb55553f9942",
+        "state": {
+          "paper_a": {
+            "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+            "year": 2019,
+            "venue": "ICLR",
+            "abstract": "Neural network pruning techniques can reduce the parameter counts of trained networks by over 90%, decreasing storage requirements and improving computational performance of inference without compromising accuracy. However, contemporary experience is that the sparse architectures produced by pruning are difficult to train from the start, which would similarly improve training performance. We find that a standard pruning technique naturally uncovers subnetworks whose initializations made them capable of training effectively. Based on these results, we articulate the \"lottery ticket hypothesis:\" dense, randomly-initialized, feed-forward networks contain subnetworks (\"winning tickets\") that - when trained in isolation - reach test accuracy comparable to the original network in a similar number of iterations. The winning tickets we find have won the initialization lottery: their connections have initial weights that make training particularly effective. We present an algorithm to identify winning tickets and a series of experiments that support the lottery ticket hypothesis and the importance of these fortuitous initializations. We consistently find winning tickets that are less than 10-20% of the size of several fully-connected and convolutional feed-forward architectures for MNIST and CIFAR10. Above this size, the winning tickets that we find learn faster than the original network and reach higher test accuracy."
+          },
+          "paper_b": {
+            "title": "Sanity-Checking Pruning Methods: Random Tickets can Win the Jackpot",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "Network pruning is a method for reducing test-time computational resource requirements with minimal performance degradation. Conventional wisdom of pruning algorithms suggests that: (1) Pruning methods exploit information from training data to find good subnetworks; (2) The architecture of the pruned network is crucial for good performance. In this paper, we conduct sanity checks for the above beliefs on several recent unstructured pruning methods and surprisingly find that: (1) A set of methods which aims to find good subnetworks of the randomly-initialized network (which we call initial tickets''), hardly exploits any information from the training data; (2) For the pruned networks obtained by these methods, randomly changing the preserved weights in each layer, while keeping the total number of preserved weights unchanged per layer, does not affect the final performance. These findings inspire us to choose a series of simple \\emph{data-independent} prune ratios for each layer, and randomly prune each layer accordingly to get a subnetwork (which we call random tickets''). Experimental results show that our zero-shot random tickets outperforms or attains similar performance compared to existing initial tickets''. In addition, we identify one existing pruning method that passes our sanity checks. We hybridize the ratios in our random ticket with this method and propose a new method called hybrid tickets'', which achieves further improvement."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-5ec1956abe5b8e8967014472",
+            "url": "https://openreview.net/forum?id=rJl-b3RcF7"
+          },
+          "b": {
+            "paper_id": "paper-763de4b3b094cb55553f9942",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/eae27d77ca20db309e056e3d2dcd7d69-Abstract.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "757f0dccea9dd340d950825ee3bc568b9a93471daa98374ed66adf7fd7f9afdb"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-004f25ed11fa02196a4ed0fb",
+        "task_sha256": "757f0dccea9dd340d950825ee3bc568b9a93471daa98374ed66adf7fd7f9afdb",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "The later paper shows that beliefs behind the earlier lottery ticket hypothesis about what makes initial tickets work do not necessarily hold.",
+          "inherited": "Pruning at initialization to find trainable sparse subnetworks.",
+          "changed": "Sanity checks with corrupted data and rearranged connections show that layerwise sparsity ratios are what matter, so random tickets work.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "The winning tickets we find have won the initialization lottery: their connections have initial weights that make training particularly effective."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The effectiveness of “initial tickets” is highlighted by “the lottery ticket hypothesis (LTH)” [9], and the methods on “partially-trained tickets” make some modifications on the original method in [9]. We show that both of the beliefs mentioned above are not necessarily true for “initial tickets”"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "[9] Jonathan Frankle and Michael Carbin. The lottery ticket hypothesis: Finding sparse, trainable neural networks."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-5ec1956abe5b8e8967014472",
+              "paper_title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+              "origin_url": "https://openreview.net/forum?id=rJl-b3RcF7",
+              "url": "https://arxiv.org/pdf/1803.03635",
+              "document_sha256": "e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "retrieved_at": "2026-11-23T19:05:53.568419+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "The winning tickets we find have won the initialization lottery: their connections have initial weights that make training particularly effective.",
+              "text_sha256": "2b1f1ac9f304c312e7b875ed100f2b31861bcbe9e4b02191e08e841bd1a3c581",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-763de4b3b094cb55553f9942",
+              "paper_title": "Sanity-Checking Pruning Methods: Random Tickets can Win the Jackpot",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/eae27d77ca20db309e056e3d2dcd7d69-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/eae27d77ca20db309e056e3d2dcd7d69-Paper.pdf",
+              "document_sha256": "d1f95c67032ca8e2bc754f79ec1abe0f16673e816e24494030ed67d150f11063",
+              "retrieved_at": "2026-11-23T19:05:54.384672+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "The effectiveness of “initial tickets” is highlighted by “the lottery ticket hypothesis (LTH)” [9], and the methods on “partially-trained tickets” make some modifications on the original method in [9]. We show that both of the beliefs mentioned above are not necessarily true for “initial tickets”",
+              "text_sha256": "924a11e76a786d483822f3e90990ff1699780ac1108c973b66d67d677635655d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-763de4b3b094cb55553f9942",
+              "paper_title": "Sanity-Checking Pruning Methods: Random Tickets can Win the Jackpot",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/eae27d77ca20db309e056e3d2dcd7d69-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/eae27d77ca20db309e056e3d2dcd7d69-Paper.pdf",
+              "document_sha256": "d1f95c67032ca8e2bc754f79ec1abe0f16673e816e24494030ed67d150f11063",
+              "retrieved_at": "2026-11-23T19:05:54.384672+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 10,
+              "text": "[9] Jonathan Frankle and Michael Carbin. The lottery ticket hypothesis: Finding sparse, trainable neural networks.",
+              "text_sha256": "9cef610f8eba23a20604c108889e39d9a640e4ddb4069c15e654b799da1e026a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "039ea66feee154e27840a32be5c954bb6a575365d2a0c215640c3ab01421677e"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7e36a1caf415506c2533662e300c3daaeec5da13c7dfdbebc6ca36d9e241704f",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:18.922409+00:00"
+  }
+}

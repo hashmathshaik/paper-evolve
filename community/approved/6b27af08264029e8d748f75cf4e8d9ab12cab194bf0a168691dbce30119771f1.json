@@ -1,0 +1,135 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-78c42d27e67ff7b99c3d8b82",
+        "a": "paper-15bc2b78080f14f7c9f20658",
+        "b": "paper-6d1e9be27ac63fe15fc99814",
+        "state": {
+          "paper_a": {
+            "title": "The Curious Case of Neural Text Degeneration",
+            "year": 2020,
+            "venue": "ICLR",
+            "abstract": "Despite considerable advancements with deep neural language models, the enigma of neural text degeneration persists when these models are tested as text generators. The counter-intuitive empirical observation is that even though the use of likelihood as training objective leads to high quality models for a broad range of language understanding tasks, using likelihood as a decoding objective leads to text that is bland and strangely repetitive. In this paper, we reveal surprising distributional differences between human text and machine text. In addition, we find that decoding strategies alone can dramatically effect the quality of machine text, even when generated from exactly the same neural language model. Our findings motivate Nucleus Sampling, a simple but effective method to draw the best out of neural generation. By sampling text from the dynamic nucleus of the probability distribution, which allows for diversity while effectively truncating the less reliable tail of the distribution, the resulting text better demonstrates the quality of human text, yielding enhanced diversity without sacrificing fluency and coherence."
+          },
+          "paper_b": {
+            "title": "MIROSTAT: A NEURAL TEXT DECODING ALGORITHM THAT DIRECTLY CONTROLS PERPLEXITY",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "Neural text decoding algorithms strongly influence the quality of texts generated using language models, but popular algorithms like top-k, top-p (nucleus), and temperature-based sampling may yield texts that have objectionable repetition or incoherence. Although these methods generate high-quality text after ad hoc parameter tuning that depends on the language model and the length of generated text, not much is known about the control they provide over the statistics of the output. This is important, however, since recent reports show that humans prefer when perplexity is neither too much nor too little and since we experimentally show that cross-entropy (log of perplexity) has a near-linear relation with repetition. First, we provide a theoretical analysis of perplexity in top-k, top-p, and temperature sampling, under Zipfian statistics. Then, we use this analysis to design a feedback-based adaptive top-k text decoding algorithm called mirostat that generates text (of any length) with a predetermined target value of perplexity without any tuning. Experiments show that for low values of k and p, perplexity drops significantly with generated text length and leads to excessive repetitions (the boredom trap). Contrarily, for large values of k and p, perplexity increases with generated text length and leads to incoherence (confusion trap). Mirostat avoids both traps. Specifically, we show that setting target perplexity value beyond a threshold yields negligible sentence-level repetitions. Experiments with human raters for fluency, coherence, and quality further verify our findings."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-15bc2b78080f14f7c9f20658",
+            "url": "https://openreview.net/forum?id=rygGQyrFvH"
+          },
+          "b": {
+            "paper_id": "paper-6d1e9be27ac63fe15fc99814",
+            "url": "https://openreview.net/forum?id=W1G1JZEIy5_"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "47e29f0dbb15dc49b3bafc51b6b4957ec0e714cb0c6006accb631b6201900fa7"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-78c42d27e67ff7b99c3d8b82",
+        "task_sha256": "47e29f0dbb15dc49b3bafc51b6b4957ec0e714cb0c6006accb631b6201900fa7",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            },
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "Mirostat analyses nucleus (top-p) and related sampling methods, argues that tuning them is ad hoc and gives no control over output statistics, and designs an adaptive truncation that targets a chosen perplexity.",
+          "inherited": "Truncating the next-token distribution before sampling to improve generated text.",
+          "changed": "Adjusts the truncation with feedback during generation to hold the text at a target surprise value.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To address this we propose Nucleus Sampling, a simple but effective method to draw considerably higher quality text out of neural language models than previous decoding strategies."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Distorting probability distributions, as in top-k, top-p, or temperature sampling help improve quality of generated texts, if parameters are properly tuned (Holtzman et al., 2018; Fan et al., 2018; Holtzman et al., 2020). Tuning these methods, however, is ad hoc and does not provide good control over the statistics of the output."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-15bc2b78080f14f7c9f20658",
+              "paper_title": "The Curious Case of Neural Text Degeneration",
+              "origin_url": "https://openreview.net/forum?id=rygGQyrFvH",
+              "url": "https://arxiv.org/pdf/1904.09751",
+              "document_sha256": "f0749cc4db8afeb82006a20785b2cd3615fcbced8a29886872b6174485ced21b",
+              "retrieved_at": "2026-11-22T03:31:48.618596+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To address this we propose Nucleus Sampling, a simple but effective method to draw considerably higher quality text out of neural language models than previous decoding strategies.",
+              "text_sha256": "9eea1662c05e90538f0fa2484dc60bc1fe82aecac61cbbb0672bbdb12512eaa9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6d1e9be27ac63fe15fc99814",
+              "paper_title": "MIROSTAT: A NEURAL TEXT DECODING ALGORITHM THAT DIRECTLY CONTROLS PERPLEXITY",
+              "origin_url": "https://openreview.net/forum?id=W1G1JZEIy5_",
+              "url": "https://arxiv.org/pdf/2007.14966",
+              "document_sha256": "4d32107379931c7480d22cf667d221478ae08f118dcfb3efca4202855648e48a",
+              "retrieved_at": "2026-11-22T03:31:48.897751+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Distorting probability distributions, as in top-k, top-p, or temperature sampling help improve quality of generated texts, if parameters are properly tuned (Holtzman et al., 2018; Fan et al., 2018; Holtzman et al., 2020). Tuning these methods, however, is ad hoc and does not provide good control over the statistics of the output.",
+              "text_sha256": "b1138d096711312cd740502a52d6ebd32cf505a6144c3a33c34890f6019c7d74",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "8dc3d1f57e6339d61dc1a7edaae6bed2ce972b073a768ca54f48088ee46a74a4"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "6b27af08264029e8d748f75cf4e8d9ab12cab194bf0a168691dbce30119771f1",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:44.373579+00:00"
+  }
+}

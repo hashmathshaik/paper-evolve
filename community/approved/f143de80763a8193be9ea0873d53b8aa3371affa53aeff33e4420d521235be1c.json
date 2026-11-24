@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-49440f6e017088a964b4c41d",
+        "a": "paper-8055cb2995cee2fc3c4b50d7",
+        "b": "paper-5439b88e37221b1e67738a6a",
+        "state": {
+          "paper_a": {
+            "title": "Memorizing Transformers",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "Language models typically need to be trained or finetuned in order to acquire new knowledge, which involves updating their weights. We instead envision language models that can simply read and memorize new data at inference time, thus acquiring new knowledge immediately. In this work, we extend language models with the ability to memorize the internal representations of past inputs. We demonstrate that an approximate kNN lookup into a non-differentiable memory of recent (key, value) pairs improves language modeling across various benchmarks and tasks, including generic webtext (C4), math papers (arXiv), books (PG-19), code (Github), as well as formal theorems (Isabelle). We show that the performance steadily improves when we increase the size of memory up to 262K tokens. On benchmarks including code and mathematics, we find that the model is capable of making use of newly defined functions and theorems during test time."
+          },
+          "paper_b": {
+            "title": "Unlimiformer: Long-Range Transformers with Unlimited Length Input",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Since the proposal of transformers, these models have been limited to bounded input lengths, because of their need to attend to every token in the input. In this work, we propose Unlimiformer: a general approach that wraps any existing pretrained encoder-decoder transformer, and offloads the cross-attention computation to a single $k$-nearest-neighbor ($k$NN) index, while the returned $k$NN distances are the attention dot-product scores. This $k$NN index can be kept on either the GPU or CPU memory and queried in sub-linear time; this way, we can index practically unlimited input sequences, while every attention head in every decoder layer retrieves its top-$k$ keys, instead of attending to every key. We evaluate Unlimiformer on several long-document and book-summarization benchmarks, showing that it can process even **500k** token-long inputs from the BookSum dataset, without any input truncation at test time. We demonstrate that Unlimiformer improves pretrained models such as BART and Longformer by extending them to unlimited inputs without additional learned weights and without modifying their code. Our code and models are publicly available at https://github.com/abertsch72/unlimiformer , and support LLaMA-2 as well."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-8055cb2995cee2fc3c4b50d7",
+            "url": "https://openreview.net/forum?id=TrjbxzRcnf-"
+          },
+          "b": {
+            "paper_id": "paper-5439b88e37221b1e67738a6a",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/6f9806a5adc72b5b834b27e4c7c0df9b-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "34dec17c7b431c23fe2ac8c82e3c9f344eabdaa23094c2196caf73513287341a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-49440f6e017088a964b4c41d",
+        "task_sha256": "34dec17c7b431c23fe2ac8c82e3c9f344eabdaa23094c2196caf73513287341a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "The later paper credits the earlier Memorizing Transformers with pioneering a kNN index over previously encoded inputs and improves on its per-head, per-layer indexes.",
+          "inherited": "Attention over a kNN index of previously encoded inputs.",
+          "changed": "The attention computation is reformulated so one index serves all heads and layers, and it is applied to pretrained encoder-decoder models without retraining.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We present a simple extension to the Transformer"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "approach was taken by Memorizing Transformers (Wu et al., 2022), who pioneered the use of a kNN index for previously encoded inputs."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "but Unlimiformer can be applied on top of such models to further improve them."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-8055cb2995cee2fc3c4b50d7",
+              "paper_title": "Memorizing Transformers",
+              "origin_url": "https://openreview.net/forum?id=TrjbxzRcnf-",
+              "url": "https://arxiv.org/pdf/2203.08913",
+              "document_sha256": "757462f39eb2b305a30738c6e96c5c3b8fb94a77f67284d900419607f14ae065",
+              "retrieved_at": "2026-11-23T19:02:35.855661+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 9,
+              "text": "We present a simple extension to the Transformer",
+              "text_sha256": "e8e908bc56eb67846e7441923a60f231aeeb3b4cef693063dd2d31aeaafe5b8b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5439b88e37221b1e67738a6a",
+              "paper_title": "Unlimiformer: Long-Range Transformers with Unlimited Length Input",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/6f9806a5adc72b5b834b27e4c7c0df9b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/6f9806a5adc72b5b834b27e4c7c0df9b-Paper-Conference.pdf",
+              "document_sha256": "05440e079419634712294067f6cbee70fb11e119d875ef82d265cd1deeb9a1a1",
+              "retrieved_at": "2026-11-23T19:02:36.562064+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "approach was taken by Memorizing Transformers (Wu et al., 2022), who pioneered the use of a kNN index for previously encoded inputs.",
+              "text_sha256": "33d3db547e0dcb66c06bdfd6d98169bc44267db4c8a14e787b39d24aaeda2913",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5439b88e37221b1e67738a6a",
+              "paper_title": "Unlimiformer: Long-Range Transformers with Unlimited Length Input",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/6f9806a5adc72b5b834b27e4c7c0df9b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/6f9806a5adc72b5b834b27e4c7c0df9b-Paper-Conference.pdf",
+              "document_sha256": "05440e079419634712294067f6cbee70fb11e119d875ef82d265cd1deeb9a1a1",
+              "retrieved_at": "2026-11-23T19:02:36.562064+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "but Unlimiformer can be applied on top of such models to further improve them.",
+              "text_sha256": "2c6edf1f2ed63b99dd773448382980d67b35037e38e1a472cd063835208d2c7c",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "abb489df1d717c3c1b146ab9b4abefdbc901e9e2eb4f8ccf7fe1df6433f94aac"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "f143de80763a8193be9ea0873d53b8aa3371affa53aeff33e4420d521235be1c",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:35.545997+00:00"
+  }
+}

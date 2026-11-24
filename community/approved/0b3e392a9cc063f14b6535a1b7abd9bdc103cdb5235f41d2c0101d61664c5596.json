@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d909bea7fa57761e76601a78",
+        "a": "paper-337f74cfab773f74ef0d6207",
+        "b": "paper-ead06c9ca8f632ba9b49b3eb",
+        "state": {
+          "paper_a": {
+            "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+            "year": 2023,
+            "venue": "ACL Anthology",
+            "abstract": "Multi-query attention (MQA), which only uses a single key-value head, drastically speeds up decoder inference. However, MQA can lead to quality degradation, and moreover it may not be desirable to train a separate model just for faster inference. We (1) propose a recipe for uptraining existing multi-head language model checkpoints into models with MQA using 5% of original pre-training compute, and (2) introduce grouped-query attention (GQA), a generalization of multi-query attention which uses an intermediate (more than one, less than number of query heads) number of key-value heads. We show that uptrained GQA achieves quality close to multi-head attention with comparable speed to MQA."
+          },
+          "paper_b": {
+            "title": "TransMLA: Migrating GQA Models to MLA with Full DeepSeek Compatibility and Speedup",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Modern large-language models often face communication bottlenecks on current hardware rather than computational limitations. Multi-head latent attention (MLA) addresses this by compressing the key-value cache using low-rank matrices, while the Absorb operation prevents the KV cache from reverting to its original size, significantly boosting both training and inference speed. Despite the success of DeepSeek V2/V3/R1, most model providers have heavily invested in optimizing GQA-based models and, therefore, lack strong incentives to retrain MLA-based models from scratch. This paper demonstrates that MLA provides superior expressive power compared to GQA with the same KV cache overhead, thereby offering a rationale for transitioning from GQA to MLA. In addition, we introduce TransMLA, a framework that seamlessly converts any GQA-based pre-trained model (e.g., LLaMA, Qwen, Gemma, Mistral/Mixtral) into an MLA-based model. For the first time, our method enables direct conversion of these models into a format compatible with DeepSeek's codebase , allowing them to fully leverage the existing, highly-optimized support for the DeepSeek architecture within inference engines like vLLM and SGlang. By compressing 93\\% of the KV cache in LLaMA-2-7B, we achieve a 10x speedup with an 8K context length while maintaining meaningful output. Moreover, the model requires only 6B tokens for fine-tuning to recover comparable performance across multiple benchmarks. TransMLA provides a practical path for migrating GQA-based models to the MLA structure, and when combined with DeepSeek’s advanced optimizations—such as FP8 quantization and Multi-Token Prediction—further inference acceleration can be achieved."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-337f74cfab773f74ef0d6207",
+            "url": "https://aclanthology.org/2023.emnlp-main.298/"
+          },
+          "b": {
+            "paper_id": "paper-ead06c9ca8f632ba9b49b3eb",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/75d13a472f570755af2a4ae4ac3d6724-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "8df86acff0074fa9895744cfa02871b4c2b4f3a03f1ae39388a2ddc68e4b6467"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d909bea7fa57761e76601a78",
+        "task_sha256": "8df86acff0074fa9895744cfa02871b4c2b4f3a03f1ae39388a2ddc68e4b6467",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper converts models built with the earlier paper's grouped-query attention into multi-head latent attention.",
+          "inherited": "Grouped-query attention with shared key and value heads.",
+          "changed": "Keys and values are re-factored so a pre-trained model runs with a compressed cache.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Second, we propose grouped-query attention (GQA"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "partitions the query heads into groups, where every head within a group shares a single key and value head."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In addition, we introduce TransMLA, a framework that seamlessly converts any GQA-based pre-trained model"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Gqa: Training generalized multi-query"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-337f74cfab773f74ef0d6207",
+              "paper_title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.298/",
+              "url": "https://aclanthology.org/2023.emnlp-main.298.pdf",
+              "document_sha256": "c52de1d3339174fbf93b588aa4cc9bf36092c865f2358ece3999de152f57455c",
+              "retrieved_at": "2026-11-23T20:20:00.456002+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Second, we propose grouped-query attention (GQA",
+              "text_sha256": "6edabeeb236800ad79d03c923bcfaa88d31f01700ff04557fff2388ed628e131",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ead06c9ca8f632ba9b49b3eb",
+              "paper_title": "TransMLA: Migrating GQA Models to MLA with Full DeepSeek Compatibility and Speedup",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/75d13a472f570755af2a4ae4ac3d6724-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/75d13a472f570755af2a4ae4ac3d6724-Paper-Conference.pdf",
+              "document_sha256": "a6eb8f15eb9ed1336d1aec26cb979bb22d0b0128fa45a62b6fddf8a258a96802",
+              "retrieved_at": "2026-11-23T20:20:01.427124+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "partitions the query heads into groups, where every head within a group shares a single key and value head.",
+              "text_sha256": "76ef7feec421d41100317a7f6c6b9ab74f6d2ba46c2cce00dda53cd6a442f758",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ead06c9ca8f632ba9b49b3eb",
+              "paper_title": "TransMLA: Migrating GQA Models to MLA with Full DeepSeek Compatibility and Speedup",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/75d13a472f570755af2a4ae4ac3d6724-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/75d13a472f570755af2a4ae4ac3d6724-Paper-Conference.pdf",
+              "document_sha256": "a6eb8f15eb9ed1336d1aec26cb979bb22d0b0128fa45a62b6fddf8a258a96802",
+              "retrieved_at": "2026-11-23T20:20:01.427124+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In addition, we introduce TransMLA, a framework that seamlessly converts any GQA-based pre-trained model",
+              "text_sha256": "4193699e346d79b1d436c9cc514f82f2bf46d7a97497e6b06cda8c443b949ca7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ead06c9ca8f632ba9b49b3eb",
+              "paper_title": "TransMLA: Migrating GQA Models to MLA with Full DeepSeek Compatibility and Speedup",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/75d13a472f570755af2a4ae4ac3d6724-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/75d13a472f570755af2a4ae4ac3d6724-Paper-Conference.pdf",
+              "document_sha256": "a6eb8f15eb9ed1336d1aec26cb979bb22d0b0128fa45a62b6fddf8a258a96802",
+              "retrieved_at": "2026-11-23T20:20:01.427124+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Gqa: Training generalized multi-query",
+              "text_sha256": "f8859af6233ee09531be27b7c5535950c5ea6a071aa4f002c07074cb1de61a88",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "acdd79a9a7e87f0e41b48527494c575bea277ddb774a49268cd3a92cd2399b89"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "0b3e392a9cc063f14b6535a1b7abd9bdc103cdb5235f41d2c0101d61664c5596",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:04.234903+00:00"
+  }
+}

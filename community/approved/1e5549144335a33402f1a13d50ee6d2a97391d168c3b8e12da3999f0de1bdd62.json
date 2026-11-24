@@ -1,0 +1,131 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-8f616556bc9fedb2371e6370",
+        "a": "paper-c5df2b692bd31393d1d06ac5",
+        "b": "paper-46896859923b57be1c2390ef",
+        "state": {
+          "paper_a": {
+            "title": "Offline Reinforcement Learning with Implicit Q-Learning",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "Offline reinforcement learning requires reconciling two conflicting aims: learning a policy that improves over the behavior policy that collected the dataset, while at the same time minimizing the deviation from the behavior policy so as to avoid errors due to distributional shift. This trade-off is critical, because most current offline reinforcement learning methods need to query the value of unseen actions during training to improve the policy, and therefore need to either constrain these actions to be in-distribution, or else regularize their values. We propose an offline RL method that never needs to evaluate actions outside of the dataset, but still enables the learned policy to improve substantially over the best behavior in the data through generalization. The main insight in our work is that, instead of evaluating unseen actions from the latest policy, we can approximate the policy improvement step implicitly by treating the state value function as a random variable, with randomness determined by the action (while still integrating over the dynamics to avoid excessive optimism), and then taking a state conditional upper expectile of this random variable to estimate the value of the best actions in that state. This leverages the generalization capacity of the function approximator to estimate the value of the best available action at a given state without ever directly querying a Q-function with this unseen action. Our algorithm alternates between fitting this upper expectile value function and backing it up into a Q-function. Then, we extract the policy via advantage-weighted behavioral cloning. We dub our method implicit Q-learning (IQL). IQL demonstrates the state-of-the-art performance on D4RL, a standard benchmark for offline reinforcement learning. We also demonstrate that IQL achieves strong performance fine-tuning using online interaction after offline initialization."
+          },
+          "paper_b": {
+            "title": "Extreme Q-Learning: MaxEnt RL without Entropy",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "Modern Deep Reinforcement Learning (RL) algorithms require estimates of the maximal Q-value, which are difficult to compute in continuous domains with an infinite number of possible actions. In this work, we introduce a new update rule for online and offline RL which directly models the maximal value using Extreme Value Theory (EVT), drawing inspiration from economics. By doing so, we avoid computing Q-values using out-of-distribution actions which is often a substantial source of error. Our key insight is to introduce an objective that directly estimates the optimal soft-value functions (LogSumExp) in the maximum entropy RL setting without needing to sample from a policy. Using EVT, we derive our \\emph{Extreme Q-Learning} framework and consequently online and, for the first time, offline MaxEnt Q-learning algorithms, that do not explicitly require access to a policy or its entropy. Our method obtains consistently strong performance in the D4RL benchmark, outperforming prior works by \\emph{10+ points} on the challenging Franka Kitchen tasks while offering moderate improvements over SAC and TD3 on online DM Control tasks. Visualizations and code can be found on our website at https://div99.github.io/XQL/."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-c5df2b692bd31393d1d06ac5",
+            "url": "https://openreview.net/forum?id=68n2s9ZJWF8"
+          },
+          "b": {
+            "paper_id": "paper-46896859923b57be1c2390ef",
+            "url": "https://openreview.net/forum?id=SJ0Lde3tRL"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "3bff6fe3c9fb84024f5f8f62f448568c68a597518ddb400c69f5e0b129e7fe55"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-8f616556bc9fedb2371e6370",
+        "task_sha256": "3bff6fe3c9fb84024f5f8f62f448568c68a597518ddb400c69f5e0b129e7fe55",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "Extreme Q-Learning follows the training style of Implicit Q-Learning for its offline algorithm and swaps in its own value loss derived from extreme value theory.",
+          "inherited": "Offline training of Q and value networks without querying out-of-dataset actions, with the policy extracted afterwards.",
+          "changed": "Replaces the value objective with a Gumbel-regression (ExtremeQ) loss that estimates the soft maximum directly.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose a new offline RL method that never needs to evaluate actions outside of the dataset, but still enables the learned policy to improve substantially over the best behavior in the data"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Our practical implementation follows the training style of Kostrikov et al. (2021), but we train value network using using our ExtremeQ loss."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-c5df2b692bd31393d1d06ac5",
+              "paper_title": "Offline Reinforcement Learning with Implicit Q-Learning",
+              "origin_url": "https://openreview.net/forum?id=68n2s9ZJWF8",
+              "url": "https://arxiv.org/pdf/2110.06169",
+              "document_sha256": "b135fecfc6685b5ac88c5d41d2f78db8da03ce3e47c8e1152cb1f77a1ffa59ee",
+              "retrieved_at": "2026-11-22T03:19:31.004582+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose a new offline RL method that never needs to evaluate actions outside of the dataset, but still enables the learned policy to improve substantially over the best behavior in the data",
+              "text_sha256": "8414a2662da2748d2274517f9fd89e840403aa8f855bd0f45ec562732caed2c0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-46896859923b57be1c2390ef",
+              "paper_title": "Extreme Q-Learning: MaxEnt RL without Entropy",
+              "origin_url": "https://openreview.net/forum?id=SJ0Lde3tRL",
+              "url": "https://arxiv.org/pdf/2301.02328",
+              "document_sha256": "704a5bbb618f3094941de01b6c3cf2a5b40f0a058ef2f38b3a270e772bb36185",
+              "retrieved_at": "2026-11-22T03:19:31.292040+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 7,
+              "text": "Our practical implementation follows the training style of Kostrikov et al. (2021), but we train value network using using our ExtremeQ loss.",
+              "text_sha256": "54c1e134f0a5f8e011527bb4d158289eaa1732424c463a35b13cdde5878e710c",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "9ca6e01cd8e1b3e4323b94bee0827fc267a28e08341704b78b70520041d5d4c0"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "1e5549144335a33402f1a13d50ee6d2a97391d168c3b8e12da3999f0de1bdd62",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:49.365763+00:00"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e69cbf83000c7cd546d40948",
+        "a": "paper-1334800e921665f91cdfc552",
+        "b": "paper-64be3847d9dbeed68e91594a",
+        "state": {
+          "paper_a": {
+            "title": "Addressing Function Approximation Error in Actor-Critic Methods",
+            "year": 2018,
+            "venue": "ICML",
+            "abstract": "In value-based reinforcement learning methods such as deep Q-learning, function approximation errors are known to lead to overestimated value estimates and suboptimal policies. We show that this problem persists in an actor-critic setting and propose novel mechanisms to minimize its effects on both the actor and the critic. Our algorithm builds on Double Q-learning, by taking the minimum value between a pair of critics to limit overestimation. We draw the connection between target networks and overestimation bias, and suggest delaying policy updates to reduce per-update error and further improve performance. We evaluate our method on the suite of OpenAI gym tasks, outperforming the state of the art in every environment tested."
+          },
+          "paper_b": {
+            "title": "A Minimalist Approach to Offline Reinforcement Learning",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Offline reinforcement learning (RL) defines the task of learning from a fixed batch of data. Due to errors in value estimation from out-of-distribution actions, most offline RL algorithms take the approach of constraining or regularizing the policy with the actions contained in the dataset. Built on pre-existing RL algorithms, modifications to make an RL algorithm work offline comes at the cost of additional complexity. Offline RL algorithms introduce new hyperparameters and often leverage secondary components such as generative models, while adjusting the underlying RL algorithm. In this paper we aim to make a deep RL algorithm work while making minimal changes. We find that we can match the performance of state-of-the-art offline RL algorithms by simply adding a behavior cloning term to the policy update of an online RL algorithm and normalizing the data. The resulting algorithm is a simple to implement and tune baseline, while more than halving the overall run time by removing the additional computational overheads of previous methods."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-1334800e921665f91cdfc552",
+            "url": "https://proceedings.mlr.press/v80/fujimoto18a.html"
+          },
+          "b": {
+            "paper_id": "paper-64be3847d9dbeed68e91594a",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/a8166da05c5a094f7dc03724b41886e5-Abstract.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "973e720cea1ebf74fe464065bd8af2e7e015a39f0afbff2580a02af6e14868e6"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e69cbf83000c7cd546d40948",
+        "task_sha256": "973e720cea1ebf74fe464065bd8af2e7e015a39f0afbff2580a02af6e14868e6",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.92
+            },
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "TD3+BC takes TD3, an online off-policy actor-critic algorithm, into offline reinforcement learning with a single change: a behavior cloning term added to the policy update, plus state normalization.",
+          "inherited": "The TD3 algorithm with its clipped double Q-learning critic and deterministic policy gradient.",
+          "changed": "A behavior cloning regularizer is added to the policy update and states are normalized, making the algorithm work from a fixed offline dataset.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To address this concern, we propose a clipped Double Q-learning variant which leverages the notion that a value estimate suffering from overestimation bias can be used as an approximate upper-bound to the true value estimate."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We find that we can match the performance of state-of-the-art offline RL algorithms with a single adjustment to the policy update step of the TD3 algorithm [Fujimoto et al., 2018]."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We evaluate our minimal changes to the TD3 algorithm on the D4RL benchmark of continuous control tasks [Fu et al., 2020]."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-1334800e921665f91cdfc552",
+              "paper_title": "Addressing Function Approximation Error in Actor-Critic Methods",
+              "origin_url": "https://proceedings.mlr.press/v80/fujimoto18a.html",
+              "url": "https://arxiv.org/pdf/1802.09477",
+              "document_sha256": "429a584222ffc9c318fde085f6558fd0d3a94dcba8ffe368caab8cf5dc3b6ae5",
+              "retrieved_at": "2026-11-21T21:40:45.035215+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To address this concern, we propose a clipped Double Q-learning variant which leverages the notion that a value estimate suffering from overestimation bias can be used as an approximate upper-bound to the true value estimate.",
+              "text_sha256": "71d5f66b136a330e82f3bb10e160f475c0cd14a42cfd8cce2e6a6bfb4d673142",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-64be3847d9dbeed68e91594a",
+              "paper_title": "A Minimalist Approach to Offline Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/a8166da05c5a094f7dc03724b41886e5-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/a8166da05c5a094f7dc03724b41886e5-Paper.pdf",
+              "document_sha256": "e95d00a4616475becc89095e368c193c5acf27556d655e0c2b37ba204f8a11b3",
+              "retrieved_at": "2026-11-21T21:40:45.863251+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "We find that we can match the performance of state-of-the-art offline RL algorithms with a single adjustment to the policy update step of the TD3 algorithm [Fujimoto et al., 2018].",
+              "text_sha256": "d63c30af0f1937e92507a6a0fe840a4f073e7998866a4b1162a0675944ab8b8f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-64be3847d9dbeed68e91594a",
+              "paper_title": "A Minimalist Approach to Offline Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/a8166da05c5a094f7dc03724b41886e5-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/a8166da05c5a094f7dc03724b41886e5-Paper.pdf",
+              "document_sha256": "e95d00a4616475becc89095e368c193c5acf27556d655e0c2b37ba204f8a11b3",
+              "retrieved_at": "2026-11-21T21:40:45.863251+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "We evaluate our minimal changes to the TD3 algorithm on the D4RL benchmark of continuous control tasks [Fu et al., 2020].",
+              "text_sha256": "88974ec7bf1254b6070ca585ac5248327f7bd4217f0f367bd6861d8cedf4980a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "5c1ed953c8e82dcfa5e72b7a7c423cbb6d783aa52019f21c0fd979e0eb68670c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "ee75486d8bb9315ef19ff0833f9f9c7bcde13538e823fe16a1127add257ceebe",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:06.834381+00:00"
+  }
+}

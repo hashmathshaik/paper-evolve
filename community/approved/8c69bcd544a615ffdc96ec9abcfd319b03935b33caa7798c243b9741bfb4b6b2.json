@@ -1,0 +1,171 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1c8632ebaad35d632d2e8daa",
+        "a": "paper-16e3f2f134f295a17ffeaf7f",
+        "b": "paper-26c588d1e477e43e33bde5cc",
+        "state": {
+          "paper_a": {
+            "title": "Sharpness-aware Minimization for Efficiently Improving Generalization",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "In today's heavily overparameterized models, the value of the training loss provides few guarantees on model generalization ability. Indeed, optimizing only the training loss value, as is commonly done, can easily lead to suboptimal model quality. Motivated by prior work connecting the geometry of the loss landscape and generalization, we introduce a novel, effective procedure for instead simultaneously minimizing loss value and loss sharpness. In particular, our procedure, Sharpness-Aware Minimization (SAM), seeks parameters that lie in neighborhoods having uniformly low loss; this formulation results in a min-max optimization problem on which gradient descent can be performed efficiently. We present empirical results showing that SAM improves model generalization across a variety of benchmark datasets (e.g., CIFAR-10, CIFAR-100, ImageNet, finetuning tasks) and models, yielding novel state-of-the-art performance for several. Additionally, we find that SAM natively provides robustness to label noise on par with that provided by state-of-the-art procedures that specifically target learning with noisy labels. We open source our code at \\url{https://github.com/google-research/sam}."
+          },
+          "paper_b": {
+            "title": "Surrogate Gap Minimization Improves Sharpness-Aware Training",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "The recently proposed Sharpness-Aware Minimization (SAM) improves generalization by minimizing a \\textit{perturbed loss} defined as the maximum loss within a neighborhood in the parameter space. However, we show that both sharp and flat minima can have a low perturbed loss, implying that SAM does not always prefer flat minima. Instead, we define a \\textit{surrogate gap}, a measure equivalent to the dominant eigenvalue of Hessian at a local minimum when the radius of the neighborhood (to derive the perturbed loss) is small. The surrogate gap is easy to compute and feasible for direct minimization during training. Based on the above observations, we propose Surrogate \\textbf{G}ap Guided \\textbf{S}harpness-\\textbf{A}ware \\textbf{M}inimization (GSAM), a novel improvement over SAM with negligible computation overhead. Conceptually, GSAM consists of two steps: 1) a gradient descent like SAM to minimize the perturbed loss, and 2) an \\textit{ascent} step in the \\textit{orthogonal} direction (after gradient decomposition) to minimize the surrogate gap and yet not affect the perturbed loss. GSAM seeks a region with both small loss (by step 1) and low sharpness (by step 2), giving rise to a model with high generalization capabilities. Theoretically, we show the convergence of GSAM and provably better generalization than SAM. Empirically, GSAM consistently improves generalization (e.g., +3.2\\% over SAM and +5.4\\% over AdamW on ImageNet top-1 accuracy for ViT-B/32). Code is released at \\url{ https://sites.google.com/view/gsam-iclr22/home}."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-16e3f2f134f295a17ffeaf7f",
+            "url": "https://openreview.net/forum?id=6Tm1mposlrM"
+          },
+          "b": {
+            "paper_id": "paper-26c588d1e477e43e33bde5cc",
+            "url": "https://openreview.net/forum?id=edONMAnhLu-"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "cecbe966bc13d108c3113cd75a65d07be3b9c2a7820ca871ae823945892d71ae"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1c8632ebaad35d632d2e8daa",
+        "task_sha256": "cecbe966bc13d108c3113cd75a65d07be3b9c2a7820ca871ae823945892d71ae",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            },
+            {
+              "type": "Challenges",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "GSAM shows that SAM's perturbed loss does not always prefer flat minima and improves SAM by also minimizing a surrogate gap that measures sharpness.",
+          "inherited": "SAM's descent step on the perturbed loss within a neighborhood of the weights.",
+          "changed": "Adds an ascent step in the orthogonal direction that minimizes the surrogate gap without affecting the perturbed loss.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we introduce a novel, effective procedure for instead simultaneously minimizing loss value and loss sharpness."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The recently proposed Sharpness-Aware Minimization (SAM) (Foret et al., 2020) is a generic training scheme that improves generalization"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "However, we show that both sharp and flat minima can have a low perturbed loss, implying that SAM does not always prefer flat minima."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "we propose Surrogate Gap Guided Sharpness-Aware Minimization (GSAM), a novel improvement over SAM with negligible computation overhead."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-16e3f2f134f295a17ffeaf7f",
+              "paper_title": "Sharpness-aware Minimization for Efficiently Improving Generalization",
+              "origin_url": "https://openreview.net/forum?id=6Tm1mposlrM",
+              "url": "https://arxiv.org/pdf/2010.01412",
+              "document_sha256": "73ace22a61c52152fc84a94239cb3ea5f9fa9e753aa8ef5995f277365e25b764",
+              "retrieved_at": "2026-11-22T03:20:02.501254+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we introduce a novel, effective procedure for instead simultaneously minimizing loss value and loss sharpness.",
+              "text_sha256": "967732a729c65c657fe2343b3a7dd650c442f582026af3913a23c31e58f6253f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-26c588d1e477e43e33bde5cc",
+              "paper_title": "Surrogate Gap Minimization Improves Sharpness-Aware Training",
+              "origin_url": "https://openreview.net/forum?id=edONMAnhLu-",
+              "url": "https://arxiv.org/pdf/2203.08065",
+              "document_sha256": "98d3bd0a0aaaaf190ba47902d00ccfe0c67f658a23bd600d2b13901b8dfee4d8",
+              "retrieved_at": "2026-11-22T03:20:02.897919+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "The recently proposed Sharpness-Aware Minimization (SAM) (Foret et al., 2020) is a generic training scheme that improves generalization",
+              "text_sha256": "fda72e80a6728616b757eafe1a347d96d48f36ce1595901191c64e2555152715",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-26c588d1e477e43e33bde5cc",
+              "paper_title": "Surrogate Gap Minimization Improves Sharpness-Aware Training",
+              "origin_url": "https://openreview.net/forum?id=edONMAnhLu-",
+              "url": "https://arxiv.org/pdf/2203.08065",
+              "document_sha256": "98d3bd0a0aaaaf190ba47902d00ccfe0c67f658a23bd600d2b13901b8dfee4d8",
+              "retrieved_at": "2026-11-22T03:20:02.897919+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "However, we show that both sharp and flat minima can have a low perturbed loss, implying that SAM does not always prefer flat minima.",
+              "text_sha256": "b372f6497df4542e386e03e50dc3d2b925e4b2b45c66fad52ed97bf45af01755",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-26c588d1e477e43e33bde5cc",
+              "paper_title": "Surrogate Gap Minimization Improves Sharpness-Aware Training",
+              "origin_url": "https://openreview.net/forum?id=edONMAnhLu-",
+              "url": "https://arxiv.org/pdf/2203.08065",
+              "document_sha256": "98d3bd0a0aaaaf190ba47902d00ccfe0c67f658a23bd600d2b13901b8dfee4d8",
+              "retrieved_at": "2026-11-22T03:20:02.897919+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "we propose Surrogate Gap Guided Sharpness-Aware Minimization (GSAM), a novel improvement over SAM with negligible computation overhead.",
+              "text_sha256": "a93a53e86b84e187e0a21c972e0fb53cf15c5b5c8a34b0709049c5e96e1635d3",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "7717c25e05180237b678d762f02959416fcb89c1c93ba5a915d2e05ae1546f38"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "8c69bcd544a615ffdc96ec9abcfd319b03935b33caa7798c243b9741bfb4b6b2",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:25.439184+00:00"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Gradient-Based Learning and Optimization in Neural Networks",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-fa7d17b6ba839aed1c94e539",
+        "a": "paper-7fbb5181ae5f997516146b3d",
+        "b": "paper-3e51c2271d0c6819ea3ed02e",
+        "state": {
+          "paper_a": {
+            "title": "Fixup Initialization: Residual Learning Without Normalization",
+            "year": 2019,
+            "venue": "ICLR",
+            "abstract": "Normalization layers are a staple in state-of-the-art deep neural network architectures. They are widely believed to stabilize training, enable higher learning rate, accelerate convergence and improve generalization, though the reason for their effectiveness is still an active research topic. In this work, we challenge the commonly-held beliefs by showing that none of the perceived benefits is unique to normalization. Specifically, we propose fixed-update initialization (Fixup), an initialization motivated by solving the exploding and vanishing gradient problem at the beginning of training via properly rescaling a standard initialization. We find training residual networks with Fixup to be as stable as training with normalization -- even for networks with 10,000 layers. Furthermore, with proper regularization, Fixup enables residual networks without normalization to achieve state-of-the-art performance in image classification and machine translation."
+          },
+          "paper_b": {
+            "title": "Batch Normalization Biases Residual Blocks Towards the Identity Function in Deep Networks",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "Batch normalization dramatically increases the largest trainable depth of residual networks, and this benefit has been crucial to the empirical success of deep residual networks on a wide range of benchmarks. We show that this key benefit arises because, at initialization, batch normalization downscales the residual branch relative to the skip connection, by a normalizing factor on the order of the square root of the network depth. This ensures that, early in training, the function computed by normalized residual blocks in deep networks is close to the identity function (on average). We use this insight to develop a simple initialization scheme that can train deep residual networks without normalization. We also provide a detailed empirical study of residual networks, which clarifies that, although batch normalized networks can be trained with larger learning rates, this effect is only beneficial in specific compute regimes, and has minimal benefits when the batch size is small."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-7fbb5181ae5f997516146b3d",
+            "url": "https://openreview.net/forum?id=H1gsz30cKX"
+          },
+          "b": {
+            "paper_id": "paper-3e51c2271d0c6819ea3ed02e",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/e6b738eca0e6792ba8a9cbcba6c1881d-Abstract.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Gradient-Based Learning and Optimization in Neural Networks"
+        },
+        "sha256": "612dc4dcb65952cc1f23c2749657b3e9a0e2e52c50d1441f6e259c5532024afb"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-fa7d17b6ba839aed1c94e539",
+        "task_sha256": "612dc4dcb65952cc1f23c2749657b3e9a0e2e52c50d1441f6e259c5532024afb",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.9
+            },
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper says a component the earlier Fixup paper called essential is not necessary, and that a single zero-initialized scalar plays the same role.",
+          "inherited": "Training deep residual networks without normalization by downscaling the residual branch at initialization.",
+          "changed": "The four-part Fixup recipe is reduced to one learnable scalar per residual branch (SkipInit), backed by an analysis of why batch normalization helps.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Specifically, we propose fixed-update initialization (Fixup)"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Zhang et al. [18] proposed Fixup initialization, and confirmed that it can train both deep residual networks and deep transformers without normalization layers."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "They argue that the second component of Fixup is essential, however our experiments in section 2.3 demonstrate that this component is not necessary to train deep residual networks at typical batch sizes."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-7fbb5181ae5f997516146b3d",
+              "paper_title": "Fixup Initialization: Residual Learning Without Normalization",
+              "origin_url": "https://openreview.net/forum?id=H1gsz30cKX",
+              "url": "https://arxiv.org/pdf/1901.09321",
+              "document_sha256": "dd60957fcfb80503eab2fe7640f513c1bfae7cffa5a4195545d39b09fd0f58c3",
+              "retrieved_at": "2026-11-23T19:04:15.657130+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Specifically, we propose fixed-update initialization (Fixup)",
+              "text_sha256": "d24f84471ae4e5ab814bcdf907e7d5ba2624b9592d8e6b7b4678bdd3fd69b77b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3e51c2271d0c6819ea3ed02e",
+              "paper_title": "Batch Normalization Biases Residual Blocks Towards the Identity Function in Deep Networks",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/e6b738eca0e6792ba8a9cbcba6c1881d-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/e6b738eca0e6792ba8a9cbcba6c1881d-Paper.pdf",
+              "document_sha256": "478af24766d469af9b40e6833eb492d1729e966216eebe65d7296692beeeddb4",
+              "retrieved_at": "2026-11-21T21:54:49.855139+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 8,
+              "text": "Zhang et al. [18] proposed Fixup initialization, and confirmed that it can train both deep residual networks and deep transformers without normalization layers.",
+              "text_sha256": "59fe0610480a6eb83a63067d5cdf41c94caa83580250677facd1ae583921a337",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3e51c2271d0c6819ea3ed02e",
+              "paper_title": "Batch Normalization Biases Residual Blocks Towards the Identity Function in Deep Networks",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/e6b738eca0e6792ba8a9cbcba6c1881d-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/e6b738eca0e6792ba8a9cbcba6c1881d-Paper.pdf",
+              "document_sha256": "478af24766d469af9b40e6833eb492d1729e966216eebe65d7296692beeeddb4",
+              "retrieved_at": "2026-11-21T21:54:49.855139+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 8,
+              "text": "They argue that the second component of Fixup is essential, however our experiments in section 2.3 demonstrate that this component is not necessary to train deep residual networks at typical batch sizes.",
+              "text_sha256": "9f933705f049356488c981d9f74229d10bd6f92ab1d18963aaca35dd5e2838ec",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d4326d7c9f36657d00e31147ca1bc3adc9cb751d9981a03a3ae47af92b66b1c6"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "aab8565b6a076ff1587e36c51a9d98aa878e005cfaa65957964ff2604e0d8390",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:11.425324+00:00"
+  }
+}

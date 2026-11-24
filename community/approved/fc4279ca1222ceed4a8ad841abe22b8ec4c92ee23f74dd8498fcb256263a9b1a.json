@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d84a16106df1cf93227fa084",
+        "a": "paper-d4c0a6d6955fee2889cd358d",
+        "b": "paper-28c0f2ab75b4fc6a7ec92ffd",
+        "state": {
+          "paper_a": {
+            "title": "Fast Inference from Transformers via Speculative Decoding",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model. In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel. At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution. Our method can accelerate existing off-the-shelf models without retraining or architecture changes. We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
+          },
+          "paper_b": {
+            "title": "DistillSpec: Improving Speculative Decoding via Knowledge Distillation",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Speculative decoding (SD) accelerates large language model inference by employing a faster draft model for generating multiple tokens, which are then verified in parallel by the larger target model, resulting in the text generated according to the target model distribution. However, identifying a compact draft model that is well-aligned with the target model is challenging. To tackle this issue, we propose DistillSpec that uses knowledge distillation to better align the draft model with the target model, before applying SD. DistillSpec makes two key design choices, which we demonstrate via systematic study to be crucial to improving the draft and target alignment: utilizing on-policy data generation from the draft model, and tailoring the divergence function to the task and decoding strategy. Notably, DistillSpec yields impressive 10 - 45% speedups over standard SD on a range of standard benchmarks, using both greedy and non-greedy sampling. Furthermore, we combine DistillSpec with lossy SD to achieve fine-grained control over the latency vs. task performance trade-off. Finally, in practical scenarios with models of varying sizes, first using distillation to boost the performance of the target model and then applying DistillSpec to train a well-aligned draft model can reduce decoding latency by 6-10x with minimal performance drop, compared to standard decoding without distillation."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+            "url": "https://proceedings.mlr.press/v202/leviathan23a.html"
+          },
+          "b": {
+            "paper_id": "paper-28c0f2ab75b4fc6a7ec92ffd",
+            "url": "https://openreview.net/forum?id=rsY6J3ZaTF"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "2911a3fdda6a0eb958906b86ec7204e79980f2ab6ceac89e27aeb64d0d0ea442"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d84a16106df1cf93227fa084",
+        "task_sha256": "2911a3fdda6a0eb958906b86ec7204e79980f2ab6ceac89e27aeb64d0d0ea442",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.92
+            }
+          ],
+          "reason": "DistillSpec keeps speculative decoding unchanged at inference and improves it by training the draft model with knowledge distillation to match the target model, which raises the acceptance rate; it also studies the lossy variant from the original paper.",
+          "inherited": "Speculative decoding with a draft model whose tokens the target model verifies.",
+          "changed": "The draft model is aligned to the target beforehand through knowledge distillation on data generated by the models, with the divergence chosen per task.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "speculative decoding (SD) (Leviathan et al., 2023; Chen et al., 2023) exploits the token-level variability in the computation demand during LLM inference by interactively invoking a small “draft” model and a large “target” model."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Furthermore, we explore the utility of DistillSpec for lossy SD (Leviathan et al., 2023) which allows for sampling away from the target model distribution."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+              "paper_title": "Fast Inference from Transformers via Speculative Decoding",
+              "origin_url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+              "url": "https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf",
+              "document_sha256": "b287adca11d8126e86dfd6facf162f74f2f6dcfefdef9130af7dde35b08e1d1d",
+              "retrieved_at": "2026-11-21T21:49:46.408440+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel.",
+              "text_sha256": "92220134ac0100b5d79a300f167f44a6102748822cbaccf741b44364d71aac4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-28c0f2ab75b4fc6a7ec92ffd",
+              "paper_title": "DistillSpec: Improving Speculative Decoding via Knowledge Distillation",
+              "origin_url": "https://openreview.net/forum?id=rsY6J3ZaTF",
+              "url": "https://arxiv.org/pdf/2310.08461",
+              "document_sha256": "c9a399bf8bf5bc0658bb7212990bb589227931e85c1b80cc28e7c89924d9566e",
+              "retrieved_at": "2026-11-21T21:49:49.963180+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "speculative decoding (SD) (Leviathan et al., 2023; Chen et al., 2023) exploits the token-level variability in the computation demand during LLM inference by interactively invoking a small “draft” model and a large “target” model.",
+              "text_sha256": "1159c8d600ec06b51a11ef382b6e491bab2ff41dc252f16b062e2328b73573f5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-28c0f2ab75b4fc6a7ec92ffd",
+              "paper_title": "DistillSpec: Improving Speculative Decoding via Knowledge Distillation",
+              "origin_url": "https://openreview.net/forum?id=rsY6J3ZaTF",
+              "url": "https://arxiv.org/pdf/2310.08461",
+              "document_sha256": "c9a399bf8bf5bc0658bb7212990bb589227931e85c1b80cc28e7c89924d9566e",
+              "retrieved_at": "2026-11-21T21:49:49.963180+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "Furthermore, we explore the utility of DistillSpec for lossy SD (Leviathan et al., 2023) which allows for sampling away from the target model distribution.",
+              "text_sha256": "be9682a467a6fa63f476d11addbc85cd7f61ac4e37691de9cf7c2f5ee302b743",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "46ad6f90029a8557fdc24b1a60dbb425972e8977f533e222f48c6e4015b71a1b"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "fc4279ca1222ceed4a8ad841abe22b8ec4c92ee23f74dd8498fcb256263a9b1a",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:04.057464+00:00"
+  }
+}

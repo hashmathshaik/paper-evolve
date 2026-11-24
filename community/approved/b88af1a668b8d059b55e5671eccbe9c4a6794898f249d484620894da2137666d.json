@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-7bda9b393a10bb286f988b73",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-62e2aa6f1a5fbca51fee238a",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Heterogeneous LoRA for Federated Fine-tuning of On-Device Foundation Models",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "Foundation models (FMs) adapt surprisingly well to downstream tasks with fine-tuning. However, their colossal parameter space prohibits their training on resource-constrained edge-devices. For federated fine-tuning, we need to consider the smaller FMs of few billion parameters at most, namely on-device FMs (ODFMs), which can be deployed on-device. Federated fine-tuning of ODFMs has unique challenges non-present in standard fine-tuning: i) ODFMs poorly generalize to downstream tasks due to their limited sizes making proper fine-tuning imperative to their performance, and ii) devices have limited and heterogeneous system capabilities and data that can deter the performance of fine-tuning.Tackling these challenges, we propose HetLoRA, a feasible and effective federated fine-tuning method for ODFMs that leverages the system and data heterogeneity at the edge. HetLoRA allows heterogeneous LoRA ranks across clients for their individual system resources, and efficiently aggregates and distributes these LoRA modules in a data-aware manner by applying rank self-pruning locally and sparsity-weighted aggregation at the server. It combines the advantages of high and low-rank LoRAs, achieving improved convergence speed and final performance compared to homogeneous LoRA. Furthermore, HetLoRA has enhanced computation and communication efficiency compared to full fine-tuning making it more feasible for the edge."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-62e2aa6f1a5fbca51fee238a",
+            "url": "https://aclanthology.org/2024.emnlp-main.717/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency"
+        },
+        "sha256": "c8ec107255735cf475cf6eb79aec5a0e150f9923f17c7a2e8cc552ec5f488596"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-7bda9b393a10bb286f988b73",
+        "task_sha256": "c8ec107255735cf475cf6eb79aec5a0e150f9923f17c7a2e8cc552ec5f488596",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper adapts the earlier paper's LoRA to federated fine-tuning with different ranks on different devices.",
+          "inherited": "LoRA modules with a frozen base model.",
+          "changed": "Clients use heterogeneous ranks that are aggregated and redistributed with sparsity weighting.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "adaptation (LoRA) of the original model (Hu et al., 2021) which freezes the original pre-trained parameters of the FM and train additional, smaller number of parameters instead."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "allows heterogeneous LoRA ranks across clients for their individual system"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:02:30.445037+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-62e2aa6f1a5fbca51fee238a",
+              "paper_title": "Heterogeneous LoRA for Federated Fine-tuning of On-Device Foundation Models",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.717/",
+              "url": "https://aclanthology.org/2024.emnlp-main.717.pdf",
+              "document_sha256": "e4f882d7411bc81bc61ed5575d22bcc4cdf17cff30c54ced71b7f4d99d3c1020",
+              "retrieved_at": "2026-11-23T20:02:30.687331+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "adaptation (LoRA) of the original model (Hu et al., 2021) which freezes the original pre-trained parameters of the FM and train additional, smaller number of parameters instead.",
+              "text_sha256": "5fb6079a1452ca7457e9039e64d7ce24c6ad5cc95079cb1d34df98a52cfed7dc",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-62e2aa6f1a5fbca51fee238a",
+              "paper_title": "Heterogeneous LoRA for Federated Fine-tuning of On-Device Foundation Models",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.717/",
+              "url": "https://aclanthology.org/2024.emnlp-main.717.pdf",
+              "document_sha256": "e4f882d7411bc81bc61ed5575d22bcc4cdf17cff30c54ced71b7f4d99d3c1020",
+              "retrieved_at": "2026-11-23T20:02:30.687331+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "allows heterogeneous LoRA ranks across clients for their individual system",
+              "text_sha256": "1f5f83f900ab28767aaf3b207b70023a6851f23ad1d19679bad6a3b18164ac50",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e9c33645623a09e734bebc08de148c92f0c0cdf5705c657f85c91e561d0aec5a"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b88af1a668b8d059b55e5671eccbe9c4a6794898f249d484620894da2137666d",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:44.995326+00:00"
+  }
+}

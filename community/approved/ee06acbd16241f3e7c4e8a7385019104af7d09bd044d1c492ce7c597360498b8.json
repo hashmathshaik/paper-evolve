@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a30d652f41385c2d6686b0d7",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-f5f5172024feb0de165224bb",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "LoRA-Gen: Specializing Large Language Model via Online LoRA Generation",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Recent advances have highlighted the benefits of scaling language models to enhance performance across a wide range of NLP tasks. However, these approaches still face limitations in effectiveness and efficiency when applied to domain-specific tasks, particularly for small edge-side models. We propose the LoRA-Gen framework, which utilizes a large cloud-side model to generate LoRA parameters for edge-side models based on task descriptions. By employing the reparameterization technique, we merge the LoRA parameters into the edge-side model to achieve flexible specialization. Our method facilitates knowledge transfer between models while significantly improving the inference efficiency of the specialized model by reducing the input context length. Without specialized training, LoRA-Gen outperforms conventional LoRA fine-tuning, which achieves competitive accuracy and a 2.1x speedup with TinyLLaMA-1.1B in reasoning tasks. Besides, our method delivers a compress ratio of 10.1x with Gemma-2B on intelligent agent tasks."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-f5f5172024feb0de165224bb",
+            "url": "https://proceedings.mlr.press/v267/xiao25e.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "1c126b6329102d2740816aa88f9c4ff0b6398bec0c07a8f08aad635fef1beddc"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a30d652f41385c2d6686b0d7",
+        "task_sha256": "1c126b6329102d2740816aa88f9c4ff0b6398bec0c07a8f08aad635fef1beddc",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper generates the earlier paper's LoRA parameters with a large model instead of training them per task.",
+          "inherited": "LoRA parameters merged into a model.",
+          "changed": "A cloud-side model produces the parameters for an edge model from a task description.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "particularly LoRA (Hu et al., 2021), to train on specific datasets for specialization."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose the LoRA-Gen framework, which utilizes a large cloud-side model to generate LoRA parameters for edge-side models based on task descriptions."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:07:47.383798+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f5f5172024feb0de165224bb",
+              "paper_title": "LoRA-Gen: Specializing Large Language Model via Online LoRA Generation",
+              "origin_url": "https://proceedings.mlr.press/v267/xiao25e.html",
+              "url": "https://arxiv.org/pdf/2506.11638",
+              "document_sha256": "cb8a8faca858fb95d8e6fb5ab8c31848d54a6a69448b238a6ee524622ce95cc4",
+              "retrieved_at": "2026-11-23T20:07:50.260400+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "particularly LoRA (Hu et al., 2021), to train on specific datasets for specialization.",
+              "text_sha256": "4e18aa01e15812d3cc901ab938801f788af43ce27e284ee495def2416a2aa9c5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f5f5172024feb0de165224bb",
+              "paper_title": "LoRA-Gen: Specializing Large Language Model via Online LoRA Generation",
+              "origin_url": "https://proceedings.mlr.press/v267/xiao25e.html",
+              "url": "https://arxiv.org/pdf/2506.11638",
+              "document_sha256": "cb8a8faca858fb95d8e6fb5ab8c31848d54a6a69448b238a6ee524622ce95cc4",
+              "retrieved_at": "2026-11-23T20:07:50.260400+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We propose the LoRA-Gen framework, which utilizes a large cloud-side model to generate LoRA parameters for edge-side models based on task descriptions.",
+              "text_sha256": "ad6c0a2bd5fcee4a4ae003b493d1e6d6da20b3f4147957b3f7c37e13772d0e98",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "ea04c8b1fbc2c6c022d19961e614cabbd6d1f0ec123f57e24c2ebecb385c87f5"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "ee06acbd16241f3e7c4e8a7385019104af7d09bd044d1c492ce7c597360498b8",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:53.787271+00:00"
+  }
+}

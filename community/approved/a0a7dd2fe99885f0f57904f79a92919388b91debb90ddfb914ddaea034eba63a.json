@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Retrieval-Augmented Language Understanding and Generation",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-092fde03eed60305f6fb4fc2",
+        "a": "paper-eb233c71008721972a40d5d2",
+        "b": "paper-f48d5192cb1e57b345c74218",
+        "state": {
+          "paper_a": {
+            "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+            "year": 2020,
+            "venue": "ACL Anthology",
+            "abstract": "Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks."
+          },
+          "paper_b": {
+            "title": "Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "Conducting text retrieval in a dense representation space has many intriguing advantages. Yet the end-to-end learned dense retrieval (DR) often underperforms word-based sparse retrieval. In this paper, we first theoretically show the learning bottleneck of dense retrieval is due to the domination of uninformative negatives sampled locally in batch, which yield diminishing gradient norms, large stochastic gradient variances, and slow learning convergence. We then propose Approximate nearest neighbor Negative Contrastive Learning (ANCE), a learning mechanism that selects hard training negatives globally from the entire corpus, using an asynchronously updated ANN index. Our experiments demonstrate the effectiveness of ANCE on web search, question answering, and in a commercial search environment, showing ANCE dot-product retrieval nearly matches the accuracy of BERT-based cascade IR pipeline, while being 100x more efficient. We also empirically validate our theory that negative sampling with ANCE better approximates the oracle gradient-norm based importance sampling, thus improves the convergence of stochastic training."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-eb233c71008721972a40d5d2",
+            "url": "https://aclanthology.org/2020.emnlp-main.550/"
+          },
+          "b": {
+            "paper_id": "paper-f48d5192cb1e57b345c74218",
+            "url": "https://openreview.net/forum?id=zeFrfgyZln"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Retrieval-Augmented Language Understanding and Generation"
+        },
+        "sha256": "b175ea9f3c0f6ae628dc50740b6bf38b08f71180939ce5ca44be50607372d1d0"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-092fde03eed60305f6fb4fc2",
+        "task_sha256": "b175ea9f3c0f6ae628dc50740b6bf38b08f71180939ce5ca44be50607372d1d0",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "ANCE works in the dense retrieval setting of DPR and identifies a concrete limitation of its training: the in-batch local negatives that DPR relies on give diminishing gradients and slow convergence. ANCE replaces them with negatives retrieved globally from an asynchronously updated nearest-neighbor index.",
+          "inherited": "A dual-encoder dense retriever trained contrastively on question and passage pairs.",
+          "changed": "Negatives are drawn from the whole corpus through an approximate nearest-neighbor index refreshed during training, instead of from the current batch.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "However, as observed in recent research (Karpukhin et al., 2020), the in-batch local negatives, though effective in learning word or visual representations, are not significantly better than spare-retrieved negatives in representation learning for dense retrieval."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we show that, under conditions commonly met in dense retrieval, local in-batch negatives lead to diminishing gradient norms, resulted in high stochastic gradient variances and slow training convergence"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-eb233c71008721972a40d5d2",
+              "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "origin_url": "https://aclanthology.org/2020.emnlp-main.550/",
+              "url": "https://aclanthology.org/2020.emnlp-main.550.pdf",
+              "document_sha256": "2abfc7991519be2b8ce30215905516fdb593218b7bf59e50ece0d8a088a7c4d5",
+              "retrieved_at": "2026-11-21T21:32:24.683019+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework.",
+              "text_sha256": "d3bef9deb781c11aaaf98a7ac110c35c59e77e5d7e38de84df057a160e2833b5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f48d5192cb1e57b345c74218",
+              "paper_title": "Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval",
+              "origin_url": "https://openreview.net/forum?id=zeFrfgyZln",
+              "url": "https://arxiv.org/pdf/2007.00808",
+              "document_sha256": "3ffc05cd484c56e33fc8806b17df9607043b336dd5c6c6ede83cd87955d23f1f",
+              "retrieved_at": "2026-11-21T21:32:28.258574+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "However, as observed in recent research (Karpukhin et al., 2020), the in-batch local negatives, though effective in learning word or visual representations, are not significantly better than spare-retrieved negatives in representation learning for dense retrieval.",
+              "text_sha256": "a0eb21e73845f9976daee5571af7fcc0ab8297f79f9cf504d7c835f8775ec199",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f48d5192cb1e57b345c74218",
+              "paper_title": "Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval",
+              "origin_url": "https://openreview.net/forum?id=zeFrfgyZln",
+              "url": "https://arxiv.org/pdf/2007.00808",
+              "document_sha256": "3ffc05cd484c56e33fc8806b17df9607043b336dd5c6c6ede83cd87955d23f1f",
+              "retrieved_at": "2026-11-21T21:32:28.258574+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "we show that, under conditions commonly met in dense retrieval, local in-batch negatives lead to diminishing gradient norms, resulted in high stochastic gradient variances and slow training convergence",
+              "text_sha256": "233d3063f7d2a1a2372bd030773479572e6527653daca0241cb9e1867636507b",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "6c448578075fd9fa1c7b23ad96c8c2b9d836bfe1fcad25244f4debbec261832a"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "a0a7dd2fe99885f0f57904f79a92919388b91debb90ddfb914ddaea034eba63a",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:20.782207+00:00"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-3aafa1a2596b9f4001703793",
+        "a": "paper-b44007989d48000a51e57982",
+        "b": "paper-26a4ffb598490f3bd7db4892",
+        "state": {
+          "paper_a": {
+            "title": "Aging with GRACE: Lifelong Model Editing with Discrete Key-Value Adaptors",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Deployed language models decay over time due to shifting inputs, changing user needs, or emergent world-knowledge gaps. When such problems are identified, we want to make targeted edits while avoiding expensive retraining. However, current model editors, which modify such behaviors of pre-trained models, degrade model performance quickly across multiple, sequential edits. We propose GRACE, a \\textit{lifelong} model editing method, which implements spot-fixes on streaming errors of a deployed model, ensuring minimal impact on unrelated inputs. GRACE writes new mappings into a pre-trained model's latent space, creating a discrete, local codebook of edits without altering model weights. This is the first method enabling thousands of sequential edits using only streaming errors. Our experiments on T5, BERT, and GPT models show GRACE's state-of-the-art performance in making and retaining edits, while generalizing to unseen inputs. Our code is available at github.com/thartvigsen/grace ."
+          },
+          "paper_b": {
+            "title": "WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Large language models (LLMs) need knowledge updates to meet the ever-growing world facts and correct the hallucinated responses, facilitating the methods of lifelong model editing. Where the updated knowledge resides in memories is a fundamental question for model editing. In this paper, we find that editing either long-term memory (direct model parameters) or working memory (non-parametric knowledge of neural network activations/representations by retrieval) will result in an impossible triangle---reliability, generalization, and locality can not be realized together in the lifelong editing settings. For long-term memory, directly editing the parameters will cause conflicts with irrelevant pretrained knowledge or previous edits (poor reliability and locality). For working memory, retrieval-based activations can hardly make the model understand the edits and generalize (poor generalization). Therefore, we propose WISE to bridge the gap between memories. In WISE, we design a dual parametric memory scheme, which consists of the main memory for the pretrained knowledge and a side memory for the edited knowledge. We only edit the knowledge in the side memory and train a router to decide which memory to go through when given a query. For continual editing, we devise a knowledge-sharding mechanism where different sets of edits reside in distinct subspaces of parameters, and are subsequently merged into a shared memory without conflicts. Extensive experiments show that WISE can outperform previous model editing methods and overcome the impossible triangle under lifelong model editing of question answering, hallucination, and out-of-distribution settings across trending LLM architectures, e.g., GPT, LLaMA, and Mistral."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-b44007989d48000a51e57982",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/95b6e2ff961580e03c0a662a63a71812-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-26a4ffb598490f3bd7db4892",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/60960ad78868fce5c165295fbd895060-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "1d7f6be6500a6027a3a2318455728d09ab36b819202117aaf43cff1ca7326fb3"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-3aafa1a2596b9f4001703793",
+        "task_sha256": "1d7f6be6500a6027a3a2318455728d09ab36b819202117aaf43cff1ca7326fb3",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.88
+            },
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper says the earlier GRACE avoids conflicts through its retrieval codebook but fails to generalize, and designs a memory that aims for reliability, locality and generalization together.",
+          "inherited": "Lifelong model editing with a separate memory that leaves the pretrained weights intact.",
+          "changed": "Edits are stored in a parametric side memory with a router and knowledge sharding, instead of a discrete key-value codebook.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose GRACE, a lifelong model editing method"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "GRACE [10] is designed for lifelong editing via retrieval-based working memory. The retrieval codebook can avoid the conflicts of irrelevant knowledge, but GRACE fails to generalize due to its codebook being a non-parametric knowledge representation that solely memorizes queries"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-b44007989d48000a51e57982",
+              "paper_title": "Aging with GRACE: Lifelong Model Editing with Discrete Key-Value Adaptors",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/95b6e2ff961580e03c0a662a63a71812-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/95b6e2ff961580e03c0a662a63a71812-Paper-Conference.pdf",
+              "document_sha256": "0ee6990b92c07eac396269366807cebcb3dba305de9e474e81fd239ee1d0d2f4",
+              "retrieved_at": "2026-11-23T19:02:21.780739+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose GRACE, a lifelong model editing method",
+              "text_sha256": "3f4060f2571889f87ecfb8b9ecb53a3b0f94b1126d16942ec25903bcc2ef76a1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-26a4ffb598490f3bd7db4892",
+              "paper_title": "WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/60960ad78868fce5c165295fbd895060-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/60960ad78868fce5c165295fbd895060-Paper-Conference.pdf",
+              "document_sha256": "29b6ae59d53fe2ed7e33fc5e189dddffe513296b726365327e2bf7c7b8060894",
+              "retrieved_at": "2026-11-23T19:02:22.803923+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "GRACE [10] is designed for lifelong editing via retrieval-based working memory. The retrieval codebook can avoid the conflicts of irrelevant knowledge, but GRACE fails to generalize due to its codebook being a non-parametric knowledge representation that solely memorizes queries",
+              "text_sha256": "24cfdee2cb90d022804b70de34e16cf7aecb1d866b583083101804764c5c0cbb",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "fb9705fb3632b90b1998a1561bbedbd0a28020406b1523eae72e41c2ce0e9277"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "a3965cb4c96cf25b9b9772452db73911000bc557c7c48c1367b8b4d83cbca117",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:32.324704+00:00"
+  }
+}

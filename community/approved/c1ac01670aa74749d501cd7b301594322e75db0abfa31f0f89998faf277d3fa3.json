@@ -1,0 +1,131 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-96eed727eff71d3ae7e0c00b",
+        "a": "paper-c5df2b692bd31393d1d06ac5",
+        "b": "paper-45649f9575bc7de4466a900b",
+        "state": {
+          "paper_a": {
+            "title": "Offline Reinforcement Learning with Implicit Q-Learning",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "Offline reinforcement learning requires reconciling two conflicting aims: learning a policy that improves over the behavior policy that collected the dataset, while at the same time minimizing the deviation from the behavior policy so as to avoid errors due to distributional shift. This trade-off is critical, because most current offline reinforcement learning methods need to query the value of unseen actions during training to improve the policy, and therefore need to either constrain these actions to be in-distribution, or else regularize their values. We propose an offline RL method that never needs to evaluate actions outside of the dataset, but still enables the learned policy to improve substantially over the best behavior in the data through generalization. The main insight in our work is that, instead of evaluating unseen actions from the latest policy, we can approximate the policy improvement step implicitly by treating the state value function as a random variable, with randomness determined by the action (while still integrating over the dynamics to avoid excessive optimism), and then taking a state conditional upper expectile of this random variable to estimate the value of the best actions in that state. This leverages the generalization capacity of the function approximator to estimate the value of the best available action at a given state without ever directly querying a Q-function with this unseen action. Our algorithm alternates between fitting this upper expectile value function and backing it up into a Q-function. Then, we extract the policy via advantage-weighted behavioral cloning. We dub our method implicit Q-learning (IQL). IQL demonstrates the state-of-the-art performance on D4RL, a standard benchmark for offline reinforcement learning. We also demonstrate that IQL achieves strong performance fine-tuning using online interaction after offline initialization."
+          },
+          "paper_b": {
+            "title": "HIQL: Offline Goal-Conditioned RL with Latent States as Actions",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Unsupervised pre-training has recently become the bedrock for computer vision and natural language processing. In reinforcement learning (RL), goal-conditioned RL can potentially provide an analogous self-supervised approach for making use of large quantities of unlabeled (reward-free) data. However, building effective algorithms for goal-conditioned RL that can learn directly from diverse offline data is challenging, because it is hard to accurately estimate the exact value function for faraway goals. Nonetheless, goal-reaching problems exhibit structure, such that reaching distant goals entails first passing through closer subgoals. This structure can be very useful, as assessing the quality of actions for nearby goals is typically easier than for more distant goals. Based on this idea, we propose a hierarchical algorithm for goal-conditioned RL from offline data. Using one action-free value function, we learn two policies that allow us to exploit this structure: a high-level policy that treats states as actions and predicts (a latent representation of) a subgoal and a low-level policy that predicts the action for reaching this subgoal. Through analysis and didactic examples, we show how this hierarchical decomposition makes our method robust to noise in the estimated value function. We then apply our method to offline goal-reaching benchmarks, showing that our method can solve long-horizon tasks that stymie prior methods, can scale to high-dimensional image observations, and can readily make use of action-free data. Our code is available at https://seohong.me/projects/hiql/"
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-c5df2b692bd31393d1d06ac5",
+            "url": "https://openreview.net/forum?id=68n2s9ZJWF8"
+          },
+          "b": {
+            "paper_id": "paper-45649f9575bc7de4466a900b",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/6d7c4a0727e089ed6cdd3151cbe8d8ba-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "6972382fc11655cda3aad9872ced5e8a30ea9286733039d6b461fc97a5063fb0"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-96eed727eff71d3ae7e0c00b",
+        "task_sha256": "6972382fc11655cda3aad9872ced5e8a30ea9286733039d6b461fc97a5063fb0",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.94
+            }
+          ],
+          "reason": "The later paper states that it trains its goal-conditioned value function with the earlier implicit Q-learning.",
+          "inherited": "Implicit Q-learning for learning a value function from offline data.",
+          "changed": "The value function is goal-conditioned, and a high-level subgoal policy and a low-level policy are both extracted from it.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose a new offline RL method that never"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We first train a goalconditioned value function from offline data with implicit Q-learning (IQL) [49] and then we extract two-level policies from it."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-c5df2b692bd31393d1d06ac5",
+              "paper_title": "Offline Reinforcement Learning with Implicit Q-Learning",
+              "origin_url": "https://openreview.net/forum?id=68n2s9ZJWF8",
+              "url": "https://arxiv.org/pdf/2110.06169",
+              "document_sha256": "b135fecfc6685b5ac88c5d41d2f78db8da03ce3e47c8e1152cb1f77a1ffa59ee",
+              "retrieved_at": "2026-11-23T01:29:01.449859+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose a new offline RL method that never",
+              "text_sha256": "907d5bdc8d48cc2769d7fab58d2f88960bde01cee309922385c680277bdb8daa",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-45649f9575bc7de4466a900b",
+              "paper_title": "HIQL: Offline Goal-Conditioned RL with Latent States as Actions",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/6d7c4a0727e089ed6cdd3151cbe8d8ba-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/6d7c4a0727e089ed6cdd3151cbe8d8ba-Paper-Conference.pdf",
+              "document_sha256": "8b68334c57a39c1723f3551572c73395697c8add34a625d8bf9c78ad1912717a",
+              "retrieved_at": "2026-11-23T01:29:02.622558+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "We first train a goalconditioned value function from offline data with implicit Q-learning (IQL) [49] and then we extract two-level policies from it.",
+              "text_sha256": "7747818bbf64fa01d5481ddfe6b2d1ec1a3ca881549b507147633d088afae43e",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b4db8980032c900d1c589c3f74b5598740f7b8f4b495d1be14d458d7412f1142"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "c1ac01670aa74749d501cd7b301594322e75db0abfa31f0f89998faf277d3fa3",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:51.380168+00:00"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Gradient-Based Learning and Optimization in Neural Networks",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-81cf9b37d3c9e8b94c7fc322",
+        "a": "paper-fc9d72c0d7d5e6bb13a64794",
+        "b": "paper-934fa2e69ca8486391016365",
+        "state": {
+          "paper_a": {
+            "title": "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "We empirically demonstrate that full-batch gradient descent on neural network training objectives typically operates in a regime we call the Edge of Stability. In this regime, the maximum eigenvalue of the training loss Hessian hovers just above the numerical value $2 / \\text{(step size)}$, and the training loss behaves non-monotonically over short timescales, yet consistently decreases over long timescales. Since this behavior is inconsistent with several widespread presumptions in the field of optimization, our findings raise questions as to whether these presumptions are relevant to neural network training. We hope that our findings will inspire future efforts aimed at rigorously understanding optimization at the Edge of Stability. Code is available at https://github.com/locuslab/edge-of-stability."
+          },
+          "paper_b": {
+            "title": "Self-Stabilization: The Implicit Bias of Gradient Descent at the Edge of Stability",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "Traditional analyses of gradient descent show that when the largest eigenvalue of the Hessian, also known as the sharpness $S(\\theta)$, is bounded by $2/\\eta$, training is\"stable\"and the training loss decreases monotonically. Recent works, however, have observed that this assumption does not hold when training modern neural networks with full batch or large batch gradient descent. Most recently, Cohen et al. (2021) observed two important phenomena. The first, dubbed progressive sharpening, is that the sharpness steadily increases throughout training until it reaches the instability cutoff $2/\\eta$. The second, dubbed edge of stability, is that the sharpness hovers at $2/\\eta$ for the remainder of training while the loss continues decreasing, albeit non-monotonically. We demonstrate that, far from being chaotic, the dynamics of gradient descent at the edge of stability can be captured by a cubic Taylor expansion: as the iterates diverge in direction of the top eigenvector of the Hessian due to instability, the cubic term in the local Taylor expansion of the loss function causes the curvature to decrease until stability is restored. This property, which we call self-stabilization, is a general property of gradient descent and explains its behavior at the edge of stability. A key consequence of self-stabilization is that gradient descent at the edge of stability implicitly follows projected gradient descent (PGD) under the constraint $S(\\theta) \\le 2/\\eta$. Our analysis provides precise predictions for the loss, sharpness, and deviation from the PGD trajectory throughout training, which we verify both empirically in a number of standard settings and theoretically under mild conditions. Our analysis uncovers the mechanism for gradient descent's implicit bias towards stability."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-fc9d72c0d7d5e6bb13a64794",
+            "url": "https://openreview.net/forum?id=jh-rTtvkGeM"
+          },
+          "b": {
+            "paper_id": "paper-934fa2e69ca8486391016365",
+            "url": "https://openreview.net/forum?id=nhKHA59gXz"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Gradient-Based Learning and Optimization in Neural Networks"
+        },
+        "sha256": "6af0d15224126b6a1a23ee0f357c95cc2e69ab7d04c10dd06a25eb04d52ab3f5"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-81cf9b37d3c9e8b94c7fc322",
+        "task_sha256": "6af0d15224126b6a1a23ee0f357c95cc2e69ab7d04c10dd06a25eb04d52ab3f5",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "The later paper gives a theoretical explanation, self-stabilization, for the progressive sharpening and edge of stability phenomena observed empirically in the earlier paper, and checks its predictions on that paper's experiments.",
+          "inherited": "The empirical observation that sharpness rises to and hovers at 2 over the learning rate during gradient descent.",
+          "changed": "Explains the phenomenon through a cubic term in the Taylor expansion that drives sharpness back down, and derives predictions for the dynamics.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We empirically demonstrate that full-batch gradient descent on neural network training objectives typically operates in a regime we call the Edge of Stability."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Most recently, Cohen et al. [8] observed two important phenomena."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Finally, we verify our predictions by replicating the experiments in Cohen et al. [8] and show that they model the true gradient descent dynamics (Section 6)."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-fc9d72c0d7d5e6bb13a64794",
+              "paper_title": "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability",
+              "origin_url": "https://openreview.net/forum?id=jh-rTtvkGeM",
+              "url": "https://arxiv.org/pdf/2103.00065",
+              "document_sha256": "12f3e84bf3d9d7682ee292e16c8b16ef113b6f9695607e27907eaeb53f6aefc3",
+              "retrieved_at": "2026-11-22T03:20:13.080966+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We empirically demonstrate that full-batch gradient descent on neural network training objectives typically operates in a regime we call the Edge of Stability.",
+              "text_sha256": "c9714189f459710694c8d9e5eb4a2fda2ebf8bdc0a9e8414ff158247bd4f5cd3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-934fa2e69ca8486391016365",
+              "paper_title": "Self-Stabilization: The Implicit Bias of Gradient Descent at the Edge of Stability",
+              "origin_url": "https://openreview.net/forum?id=nhKHA59gXz",
+              "url": "https://arxiv.org/pdf/2209.15594",
+              "document_sha256": "bc6daa4d2016895ad1215499f606e2f9ff1ef4873d76e4f14d4a6c5b19092591",
+              "retrieved_at": "2026-11-22T03:20:13.511889+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Most recently, Cohen et al. [8] observed two important phenomena.",
+              "text_sha256": "5c5f096c7176e19a7a19534d716f125249753964a76ffc644ae420805c7ae5c2",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-934fa2e69ca8486391016365",
+              "paper_title": "Self-Stabilization: The Implicit Bias of Gradient Descent at the Edge of Stability",
+              "origin_url": "https://openreview.net/forum?id=nhKHA59gXz",
+              "url": "https://arxiv.org/pdf/2209.15594",
+              "document_sha256": "bc6daa4d2016895ad1215499f606e2f9ff1ef4873d76e4f14d4a6c5b19092591",
+              "retrieved_at": "2026-11-22T03:20:13.511889+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 4,
+              "text": "Finally, we verify our predictions by replicating the experiments in Cohen et al. [8] and show that they model the true gradient descent dynamics (Section 6).",
+              "text_sha256": "5d3dfdac4ea1398a9c149a823bdaaca4194e792e61fa9a4dd6c2136dbb0ba8ab",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "9b2e7a03434c3ca002023defbf4fd5ea849d35d94e5b99d73fe9b774d4233674"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "c8a2babdc088e59d578f6346a015baad7ecd3a34aaff20562d1e7faea5e243ab",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:46.328131+00:00"
+  }
+}

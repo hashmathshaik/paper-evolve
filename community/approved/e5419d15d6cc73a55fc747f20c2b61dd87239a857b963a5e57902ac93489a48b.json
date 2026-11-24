@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-8efb8f50fe767debe735a630",
+        "a": "paper-b2e1c255ea1001d9b7e74939",
+        "b": "paper-ceba97d51597e4a654b0ad51",
+        "state": {
+          "paper_a": {
+            "title": "Combining Recurrent, Convolutional, and Continuous-time Models with Linear State Space Layers",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Recurrent neural networks (RNNs), temporal convolutions, and neural differential equations (NDEs) are popular families of deep learning models for time-series data, each with unique strengths and tradeoffs in modeling power and computational efficiency. We introduce a simple sequence model inspired by control systems that generalizes these approaches while addressing their shortcomings. The Linear State-Space Layer (LSSL) maps a sequence $u \\mapsto y$ by simply simulating a linear continuous-time state-space representation $\\dot{x} = Ax + Bu, y = Cx + Du$. Theoretically, we show that LSSL models are closely related to the three aforementioned families of models and inherit their strengths. For example, they generalize convolutions to continuous-time, explain common RNN heuristics, and share features of NDEs such as time-scale adaptation. We then incorporate and generalize recent theory on continuous-time memorization to introduce a trainable subset of structured matrices $A$ that endow LSSLs with long-range memory. Empirically, stacking LSSL layers into a simple deep neural network obtains state-of-the-art results across time series benchmarks for long dependencies in sequential image classification, real-world healthcare regression tasks, and speech. On a difficult speech classification task with length-16000 sequences, LSSL outperforms prior approaches by 24 accuracy points, and even outperforms baselines that use hand-crafted features on 100x shorter sequences."
+          },
+          "paper_b": {
+            "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "A central goal of sequence modeling is designing a single principled model that can address sequence data across a range of modalities and tasks, particularly on long-range dependencies. Although conventional models including RNNs, CNNs, and Transformers have specialized variants for capturing long dependencies, they still struggle to scale to very long sequences of $10000$ or more steps. A promising recent approach proposed modeling sequences by simulating the fundamental state space model (SSM) \\( x'(t) = Ax(t) + Bu(t), y(t) = Cx(t) + Du(t) \\), and showed that for appropriate choices of the state matrix \\( A \\), this system could handle long-range dependencies mathematically and empirically. However, this method has prohibitive computation and memory requirements, rendering it infeasible as a general sequence modeling solution. We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches while preserving their theoretical strengths. Our technique involves conditioning \\( A \\) with a low-rank correction, allowing it to be diagonalized stably and reducing the SSM to the well-studied computation of a Cauchy kernel. S4 achieves strong empirical results across a diverse range of established benchmarks, including (i) 91\\% accuracy on sequential CIFAR-10 with no data augmentation or auxiliary losses, on par with a larger 2-D ResNet, (ii) substantially closing the gap to Transformers on image and language modeling tasks, while performing generation $60\\times$ faster (iii) SoTA on every task from the Long Range Arena benchmark, including solving the challenging Path-X task of length 16k that all prior work fails on, while being as efficient as all competitors."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-b2e1c255ea1001d9b7e74939",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/05546b0e38ab9175cd905eebcc6ebb76-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-ceba97d51597e4a654b0ad51",
+            "url": "https://openreview.net/forum?id=uYLFoz1vlAC"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "6a999cb214fbe67aef8897b85288b31e4e4f30f9f87226ecffc4b43b8a2e1f52"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-8efb8f50fe767debe735a630",
+        "task_sha256": "6a999cb214fbe67aef8897b85288b31e4e4f30f9f87226ecffc4b43b8a2e1f52",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.92
+            },
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "S4 takes the Linear State Space Layer as its proof of concept and replaces its impractical and numerically unstable computation with a new parameterization.",
+          "inherited": "Deep state space models with HiPPO state matrices for long-range dependencies.",
+          "changed": "Reparameterizes the state matrix as normal plus low-rank so the model can be computed stably and efficiently.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce a simple sequence model inspired by control systems that generalizes these approaches while addressing their shortcomings."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Their Linear State Space Layer (LSSL) conceptually unifies the strengths of CTM, RNN and CNN models, and provides a proof of concept that deep SSMs can address LRDs in principle."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Although theoretically efficient algorithms for the LSSL were proposed, we show that these are numerically unstable."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-b2e1c255ea1001d9b7e74939",
+              "paper_title": "Combining Recurrent, Convolutional, and Continuous-time Models with Linear State Space Layers",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/05546b0e38ab9175cd905eebcc6ebb76-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/05546b0e38ab9175cd905eebcc6ebb76-Paper.pdf",
+              "document_sha256": "32c1802b55e5c3f1d29d3509c544e3e58b52fbc68a4b50dcef2c70c5bb17ec5e",
+              "retrieved_at": "2026-11-22T03:32:15.281027+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We introduce a simple sequence model inspired by control systems that generalizes these approaches while addressing their shortcomings.",
+              "text_sha256": "e98989f9bb1886cd42f0c5a23e07c117a46848961383c94e095be2790d9c3f65",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ceba97d51597e4a654b0ad51",
+              "paper_title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+              "origin_url": "https://openreview.net/forum?id=uYLFoz1vlAC",
+              "url": "https://arxiv.org/pdf/2111.00396",
+              "document_sha256": "872b4ef302312d04ef4d55610613c0e59da32c443a2e38552d7cebb7dc3636fa",
+              "retrieved_at": "2026-11-22T03:32:15.570934+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Their Linear State Space Layer (LSSL) conceptually unifies the strengths of CTM, RNN and CNN models, and provides a proof of concept that deep SSMs can address LRDs in principle.",
+              "text_sha256": "9398cff5b85b5c6a747ef16be324a3b98eab0be4acaedca9a3b9836a89f4fb93",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ceba97d51597e4a654b0ad51",
+              "paper_title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+              "origin_url": "https://openreview.net/forum?id=uYLFoz1vlAC",
+              "url": "https://arxiv.org/pdf/2111.00396",
+              "document_sha256": "872b4ef302312d04ef4d55610613c0e59da32c443a2e38552d7cebb7dc3636fa",
+              "retrieved_at": "2026-11-22T03:32:15.570934+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "Although theoretically efficient algorithms for the LSSL were proposed, we show that these are numerically unstable.",
+              "text_sha256": "7ed4a8530be88e1505043980cac56955e858b56b6828111da648ad86f1cf38d0",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "587c5849844d5e36c3c889b5ad7a9bec874ce29fb7d03b7ea88b908982eefe44"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "e5419d15d6cc73a55fc747f20c2b61dd87239a857b963a5e57902ac93489a48b",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:49.321523+00:00"
+  }
+}

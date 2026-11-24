@@ -1,0 +1,135 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Multilingual Neural Language Modeling and Embedding",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-0be51911d254fb8593cf58d3",
+        "a": "paper-62398848160e3d09f4af332b",
+        "b": "paper-a29738a783c4540a5706e625",
+        "state": {
+          "paper_a": {
+            "title": "ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators",
+            "year": 2020,
+            "venue": "ICLR",
+            "abstract": "Masked language modeling (MLM) pre-training methods such as BERT corrupt the input by replacing some tokens with [MASK] and then train a model to reconstruct the original tokens. While they produce good results when transferred to downstream NLP tasks, they generally require large amounts of compute to be effective. As an alternative, we propose a more sample-efficient pre-training task called replaced token detection. Instead of masking the input, our approach corrupts it by replacing some tokens with plausible alternatives sampled from a small generator network. Then, instead of training a model that predicts the original identities of the corrupted tokens, we train a discriminative model that predicts whether each token in the corrupted input was replaced by a generator sample or not. Thorough experiments demonstrate this new pre-training task is more efficient than MLM because the task is defined over all input tokens rather than just the small subset that was masked out. As a result, the contextual representations learned by our approach substantially outperform the ones learned by BERT given the same model size, data, and compute. The gains are particularly strong for small models; for example, we train a model on one GPU for 4 days that outperforms GPT (trained using 30x more compute) on the GLUE natural language understanding benchmark. Our approach also works well at scale, where it performs comparably to RoBERTa and XLNet while using less than 1/4 of their compute and outperforms them when using the same amount of compute."
+          },
+          "paper_b": {
+            "title": "DeBERTaV3: Improving DeBERTa using ELECTRA-Style Pre-Training with Gradient-Disentangled Embedding Sharing",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "This paper presents a new pre-trained language model, DeBERTaV3, which improves the original DeBERTa model by replacing mask language modeling (MLM) with replaced token detection (RTD), a more sample-efficient pre-training task. Our analysis shows that vanilla embedding sharing in ELECTRA hurts training efficiency and model performance. This is because the training losses of the discriminator and the generator pull token embeddings in different directions, creating the \"tug-of-war\" dynamics. We thus propose a new gradient-disentangled embedding sharing method that avoids the tug-of-war dynamics, improving both training efficiency and the quality of the pre-trained model. We have pre-trained DeBERTaV3 using the same settings as DeBERTa to demonstrate its exceptional performance on a wide range of downstream natural language understanding (NLU) tasks. Taking the GLUE benchmark with eight tasks as an example, the DeBERTaV3 Large model achieves a 91.37% average score, which is 1.37% over DeBERTa and 1.91% over ELECTRA, setting a new state-of-the-art (SOTA) among the models with a similar structure. Furthermore, we have pre-trained a multi-lingual model mDeBERTa and observed a larger improvement over strong baselines compared to English models. For example, the mDeBERTa Base achieves a 79.8% zero-shot cross-lingual accuracy on XNLI and a 3.6% improvement over XLM-R Base, creating a new SOTA on this benchmark. We have made our pre-trained models and inference code publicly available at https://github.com/microsoft/DeBERTa."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-62398848160e3d09f4af332b",
+            "url": "https://openreview.net/forum?id=r1xMH1BtvB"
+          },
+          "b": {
+            "paper_id": "paper-a29738a783c4540a5706e625",
+            "url": "https://openreview.net/forum?id=sE7-XhLxHA"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Multilingual Neural Language Modeling and Embedding"
+        },
+        "sha256": "5c5d08b3c5dcb95640fea08a49b4104bb440a896793c26c9dbce59be6715721c"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-0be51911d254fb8593cf58d3",
+        "task_sha256": "5c5d08b3c5dcb95640fea08a49b4104bb440a896793c26c9dbce59be6715721c",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Combines",
+              "confidence": 0.95
+            },
+            {
+              "type": "Challenges",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "DeBERTaV3 explicitly joins ELECTRA's replaced token detection objective with the separate DeBERTa architecture. It also diagnoses a specific weakness of ELECTRA, that sharing embeddings between generator and discriminator hurts efficiency and performance, and replaces it with gradient-disentangled embedding sharing.",
+          "inherited": "ELECTRA's replaced token detection pre-training with a generator that proposes replacements and a discriminator that detects them.",
+          "changed": "The objective is applied to the DeBERTa architecture, and ELECTRA's vanilla embedding sharing is replaced by gradient-disentangled embedding sharing.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "As an alternative, we propose a more sample-efficient pre-training task called replaced token detection. Instead of masking the input, our approach corrupts it by replacing some tokens with plausible alternatives sampled from a small generator network."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "improves the original DeBERTa model by replacing masked language modeling (MLM) with replaced token detection (RTD), a more sample-efficient pre-training task. Our analysis shows that vanilla embedding sharing in ELECTRA hurts training efficiency and model performance"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-62398848160e3d09f4af332b",
+              "paper_title": "ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators",
+              "origin_url": "https://openreview.net/forum?id=r1xMH1BtvB",
+              "url": "https://arxiv.org/pdf/2003.10555",
+              "document_sha256": "6219a802dca3be0027fc88bb2ecd56806e6610ebfe4d083a4c18dd896f45b9ae",
+              "retrieved_at": "2026-11-21T21:27:39.809206+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "As an alternative, we propose a more sample-efficient pre-training task called replaced token detection. Instead of masking the input, our approach corrupts it by replacing some tokens with plausible alternatives sampled from a small generator network.",
+              "text_sha256": "91a8dec2d34d16b83ceb15113eec25ee9761788b661deb1818a60714a231372a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a29738a783c4540a5706e625",
+              "paper_title": "DeBERTaV3: Improving DeBERTa using ELECTRA-Style Pre-Training with Gradient-Disentangled Embedding Sharing",
+              "origin_url": "https://openreview.net/forum?id=sE7-XhLxHA",
+              "url": "https://arxiv.org/pdf/2111.09543",
+              "document_sha256": "7a9419d3335150cd96797b02672e682916b08129aad40b90198bb325432e6baf",
+              "retrieved_at": "2026-11-21T21:27:43.298244+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "improves the original DeBERTa model by replacing masked language modeling (MLM) with replaced token detection (RTD), a more sample-efficient pre-training task. Our analysis shows that vanilla embedding sharing in ELECTRA hurts training efficiency and model performance",
+              "text_sha256": "ba6b1e62be41ac65e075ff85e6fc10b0cd588f51bc607c3e23ecf173c6a4fe77",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "8a027f50284e35344ee9dd76815d873b6e105857f8029a84d51f5fa834fb2582"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "9b5fdb4c6aaabecbc10b2637d846eaf5d7e0c0337b47bf768d90840b02142a1b",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:21.185778+00:00"
+  }
+}

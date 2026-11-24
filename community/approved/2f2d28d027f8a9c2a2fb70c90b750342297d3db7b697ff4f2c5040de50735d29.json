@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Image Segmentation and Object Detection with Foundation Models",
+    "area": "Multimodal Understanding & Reasoning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-71faecec67e2c7bbe0e23307",
+        "a": "paper-09fda94d18dce9e214e339aa",
+        "b": "paper-9571d7132b3df18771704899",
+        "state": {
+          "paper_a": {
+            "title": "Learning Transferable Visual Models From Natural Language Supervision",
+            "year": 2021,
+            "venue": "ICML",
+            "abstract": "State-of-the-art computer vision systems are trained to predict a fixed set of predetermined object categories. This restricted form of supervision limits their generality and usability since additional labeled data is needed to specify any other visual concept. Learning directly from raw text about images is a promising alternative which leverages a much broader source of supervision. We demonstrate that the simple pre-training task of predicting which caption goes with which image is an efficient and scalable way to learn SOTA image representations from scratch on a dataset of 400 million (image, text) pairs collected from the internet. After pre-training, natural language is used to reference learned visual concepts (or describe new ones) enabling zero-shot transfer of the model to downstream tasks. We study the performance of this approach by benchmarking on over 30 different existing computer vision datasets, spanning tasks such as OCR, action recognition in videos, geo-localization, and many types of fine-grained object classification. The model transfers non-trivially to most tasks and is often competitive with a fully supervised baseline without the need for any dataset specific training. For instance, we match the accuracy of the original ResNet-50 on ImageNet zero-shot without needing to use any of the 1.28 million training examples it was trained on."
+          },
+          "paper_b": {
+            "title": "Language-driven Semantic Segmentation",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "We present LSeg, a novel model for language-driven semantic image segmentation. LSeg uses a text encoder to compute embeddings of descriptive input labels (e.g., \"grass\" or \"building\") together with a transformer-based image encoder that computes dense per-pixel embeddings of the input image. The image encoder is trained with a contrastive objective to align pixel embeddings to the text embedding of the corresponding semantic class. The text embeddings provide a flexible label representation in which semantically similar labels map to similar regions in the embedding space (e.g., \"cat\" and \"furry\"). This allows LSeg to generalize to previously unseen categories at test time, without retraining or even requiring a single additional training sample. We demonstrate that our approach achieves highly competitive zero-shot performance compared to existing zero- and few-shot semantic segmentation methods, and even matches the accuracy of traditional segmentation algorithms when a fixed label set is provided. Code and demo are available at https://github.com/isl-org/lang-seg."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-09fda94d18dce9e214e339aa",
+            "url": "https://proceedings.mlr.press/v139/radford21a.html"
+          },
+          "b": {
+            "paper_id": "paper-9571d7132b3df18771704899",
+            "url": "https://openreview.net/forum?id=RriDjddCLN"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Image Segmentation and Object Detection with Foundation Models"
+        },
+        "sha256": "443721af73e0f688dc1047d603a4241eb57b1f90b53a4f73aa693801b00f23ca"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-71faecec67e2c7bbe0e23307",
+        "task_sha256": "443721af73e0f688dc1047d603a4241eb57b1f90b53a4f73aa693801b00f23ca",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.93
+            }
+          ],
+          "reason": "LSeg takes CLIP, which was built for image-level zero-shot classification, and reuses its text encoder for semantic segmentation: label names are embedded by CLIP's text encoder and a visual encoder is trained to produce per-pixel embeddings that match them.",
+          "inherited": "CLIP's text encoder co-trained with images, whose embedding space places related concepts close together.",
+          "changed": "The image-level matching is replaced by per-pixel embeddings from a dense visual encoder, giving flexible label sets for segmentation.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We demonstrate that the simple pre-training task of predicting which caption goes with which image is an efficient and scalable way to learn SOTA image representations from scratch"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Our work is inspired by the CLIP model"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose to use state-of-the-art text encoders that have been co-trained on visual data, such as CLIP, to embed labels from the training set into an embedding space and to train a visual encoder to produce per-pixel embeddings from an input image that are close to the corresponding label embeddings."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-09fda94d18dce9e214e339aa",
+              "paper_title": "Learning Transferable Visual Models From Natural Language Supervision",
+              "origin_url": "https://proceedings.mlr.press/v139/radford21a.html",
+              "url": "https://arxiv.org/pdf/2103.00020",
+              "document_sha256": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+              "retrieved_at": "2026-11-21T21:42:51.740568+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We demonstrate that the simple pre-training task of predicting which caption goes with which image is an efficient and scalable way to learn SOTA image representations from scratch",
+              "text_sha256": "4a76c1744694a8b03b42b84cd0daaf1d83cbc91fda97fef3a243342eed8bca96",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9571d7132b3df18771704899",
+              "paper_title": "Language-driven Semantic Segmentation",
+              "origin_url": "https://openreview.net/forum?id=RriDjddCLN",
+              "url": "https://arxiv.org/pdf/2201.03546",
+              "document_sha256": "5acad49c34b92c56a085ad16925d714363c13608e4da09b002d8dcb00aa58bdf",
+              "retrieved_at": "2026-11-21T21:42:55.468348+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Our work is inspired by the CLIP model",
+              "text_sha256": "1dd692bce0fa78bbf505d643d4d125788de4b1b11196c8afb4a9885b0fb25e09",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9571d7132b3df18771704899",
+              "paper_title": "Language-driven Semantic Segmentation",
+              "origin_url": "https://openreview.net/forum?id=RriDjddCLN",
+              "url": "https://arxiv.org/pdf/2201.03546",
+              "document_sha256": "5acad49c34b92c56a085ad16925d714363c13608e4da09b002d8dcb00aa58bdf",
+              "retrieved_at": "2026-11-21T21:42:55.468348+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "We propose to use state-of-the-art text encoders that have been co-trained on visual data, such as CLIP, to embed labels from the training set into an embedding space and to train a visual encoder to produce per-pixel embeddings from an input image that are close to the corresponding label embeddings.",
+              "text_sha256": "8e77f4ad529ff08f24bee7d0169f8e24284943b29db85ca2138b0349947342aa",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "8f4ea0f006227683c0d41fab9106cff662c29de1207610c0bd645c71cd180a2b"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "2f2d28d027f8a9c2a2fb70c90b750342297d3db7b697ff4f2c5040de50735d29",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:43.021216+00:00"
+  }
+}

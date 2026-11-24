@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-683ca87791016deffef4408c",
+        "a": "paper-d4c0a6d6955fee2889cd358d",
+        "b": "paper-7f7e440ec1a1647dbfc071a9",
+        "state": {
+          "paper_a": {
+            "title": "Fast Inference from Transformers via Speculative Decoding",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model. In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel. At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution. Our method can accelerate existing off-the-shelf models without retraining or architecture changes. We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
+          },
+          "paper_b": {
+            "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Large Language Models (LLMs) employ auto-regressive decoding that requires sequential computation, with each step reliant on the previous one’s output. This creates a bottleneck as each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to the accelerator’s cache. While methods such as speculative decoding have been suggested to address this issue, their implementation is impeded by the challenges associated with acquiring and maintaining a separate draft model. In this paper, we present Medusa, an efficient method that augments LLM inference by adding extra decoding heads to predict multiple subsequent tokens in parallel. Using a tree-based attention mechanism, Medusa constructs multiple candidate continuations and verifies them simultaneously in each decoding step. By leveraging parallel processing, Medusa reduces the number of decoding steps required. We present two levels of fine-tuning procedures for Medusa to meet the needs of different use cases: Medusa-1: Medusa is directly fine-tuned on top of a frozen backbone LLM, enabling lossless inference acceleration. Medusa-2: Medusa is fine-tuned together with the backbone LLM, enabling better prediction accuracy of Medusa heads and higher speedup but needing a special training recipe that preserves the model’s capabilities. Moreover, we propose several extensions that improve or expand the utility of Medusa, including a self-distillation to handle situations where no training data is available and a typical acceptance scheme to boost the acceptance rate while maintaining generation quality. We evaluate Medusa on models of various sizes and training procedures. Our experiments demonstrate that Medusa-1 can achieve over 2.2$\\times$ speedup without compromising generation quality, while Medusa-2 further improves the speedup to 2.3-2.8$\\times$."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+            "url": "https://proceedings.mlr.press/v202/leviathan23a.html"
+          },
+          "b": {
+            "paper_id": "paper-7f7e440ec1a1647dbfc071a9",
+            "url": "https://proceedings.mlr.press/v235/cai24b.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "5b18d72aeae53d081a572adeb81a8be78375315ef7ee65e6a85beb926a7dffa7"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-683ca87791016deffef4408c",
+        "task_sha256": "5b18d72aeae53d081a572adeb81a8be78375315ef7ee65e6a85beb926a7dffa7",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            },
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "Medusa pursues the same goal as speculative decoding, fewer decoding steps, and points to the difficulty of obtaining and maintaining a separate draft model, replacing it with extra decoding heads on the main model.",
+          "inherited": "Predicting several future tokens cheaply and verifying them in parallel.",
+          "changed": "Adds multiple decoding heads to the backbone model with tree-based attention, removing the separate draft model.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In line with this idea, speculative decoding has been proposed (Leviathan et al., 2022; Chen et al., 2023; Xia et al., 2023; Miao et al., 2023)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We find that when applied effectively, this technique can overcome the challenges of speculative decoding, allowing for seamless integration into existing LLM systems."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+              "paper_title": "Fast Inference from Transformers via Speculative Decoding",
+              "origin_url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+              "url": "https://arxiv.org/pdf/2211.17192",
+              "document_sha256": "8967e2daab74178b8a73a6f0b0780c5cbb40f9f6dcbd5c456b24a89c128c52ed",
+              "retrieved_at": "2026-11-22T03:44:35.121379+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel.",
+              "text_sha256": "92220134ac0100b5d79a300f167f44a6102748822cbaccf741b44364d71aac4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7f7e440ec1a1647dbfc071a9",
+              "paper_title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+              "origin_url": "https://proceedings.mlr.press/v235/cai24b.html",
+              "url": "https://arxiv.org/pdf/2401.10774",
+              "document_sha256": "93d98f2e858c87ee04be440ee81ab8ad93700652ed759227d25fcf75cfdd5ef0",
+              "retrieved_at": "2026-11-22T03:44:35.416669+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "In line with this idea, speculative decoding has been proposed (Leviathan et al., 2022; Chen et al., 2023; Xia et al., 2023; Miao et al., 2023).",
+              "text_sha256": "650e108aac2686b39137c18fa3a5accf94a2508b8c52b3e2f528db4f07f23c70",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7f7e440ec1a1647dbfc071a9",
+              "paper_title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+              "origin_url": "https://proceedings.mlr.press/v235/cai24b.html",
+              "url": "https://arxiv.org/pdf/2401.10774",
+              "document_sha256": "93d98f2e858c87ee04be440ee81ab8ad93700652ed759227d25fcf75cfdd5ef0",
+              "retrieved_at": "2026-11-22T03:44:35.416669+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "We find that when applied effectively, this technique can overcome the challenges of speculative decoding, allowing for seamless integration into existing LLM systems.",
+              "text_sha256": "bcb2f525e6d7b47275e549abc426e356aab7e2419752173c6f9cbbde1158b861",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "5dbc8d0b4ca3bb46ad7f7b302b5f6a29bb1367d5a12b9770358cb62f216c034e"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "6b209951e18cd4db3fc61aab45b3154098691b91cc9a2db126a0c96ddd978697",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:40.851880+00:00"
+  }
+}

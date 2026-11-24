@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Learning Physical Dynamics with Neural Differential Equations",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-ef30bbb7d3f3fe478f4c93bf",
+        "a": "paper-25b2e610a3310dc4cba40d0b",
+        "b": "paper-699092a34478a6fb8a6221c1",
+        "state": {
+          "paper_a": {
+            "title": "FFJORD: Free-Form Continuous Dynamics for Scalable Reversible Generative Models",
+            "year": 2019,
+            "venue": "ICLR",
+            "abstract": "A promising class of generative models maps points from a simple distribution to a complex distribution through an invertible neural network. Likelihood-based training of these models requires restricting their architectures to allow cheap computation of Jacobian determinants. Alternatively, the Jacobian trace can be used if the transformation is specified by an ordinary differential equation. In this paper, we use Hutchinson's trace estimator to give a scalable unbiased estimate of the log-density. The result is a continuous-time invertible generative model with unbiased density estimation and one-pass sampling, while allowing unrestricted neural network architectures. We demonstrate our approach on high-dimensional density estimation, image generation, and variational inference, achieving the state-of-the-art among exact likelihood methods with efficient sampling."
+          },
+          "paper_b": {
+            "title": "How to Train Your Neural ODE: the World of Jacobian and Kinetic Regularization",
+            "year": 2020,
+            "venue": "ICML",
+            "abstract": "Training neural ODEs on large datasets has not been tractable due to the necessity of allowing the adaptive numerical ODE solver to refine its step size to very small values. In practice this leads to dynamics equivalent to many hundreds or even thousands of layers. In this paper, we overcome this apparent difficulty by introducing a theoretically-grounded combination of both optimal transport and stability regularizations which encourage neural ODEs to prefer simpler dynamics out of all the dynamics that solve a problem well. Simpler dynamics lead to faster convergence and to fewer discretizations of the solver, considerably decreasing wall-clock time without loss in performance. Our approach allows us to train neural ODE-based generative models to the same performance as the unregularized dynamics, with significant reductions in training time. This brings neural ODEs closer to practical relevance in large-scale applications."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-25b2e610a3310dc4cba40d0b",
+            "url": "https://openreview.net/forum?id=rJxgknCcK7"
+          },
+          "b": {
+            "paper_id": "paper-699092a34478a6fb8a6221c1",
+            "url": "https://proceedings.mlr.press/v119/finlay20a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Learning Physical Dynamics with Neural Differential Equations"
+        },
+        "sha256": "740e11719eb9018ff309701c2c048ad1669fc54e0b42628aa220538ffad39133"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-ef30bbb7d3f3fe478f4c93bf",
+        "task_sha256": "740e11719eb9018ff309701c2c048ad1669fc54e0b42628aa220538ffad39133",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "The later paper keeps the FFJORD continuous normalizing flow and adds regularization of its dynamics so that the ODE is easy and fast to solve.",
+          "inherited": "FFJORD's free-form continuous normalizing flow trained by maximum likelihood.",
+          "changed": "Adds kinetic energy and Jacobian norm regularization terms that shorten training time.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Extending this work, we introduce an unbiased stochastic estimator of the likelihood that has O(D) time cost, allowing completely unrestricted architectures."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "This results in a normalizing flow with a free-form Jacobian and reversible dynamics, and was named FFJORD by Grathwohl et al.."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We therefore expect that adding a kinetic energy regularization term to FFJORD will encourage solution trajectories to prefer straight lines with constant speed."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-25b2e610a3310dc4cba40d0b",
+              "paper_title": "FFJORD: Free-Form Continuous Dynamics for Scalable Reversible Generative Models",
+              "origin_url": "https://openreview.net/forum?id=rJxgknCcK7",
+              "url": "https://arxiv.org/pdf/1810.01367",
+              "document_sha256": "8c1cde6ce5101c980ecb028e8917672c69161b6b5229ec02f1cbeb9a4f46fa03",
+              "retrieved_at": "2026-11-22T03:32:59.859537+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Extending this work, we introduce an unbiased stochastic estimator of the likelihood that has O(D) time cost, allowing completely unrestricted architectures.",
+              "text_sha256": "940811b35cd9d1e972130b56b39daa309c06696cc33578c261cf395ca34d0c96",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-699092a34478a6fb8a6221c1",
+              "paper_title": "How to Train Your Neural ODE: the World of Jacobian and Kinetic Regularization",
+              "origin_url": "https://proceedings.mlr.press/v119/finlay20a.html",
+              "url": "https://arxiv.org/pdf/2002.02798",
+              "document_sha256": "9f9450f0d807e3e9b7b5318d4ba229226d389d3b1246a22a5c3f6bea79155a48",
+              "retrieved_at": "2026-11-22T03:33:00.088385+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "This results in a normalizing flow with a free-form Jacobian and reversible dynamics, and was named FFJORD by Grathwohl et al..",
+              "text_sha256": "077b0878a484811c64251b62b8d6a3e984cc388746d91617b4ce430c43fe9dd8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-699092a34478a6fb8a6221c1",
+              "paper_title": "How to Train Your Neural ODE: the World of Jacobian and Kinetic Regularization",
+              "origin_url": "https://proceedings.mlr.press/v119/finlay20a.html",
+              "url": "https://arxiv.org/pdf/2002.02798",
+              "document_sha256": "9f9450f0d807e3e9b7b5318d4ba229226d389d3b1246a22a5c3f6bea79155a48",
+              "retrieved_at": "2026-11-22T03:33:00.088385+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 4,
+              "text": "We therefore expect that adding a kinetic energy regularization term to FFJORD will encourage solution trajectories to prefer straight lines with constant speed.",
+              "text_sha256": "31d21ca3ff0a3f7f1cd9848e323f507354c7dea6c4b57357ee281c1ed9524d1a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "a4d1fee966b8f58f1ff669496f27b223979fb08d8ebd4f31de2838ee8b006048"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "c2194449472e285283f1fe3700a36067ec6ed864036fac50596a0e8e0e16cac5",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:08.640030+00:00"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-2afdca2d194878636b8905a1",
+        "a": "paper-096ffc16e4509eb5f2216e2a",
+        "b": "paper-78e4bb9970de390c13d62314",
+        "state": {
+          "paper_a": {
+            "title": "Local SGD Converges Fast and Communicates Little",
+            "year": 2019,
+            "venue": "ICLR",
+            "abstract": "Mini-batch stochastic gradient descent (SGD) is state of the art in large scale distributed training. The scheme can reach a linear speedup with respect to the number of workers, but this is rarely seen in practice as the scheme often suffers from large network delays and bandwidth limits. To overcome this communication bottleneck recent works propose to reduce the communication frequency. An algorithm of this type is local SGD that runs SGD independently in parallel on different workers and averages the sequences only once in a while. This scheme shows promising results in practice, but eluded thorough theoretical analysis. We prove concise convergence rates for local SGD on convex problems and show that it converges at the same rate as mini-batch SGD in terms of number of evaluated gradients, that is, the scheme achieves linear speedup in the number of workers and mini-batch size. The number of communication rounds can be reduced up to a factor of T^{1/2}---where T denotes the number of total steps---compared to mini-batch SGD. This also holds for asynchronous implementations. Local SGD can also be used for large scale training of deep learning models. The results shown here aim serving as a guideline to further explore the theoretical and practical aspects of local SGD in these applications."
+          },
+          "paper_b": {
+            "title": "Is Local SGD Better than Minibatch SGD?",
+            "year": 2020,
+            "venue": "ICML",
+            "abstract": "We study local SGD (also known as parallel SGD and federated SGD), a natural and frequently used distributed optimization method. Its theoretical foundations are currently lacking and we highlight how all existing error guarantees in the convex setting are dominated by a simple baseline, minibatch SGD. (1) For quadratic objectives we prove that local SGD strictly dominates minibatch SGD and that accelerated local SGD is minmax optimal for quadratics; (2) For general convex objectives we provide the first guarantee that at least \\emph{sometimes} improves over minibatch SGD, but our guarantee does not always improve over, nor even match, minibatch SGD; (3) We show that indeed local SGD does \\emph{not} dominate minibatch SGD by presenting a lower bound on the performance of local SGD that is worse than the minibatch SGD guarantee."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-096ffc16e4509eb5f2216e2a",
+            "url": "https://openreview.net/forum?id=S1g2JnRcFX"
+          },
+          "b": {
+            "paper_id": "paper-78e4bb9970de390c13d62314",
+            "url": "https://proceedings.mlr.press/v119/woodworth20a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "7e48a389c0b711c10393620c57ae9325fb2e78ede637fdfda448465bdf426e7f"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-2afdca2d194878636b8905a1",
+        "task_sha256": "7e48a389c0b711c10393620c57ae9325fb2e78ede637fdfda448465bdf426e7f",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.9
+            },
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper lists the earlier local SGD analysis (its reference 23) among the existing analyses and states that every one of them is strictly dominated by minibatch SGD, then gives new upper and lower bounds.",
+          "inherited": "The local SGD algorithm and the question of how its convergence compares with minibatch SGD.",
+          "changed": "It shows the earlier guarantees never beat minibatch SGD, proves a regime where local SGD does improve, and proves a lower bound showing local SGD can be strictly worse.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We prove concise convergence rates for local SGD on convex problems and show that it converges at the same rate as mini-batch SGD in terms of number of evaluated gradients"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "[e.g. 4, 13, 23, 25]. However, a satisfying analysis has so far proven elusive. In fact, every analysis that we are aware of for local SGD in the general convex (or strongly convex) case with a typical noise scaling (e.g. as arising from supervised learning) not only does not improve over minibatch SGD, but is actually strictly dominated by minibatch SGD!"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "(3) We show that indeed local SGD does not dominate minibatch SGD by presenting a lower bound on the performance of local SGD that is worse than the minibatch SGD guarantee."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-096ffc16e4509eb5f2216e2a",
+              "paper_title": "Local SGD Converges Fast and Communicates Little",
+              "origin_url": "https://openreview.net/forum?id=S1g2JnRcFX",
+              "url": "https://arxiv.org/pdf/1805.09767",
+              "document_sha256": "98fb2c50800106cb84fe8204a022eda78264a84c66c3f16fe2e5f94dd23cd85c",
+              "retrieved_at": "2026-11-23T01:02:12.299540+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We prove concise convergence rates for local SGD on convex problems and show that it converges at the same rate as mini-batch SGD in terms of number of evaluated gradients",
+              "text_sha256": "62f1622b588d6073ce30bec927ffc4734c0bea7f6a211151aa90298223c9283d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-78e4bb9970de390c13d62314",
+              "paper_title": "Is Local SGD Better than Minibatch SGD?",
+              "origin_url": "https://proceedings.mlr.press/v119/woodworth20a.html",
+              "url": "https://arxiv.org/pdf/2002.07839",
+              "document_sha256": "ddc766c29a975a5ba5414f28592dfec7e2db17ab0178cc420c28cf1a4ae8367d",
+              "retrieved_at": "2026-11-23T01:02:12.590325+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "[e.g. 4, 13, 23, 25]. However, a satisfying analysis has so far proven elusive. In fact, every analysis that we are aware of for local SGD in the general convex (or strongly convex) case with a typical noise scaling (e.g. as arising from supervised learning) not only does not improve over minibatch SGD, but is actually strictly dominated by minibatch SGD!",
+              "text_sha256": "c3af46beed066ade55fd41f510f9b6b89f464fb35012f744e6ba03210bd67bc6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-78e4bb9970de390c13d62314",
+              "paper_title": "Is Local SGD Better than Minibatch SGD?",
+              "origin_url": "https://proceedings.mlr.press/v119/woodworth20a.html",
+              "url": "https://arxiv.org/pdf/2002.07839",
+              "document_sha256": "ddc766c29a975a5ba5414f28592dfec7e2db17ab0178cc420c28cf1a4ae8367d",
+              "retrieved_at": "2026-11-23T01:02:12.590325+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "(3) We show that indeed local SGD does not dominate minibatch SGD by presenting a lower bound on the performance of local SGD that is worse than the minibatch SGD guarantee.",
+              "text_sha256": "beb64b779cdd533979736458698ad51b7b8810d5081df1517979300bba5049da",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "99a627251b5040ff4ca4d1aa87f16bf435d9501d080eef7bc1fbc45bb45c7584"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "655be8acb6b3bd96a9a4e07a847cf7c52eac705735014db2c28acdfa9433f7d6",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:28.608106+00:00"
+  }
+}

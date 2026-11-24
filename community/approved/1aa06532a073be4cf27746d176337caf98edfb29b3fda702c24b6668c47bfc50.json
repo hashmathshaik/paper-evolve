@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e2def83b08c29279983b01da",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-8ffe53338fe21993ee99ea35",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "TiTok: Transfer Token-level Knowledge via Contrastive Excess to Transplant LoRA",
+            "year": 2026,
+            "venue": "ICLR",
+            "abstract": "Large Language Models (LLMs) are widely applied in real world scenarios, yet fine-tuning them comes with significant computational and storage costs. Parameter-Efficient Fine-Tuning (PEFT) methods such as LoRA mitigate these costs; however, the adapted parameters are dependent on the base model and cannot be transferred across different backbones. One way to address this issue is through knowledge distillation, but its effectiveness inherently depends on training data. Recent work such as TransLoRA avoids this by generating synthetic data; nevertheless, this adds complexity since it requires training an additional discriminator model. In this paper, we propose TiTok, a new framework that enables effective LoRA Transplantation through Token-level knowledge transfer. Specifically, TiTok captures task-relevant information through a token-wise contrastive excess between a source model with and without LoRA. This excess highlights informative tokens and enables selective filtering of synthetic data, all without additional models or overhead. Through experiments on three benchmarks across multiple transfer settings, we demonstrate that TiTok is consistently effective, achieving average performance gains of +4~10% compared to baselines overall."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-8ffe53338fe21993ee99ea35",
+            "url": "https://openreview.net/forum?id=0B5K9pIdSK"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "c738c9ccb4b526d7ec508fba0077ec800f75faba89aaad6c204630ad183c6d28"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e2def83b08c29279983b01da",
+        "task_sha256": "c738c9ccb4b526d7ec508fba0077ec800f75faba89aaad6c204630ad183c6d28",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper transfers the earlier paper's LoRA adapters across base models through token-level knowledge.",
+          "inherited": "LoRA low-rank adapters on a frozen model.",
+          "changed": "A contrastive excess between models with and without the adapter guides the transfer.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "methods such as LoRA (Hu et al., 2021) update only a small subset of parameters while keeping the base model frozen."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "a new framework that enables effective LoRA Transplantation through Token-level knowledge transfer."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:09:30.675956+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8ffe53338fe21993ee99ea35",
+              "paper_title": "TiTok: Transfer Token-level Knowledge via Contrastive Excess to Transplant LoRA",
+              "origin_url": "https://openreview.net/forum?id=0B5K9pIdSK",
+              "url": "https://arxiv.org/pdf/2510.04682",
+              "document_sha256": "398ffaeea08e062d1286e962663662e09e38e73b351ec1c901b9b8df8359022c",
+              "retrieved_at": "2026-11-23T20:09:58.650303+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "methods such as LoRA (Hu et al., 2021) update only a small subset of parameters while keeping the base model frozen.",
+              "text_sha256": "a5b1081094973cc4bec2cd7284d6567389d8686e2619c99599d7a07239122e14",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8ffe53338fe21993ee99ea35",
+              "paper_title": "TiTok: Transfer Token-level Knowledge via Contrastive Excess to Transplant LoRA",
+              "origin_url": "https://openreview.net/forum?id=0B5K9pIdSK",
+              "url": "https://arxiv.org/pdf/2510.04682",
+              "document_sha256": "398ffaeea08e062d1286e962663662e09e38e73b351ec1c901b9b8df8359022c",
+              "retrieved_at": "2026-11-23T20:09:58.650303+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "a new framework that enables effective LoRA Transplantation through Token-level knowledge transfer.",
+              "text_sha256": "c53cd28af7326892d715068d0aff654dc6f6ca22f7ab86b8ae9a21aac09b497d",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "71d62f0fdc733d4c0f7062a2603dee1f0d2d04c0621c67a8f37d1eb214cd0a73"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "1aa06532a073be4cf27746d176337caf98edfb29b3fda702c24b6668c47bfc50",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:06.069436+00:00"
+  }
+}

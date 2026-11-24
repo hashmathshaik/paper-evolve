@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-2cdf6f2b9d37960bb57c0456",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-e8084b42d12e3e902fc5d5c4",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Time-Varying LoRA: Towards Effective Cross-Domain Fine-Tuning of Diffusion Models",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Large-scale diffusion models are adept at generating high-fidelity images and facilitating image editing and interpolation. However, they have limitations when tasked with generating images in dynamic, evolving domains. In this paper, we introduce Terra, a novel Time-varying low-rank adapter that offers a fine-tuning framework specifically tailored for domain flow generation. The key innovation of Terra lies in its construction of a continuous parameter manifold through a time variable, with its expressive power analyzed theoretically. This framework not only enables interpolation of image content and style but also offers a generation-based approach to address the domain shift problems in unsupervised domain adaptation and domain generalization. Specifically, Terra transforms images from the source domain to the target domain and generates interpolated domains with various styles to bridge the gap between domains and enhance the model generalization, respectively. We conduct extensive experiments on various benchmark datasets, empirically demonstrate the effectiveness of Terra. Our source code is publicly available on https://github.com/zwebzone/terra."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-e8084b42d12e3e902fc5d5c4",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/8716aa6a02bcc3c8e69a3a42be192236-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "ba33039eb7f714acc6db947325f4f6427997127abd6a7e0a0d995b82b7e6807e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-2cdf6f2b9d37960bb57c0456",
+        "task_sha256": "ba33039eb7f714acc6db947325f4f6427997127abd6a7e0a0d995b82b7e6807e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper adds a time-dependent matrix to the earlier paper's low-rank adapter so one adapter spans a continuum of domains.",
+          "inherited": "The LoRA low-rank structure.",
+          "changed": "A square matrix depending on a time variable sits between the two low-rank factors.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "a novel framework that integrates a square matrix with a time variable t into the original low-rank structure"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "LoRA: Low-rank adaptation of large language"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:03:35.996087+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e8084b42d12e3e902fc5d5c4",
+              "paper_title": "Time-Varying LoRA: Towards Effective Cross-Domain Fine-Tuning of Diffusion Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/8716aa6a02bcc3c8e69a3a42be192236-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/8716aa6a02bcc3c8e69a3a42be192236-Paper-Conference.pdf",
+              "document_sha256": "280342b141e5ad69cc1194374d96de3df5bf7eb7be71c8d317223d9c26b90ea9",
+              "retrieved_at": "2026-11-23T20:03:37.140747+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "a novel framework that integrates a square matrix with a time variable t into the original low-rank structure",
+              "text_sha256": "6bb4fbcd7415a23fee9b7d9e89c7e2fa3fb8a36b5ac50a4f2d393c7575511319",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e8084b42d12e3e902fc5d5c4",
+              "paper_title": "Time-Varying LoRA: Towards Effective Cross-Domain Fine-Tuning of Diffusion Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/8716aa6a02bcc3c8e69a3a42be192236-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/8716aa6a02bcc3c8e69a3a42be192236-Paper-Conference.pdf",
+              "document_sha256": "280342b141e5ad69cc1194374d96de3df5bf7eb7be71c8d317223d9c26b90ea9",
+              "retrieved_at": "2026-11-23T20:03:37.140747+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 12,
+              "text": "LoRA: Low-rank adaptation of large language",
+              "text_sha256": "395a005f515c35cc3eb2e15d493b6c1ea3683c544e2008543c7478c24b95957c",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e09b088367167a04427292dfd0042866f8da7f0af8130dcae16b7b493c991665"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "cc6985ca9fa80c67bc633ce95978e2ea536f1f2c630747d2e44e87fd41c9feb2",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:29.016358+00:00"
+  }
+}

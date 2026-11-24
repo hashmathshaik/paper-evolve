@@ -1,0 +1,131 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-30959c3dc63c5d818bc0160c",
+        "a": "paper-ceba97d51597e4a654b0ad51",
+        "b": "paper-ab15371e9e25d388b547d8bd",
+        "state": {
+          "paper_a": {
+            "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "A central goal of sequence modeling is designing a single principled model that can address sequence data across a range of modalities and tasks, particularly on long-range dependencies. Although conventional models including RNNs, CNNs, and Transformers have specialized variants for capturing long dependencies, they still struggle to scale to very long sequences of $10000$ or more steps. A promising recent approach proposed modeling sequences by simulating the fundamental state space model (SSM) \\( x'(t) = Ax(t) + Bu(t), y(t) = Cx(t) + Du(t) \\), and showed that for appropriate choices of the state matrix \\( A \\), this system could handle long-range dependencies mathematically and empirically. However, this method has prohibitive computation and memory requirements, rendering it infeasible as a general sequence modeling solution. We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches while preserving their theoretical strengths. Our technique involves conditioning \\( A \\) with a low-rank correction, allowing it to be diagonalized stably and reducing the SSM to the well-studied computation of a Cauchy kernel. S4 achieves strong empirical results across a diverse range of established benchmarks, including (i) 91\\% accuracy on sequential CIFAR-10 with no data augmentation or auxiliary losses, on par with a larger 2-D ResNet, (ii) substantially closing the gap to Transformers on image and language modeling tasks, while performing generation $60\\times$ faster (iii) SoTA on every task from the Long Range Arena benchmark, including solving the challenging Path-X task of length 16k that all prior work fails on, while being as efficient as all competitors."
+          },
+          "paper_b": {
+            "title": "Simplified State Space Layers for Sequence Modeling",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "Models using structured state space sequence (S4) layers have achieved state-of-the-art performance on long-range sequence modeling tasks. An S4 layer combines linear state space models (SSMs), the HiPPO framework, and deep learning to achieve high performance. We build on the design of the S4 layer and introduce a new state space layer, the S5 layer. Whereas an S4 layer uses many independent single-input, single-output SSMs, the S5 layer uses one multi-input, multi-output SSM. We establish a connection between S5 and S4, and use this to develop the initialization and parameterization used by the S5 model. The result is a state space layer that can leverage efficient and widely implemented parallel scans, allowing S5 to match the computational efficiency of S4, while also achieving state-of-the-art performance on several long-range sequence modeling tasks. S5 averages 87.4% on the long range arena benchmark, and 98.5% on the most difficult Path-X task."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ceba97d51597e4a654b0ad51",
+            "url": "https://openreview.net/forum?id=uYLFoz1vlAC"
+          },
+          "b": {
+            "paper_id": "paper-ab15371e9e25d388b547d8bd",
+            "url": "https://openreview.net/forum?id=Ai8Hw3AXqks"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "7a026bac2bd78f3dccc606026fe611f82d4c3c0ef5eb273cf5c4a38c85e538a4"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-30959c3dc63c5d818bc0160c",
+        "task_sha256": "7a026bac2bd78f3dccc606026fe611f82d4c3c0ef5eb273cf5c4a38c85e538a4",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.95
+            }
+          ],
+          "reason": "S5 states that it builds on the S4 layer: it keeps the linear state space model with HiPPO-derived initialization and replaces S4's bank of independent single-input, single-output systems with one multi-input, multi-output system.",
+          "inherited": "A deep sequence model whose layers are linear state space models with HiPPO-based initialization.",
+          "changed": "One multi-input, multi-output SSM per layer with a diagonalized state matrix and parallel scans, in place of many independent SISO SSMs computed by convolution.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches while preserving their theoretical strengths."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We build on the design of the S4 layer and introduce a new state space layer, the S5 layer. Whereas an S4 layer uses many independent single-input, single-output SSMs, the S5 layer uses one multi-input, multi-output SSM."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ceba97d51597e4a654b0ad51",
+              "paper_title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+              "origin_url": "https://openreview.net/forum?id=uYLFoz1vlAC",
+              "url": "https://arxiv.org/pdf/2111.00396",
+              "document_sha256": "872b4ef302312d04ef4d55610613c0e59da32c443a2e38552d7cebb7dc3636fa",
+              "retrieved_at": "2026-11-21T21:37:44.505750+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches while preserving their theoretical strengths.",
+              "text_sha256": "9f56b68b8dcf875b24aaf7e24833ee47cb6331b2c1ec7eedacba887f6c60b30b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ab15371e9e25d388b547d8bd",
+              "paper_title": "Simplified State Space Layers for Sequence Modeling",
+              "origin_url": "https://openreview.net/forum?id=Ai8Hw3AXqks",
+              "url": "https://arxiv.org/pdf/2208.04933",
+              "document_sha256": "e0a2d0ed83933892bc514d4c3ec2149aa5fa89ce45f52cbf08e86c36164057d6",
+              "retrieved_at": "2026-11-21T21:37:48.011081+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "We build on the design of the S4 layer and introduce a new state space layer, the S5 layer. Whereas an S4 layer uses many independent single-input, single-output SSMs, the S5 layer uses one multi-input, multi-output SSM.",
+              "text_sha256": "882726ea3984c6b9ca4f3786d3b0849332bc9629562e94e7f22e38ca1f4cada9",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b03f4078e28f11cabd4fe4c85ac0e1b636fd2a7b193318ed9d5b89b1fa6cde7b"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "1516449f89b13e5a4726c96c73670204d1f1e64ab4b73f3b15b5acdd284d1ca7",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:29.744722+00:00"
+  }
+}

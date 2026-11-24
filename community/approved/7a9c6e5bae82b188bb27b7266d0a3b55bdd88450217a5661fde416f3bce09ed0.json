@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-b22526155e4f9ea7ac6b011f",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-a487b2602fe520887ffc3f33",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Unraveling LoRA Interference: Orthogonal Subspaces for Robust Model Merging",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Fine-tuning large language models (LMs) for individual tasks yields strong performance but is expensive for deployment and storage. Recent works explore model merging to combine multiple task-specific models into a single multi-task model without additional training. However, existing merging methods often fail for models fine-tuned with low-rank adaptation (LoRA), due to significant performance degradation. In this paper, we show that this issue arises from a previously overlooked interplay between model parameters and data distributions. We propose Orthogonal Subspaces for Robust model Merging (OSRM) to constrain the LoRA subspace prior to fine-tuning, ensuring that updates relevant to one task do not adversely shift outputs for others. Our approach can seamlessly integrate with most existing merging algorithms, reducing the unintended interference among tasks. Extensive experiments on eight datasets, tested with three widely used LMs and two large LMs, demonstrate that our method not only boosts merging performance but also preserves single-task accuracy. Furthermore, our approach exhibits greater robustness to the hyperparameters of merging. These results highlight the importance of data-parameter interaction in model merging and offer a plug-and-play solution for merging LoRA models."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-a487b2602fe520887ffc3f33",
+            "url": "https://aclanthology.org/2025.acl-long.1284/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "f427682e2b4849312048660d95a17e86dc75740fb1fee7f4dd76c09d76e133d9"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-b22526155e4f9ea7ac6b011f",
+        "task_sha256": "f427682e2b4849312048660d95a17e86dc75740fb1fee7f4dd76c09d76e133d9",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper makes models fine-tuned with the earlier paper's LoRA easier to merge by constraining the LoRA subspace.",
+          "inherited": "LoRA fine-tuned task models.",
+          "changed": "The LoRA subspace is made orthogonal to other tasks' data before fine-tuning.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "merging models that were fine-tuned with low-rank adaptation (LoRA) (Hu et al., 2021), remains challenging and can severely degrade performance"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "to constrain the LoRA subspace prior to fine-tuning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:03:41.638554+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a487b2602fe520887ffc3f33",
+              "paper_title": "Unraveling LoRA Interference: Orthogonal Subspaces for Robust Model Merging",
+              "origin_url": "https://aclanthology.org/2025.acl-long.1284/",
+              "url": "https://aclanthology.org/2025.acl-long.1284.pdf",
+              "document_sha256": "e7211f87bd149f9c7f7e0022e48bc476a3bcf7b8486a1c54ca0d545e951656b2",
+              "retrieved_at": "2026-11-23T20:03:41.852026+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "merging models that were fine-tuned with low-rank adaptation (LoRA) (Hu et al., 2021), remains challenging and can severely degrade performance",
+              "text_sha256": "1e1b5be0f393183c72a5b4f04de86c7787a76c91c079a1e9f9c22deb2db04649",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a487b2602fe520887ffc3f33",
+              "paper_title": "Unraveling LoRA Interference: Orthogonal Subspaces for Robust Model Merging",
+              "origin_url": "https://aclanthology.org/2025.acl-long.1284/",
+              "url": "https://aclanthology.org/2025.acl-long.1284.pdf",
+              "document_sha256": "e7211f87bd149f9c7f7e0022e48bc476a3bcf7b8486a1c54ca0d545e951656b2",
+              "retrieved_at": "2026-11-23T20:03:41.852026+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "to constrain the LoRA subspace prior to fine-tuning",
+              "text_sha256": "036a958df94a25f007173de22bd616ae6cf86e04c324325deba233a61b3b7b70",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "36574dac48dbf5634b11fe47055e8f4529af9febd0a34652a7ef21eb1d8cb687"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7a9c6e5bae82b188bb27b7266d0a3b55bdd88450217a5661fde416f3bce09ed0",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:56.569563+00:00"
+  }
+}

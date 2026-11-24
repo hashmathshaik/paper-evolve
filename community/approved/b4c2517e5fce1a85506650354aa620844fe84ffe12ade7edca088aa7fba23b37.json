@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a36eaaebdd0bcba47f4f2b10",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-3f74aefbb00d12071f1f2c40",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Beyond Zero Initialization: Investigating the Impact of Non-Zero Initialization on LoRA Fine-Tuning Dynamics",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Low-rank adaptation (LoRA) is a widely used parameter-efficient fine-tuning method. In standard LoRA layers, one of the matrices, $A$ or $B$, is initialized to zero, ensuring that fine-tuning starts from the pretrained model. However, there is no theoretical support for this practice. In this paper, we investigate the impact of non-zero initialization on LoRA’s fine-tuning dynamics from an infinite-width perspective. Our analysis reveals that, compared to zero initialization, simultaneously initializing $A$ and $B$ to non-zero values improves LoRA’s robustness to suboptimal learning rates, particularly smaller ones. Further analysis indicates that although the non-zero initialization of $AB$ introduces random noise into the pretrained weight, it generally does not affect fine-tuning performance. In other words, fine-tuning does not need to strictly start from the pretrained model. The validity of our findings is confirmed through extensive experiments across various models and datasets. The code is available at https://github.com/Leopold1423/non_zero_lora-icml25."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-3f74aefbb00d12071f1f2c40",
+            "url": "https://proceedings.mlr.press/v267/li25bm.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "11ec39968ac5d4bda994f64fef8808b2cdb515994f050542c7ea4b1bae8bb8ec"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a36eaaebdd0bcba47f4f2b10",
+        "task_sha256": "11ec39968ac5d4bda994f64fef8808b2cdb515994f050542c7ea4b1bae8bb8ec",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            },
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper questions the zero initialization used in the earlier paper's LoRA and analyses non-zero initialization.",
+          "inherited": "LoRA with one factor initialized to zero.",
+          "changed": "Both factors start non-zero, analysed from an infinite-width perspective.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Among these PEFT methods, low-rank adaptation (LoRA) (Hu et al., 2022) has gained considerable attention due to its efficiency and minimal impact on inference latency."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "is initialized to zero, ensuring that fine-tuning starts from the pretrained model. However, there is no theoretical support for this practice."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-23T20:07:13.036852+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3f74aefbb00d12071f1f2c40",
+              "paper_title": "Beyond Zero Initialization: Investigating the Impact of Non-Zero Initialization on LoRA Fine-Tuning Dynamics",
+              "origin_url": "https://proceedings.mlr.press/v267/li25bm.html",
+              "url": "https://arxiv.org/pdf/2505.23194",
+              "document_sha256": "e567faa315d6fa949259273cfa9f4ec06ca6a596f2b26fce5ef2ffaa57b876ba",
+              "retrieved_at": "2026-11-23T20:07:41.127691+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Among these PEFT methods, low-rank adaptation (LoRA) (Hu et al., 2022) has gained considerable attention due to its efficiency and minimal impact on inference latency.",
+              "text_sha256": "3a1fc92ec092f25401c2de428ba7aa69733e56bf75d7df3c104161ba41ebaa48",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3f74aefbb00d12071f1f2c40",
+              "paper_title": "Beyond Zero Initialization: Investigating the Impact of Non-Zero Initialization on LoRA Fine-Tuning Dynamics",
+              "origin_url": "https://proceedings.mlr.press/v267/li25bm.html",
+              "url": "https://arxiv.org/pdf/2505.23194",
+              "document_sha256": "e567faa315d6fa949259273cfa9f4ec06ca6a596f2b26fce5ef2ffaa57b876ba",
+              "retrieved_at": "2026-11-23T20:07:41.127691+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "is initialized to zero, ensuring that fine-tuning starts from the pretrained model. However, there is no theoretical support for this practice.",
+              "text_sha256": "83c7830e7bcf64625243a94552ade533ba6088509d48ff68cfa53cd6c09e31a8",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "0484a755e9bb97e025b8a727b275023036865c23f22246068675faf2187f3411"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b4c2517e5fce1a85506650354aa620844fe84ffe12ade7edca088aa7fba23b37",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:53.877829+00:00"
+  }
+}

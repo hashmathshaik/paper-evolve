@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-45437476567686a0f1e9fb4d",
+        "a": "paper-aea57493c8aa6e4872fa847e",
+        "b": "paper-f4b4f1ae0864bc5d56f52b3a",
+        "state": {
+          "paper_a": {
+            "title": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Diffusion probabilistic models (DPMs) are emerging powerful generative models. Despite their high-quality generation performance, DPMs still suffer from their slow sampling as they generally need hundreds or thousands of sequential function evaluations (steps) of large neural networks to draw a sample. Sampling from DPMs can be viewed alternatively as solving the corresponding diffusion ordinary differential equations (ODEs). In this work, we propose an exact formulation of the solution of diffusion ODEs. The formulation analytically computes the linear part of the solution, rather than leaving all terms to black-box ODE solvers as adopted in previous works. By applying change-of-variable, the solution can be equivalently simplified to an exponentially weighted integral of the neural network. Based on our formulation, we propose DPM-Solver, a fast dedicated high-order solver for diffusion ODEs with the convergence order guarantee. DPM-Solver is suitable for both discrete-time and continuous-time DPMs without any further training. Experimental results show that DPM-Solver can generate high-quality samples in only 10 to 20 function evaluations on various datasets. We achieve 4.70 FID in 10 function evaluations and 2.87 FID in 20 function evaluations on the CIFAR10 dataset, and a 4~16x speedup compared with previous state-of-the-art training-free samplers on various datasets."
+          },
+          "paper_b": {
+            "title": "DPM-Solver-v3: Improved Diffusion ODE Solver with Empirical Model Statistics",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Diffusion probabilistic models (DPMs) have exhibited excellent performance for high-fidelity image generation while suffering from inefficient sampling. Recent works accelerate the sampling procedure by proposing fast ODE solvers that leverage the specific ODE form of DPMs. However, they highly rely on specific parameterization during inference (such as noise/data prediction), which might not be the optimal choice. In this work, we propose a novel formulation towards the optimal parameterization during sampling that minimizes the first-order discretization error of the ODE solution. Based on such formulation, we propose \\textit{DPM-Solver-v3}, a new fast ODE solver for DPMs by introducing several coefficients efficiently computed on the pretrained model, which we call \\textit{empirical model statistics}. We further incorporate multistep methods and a predictor-corrector framework, and propose some techniques for improving sample quality at small numbers of function evaluations (NFE) or large guidance scales. Experiments show that DPM-Solver-v3 achieves consistently better or comparable performance in both unconditional and conditional sampling with both pixel-space and latent-space DPMs, especially in 5$\\sim$10 NFEs. We achieve FIDs of 12.21 (5 NFE), 2.51 (10 NFE) on unconditional CIFAR10, and MSE of 0.55 (5 NFE, 7.5 guidance scale) on Stable Diffusion, bringing a speed-up of 15\\%$\\sim$30\\% compared to previous state-of-the-art training-free methods. Code is available at \\url{https://github.com/thu-ml/DPM-Solver-v3}."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-aea57493c8aa6e4872fa847e",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/260a14acce2a89dad36adc8eefe7c59e-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-f4b4f1ae0864bc5d56f52b3a",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/ada8de994b46571bdcd7eeff2d3f9cff-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "8c6a3603bf79e68135b33cb03add1f54e8c6c5acd9916470319b9ddf8dd78ce4"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-45437476567686a0f1e9fb4d",
+        "task_sha256": "8c6a3603bf79e68135b33cb03add1f54e8c6c5acd9916470319b9ddf8dd78ce4",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "DPM-Solver-v3 keeps the exact treatment of the linear part of the diffusion ODE from DPM-Solver and replaces its fixed noise-prediction parameterization with one chosen to minimise the first-order discretization error.",
+          "inherited": "Solving the diffusion ODE with the linear term computed exactly.",
+          "changed": "Introduces an improved parameterization with coefficients computed from the pretrained model (empirical model statistics), plus multistep and predictor-corrector variants.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Based on our formulation, we propose DPM-Solver, a fast dedicated high-order solver for diffusion ODEs with the convergence order guarantee."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Such exact computation of the linear part reduces the discretization errors [31]."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "However, they highly rely on specific parameterization during inference (such as noise/data prediction), which might not be the optimal choice."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-aea57493c8aa6e4872fa847e",
+              "paper_title": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/260a14acce2a89dad36adc8eefe7c59e-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/260a14acce2a89dad36adc8eefe7c59e-Paper-Conference.pdf",
+              "document_sha256": "ab49ae982d82e683a62d9475284a3adfa53760cdbbf11431a32c82c84d7bd91d",
+              "retrieved_at": "2026-11-22T03:09:44.942665+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Based on our formulation, we propose DPM-Solver, a fast dedicated high-order solver for diffusion ODEs with the convergence order guarantee.",
+              "text_sha256": "56155d3cfa813f18f7c160149261921a103f3570ae18703c593e26c4134c990a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f4b4f1ae0864bc5d56f52b3a",
+              "paper_title": "DPM-Solver-v3: Improved Diffusion ODE Solver with Empirical Model Statistics",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ada8de994b46571bdcd7eeff2d3f9cff-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ada8de994b46571bdcd7eeff2d3f9cff-Paper-Conference.pdf",
+              "document_sha256": "e9cb99789bf15483fc81ac77d4d95a452918c9b035225e3123b935a66ae09d1c",
+              "retrieved_at": "2026-11-22T03:09:46.158554+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "Such exact computation of the linear part reduces the discretization errors [31].",
+              "text_sha256": "c9c02f3fd9879b84036fc5417ad5d00945ce3c5d2f091fef70a6ee9e3a0813c6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f4b4f1ae0864bc5d56f52b3a",
+              "paper_title": "DPM-Solver-v3: Improved Diffusion ODE Solver with Empirical Model Statistics",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ada8de994b46571bdcd7eeff2d3f9cff-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ada8de994b46571bdcd7eeff2d3f9cff-Paper-Conference.pdf",
+              "document_sha256": "e9cb99789bf15483fc81ac77d4d95a452918c9b035225e3123b935a66ae09d1c",
+              "retrieved_at": "2026-11-22T03:09:46.158554+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "However, they highly rely on specific parameterization during inference (such as noise/data prediction), which might not be the optimal choice.",
+              "text_sha256": "33254c2b7058733ea06bd8d06b3ad1351840848b1b5d51a67abc9e7f548ca4da",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "c1c1bb1284aaaf2f03e2c1e0961941bca594260f93e9ce18ea7b8a913a67db94"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "99e9c48f346b96d30e950bc597863515d23fc10a8d2b48384ea7d82d052dcea7",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:34.853293+00:00"
+  }
+}

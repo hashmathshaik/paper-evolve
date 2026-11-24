@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-80d80c634ee5d6ff327113b5",
+        "a": "paper-8fde591d028e814629543e5b",
+        "b": "paper-23a6b64731ff4e63c4567284",
+        "state": {
+          "paper_a": {
+            "title": "Improved Denoising Diffusion Probabilistic Models",
+            "year": 2021,
+            "venue": "ICML",
+            "abstract": "Denoising diffusion probabilistic models (DDPM) are a class of generative models which have recently been shown to produce excellent samples. We show that with a few simple modifications, DDPMs can also achieve competitive log-likelihoods while maintaining high sample quality. Additionally, we find that learning variances of the reverse diffusion process allows sampling with an order of magnitude fewer forward passes with a negligible difference in sample quality, which is important for the practical deployment of these models. We additionally use precision and recall to compare how well DDPMs and GANs cover the target distribution. Finally, we show that the sample quality and likelihood of these models scale smoothly with model capacity and training compute, making them easily scalable. We release our code and pre-trained models at https://github.com/openai/improved-diffusion."
+          },
+          "paper_b": {
+            "title": "Analytic-DPM: an Analytic Estimate of the Optimal Reverse Variance in Diffusion Probabilistic Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "Diffusion probabilistic models (DPMs) represent a class of powerful generative models. Despite their success, the inference of DPMs is expensive since it generally needs to iterate over thousands of timesteps. A key problem in the inference is to estimate the variance in each timestep of the reverse process. In this work, we present a surprising result that both the optimal reverse variance and the corresponding optimal KL divergence of a DPM have analytic forms w.r.t. its score function. Building upon it, we propose Analytic-DPM, a training-free inference framework that estimates the analytic forms of the variance and KL divergence using the Monte Carlo method and a pretrained score-based model. Further, to correct the potential bias caused by the score-based model, we derive both lower and upper bounds of the optimal variance and clip the estimate for a better result. Empirically, our analytic-DPM improves the log-likelihood of various DPMs, produces high-quality samples, and meanwhile enjoys a 20x to 80x speed up."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-8fde591d028e814629543e5b",
+            "url": "https://proceedings.mlr.press/v139/nichol21a.html"
+          },
+          "b": {
+            "paper_id": "paper-23a6b64731ff4e63c4567284",
+            "url": "https://openreview.net/forum?id=0xiJLKH-ufZ"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "fbbb0f93ed6255aa28dd4d4d1f3d8695d79a81e55429822dfe849663e9a96b4e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-80d80c634ee5d6ff327113b5",
+        "task_sha256": "fbbb0f93ed6255aa28dd4d4d1f3d8695d79a81e55429822dfe849663e9a96b4e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper says the earlier learned variance network still needs a long sampling trajectory, and offers an analytic variance estimate that applies to that model in a plug-and-play way.",
+          "inherited": "The aim of choosing the reverse-process variance well so that sampling needs fewer steps.",
+          "changed": "The optimal reverse variance is derived in closed form from the score function, with no extra network to train.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Additionally, we find that learning variances of the reverse diffusion process allows sampling with an order of magnitude fewer forward passes with a negligible difference in sample quality"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Nichol & Dhariwal (2021) attempt to improve the efficiency of sampling by learning a variance network in the reverse process. However, it still needs a relatively long trajectory"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Analytic-DPM is applicable to a variety of DPMs (Ho et al., 2020; Song et al., 2020a; Nichol & Dhariwal, 2021) in a plug-and-play manner."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-8fde591d028e814629543e5b",
+              "paper_title": "Improved Denoising Diffusion Probabilistic Models",
+              "origin_url": "https://proceedings.mlr.press/v139/nichol21a.html",
+              "url": "https://arxiv.org/pdf/2102.09672",
+              "document_sha256": "1f041c12d72020bb40cc69c644694027fa89131ab05349ec07dc48a929f75adf",
+              "retrieved_at": "2026-11-23T01:19:49.587704+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Additionally, we find that learning variances of the reverse diffusion process allows sampling with an order of magnitude fewer forward passes with a negligible difference in sample quality",
+              "text_sha256": "a28985c63cbe5f18e6ccfe31b322b41b94181d996e3e0a94d8b0ac14ff4a460c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-23a6b64731ff4e63c4567284",
+              "paper_title": "Analytic-DPM: an Analytic Estimate of the Optimal Reverse Variance in Diffusion Probabilistic Models",
+              "origin_url": "https://openreview.net/forum?id=0xiJLKH-ufZ",
+              "url": "https://arxiv.org/pdf/2201.06503",
+              "document_sha256": "8ca6b4b9f1e354d9258307ccf682c5503cda16201169b544398f1e9451a5b917",
+              "retrieved_at": "2026-11-23T01:19:50.006128+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Nichol & Dhariwal (2021) attempt to improve the efficiency of sampling by learning a variance network in the reverse process. However, it still needs a relatively long trajectory",
+              "text_sha256": "e588dba8a4039efc9373ae92803b9c02a56d05f3dc5ce2c0a8d290a668c52bd4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-23a6b64731ff4e63c4567284",
+              "paper_title": "Analytic-DPM: an Analytic Estimate of the Optimal Reverse Variance in Diffusion Probabilistic Models",
+              "origin_url": "https://openreview.net/forum?id=0xiJLKH-ufZ",
+              "url": "https://arxiv.org/pdf/2201.06503",
+              "document_sha256": "8ca6b4b9f1e354d9258307ccf682c5503cda16201169b544398f1e9451a5b917",
+              "retrieved_at": "2026-11-23T01:19:50.006128+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "Analytic-DPM is applicable to a variety of DPMs (Ho et al., 2020; Song et al., 2020a; Nichol & Dhariwal, 2021) in a plug-and-play manner.",
+              "text_sha256": "df164af759d43fbb2f6ef3cfda9756ef3e65c14f9ad5be342ee00f13d7a10ed7",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "46660890083fe2b3507f951af974ac5194476689c72003b07334c996c95667f3"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "ff594e1330bda46407ca6fae15fbc3a575be842481fbc9fe2e4e38e714f25bd6",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:46.104753+00:00"
+  }
+}

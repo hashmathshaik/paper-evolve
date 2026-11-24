@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Image Segmentation and Object Detection with Foundation Models",
+    "area": "Multimodal Understanding & Reasoning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-eb98f2fa60689d70f41cf515",
+        "a": "paper-09fda94d18dce9e214e339aa",
+        "b": "paper-3c9afdb65071db196790bcce",
+        "state": {
+          "paper_a": {
+            "title": "Learning Transferable Visual Models From Natural Language Supervision",
+            "year": 2021,
+            "venue": "ICML",
+            "abstract": "State-of-the-art computer vision systems are trained to predict a fixed set of predetermined object categories. This restricted form of supervision limits their generality and usability since additional labeled data is needed to specify any other visual concept. Learning directly from raw text about images is a promising alternative which leverages a much broader source of supervision. We demonstrate that the simple pre-training task of predicting which caption goes with which image is an efficient and scalable way to learn SOTA image representations from scratch on a dataset of 400 million (image, text) pairs collected from the internet. After pre-training, natural language is used to reference learned visual concepts (or describe new ones) enabling zero-shot transfer of the model to downstream tasks. We study the performance of this approach by benchmarking on over 30 different existing computer vision datasets, spanning tasks such as OCR, action recognition in videos, geo-localization, and many types of fine-grained object classification. The model transfers non-trivially to most tasks and is often competitive with a fully supervised baseline without the need for any dataset specific training. For instance, we match the accuracy of the original ResNet-50 on ImageNet zero-shot without needing to use any of the 1.28 million training examples it was trained on."
+          },
+          "paper_b": {
+            "title": "Open-vocabulary Object Detection via Vision and Language Knowledge Distillation",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "We aim at advancing open-vocabulary object detection, which detects objects described by arbitrary text inputs. The fundamental challenge is the availability of training data. It is costly to further scale up the number of classes contained in existing object detection datasets. To overcome this challenge, we propose ViLD, a training method via Vision and Language knowledge Distillation. Our method distills the knowledge from a pretrained open-vocabulary image classification model (teacher) into a two-stage detector (student). Specifically, we use the teacher model to encode category texts and image regions of object proposals. Then we train a student detector, whose region embeddings of detected boxes are aligned with the text and image embeddings inferred by the teacher. We benchmark on LVIS by holding out all rare categories as novel categories that are not seen during training. ViLD obtains 16.1 mask AP$_r$ with a ResNet-50 backbone, even outperforming the supervised counterpart by 3.8. When trained with a stronger teacher model ALIGN, ViLD achieves 26.3 AP$_r$. The model can directly transfer to other datasets without finetuning, achieving 72.2 AP$_{50}$ on PASCAL VOC, 36.6 AP on COCO and 11.8 AP on Objects365. On COCO, ViLD outperforms the previous state-of-the-art by 4.8 on novel AP and 11.4 on overall AP. Code and demo are open-sourced at https://github.com/tensorflow/tpu/tree/master/models/official/detection/projects/vild."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-09fda94d18dce9e214e339aa",
+            "url": "https://proceedings.mlr.press/v139/radford21a.html"
+          },
+          "b": {
+            "paper_id": "paper-3c9afdb65071db196790bcce",
+            "url": "https://openreview.net/forum?id=lL3lnMbR4WU"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Image Segmentation and Object Detection with Foundation Models"
+        },
+        "sha256": "a8421b503c4d3cd4e04225b61dadd74b50a76aecb1d644bbf3af5b7dfc36b8d0"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-eb98f2fa60689d70f41cf515",
+        "task_sha256": "a8421b503c4d3cd4e04225b61dadd74b50a76aecb1d644bbf3af5b7dfc36b8d0",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.92
+            }
+          ],
+          "reason": "ViLD reuses CLIP, an image-level open-vocabulary classifier, for object detection: CLIP's text embeddings classify detected regions and its image embeddings of object proposals are distilled into a two-stage detector.",
+          "inherited": "CLIP's jointly trained image and text encoders and their shared embedding space for open-vocabulary recognition.",
+          "changed": "The embeddings are applied at the level of region proposals and distilled into a Mask R-CNN detector to detect novel categories.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We demonstrate that the simple pre-training task of predicting which caption goes with which image is an efficient and scalable way to learn SOTA image representations from scratch"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "ViLD consists of two components: learning with text embeddings (ViLD-text) and image embeddings (ViLD-image) inferred by an open-vocabulary image classification model, e.g., CLIP."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Using CLIP text embeddings achieves 10.1 APr (AP of novel categories) on LVIS, significantly outperforming the 3.0 APr of using GloVe."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-09fda94d18dce9e214e339aa",
+              "paper_title": "Learning Transferable Visual Models From Natural Language Supervision",
+              "origin_url": "https://proceedings.mlr.press/v139/radford21a.html",
+              "url": "https://arxiv.org/pdf/2103.00020",
+              "document_sha256": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+              "retrieved_at": "2026-11-21T21:42:42.021522+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We demonstrate that the simple pre-training task of predicting which caption goes with which image is an efficient and scalable way to learn SOTA image representations from scratch",
+              "text_sha256": "4a76c1744694a8b03b42b84cd0daaf1d83cbc91fda97fef3a243342eed8bca96",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3c9afdb65071db196790bcce",
+              "paper_title": "Open-vocabulary Object Detection via Vision and Language Knowledge Distillation",
+              "origin_url": "https://openreview.net/forum?id=lL3lnMbR4WU",
+              "url": "https://arxiv.org/pdf/2104.13921",
+              "document_sha256": "0fd8157481023b3aac905669eada50a157759edf91d900c4dde15514e227e7ef",
+              "retrieved_at": "2026-11-21T21:42:46.976252+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "ViLD consists of two components: learning with text embeddings (ViLD-text) and image embeddings (ViLD-image) inferred by an open-vocabulary image classification model, e.g., CLIP.",
+              "text_sha256": "ac554c6e792c28ff226a6b7554ef1046f3a4195d846d982482524fe5ee00b581",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3c9afdb65071db196790bcce",
+              "paper_title": "Open-vocabulary Object Detection via Vision and Language Knowledge Distillation",
+              "origin_url": "https://openreview.net/forum?id=lL3lnMbR4WU",
+              "url": "https://arxiv.org/pdf/2104.13921",
+              "document_sha256": "0fd8157481023b3aac905669eada50a157759edf91d900c4dde15514e227e7ef",
+              "retrieved_at": "2026-11-21T21:42:46.976252+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "Using CLIP text embeddings achieves 10.1 APr (AP of novel categories) on LVIS, significantly outperforming the 3.0 APr of using GloVe.",
+              "text_sha256": "e15b6f43c26d446de70c276181d36426dfeadd10ba939fe8dc0cbb7c96236938",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d787ae5f627e2454ddf75a9c0665db6e401f63d292cb07e870cfe2b81a7fb7b5"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "84976d4d9c53055c7ed57fb614755b786d3ef11fe6dc89267637d81bff05f484",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:08.056771+00:00"
+  }
+}

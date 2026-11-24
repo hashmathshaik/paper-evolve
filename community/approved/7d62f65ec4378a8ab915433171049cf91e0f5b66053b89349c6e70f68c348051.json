@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a5bbb7fcc4b8510665bfd626",
+        "a": "paper-ceba97d51597e4a654b0ad51",
+        "b": "paper-9944cfb189ce064b077af0ab",
+        "state": {
+          "paper_a": {
+            "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "A central goal of sequence modeling is designing a single principled model that can address sequence data across a range of modalities and tasks, particularly on long-range dependencies. Although conventional models including RNNs, CNNs, and Transformers have specialized variants for capturing long dependencies, they still struggle to scale to very long sequences of $10000$ or more steps. A promising recent approach proposed modeling sequences by simulating the fundamental state space model (SSM) \\( x'(t) = Ax(t) + Bu(t), y(t) = Cx(t) + Du(t) \\), and showed that for appropriate choices of the state matrix \\( A \\), this system could handle long-range dependencies mathematically and empirically. However, this method has prohibitive computation and memory requirements, rendering it infeasible as a general sequence modeling solution. We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches while preserving their theoretical strengths. Our technique involves conditioning \\( A \\) with a low-rank correction, allowing it to be diagonalized stably and reducing the SSM to the well-studied computation of a Cauchy kernel. S4 achieves strong empirical results across a diverse range of established benchmarks, including (i) 91\\% accuracy on sequential CIFAR-10 with no data augmentation or auxiliary losses, on par with a larger 2-D ResNet, (ii) substantially closing the gap to Transformers on image and language modeling tasks, while performing generation $60\\times$ faster (iii) SoTA on every task from the Long Range Arena benchmark, including solving the challenging Path-X task of length 16k that all prior work fails on, while being as efficient as all competitors."
+          },
+          "paper_b": {
+            "title": "Hungry Hungry Hippos: Towards Language Modeling with State Space Models",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "State space models (SSMs) have demonstrated state-of-the-art sequence modeling performance in some modalities, but underperform attention in language modeling. Moreover, despite scaling nearly linearly in sequence length instead of quadratically, SSMs are still slower than Transformers due to poor hardware utilization. In this paper, we make progress on understanding the expressivity gap between SSMs and attention in language modeling, and on reducing the hardware barrier between SSMs and attention. First, we use synthetic language modeling tasks to understand the gap between SSMs and attention. We find that existing SSMs struggle with two capabilities: recalling earlier tokens in the sequence and comparing tokens across the sequence. To understand the impact on language modeling, we propose a new SSM layer, H3, that is explicitly designed for these abilities. H3 matches attention on the synthetic languages and comes within 0.4 PPL of Transformers on OpenWebText. Furthermore, a hybrid 125M-parameter H3-attention model that retains two attention layers surprisingly outperforms Transformers on OpenWebText by 1.0 PPL. Next, to improve the efficiency of training SSMs on modern hardware, we propose FlashConv. FlashConv uses a fused block FFT algorithm to improve efficiency on sequences up to 8K, and introduces a novel state passing algorithm that exploits the recurrent properties of SSMs to scale to longer sequences. FlashConv yields 2$\\times$ speedup on the long-range arena benchmark and allows hybrid language models to generate text 2.4$\\times$ faster than Transformers. Using FlashConv, we scale hybrid H3-attention language models up to 2.7B parameters on the Pile and find promising initial results, achieving lower perplexity than Transformers and outperforming Transformers in zero- and few-shot learning on a majority of tasks in the SuperGLUE benchmark."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ceba97d51597e4a654b0ad51",
+            "url": "https://openreview.net/forum?id=uYLFoz1vlAC"
+          },
+          "b": {
+            "paper_id": "paper-9944cfb189ce064b077af0ab",
+            "url": "https://openreview.net/forum?id=COZDy0WYGg"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "77626e846027736e710b2654ea36c5404c879df15cd064c0d33439ec0050e69e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a5bbb7fcc4b8510665bfd626",
+        "task_sha256": "77626e846027736e710b2654ea36c5404c879df15cd064c0d33439ec0050e69e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "H3 builds its layer from diagonal variants of the S4 state space model and applies its FlashConv speed-up to S4 itself, taking state space models to language modeling.",
+          "inherited": "Structured state space layers for long sequences.",
+          "changed": "Combines a shift and a diagonal state space model with multiplicative interactions for language modeling, with a faster convolution algorithm.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Our model builds off work on simplifying and parameterizing diagonal versions of S4 [26, 28, 29]."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "FlashConv sets state-of-the-art performance on the long range arena benchmark [59] using S4 [25]."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ceba97d51597e4a654b0ad51",
+              "paper_title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+              "origin_url": "https://openreview.net/forum?id=uYLFoz1vlAC",
+              "url": "https://arxiv.org/pdf/2111.00396",
+              "document_sha256": "872b4ef302312d04ef4d55610613c0e59da32c443a2e38552d7cebb7dc3636fa",
+              "retrieved_at": "2026-11-22T03:32:10.451465+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches",
+              "text_sha256": "b786d2e5ec060bbc0469c00e7a8e6482b9bbf18ff358347ac1ff3db412e0c6e6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9944cfb189ce064b077af0ab",
+              "paper_title": "Hungry Hungry Hippos: Towards Language Modeling with State Space Models",
+              "origin_url": "https://openreview.net/forum?id=COZDy0WYGg",
+              "url": "https://arxiv.org/pdf/2212.14052",
+              "document_sha256": "de923022ffc5e53d430f0af72286cec26f32d03c9e2fd3686938a5d62811eae2",
+              "retrieved_at": "2026-11-22T03:32:10.729224+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 15,
+              "text": "Our model builds off work on simplifying and parameterizing diagonal versions of S4 [26, 28, 29].",
+              "text_sha256": "3152436c31bce603e512d77fd2aea4d26bd709adabfe293547597dd8b12447db",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9944cfb189ce064b077af0ab",
+              "paper_title": "Hungry Hungry Hippos: Towards Language Modeling with State Space Models",
+              "origin_url": "https://openreview.net/forum?id=COZDy0WYGg",
+              "url": "https://arxiv.org/pdf/2212.14052",
+              "document_sha256": "de923022ffc5e53d430f0af72286cec26f32d03c9e2fd3686938a5d62811eae2",
+              "retrieved_at": "2026-11-22T03:32:10.729224+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 9,
+              "text": "FlashConv sets state-of-the-art performance on the long range arena benchmark [59] using S4 [25].",
+              "text_sha256": "0de8558e820e0c51aa4606adc2fdb208c1ccc88fd2952fe552ff219b1ee22fb0",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "37abb4fdc65378abe882bca5483526b0e340ba2e9ea973268c72f504c21c1262"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7d62f65ec4378a8ab915433171049cf91e0f5b66053b89349c6e70f68c348051",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:54.327810+00:00"
+  }
+}

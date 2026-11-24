@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-5332d94b1229a3dd318a4207",
+        "a": "paper-5fc6dc63b2b3b2cbaa653757",
+        "b": "paper-0082c880808c3a50a3f3c7d1",
+        "state": {
+          "paper_a": {
+            "title": "Elucidating the Design Space of Diffusion-Based Generative Models",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "We argue that the theory and practice of diffusion-based generative models are currently unnecessarily convoluted and seek to remedy the situation by presenting a design space that clearly separates the concrete design choices. This lets us identify several changes to both the sampling and training processes, as well as preconditioning of the score networks. Together, our improvements yield new state-of-the-art FID of 1.79 for CIFAR-10 in a class-conditional setting and 1.97 in an unconditional setting, with much faster sampling (35 network evaluations per image) than prior designs. To further demonstrate their modular nature, we show that our design changes dramatically improve both the efficiency and quality obtainable with pre-trained score networks from previous work, including improving the FID of a previously trained ImageNet-64 model from 2.07 to near-SOTA 1.55, and after re-training with our proposed improvements to a new SOTA of 1.36."
+          },
+          "paper_b": {
+            "title": "Restart Sampling for Improving Generative Processes",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Generative processes that involve solving differential equations, such as diffusion models, frequently necessitate balancing speed and quality. ODE-based samplers are fast but plateau in performance while SDE-based samplers deliver higher sample quality at the cost of increased sampling time. We attribute this difference to sampling errors: ODE-samplers involve smaller discretization errors while stochasticity in SDE contracts accumulated errors. Based on these findings, we propose a novel sampling algorithm called \\textit{Restart} in order to better balance discretization errors and contraction. The sampling method alternates between adding substantial noise in additional forward steps and strictly following a backward ODE. Empirically, Restart sampler surpasses previous SDE and ODE samplers in both speed and accuracy. Restart not only outperforms the previous best SDE results, but also accelerates the sampling speed by 10-fold / 2-fold on CIFAR-10 / ImageNet $64{\\times} 64$. In addition, it attains significantly better sample quality than ODE samplers within comparable sampling times. Moreover, Restart better balances text-image alignment/visual quality versus diversity than previous samplers in the large-scale text-to-image Stable Diffusion model pre-trained on LAION $512{\\times} 512$. Code is available at https://github.com/Newbeeer/diffusion_restart_sampling"
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-5fc6dc63b2b3b2cbaa653757",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/a98846e9d9cc01cfb87eb694d946ce6b-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-0082c880808c3a50a3f3c7d1",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/f2543511e5f4d4764857f9ad833a977d-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "f6ff84583b2a65648385124fb897bb2538da37b076574d7ad53a8dacca0b0d12"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-5332d94b1229a3dd318a4207",
+        "task_sha256": "f6ff84583b2a65648385124fb897bb2538da37b076574d7ad53a8dacca0b0d12",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper uses the earlier paper's models and discretization and reports that its sampler adds stochasticity more effectively than the earlier stochastic sampler.",
+          "inherited": "The EDM pretrained models, discretization scheme and stochastic sampler as the reference point.",
+          "changed": "Sampling alternates backward ODE steps with large forward noise injections inside a chosen interval.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Our stochastic sampler. We propose a stochastic sampler that combines our"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "For SDE, we compare with the previously best-performing stochastic samplers proposed by [13] (Improved SDE)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In contrast, the Improved SDE negatively impacts performance of EDM, as also observed in [13]. It suggests that Restart incorporates stochasticity more effectively."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "We also use the EDM discretization scheme [13] (see Appendix B.1 for details) during sampling."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-5fc6dc63b2b3b2cbaa653757",
+              "paper_title": "Elucidating the Design Space of Diffusion-Based Generative Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/a98846e9d9cc01cfb87eb694d946ce6b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/a98846e9d9cc01cfb87eb694d946ce6b-Paper-Conference.pdf",
+              "document_sha256": "dfc1e011f88510c5f8123adb3409e3b9b7f3a126495a6db8faf73d21977e0a77",
+              "retrieved_at": "2026-11-23T19:22:08.025847+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 7,
+              "text": "Our stochastic sampler. We propose a stochastic sampler that combines our",
+              "text_sha256": "bfa77049b33ebc9bee87f536af1caba7bea0c52332108365b68d7d3059257628",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0082c880808c3a50a3f3c7d1",
+              "paper_title": "Restart Sampling for Improving Generative Processes",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/f2543511e5f4d4764857f9ad833a977d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/f2543511e5f4d4764857f9ad833a977d-Paper-Conference.pdf",
+              "document_sha256": "e82259312761e043eb4071eeca893c2c3776d589f4a1d98ac080245e735cf8ca",
+              "retrieved_at": "2026-11-23T19:22:09.970139+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 8,
+              "text": "For SDE, we compare with the previously best-performing stochastic samplers proposed by [13] (Improved SDE).",
+              "text_sha256": "2c680a611c9fdf93bc5232eb835ac6c5f37029021200348da8cfd8ae3a4d06a8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0082c880808c3a50a3f3c7d1",
+              "paper_title": "Restart Sampling for Improving Generative Processes",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/f2543511e5f4d4764857f9ad833a977d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/f2543511e5f4d4764857f9ad833a977d-Paper-Conference.pdf",
+              "document_sha256": "e82259312761e043eb4071eeca893c2c3776d589f4a1d98ac080245e735cf8ca",
+              "retrieved_at": "2026-11-23T19:22:09.970139+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 8,
+              "text": "In contrast, the Improved SDE negatively impacts performance of EDM, as also observed in [13]. It suggests that Restart incorporates stochasticity more effectively.",
+              "text_sha256": "87175cc747196b98e527a58c6f09e66392fc40b96efdf172184f281a407364df",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0082c880808c3a50a3f3c7d1",
+              "paper_title": "Restart Sampling for Improving Generative Processes",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/f2543511e5f4d4764857f9ad833a977d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/f2543511e5f4d4764857f9ad833a977d-Paper-Conference.pdf",
+              "document_sha256": "e82259312761e043eb4071eeca893c2c3776d589f4a1d98ac080245e735cf8ca",
+              "retrieved_at": "2026-11-23T19:22:09.970139+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 8,
+              "text": "We also use the EDM discretization scheme [13] (see Appendix B.1 for details) during sampling.",
+              "text_sha256": "21923167df3a5d9021d282211b4a17c8152e27c772d0c963bc51d7901ad52281",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "4c4ed4b748a5a73e17ff01ec360e962b2b99a4feaad7803059090a8f1c6a869d"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "f6033fcad841c51202c105ce934020ec2f531c1dda5e18f8329dbe735a40a682",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:37.195675+00:00"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Gradient-Based Learning and Optimization in Neural Networks",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-7d1d253982345684655e294e",
+        "a": "paper-3e51c2271d0c6819ea3ed02e",
+        "b": "paper-a5ec3e3db9c60a24ba4fc0d4",
+        "state": {
+          "paper_a": {
+            "title": "Batch Normalization Biases Residual Blocks Towards the Identity Function in Deep Networks",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "Batch normalization dramatically increases the largest trainable depth of residual networks, and this benefit has been crucial to the empirical success of deep residual networks on a wide range of benchmarks. We show that this key benefit arises because, at initialization, batch normalization downscales the residual branch relative to the skip connection, by a normalizing factor on the order of the square root of the network depth. This ensures that, early in training, the function computed by normalized residual blocks in deep networks is close to the identity function (on average). We use this insight to develop a simple initialization scheme that can train deep residual networks without normalization. We also provide a detailed empirical study of residual networks, which clarifies that, although batch normalized networks can be trained with larger learning rates, this effect is only beneficial in specific compute regimes, and has minimal benefits when the batch size is small."
+          },
+          "paper_b": {
+            "title": "High-Performance Large-Scale Image Recognition Without Normalization",
+            "year": 2021,
+            "venue": "ICML",
+            "abstract": "Batch normalization is a key component of most image classification models, but it has many undesirable properties stemming from its dependence on the batch size and interactions between examples. Although recent work has succeeded in training deep ResNets without normalization layers, these models do not match the test accuracies of the best batch-normalized networks, and are often unstable for large learning rates or strong data augmentations. In this work, we develop an adaptive gradient clipping technique which overcomes these instabilities, and design a significantly improved class of Normalizer-Free ResNets. Our smaller models match the test accuracy of an EfficientNet-B7 on ImageNet while being up to 8.7x faster to train, and our largest models attain a new state-of-the-art top-1 accuracy of 86.5%. In addition, Normalizer-Free models attain significantly better performance than their batch-normalized counterparts when fine-tuning on ImageNet after large-scale pre-training on a dataset of 300 million labeled images, with our best models obtaining an accuracy of 89.2%."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-3e51c2271d0c6819ea3ed02e",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/e6b738eca0e6792ba8a9cbcba6c1881d-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-a5ec3e3db9c60a24ba4fc0d4",
+            "url": "https://proceedings.mlr.press/v139/brock21a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Gradient-Based Learning and Optimization in Neural Networks"
+        },
+        "sha256": "97d9c3ab74d2c8c0863b03c016a1b3f501127f3adfcdd5a61f7bf2deccacdce9"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-7d1d253982345684655e294e",
+        "task_sha256": "97d9c3ab74d2c8c0863b03c016a1b3f501127f3adfcdd5a61f7bf2deccacdce9",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper cites the earlier zero-initialized residual scalar as the simplest way to train without normalization and says it is not sufficient alone, adding further techniques.",
+          "inherited": "Suppressing the residual branch at initialization so deep networks train without batch normalization.",
+          "changed": "Adaptive gradient clipping and a redesigned network family reach state-of-the-art accuracy without normalization.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Therefore, to verify our analysis, we introduce a one-line code change (“SkipInit”)"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The simplest way to achieve this is to introduce a learnable scalar at the end of each residual branch, initialized to zero (Goyal et al., 2017; Zhang et al., 2019a; De & Smith, 2020; Bachlechner et al., 2020). However this trick alone is not sufficient to obtain competitive test accuracies on challenging benchmarks."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-3e51c2271d0c6819ea3ed02e",
+              "paper_title": "Batch Normalization Biases Residual Blocks Towards the Identity Function in Deep Networks",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/e6b738eca0e6792ba8a9cbcba6c1881d-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/e6b738eca0e6792ba8a9cbcba6c1881d-Paper.pdf",
+              "document_sha256": "478af24766d469af9b40e6833eb492d1729e966216eebe65d7296692beeeddb4",
+              "retrieved_at": "2026-11-23T19:04:14.815314+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Therefore, to verify our analysis, we introduce a one-line code change (“SkipInit”)",
+              "text_sha256": "bab94d827b923dcb4ccec50fa3bfbceae1eb4f5427acfe7ad8fa37d8cf807ca0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a5ec3e3db9c60a24ba4fc0d4",
+              "paper_title": "High-Performance Large-Scale Image Recognition Without Normalization",
+              "origin_url": "https://proceedings.mlr.press/v139/brock21a.html",
+              "url": "https://arxiv.org/pdf/2102.06171",
+              "document_sha256": "75d4df2e6df19f18423b0ef40426f5e9c31b9a3d4fbee6886e5b575653783505",
+              "retrieved_at": "2026-11-23T19:04:15.024157+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "The simplest way to achieve this is to introduce a learnable scalar at the end of each residual branch, initialized to zero (Goyal et al., 2017; Zhang et al., 2019a; De & Smith, 2020; Bachlechner et al., 2020). However this trick alone is not sufficient to obtain competitive test accuracies on challenging benchmarks.",
+              "text_sha256": "34814557b72581a2dc3639fcbd4715b8bd8d04c71df65dc3047c316ebd47bdf2",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "be189d3a33c6a584b10322ddd8702986407ead41a97911dadcfd71d9d1a2ebad"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "6820dadddb3cd248fd6b4e72d448f82942234670da84d0d0afca7044ec4f0a1c",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:45.215600+00:00"
+  }
+}

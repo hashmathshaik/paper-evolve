@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Learning Physical Dynamics with Neural Differential Equations",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-89448369047d7658d265aef3",
+        "a": "paper-f904734f86c7ef36974f7b36",
+        "b": "paper-2924839b37d39f6d3d0895f3",
+        "state": {
+          "paper_a": {
+            "title": "Fourier Neural Operator for Parametric Partial Differential Equations",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "The classical development of neural networks has primarily focused on learning mappings between finite-dimensional Euclidean spaces. Recently, this has been generalized to neural operators that learn mappings between function spaces. For partial differential equations (PDEs), neural operators directly learn the mapping from any functional parametric dependence to the solution. Thus, they learn an entire family of PDEs, in contrast to classical methods which solve one instance of the equation. In this work, we formulate a new neural operator by parameterizing the integral kernel directly in Fourier space, allowing for an expressive and efficient architecture. We perform experiments on Burgers' equation, Darcy flow, and Navier-Stokes equation. The Fourier neural operator is the first ML-based method to successfully model turbulent flows with zero-shot super-resolution. It is up to three orders of magnitude faster compared to traditional PDE solvers. Additionally, it achieves superior accuracy compared to previous learning-based solvers under fixed resolution."
+          },
+          "paper_b": {
+            "title": "Geometry-Informed Neural Operator for Large-Scale 3D PDEs",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "We propose the geometry-informed neural operator (GINO), a highly efficient approach for learning the solution operator of large-scale partial differential equations with varying geometries. GINO uses a signed distance function (SDF) representation of the input shape and neural operators based on graph and Fourier architectures to learn the solution operator. The graph neural operator handles irregular grids and transforms them into and from regular latent grids on which Fourier neural operator can be efficiently applied. We provide an efficient implementation of GINO using an optimized hashing approach, which allows efficient learning in a shared, compressed latent space with reduced computation and memory costs. GINO is discretization-invariant, meaning the trained model can be applied to arbitrary discretizations of the continuous domain and applies to any shape or resolution. To empirically validate the performance of our method on large-scale simulation, we generate the industry-standard aerodynamics dataset of 3D vehicle geometries with Reynolds numbers as high as five million. For this large-scale 3D fluid simulation, numerical methods are expensive to compute surface pressure. We successfully trained GINO to predict the pressure on car surfaces using only five hundred data points. The cost-accuracy experiments show a 26,000x speed-up compared to optimized GPU-based computational fluid dynamics (CFD) simulators on computing the drag coefficient. When tested on new combinations of geometries and boundary conditions (inlet velocities), GINO obtains a one-fourth reduction in error rate compared to deep neural network approaches."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f904734f86c7ef36974f7b36",
+            "url": "https://openreview.net/forum?id=c8P9NQVtmnO"
+          },
+          "b": {
+            "paper_id": "paper-2924839b37d39f6d3d0895f3",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/70518ea42831f02afc3a2828993935ad-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Learning Physical Dynamics with Neural Differential Equations"
+        },
+        "sha256": "9bd8801e012e9dc755738293711700d0f21143d904997bfb4b089d0258a6a9e5"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-89448369047d7658d265aef3",
+        "task_sha256": "9bd8801e012e9dc755738293711700d0f21143d904997bfb4b089d0258a6a9e5",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Combines",
+              "confidence": 0.92
+            },
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "The later paper passes a graph neural operator's output into an FNO model and projects the result back with another graph neural operator.",
+          "inherited": "The Fourier neural operator on a regular latent grid.",
+          "changed": "Graph neural operators map irregular 3D geometry to and from the regular grid on which the FNO runs.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce the Fourier neural operator, a novel deep learning architecture able to learn mappings between infinite-dimensional spaces of functions"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Among the neural operators, graph neural operators (GNO) [2], and Fourier neural operators (FNO) [6] have been popular in various applications."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "The output of this GNO layer is concatenated with the SDF features and passed into an FNO model. The output from the FNO model is projected back onto the domain of the input geometry for each query point using another GNO layer."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f904734f86c7ef36974f7b36",
+              "paper_title": "Fourier Neural Operator for Parametric Partial Differential Equations",
+              "origin_url": "https://openreview.net/forum?id=c8P9NQVtmnO",
+              "url": "https://arxiv.org/pdf/2010.08895",
+              "document_sha256": "6cd2645d4a50d1a61a261529b33747c674d78851bdbe6993b0961f81a17dc6f2",
+              "retrieved_at": "2026-11-23T01:32:51.877294+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 3,
+              "text": "We introduce the Fourier neural operator, a novel deep learning architecture able to learn mappings between infinite-dimensional spaces of functions",
+              "text_sha256": "f0d667f2b6772f41303ed0c13c5f46f6335fd77e659c2b8e9e1838c2b13f3a2f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2924839b37d39f6d3d0895f3",
+              "paper_title": "Geometry-Informed Neural Operator for Large-Scale 3D PDEs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/70518ea42831f02afc3a2828993935ad-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/70518ea42831f02afc3a2828993935ad-Paper-Conference.pdf",
+              "document_sha256": "2167c027c3fbc1d3d513d6f7ecaf889f40e6f71fca4c1315b11588e0af0ebc0a",
+              "retrieved_at": "2026-11-23T01:32:53.146260+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Among the neural operators, graph neural operators (GNO) [2], and Fourier neural operators (FNO) [6] have been popular in various applications.",
+              "text_sha256": "77e67d677655d2e3e483fbaca258b5ef9ca86abd08b1e484a4a0140bac085fc4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2924839b37d39f6d3d0895f3",
+              "paper_title": "Geometry-Informed Neural Operator for Large-Scale 3D PDEs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/70518ea42831f02afc3a2828993935ad-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/70518ea42831f02afc3a2828993935ad-Paper-Conference.pdf",
+              "document_sha256": "2167c027c3fbc1d3d513d6f7ecaf889f40e6f71fca4c1315b11588e0af0ebc0a",
+              "retrieved_at": "2026-11-23T01:32:53.146260+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "The output of this GNO layer is concatenated with the SDF features and passed into an FNO model. The output from the FNO model is projected back onto the domain of the input geometry for each query point using another GNO layer.",
+              "text_sha256": "c74750ebd479bce4ae39c6d8b5558d9a44910f4c59580ec0f76db4536721b5c0",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "9cd5f3c15fa772281f05009979ac278cfb52caafbf5b8639fe4c3f5be1447d38"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "2eab92a1f5ca0f00e12d15f3ec799b4ac986da3a95207278ea87965893b1acdc",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:48.029971+00:00"
+  }
+}

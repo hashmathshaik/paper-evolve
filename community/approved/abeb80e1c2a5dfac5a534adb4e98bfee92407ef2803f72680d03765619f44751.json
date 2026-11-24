@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d7157b94f132db1e2e0f1a31",
+        "a": "paper-054350c684f62f2d96a325ac",
+        "b": "paper-ca1e18f81d42aa84f42d1455",
+        "state": {
+          "paper_a": {
+            "title": "Progressive Distillation for Fast Sampling of Diffusion Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "Diffusion models have recently shown great promise for generative modeling, outperforming GANs on perceptual quality and autoregressive models at density estimation. A remaining downside is their slow sampling time: generating high quality samples takes many hundreds or thousands of model evaluations. Here we make two contributions to help eliminate this downside: First, we present new parameterizations of diffusion models that provide increased stability when using few sampling steps. Second, we present a method to distill a trained deterministic diffusion sampler, using many steps, into a new diffusion model that takes half as many sampling steps. We then keep progressively applying this distillation procedure to our model, halving the number of required sampling steps each time. On standard image generation benchmarks like CIFAR-10, ImageNet, and LSUN, we start out with state-of-the-art samplers taking as many as 8192 steps, and are able to distill down to models taking as few as 4 steps without losing much perceptual quality; achieving, for example, a FID of 3.0 on CIFAR-10 in 4 steps. Finally, we show that the full progressive distillation procedure does not take more time than it takes to train the original model, thus representing an efficient solution for generative modeling using diffusion at both train and test time."
+          },
+          "paper_b": {
+            "title": "Consistency Models",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Diffusion models have significantly advanced the fields of image, audio, and video generation, but they depend on an iterative sampling process that causes slow generation. To overcome this limitation, we propose consistency models, a new family of models that generate high quality samples by directly mapping noise to data. They support fast one-step generation by design, while still allowing multistep sampling to trade compute for sample quality. They also support zero-shot data editing, such as image inpainting, colorization, and super-resolution, without requiring explicit training on these tasks. Consistency models can be trained either by distilling pre-trained diffusion models, or as standalone generative models altogether. Through extensive experiments, we demonstrate that they outperform existing distillation techniques for diffusion models in one- and few-step sampling, achieving the new state-of-the-art FID of 3.55 on CIFAR-10 and 6.20 on ImageNet 64x64 for one-step generation. When trained in isolation, consistency models become a new family of generative models that can outperform existing one-step, non-adversarial generative models on standard benchmarks such as CIFAR-10, ImageNet 64x64 and LSUN 256x256."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-054350c684f62f2d96a325ac",
+            "url": "https://openreview.net/forum?id=TIdIXIpzhoI"
+          },
+          "b": {
+            "paper_id": "paper-ca1e18f81d42aa84f42d1455",
+            "url": "https://proceedings.mlr.press/v202/song23a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "3efe689ed05cb900c5a1ba488b81b76b7e098217a0e229854a444a457637503f"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d7157b94f132db1e2e0f1a31",
+        "task_sha256": "3efe689ed05cb900c5a1ba488b81b76b7e098217a0e229854a444a457637503f",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper reports that consistency models outperform progressive distillation in few-step generation and can match it without any pre-trained diffusion model.",
+          "inherited": "The goal of generating in very few steps by distilling a diffusion sampler.",
+          "changed": "Repeated halving of sampler steps is replaced by a self-consistency objective, which also works without a teacher.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Second, we present a method to distill a trained deterministic diffusion sampler, using many steps, into a new diffusion model that takes half as many sampling steps."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Empirically, we observe that as a distillation approach, consistency models outperform existing diffusion distillation methods like progressive distillation (Salimans & Ho, 2022) across a variety of datasets in few-step generation"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "When trained as standalone generative models, consistency models can match or surpass the quality of one-step samples from progressive distillation, despite having no access to pre-trained diffusion models."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-054350c684f62f2d96a325ac",
+              "paper_title": "Progressive Distillation for Fast Sampling of Diffusion Models",
+              "origin_url": "https://openreview.net/forum?id=TIdIXIpzhoI",
+              "url": "https://arxiv.org/pdf/2202.00512",
+              "document_sha256": "cff438be94fd82afe02aaee34b2fb984c92861755128259ffc136a855ef60100",
+              "retrieved_at": "2026-11-23T01:22:06.401439+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Second, we present a method to distill a trained deterministic diffusion sampler, using many steps, into a new diffusion model that takes half as many sampling steps.",
+              "text_sha256": "51e5d23e776d07d5e84402fffb6bf3358a4b50a1ef7b25e2e2408a5738237b4c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ca1e18f81d42aa84f42d1455",
+              "paper_title": "Consistency Models",
+              "origin_url": "https://proceedings.mlr.press/v202/song23a.html",
+              "url": "https://arxiv.org/pdf/2303.01469",
+              "document_sha256": "b36df36eb96abcad5ad67173952258c34f2ba0624c15acaaf38bebf855074043",
+              "retrieved_at": "2026-11-23T01:22:07.173629+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Empirically, we observe that as a distillation approach, consistency models outperform existing diffusion distillation methods like progressive distillation (Salimans & Ho, 2022) across a variety of datasets in few-step generation",
+              "text_sha256": "851945af4408dc4a155b8423e59fcf7f5fe19da7363dfa06121ceb72513f3894",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ca1e18f81d42aa84f42d1455",
+              "paper_title": "Consistency Models",
+              "origin_url": "https://proceedings.mlr.press/v202/song23a.html",
+              "url": "https://arxiv.org/pdf/2303.01469",
+              "document_sha256": "b36df36eb96abcad5ad67173952258c34f2ba0624c15acaaf38bebf855074043",
+              "retrieved_at": "2026-11-23T01:22:07.173629+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "When trained as standalone generative models, consistency models can match or surpass the quality of one-step samples from progressive distillation, despite having no access to pre-trained diffusion models.",
+              "text_sha256": "491f1e739a37ba9e42deaac4e603ca8bae3d591188306bc80c2932d053889a00",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "a627c1f6a5a58c54c8be62148ec0be109a1890302354d2ae4ebc5c970a2b3e1d"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "abeb80e1c2a5dfac5a534adb4e98bfee92407ef2803f72680d03765619f44751",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:03.791863+00:00"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Multi-Agent Reinforcement Learning in Game-Theoretic Settings",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-81abf030eb1a512261e48286",
+        "a": "paper-76ef39281a67d224475c7755",
+        "b": "paper-1aed0a0493960c7c6ebb761e",
+        "state": {
+          "paper_a": {
+            "title": "QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning",
+            "year": 2018,
+            "venue": "ICML",
+            "abstract": "In many real-world settings, a team of agents must coordinate their behaviour while acting in a decentralised way. At the same time, it is often possible to train the agents in a centralised fashion in a simulated or laboratory setting, where global state information is available and communication constraints are lifted. Learning joint action-values conditioned on extra state information is an attractive way to exploit centralised learning, but the best strategy for then extracting decentralised policies is unclear. Our solution is QMIX, a novel value-based method that can train decentralised policies in a centralised end-to-end fashion. QMIX employs a network that estimates joint action-values as a complex non-linear combination of per-agent values that condition only on local observations. We structurally enforce that the joint-action value is monotonic in the per-agent values, which allows tractable maximisation of the joint action-value in off-policy learning, and guarantees consistency between the centralised and decentralised policies. We evaluate QMIX on a challenging set of StarCraft II micromanagement tasks, and show that QMIX significantly outperforms existing value-based multi-agent reinforcement learning methods."
+          },
+          "paper_b": {
+            "title": "Weighted QMIX: Expanding Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "QMIX is a popular $Q$-learning algorithm for cooperative MARL in the centralised training and decentralised execution paradigm. In order to enable easy decentralisation, QMIX restricts the joint action $Q$-values it can represent to be a monotonic mixing of each agent's utilities. However, this restriction prevents it from representing value functions in which an agent's ordering over its actions can depend on other agents' actions. To analyse this representational limitation, we first formalise the objective QMIX optimises, which allows us to view QMIX as an operator that first computes the $Q$-learning targets and then projects them into the space representable by QMIX. This projection returns a representable $Q$-value that minimises the unweighted squared error across all joint actions. We show in particular that this projection can fail to recover the optimal policy even with access to $Q^*$, which primarily stems from the equal weighting placed on each joint action. We rectify this by introducing a weighting into the projection, in order to place more importance on the better joint actions. We propose two weighting schemes and prove that they recover the correct maximal action for any joint action $Q$-values, and therefore for $Q^*$ as well. Based on our analysis and results in the tabular setting we introduce two scalable versions of our algorithm, Centrally-Weighted (CW) QMIX and Optimistically-Weighted (OW) QMIX and demonstrate improved performance on both predator-prey and challenging multi-agent StarCraft benchmark tasks (Samvelyan et al., 2019)."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-76ef39281a67d224475c7755",
+            "url": "https://proceedings.mlr.press/v80/rashid18a.html"
+          },
+          "b": {
+            "paper_id": "paper-1aed0a0493960c7c6ebb761e",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/73a427badebe0e32caa2e1fc7530b7f3-Abstract.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Multi-Agent Reinforcement Learning in Game-Theoretic Settings"
+        },
+        "sha256": "63a21bc5ae9d6db2aa061c479d0070f08c47ed283677d90e21a3ab6a412b6c95"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-81abf030eb1a512261e48286",
+        "task_sha256": "63a21bc5ae9d6db2aa061c479d0070f08c47ed283677d90e21a3ab6a412b6c95",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.92
+            },
+            {
+              "type": "Challenges",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "Weighted QMIX keeps QMIX's monotonic mixing for decentralized execution and analyses the representational limitation that the monotonicity restriction causes, then modifies the projection with a weighting so that better joint actions are prioritized and the optimal policy can be recovered.",
+          "inherited": "QMIX's monotonic mixing network over per-agent utilities trained with centralized Q-learning.",
+          "changed": "A weighting is introduced into QMIX's projection of Q-learning targets, placing more importance on better joint actions.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we propose a new approach called QMIX which, like VDN, lies between the extremes of IQL and COMA, but can represent a much richer class of actionvalue functions."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In order to enable easy decentralisation, QMIX restricts the joint action Q-values it can represent to be a monotonic mixing of each agent’s utilities. However, this restriction prevents it from representing value functions in which an agent’s ordering over its actions can depend on other agents’ actions."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-76ef39281a67d224475c7755",
+              "paper_title": "QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning",
+              "origin_url": "https://proceedings.mlr.press/v80/rashid18a.html",
+              "url": "https://arxiv.org/pdf/1803.11485",
+              "document_sha256": "3b26488b9e3279e9f290fe1d1d242e73ffaf6db2d84f28d23053733862f85d0b",
+              "retrieved_at": "2026-11-21T21:41:27.322248+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "In this paper, we propose a new approach called QMIX which, like VDN, lies between the extremes of IQL and COMA, but can represent a much richer class of actionvalue functions.",
+              "text_sha256": "45409e3ce9df4f6fcaef640bc3c00688b2fa7ed9f3b9b66561f958c048edea16",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1aed0a0493960c7c6ebb761e",
+              "paper_title": "Weighted QMIX: Expanding Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/73a427badebe0e32caa2e1fc7530b7f3-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/73a427badebe0e32caa2e1fc7530b7f3-Paper.pdf",
+              "document_sha256": "d7f3e222548a90f2a2f2f1234006da32eb5acd1a7b656981624b00f26002bd5b",
+              "retrieved_at": "2026-11-21T21:41:28.235648+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "In order to enable easy decentralisation, QMIX restricts the joint action Q-values it can represent to be a monotonic mixing of each agent’s utilities. However, this restriction prevents it from representing value functions in which an agent’s ordering over its actions can depend on other agents’ actions.",
+              "text_sha256": "6c4535cd10f039f6df053b4c3017da88995cac6bd1a8fde75af01ee19944958e",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "091b9c5389fedaf0b9869927409c909517dbcd4738bf617d9ff6a90bb3a362a3"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d69a86b089154cf8eec5b3a44ed10454128551bad4a3cb23dc32aa2597d2e926",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:46.282949+00:00"
+  }
+}

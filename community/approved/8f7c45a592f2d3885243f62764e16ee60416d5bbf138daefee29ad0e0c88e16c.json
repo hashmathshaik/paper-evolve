@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-2a8ec8d53b8077d95336b621",
+        "a": "paper-6bf897a350abe96135d05829",
+        "b": "paper-4a22c47aaa8ff8f87444dec6",
+        "state": {
+          "paper_a": {
+            "title": "Mask-Predict: Parallel Decoding of Conditional Masked Language Models",
+            "year": 2019,
+            "venue": "ACL Anthology",
+            "abstract": "Most machine translation systems generate text autoregressively from left to right. We, instead, use a masked language modeling objective to train a model to predict any subset of the target words, conditioned on both the input text and a partially masked target translation. This approach allows for efficient iterative decoding, where we first predict all of the target words non-autoregressively, and then repeatedly mask out and regenerate the subset of words that the model is least confident about. By applying this strategy for a constant number of iterations, our model improves state-of-the-art performance levels for non-autoregressive and parallel decoding translation models by over 4 BLEU on average. It is also able to reach within about 1 BLEU point of a typical left-to-right transformer model, while decoding significantly faster."
+          },
+          "paper_b": {
+            "title": "Non-autoregressive Machine Translation with Disentangled Context Transformer",
+            "year": 2020,
+            "venue": "ICML",
+            "abstract": "State-of-the-art neural machine translation models generate a translation from left to right and every step is conditioned on the previously generated tokens. The sequential nature of this generation process causes fundamental latency in inference since we cannot generate multiple tokens in each sentence in parallel. We propose an attention-masking based model, called Disentangled Context (DisCo) transformer, that simultaneously generates all tokens given different contexts. The DisCo transformer is trained to predict every output token given an arbitrary subset of the other reference tokens. We also develop the parallel easy-first inference algorithm, which iteratively refines every token in parallel and reduces the number of required iterations. Our extensive experiments on 7 translation directions with varying data sizes demonstrate that our model achieves competitive, if not better, performance compared to the state of the art in non-autoregressive machine translation while significantly reducing decoding time on average."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-6bf897a350abe96135d05829",
+            "url": "https://aclanthology.org/D19-1633/"
+          },
+          "b": {
+            "paper_id": "paper-4a22c47aaa8ff8f87444dec6",
+            "url": "https://proceedings.mlr.press/v119/kasai20a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "e710906c9a490b148fe169b122afa299df2353c8edc52b7862a4f55157429068"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-2a8ec8d53b8077d95336b621",
+        "task_sha256": "e710906c9a490b148fe169b122afa299df2353c8edc52b7862a4f55157429068",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The DisCo transformer pursues the iterative refinement approach of Mask-Predict and changes the model so that every word is predicted at once, instead of only the masked words.",
+          "inherited": "Iterative refinement of a non-autoregressive translation with a conditional masked language model.",
+          "changed": "Uses attention masking so each word is predicted from an arbitrary subset of the others, with a parallel easy-first decoding algorithm.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we present a model and a parallel decoding algorithm which, for a relatively small sacrifice in performance, can be used to generate translations in a constant number of decoding iterations."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "One way to remedy this fundamental problem is to refine model output iteratively (Lee et al., 2018; Ghazvininejad et al., 2019). This work pursues this iterative approach to non-autoregressive translation."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Unlike the masked language models (Devlin et al., 2019; Ghazvininejad et al., 2019) where the model only predicts the masked words, the DisCo transformer can predict all words simultaneously"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-6bf897a350abe96135d05829",
+              "paper_title": "Mask-Predict: Parallel Decoding of Conditional Masked Language Models",
+              "origin_url": "https://aclanthology.org/D19-1633/",
+              "url": "https://aclanthology.org/D19-1633.pdf",
+              "document_sha256": "8b15b543e2a28cf6f414248767ca9dbf5048d2b26d9d35563d190eeae8520f5f",
+              "retrieved_at": "2026-11-22T03:31:05.207547+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we present a model and a parallel decoding algorithm which, for a relatively small sacrifice in performance, can be used to generate translations in a constant number of decoding iterations.",
+              "text_sha256": "57207b584eb9c0ea787f18b229e44b2fc7cf1bb90beedd909084f1d2b17b76a0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4a22c47aaa8ff8f87444dec6",
+              "paper_title": "Non-autoregressive Machine Translation with Disentangled Context Transformer",
+              "origin_url": "https://proceedings.mlr.press/v119/kasai20a.html",
+              "url": "https://arxiv.org/pdf/2001.05136",
+              "document_sha256": "19f5e130b320c1d76e11235934893b187e56ce6460f23bb3a54d8cf740d33625",
+              "retrieved_at": "2026-11-22T03:31:05.420578+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "One way to remedy this fundamental problem is to refine model output iteratively (Lee et al., 2018; Ghazvininejad et al., 2019). This work pursues this iterative approach to non-autoregressive translation.",
+              "text_sha256": "8fc49ca963493802789294264efe1c74e0cb71850551b603ee6f88dfeff9e9a5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4a22c47aaa8ff8f87444dec6",
+              "paper_title": "Non-autoregressive Machine Translation with Disentangled Context Transformer",
+              "origin_url": "https://proceedings.mlr.press/v119/kasai20a.html",
+              "url": "https://arxiv.org/pdf/2001.05136",
+              "document_sha256": "19f5e130b320c1d76e11235934893b187e56ce6460f23bb3a54d8cf740d33625",
+              "retrieved_at": "2026-11-22T03:31:05.420578+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Unlike the masked language models (Devlin et al., 2019; Ghazvininejad et al., 2019) where the model only predicts the masked words, the DisCo transformer can predict all words simultaneously",
+              "text_sha256": "044d452f56e4567acffdad64c148c62102ee9f033ba69cd976dcb6a57c884696",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "1e23d8726e38054f5998d695889352db6ac855e97586719f0ad37f4c6ce116ac"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "8f7c45a592f2d3885243f62764e16ee60416d5bbf138daefee29ad0e0c88e16c",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:28.425308+00:00"
+  }
+}

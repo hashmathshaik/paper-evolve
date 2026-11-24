@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Audio and Language Perception and Generation",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-b549eda6b4a4eb2f466a0184",
+        "a": "paper-9046a7131ea8c4fbda00e9ec",
+        "b": "paper-3b30719a92dd7c804825b13d",
+        "state": {
+          "paper_a": {
+            "title": "FastSpeech: Fast, Robust and Controllable Text to Speech",
+            "year": 2019,
+            "venue": "NeurIPS",
+            "abstract": "Neural network based end-to-end text to speech (TTS) has significantly improved the quality of synthesized speech. Prominent methods (e.g., Tacotron 2) usually first generate mel-spectrogram from text, and then synthesize speech from the mel-spectrogram using vocoder such as WaveNet. Compared with traditional concatenative and statistical parametric approaches, neural network based end-to-end models suffer from slow inference speed, and the synthesized speech is usually not robust (i.e., some words are skipped or repeated) and lack of controllability (voice speed or prosody control). In this work, we propose a novel feed-forward network based on Transformer to generate mel-spectrogram in parallel for TTS. Specifically, we extract attention alignments from an encoder-decoder based teacher model for phoneme duration prediction, which is used by a length regulator to expand the source phoneme sequence to match the length of the target mel-spectrogram sequence for parallel mel-spectrogram generation. Experiments on the LJSpeech dataset show that our parallel model matches autoregressive models in terms of speech quality, nearly eliminates the problem of word skipping and repeating in particularly hard cases, and can adjust voice speed smoothly. Most importantly, compared with autoregressive Transformer TTS, our model speeds up mel-spectrogram generation by 270x and the end-to-end speech synthesis by 38x. Therefore, we call our model FastSpeech."
+          },
+          "paper_b": {
+            "title": "FastSpeech 2: Fast and High-Quality End-to-End Text to Speech",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "Non-autoregressive text to speech (TTS) models such as FastSpeech can synthesize speech significantly faster than previous autoregressive models with comparable quality. The training of FastSpeech model relies on an autoregressive teacher model for duration prediction (to provide more information as input) and knowledge distillation (to simplify the data distribution in output), which can ease the one-to-many mapping problem (i.e., multiple speech variations correspond to the same text) in TTS. However, FastSpeech has several disadvantages: 1) the teacher-student distillation pipeline is complicated and time-consuming, 2) the duration extracted from the teacher model is not accurate enough, and the target mel-spectrograms distilled from teacher model suffer from information loss due to data simplification, both of which limit the voice quality. In this paper, we propose FastSpeech 2, which addresses the issues in FastSpeech and better solves the one-to-many mapping problem in TTS by 1) directly training the model with ground-truth target instead of the simplified output from teacher, and 2) introducing more variation information of speech (e.g., pitch, energy and more accurate duration) as conditional inputs. Specifically, we extract duration, pitch and energy from speech waveform and directly take them as conditional inputs in training and use predicted values in inference. We further design FastSpeech 2s, which is the first attempt to directly generate speech waveform from text in parallel, enjoying the benefit of fully end-to-end inference. Experimental results show that 1) FastSpeech 2 achieves a 3x training speed-up over FastSpeech, and FastSpeech 2s enjoys even faster inference speed; 2) FastSpeech 2 and 2s outperform FastSpeech in voice quality, and FastSpeech 2 can even surpass autoregressive models. Audio samples are available at https://speechresearch.github.io/fastspeech2/."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-9046a7131ea8c4fbda00e9ec",
+            "url": "https://papers.nips.cc/paper_files/paper/2019/hash/f63f65b503e22cb970527f23c9ad7db1-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-3b30719a92dd7c804825b13d",
+            "url": "https://openreview.net/forum?id=piLPYqxtWuA"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Audio and Language Perception and Generation"
+        },
+        "sha256": "ff668605708fb6de7bf45d3a2f2153ce927479158ac299319fc633f829eb3824"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-b549eda6b4a4eb2f466a0184",
+        "task_sha256": "ff668605708fb6de7bf45d3a2f2153ce927479158ac299319fc633f829eb3824",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.93
+            },
+            {
+              "type": "Challenges",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "FastSpeech 2 keeps FastSpeech's non-autoregressive feed-forward Transformer for parallel mel-spectrogram generation and addresses the disadvantages it lists for FastSpeech: the complicated teacher-student distillation and inaccurate teacher-derived durations.",
+          "inherited": "A feed-forward Transformer that generates mel-spectrograms in parallel with explicit duration modeling.",
+          "changed": "The autoregressive teacher and distillation are removed; the model trains on ground-truth targets and takes pitch, energy and more accurate durations as added variance inputs.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we propose a novel feed-forward network based on Transformer to generate mel-spectrogram in parallel for TTS."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "However, FastSpeech has several disadvantages: 1) the teacher-student distillation pipeline is complicated and time-consuming, 2) the duration extracted from the teacher model is not accurate enough"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this paper, we propose FastSpeech 2, which addresses the issues in FastSpeech and better solves the one-to-many mapping problem in TTS by 1) directly training the model with ground-truth target instead of the simplified output from teacher"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-9046a7131ea8c4fbda00e9ec",
+              "paper_title": "FastSpeech: Fast, Robust and Controllable Text to Speech",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2019/hash/f63f65b503e22cb970527f23c9ad7db1-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2019/file/f63f65b503e22cb970527f23c9ad7db1-Paper.pdf",
+              "document_sha256": "a07e443d8a833871c28e2d755822b7ebefc3ffb9add5a89a0019eb89afd7d49a",
+              "retrieved_at": "2026-11-21T21:39:12.400071+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we propose a novel feed-forward network based on Transformer to generate mel-spectrogram in parallel for TTS.",
+              "text_sha256": "7a49591695f04c7ce76a7a533e833d1e58b7a1f14a0d842a6e515482b3fdf452",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3b30719a92dd7c804825b13d",
+              "paper_title": "FastSpeech 2: Fast and High-Quality End-to-End Text to Speech",
+              "origin_url": "https://openreview.net/forum?id=piLPYqxtWuA",
+              "url": "https://arxiv.org/pdf/2006.04558",
+              "document_sha256": "cc63cbd90dbc90107603cd064969f23a9b6b00b986c3bda3c27dc63613147e2a",
+              "retrieved_at": "2026-11-21T21:39:15.871528+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "However, FastSpeech has several disadvantages: 1) the teacher-student distillation pipeline is complicated and time-consuming, 2) the duration extracted from the teacher model is not accurate enough",
+              "text_sha256": "0477273fad370b510af5a7f96e2387f35f317d991e4b350ab7f9cb78d441a1be",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3b30719a92dd7c804825b13d",
+              "paper_title": "FastSpeech 2: Fast and High-Quality End-to-End Text to Speech",
+              "origin_url": "https://openreview.net/forum?id=piLPYqxtWuA",
+              "url": "https://arxiv.org/pdf/2006.04558",
+              "document_sha256": "cc63cbd90dbc90107603cd064969f23a9b6b00b986c3bda3c27dc63613147e2a",
+              "retrieved_at": "2026-11-21T21:39:15.871528+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this paper, we propose FastSpeech 2, which addresses the issues in FastSpeech and better solves the one-to-many mapping problem in TTS by 1) directly training the model with ground-truth target instead of the simplified output from teacher",
+              "text_sha256": "1a4757180667534b8b48d1ebcaccaed987530c3cd659370fc974d48b715ce210",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "abab26c000524e0a56eec43beb642d5824ee0da144521f162ab7906d3560fad8"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "fc6cec0a6917642a4cad9e6c87a052eac153734a5b1116d159b22fce16703f93",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:57.149227+00:00"
+  }
+}

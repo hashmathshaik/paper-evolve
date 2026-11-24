@@ -1,0 +1,131 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "3D Scene Reconstruction and Representation with Neural Methods",
+    "area": "3D Generation & Reconstruction",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a10c8ac61afb59d10f5c87f8",
+        "a": "paper-b3db7008e1210546b80bcafc",
+        "b": "paper-785cfe4bcdfd846905cb8601",
+        "state": {
+          "paper_a": {
+            "title": "Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "We present Imagen, a text-to-image diffusion model with an unprecedented degree of photorealism and a deep level of language understanding. Imagen builds on the power of large transformer language models in understanding text and hinges on the strength of diffusion models in high-fidelity image generation. Our key discovery is that generic large language models (e.g., T5), pretrained on text-only corpora, are surprisingly effective at encoding text for image synthesis: increasing the size of the language model in Imagen boosts both sample fidelity and image-text alignment much more than increasing the size of the image diffusion model. Imagen achieves a new state-of-the-art FID score of 7.27 on the COCO dataset, without ever training on COCO, and human raters find Imagen samples to be on par with the COCO data itself in image-text alignment. To assess text-to-image models in greater depth, we introduce DrawBench, a comprehensive and challenging benchmark for text-to-image models. With DrawBench, we compare Imagen with recent methods including VQ-GAN+CLIP, Latent Diffusion Models, and DALL-E 2, and find that human raters prefer Imagen over other models in side-by-side comparisons, both in terms of sample quality and image-text alignment."
+          },
+          "paper_b": {
+            "title": "DreamFusion: Text-to-3D using 2D Diffusion",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "Recent breakthroughs in text-to-image synthesis have been driven by diffusion models trained on billions of image-text pairs. Adapting this approach to 3D synthesis would require large-scale datasets of labeled 3D data and efficient architectures for denoising 3D data, neither of which currently exist. In this work, we circumvent these limitations by using a pretrained 2D text-to-image diffusion model to perform text-to-3D synthesis. We introduce a loss based on probability density distillation that enables the use of a 2D diffusion model as a prior for optimization of a parametric image generator. Using this loss in a DeepDream-like procedure, we optimize a randomly-initialized 3D model (a Neural Radiance Field, or NeRF) via gradient descent such that its 2D renderings from random angles achieve a low loss. The resulting 3D model of the given text can be viewed from any angle, relit by arbitrary illumination, or composited into any 3D environment. Our approach requires no 3D training data and no modifications to the image diffusion model, demonstrating the effectiveness of pretrained image diffusion models as priors."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-b3db7008e1210546b80bcafc",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/ec795aeadae0b7d230fa35cbaf04c041-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-785cfe4bcdfd846905cb8601",
+            "url": "https://openreview.net/forum?id=FjNys5c7VyY"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "3D Scene Reconstruction and Representation with Neural Methods"
+        },
+        "sha256": "f702c84b364eccba235ab1eb1f5f97a4e5ef59ff2954da1b4fdcabead44550de"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a10c8ac61afb59d10f5c87f8",
+        "task_sha256": "f702c84b364eccba235ab1eb1f5f97a4e5ef59ff2954da1b4fdcabead44550de",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.92
+            }
+          ],
+          "reason": "DreamFusion reuses the frozen Imagen text-to-image diffusion model for a task Imagen did not address, text-to-3D synthesis: renderings of a 3D scene are noised and Imagen's noise prediction supplies the gradient that optimizes the scene.",
+          "inherited": "The pretrained text-conditional Imagen diffusion model as an image prior.",
+          "changed": "The model is not sampled from; its denoising prediction is distilled into the parameters of a neural radiance field through score distillation sampling.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We present Imagen, a text-to-image diffusion model with an unprecedented degree of photorealism and a deep level of language understanding."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "To compute parameter updates, DreamFusion diffuses the rendering and reconstructs it with a (frozen) conditional Imagen model to predict the injected noise"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-b3db7008e1210546b80bcafc",
+              "paper_title": "Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/ec795aeadae0b7d230fa35cbaf04c041-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/ec795aeadae0b7d230fa35cbaf04c041-Paper-Conference.pdf",
+              "document_sha256": "75d8ebe938355aed253258abb534fa30b928475a6cfee7e0596e3be2074b01fb",
+              "retrieved_at": "2026-11-21T21:51:41.276758+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We present Imagen, a text-to-image diffusion model with an unprecedented degree of photorealism and a deep level of language understanding.",
+              "text_sha256": "e9873e4e12f531f2d53bf311324fbf0c110544923516de8a49e7b82ceab43ac8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-785cfe4bcdfd846905cb8601",
+              "paper_title": "DreamFusion: Text-to-3D using 2D Diffusion",
+              "origin_url": "https://openreview.net/forum?id=FjNys5c7VyY",
+              "url": "https://arxiv.org/pdf/2209.14988",
+              "document_sha256": "4473f1693549e74ae651447936a959ce010ee988a943165a8df907c2e2d9fdcb",
+              "retrieved_at": "2026-11-21T21:51:45.008720+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "To compute parameter updates, DreamFusion diffuses the rendering and reconstructs it with a (frozen) conditional Imagen model to predict the injected noise",
+              "text_sha256": "e3db2144b495927084caedf9da01ca4cb8c334a440568741801d6c9f0f763d5b",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d3454a80b8ee01279230b896b3be3f112b2eec6e02bb1a51e13c662833dd5d9a"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "f4f07fba022c25492a49b6acda5f954380ff7074d75da8b64665ed80e791a73d",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:53.515100+00:00"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a9eb4418b46cec5f52e2f1f5",
+        "a": "paper-ceba97d51597e4a654b0ad51",
+        "b": "paper-1a7dcdb987d2d0c3a64b8c5c",
+        "state": {
+          "paper_a": {
+            "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "A central goal of sequence modeling is designing a single principled model that can address sequence data across a range of modalities and tasks, particularly on long-range dependencies. Although conventional models including RNNs, CNNs, and Transformers have specialized variants for capturing long dependencies, they still struggle to scale to very long sequences of $10000$ or more steps. A promising recent approach proposed modeling sequences by simulating the fundamental state space model (SSM) \\( x'(t) = Ax(t) + Bu(t), y(t) = Cx(t) + Du(t) \\), and showed that for appropriate choices of the state matrix \\( A \\), this system could handle long-range dependencies mathematically and empirically. However, this method has prohibitive computation and memory requirements, rendering it infeasible as a general sequence modeling solution. We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches while preserving their theoretical strengths. Our technique involves conditioning \\( A \\) with a low-rank correction, allowing it to be diagonalized stably and reducing the SSM to the well-studied computation of a Cauchy kernel. S4 achieves strong empirical results across a diverse range of established benchmarks, including (i) 91\\% accuracy on sequential CIFAR-10 with no data augmentation or auxiliary losses, on par with a larger 2-D ResNet, (ii) substantially closing the gap to Transformers on image and language modeling tasks, while performing generation $60\\times$ faster (iii) SoTA on every task from the Long Range Arena benchmark, including solving the challenging Path-X task of length 16k that all prior work fails on, while being as efficient as all competitors."
+          },
+          "paper_b": {
+            "title": "Resurrecting Recurrent Neural Networks for Long Sequences",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Recurrent Neural Networks (RNNs) offer fast inference on long sequences but are hard to optimize and slow to train. Deep state-space models (SSMs) have recently been shown to perform remarkably well on long sequence modeling tasks, and have the added benefits of fast parallelizable training and RNN-like fast inference. However, while SSMs are superficially similar to RNNs, there are important differences that make it unclear where their performance boost over RNNs comes from. We show that careful design of deep RNNs using standard signal propagation arguments can recover the impressive performance of deep SSMs on long-range reasoning tasks, while matching their training speed. To achieve this, we analyze and ablate a series of changes to standard RNNs including linearizing and diagonalizing the recurrence, using better parameterizations and initializations, and ensuring careful normalization of the forward pass. Our results provide new insights on the origins of the impressive performance of deep SSMs, and introduce an RNN block called the Linear Recurrent Unit (or LRU) that matches both their performance on the Long Range Arena benchmark and their computational efficiency."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ceba97d51597e4a654b0ad51",
+            "url": "https://openreview.net/forum?id=uYLFoz1vlAC"
+          },
+          "b": {
+            "paper_id": "paper-1a7dcdb987d2d0c3a64b8c5c",
+            "url": "https://proceedings.mlr.press/v202/orvieto23a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "50db42b2272a8e4a26fa569fa069e8c32f72b0ca48d838c6de7efd0f57325f49"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a9eb4418b46cec5f52e2f1f5",
+        "task_sha256": "50db42b2272a8e4a26fa569fa069e8c32f72b0ca48d838c6de7efd0f57325f49",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.88
+            },
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper takes S4's results as its target and shows that carefully designed recurrent networks recover the performance of deep state space models, questioning where their advantage comes from.",
+          "inherited": "The long-range sequence modeling setting and the linear recurrence at the core of S4.",
+          "changed": "It reaches the same performance without the continuous-time state space machinery, using linear recurrent units with diagonal complex recurrence, stable parameterization and normalization.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches while preserving their theoretical strengths."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Motivated by these problems, Gu et al. (2021a) recently introduced the S4 model, a carefully designed deep state-space model (SSM) achieving remarkable performance on tasks from the Long Range Arena (LRA)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this paper, we show that careful design of deep RNNs using standard signal propagation arguments can recover the impressive performance of deep SSMs on long-range reasoning tasks, while also matching their training speed."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ceba97d51597e4a654b0ad51",
+              "paper_title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+              "origin_url": "https://openreview.net/forum?id=uYLFoz1vlAC",
+              "url": "https://arxiv.org/pdf/2111.00396",
+              "document_sha256": "872b4ef302312d04ef4d55610613c0e59da32c443a2e38552d7cebb7dc3636fa",
+              "retrieved_at": "2026-11-23T01:14:41.746614+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches while preserving their theoretical strengths.",
+              "text_sha256": "9f56b68b8dcf875b24aaf7e24833ee47cb6331b2c1ec7eedacba887f6c60b30b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1a7dcdb987d2d0c3a64b8c5c",
+              "paper_title": "Resurrecting Recurrent Neural Networks for Long Sequences",
+              "origin_url": "https://proceedings.mlr.press/v202/orvieto23a.html",
+              "url": "https://arxiv.org/pdf/2303.06349",
+              "document_sha256": "a8dfb548ccbe0d8962ef9d31fe48ad2ec4fb894fcf045c8d69f526073fad720d",
+              "retrieved_at": "2026-11-23T01:14:42.249571+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Motivated by these problems, Gu et al. (2021a) recently introduced the S4 model, a carefully designed deep state-space model (SSM) achieving remarkable performance on tasks from the Long Range Arena (LRA)",
+              "text_sha256": "f4571edc457c084c0a44a241cf73b082bf3547c240ee33a41bb88002ec4605ba",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1a7dcdb987d2d0c3a64b8c5c",
+              "paper_title": "Resurrecting Recurrent Neural Networks for Long Sequences",
+              "origin_url": "https://proceedings.mlr.press/v202/orvieto23a.html",
+              "url": "https://arxiv.org/pdf/2303.06349",
+              "document_sha256": "a8dfb548ccbe0d8962ef9d31fe48ad2ec4fb894fcf045c8d69f526073fad720d",
+              "retrieved_at": "2026-11-23T01:14:42.249571+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this paper, we show that careful design of deep RNNs using standard signal propagation arguments can recover the impressive performance of deep SSMs on long-range reasoning tasks, while also matching their training speed.",
+              "text_sha256": "1eb88ec2fe5d055975e7d91328e6df1ce92f75820b4bbe8e816e288f5d717d45",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "cf0917441f314c26dac17c4108496e94cacef5117b246645d15eaa8fb016fc2b"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b08fc371dd9542819fda755407edb62e9a5d4aa3a2f788e2309639c2bc999efb",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:55.042339+00:00"
+  }
+}

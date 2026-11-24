@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-8056b03c4a55afd8cee83948",
+        "a": "paper-4177770cfe38d40c0b95bbe2",
+        "b": "paper-c8f9b9c4e00c2598148be12a",
+        "state": {
+          "paper_a": {
+            "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "Effectively leveraging large, previously collected datasets in reinforcement learn- ing (RL) is a key challenge for large-scale real-world applications. Offline RL algorithms promise to learn effective policies from previously-collected, static datasets without further interaction. However, in practice, offline RL presents a major challenge, and standard off-policy RL methods can fail due to overestimation of values induced by the distributional shift between the dataset and the learned policy, especially when training on complex and multi-modal data distributions. In this paper, we propose conservative Q-learning (CQL), which aims to address these limitations by learning a conservative Q-function such that the expected value of a policy under this Q-function lower-bounds its true value. We theoretically show that CQL produces a lower bound on the value of the current policy and that it can be incorporated into a policy learning procedure with theoretical improvement guarantees. In practice, CQL augments the standard Bellman error objective with a simple Q-value regularizer which is straightforward to implement on top of existing deep Q-learning and actor-critic implementations. On both discrete and continuous control domains, we show that CQL substantially outperforms existing offline RL methods, often learning policies that attain 2-5 times higher final return, especially when learning from complex and multi-modal data distributions."
+          },
+          "paper_b": {
+            "title": "Offline Reinforcement Learning with Fisher Divergence Critic Regularization",
+            "year": 2021,
+            "venue": "ICML",
+            "abstract": "Many modern approaches to offline Reinforcement Learning (RL) utilize behavior regularization, typically augmenting a model-free actor critic algorithm with a penalty measuring divergence of the policy from the offline data. In this work, we propose an alternative approach to encouraging the learned policy to stay close to the data, namely parameterizing the critic as the log-behavior-policy, which generated the offline data, plus a state-action value offset term, which can be learned using a neural network. Behavior regularization then corresponds to an appropriate regularizer on the offset term. We propose using a gradient penalty regularizer for the offset term and demonstrate its equivalence to Fisher divergence regularization, suggesting connections to the score matching and generative energy-based model literature. We thus term our resulting algorithm Fisher-BRC (Behavior Regularized Critic). On standard offline RL benchmarks, Fisher-BRC achieves both improved performance and faster convergence over existing state-of-the-art methods."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-4177770cfe38d40c0b95bbe2",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/0d2b2061826a5df3221116a5085a6052-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-c8f9b9c4e00c2598148be12a",
+            "url": "https://proceedings.mlr.press/v139/kostrikov21a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "4f662764592dac311b5853c5a3f4761086ba537a28baefea40047658203d63b9"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-8056b03c4a55afd8cee83948",
+        "task_sha256": "4f662764592dac311b5853c5a3f4761086ba537a28baefea40047658203d63b9",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper takes up the earlier idea of regularizing the critic and points to the intractable log-sum-exp term of CQL as the drawback its own regularizer avoids.",
+          "inherited": "Regularizing the critic so that out-of-distribution actions receive lower values.",
+          "changed": "The critic is parameterized as a behavior log-density plus an offset, regularized by a gradient penalty tied to the Fisher divergence.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we propose conservative Q-learning (CQL)"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Other works, such as AlgaeDICE (Nachum et al., 2019) and CQL (Kumar et al., 2020) attempt to incorporate some divergence regularization into the critic."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "On the other hand, although CQL can achieve better empirical performance, the log-sumexp term that appears in its formulation is not tractable for continuous actions and must be computed via numerical integration."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-4177770cfe38d40c0b95bbe2",
+              "paper_title": "Conservative Q-Learning for Offline Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/0d2b2061826a5df3221116a5085a6052-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/0d2b2061826a5df3221116a5085a6052-Paper.pdf",
+              "document_sha256": "98f9e70d85fca8fc095f7327990f29f65decee5a0f671997a831a212bc653d8e",
+              "retrieved_at": "2026-11-23T01:28:57.197493+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we propose conservative Q-learning (CQL)",
+              "text_sha256": "3cdda2575120f99640bf4edb13a0394f8a7fd6729c618494adc97b5eb622e0f9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c8f9b9c4e00c2598148be12a",
+              "paper_title": "Offline Reinforcement Learning with Fisher Divergence Critic Regularization",
+              "origin_url": "https://proceedings.mlr.press/v139/kostrikov21a.html",
+              "url": "https://arxiv.org/pdf/2103.08050",
+              "document_sha256": "84aeedbf84ffed792e2686ca7bb2089421461f4d21738884b5c6a5a8d1e82ec4",
+              "retrieved_at": "2026-11-23T01:28:57.466568+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "Other works, such as AlgaeDICE (Nachum et al., 2019) and CQL (Kumar et al., 2020) attempt to incorporate some divergence regularization into the critic.",
+              "text_sha256": "b4e4f5802b6a941727078615ccc78dbd3cc60cf59271fca3c550cd39dd39e5f0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c8f9b9c4e00c2598148be12a",
+              "paper_title": "Offline Reinforcement Learning with Fisher Divergence Critic Regularization",
+              "origin_url": "https://proceedings.mlr.press/v139/kostrikov21a.html",
+              "url": "https://arxiv.org/pdf/2103.08050",
+              "document_sha256": "84aeedbf84ffed792e2686ca7bb2089421461f4d21738884b5c6a5a8d1e82ec4",
+              "retrieved_at": "2026-11-23T01:28:57.466568+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "On the other hand, although CQL can achieve better empirical performance, the log-sumexp term that appears in its formulation is not tractable for continuous actions and must be computed via numerical integration.",
+              "text_sha256": "37cc524b090b6b6631ba4f4e93642f87d50cc298649ffca45e2f8776ba482c52",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e8a577f4a071a4dcabbc712cc07d320b30c9d2735a0dcc13205d5b23ef002033"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "5cf0ba3f0934f12eb4b7ef21c9a68c88104f1ea17fe1e5a382c095334f0ce397",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:45.926022+00:00"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Image Segmentation and Object Detection with Foundation Models",
+    "area": "Multimodal Understanding & Reasoning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-cc94341283c5b0b9f529e833",
+        "a": "paper-8a6f7f8fa3005c82d48d8b74",
+        "b": "paper-91d9e3646cfddc568c3873ab",
+        "state": {
+          "paper_a": {
+            "title": "Deformable DETR: Deformable Transformers for End-to-End Object Detection",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "DETR has been recently proposed to eliminate the need for many hand-designed components in object detection while demonstrating good performance. However, it suffers from slow convergence and limited feature spatial resolution, due to the limitation of Transformer attention modules in processing image feature maps. To mitigate these issues, we proposed Deformable DETR, whose attention modules only attend to a small set of key sampling points around a reference. Deformable DETR can achieve better performance than DETR (especially on small objects) with 10 times less training epochs. Extensive experiments on the COCO benchmark demonstrate the effectiveness of our approach. Code is released at https://github.com/fundamentalvision/Deformable-DETR."
+          },
+          "paper_b": {
+            "title": "DAB-DETR: Dynamic Anchor Boxes are Better Queries for DETR",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "We present in this paper a novel query formulation using dynamic anchor boxes for DETR (DEtection TRansformer) and offer a deeper understanding of the role of queries in DETR. This new formulation directly uses box coordinates as queries in Transformer decoders and dynamically updates them layer-by-layer. Using box coordinates not only helps using explicit positional priors to improve the query-to-feature similarity and eliminate the slow training convergence issue in DETR, but also allows us to modulate the positional attention map using the box width and height information. Such a design makes it clear that queries in DETR can be implemented as performing soft ROI pooling layer-by-layer in a cascade manner. As a result, it leads to the best performance on MS-COCO benchmark among the DETR-like detection models under the same setting, e.g., AP 45.7\\% using ResNet50-DC5 as backbone trained in 50 epochs. We also conducted extensive experiments to confirm our analysis and verify the effectiveness of our methods. Code is available at \\url{https://github.com/SlongLiu/DAB-DETR}."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-8a6f7f8fa3005c82d48d8b74",
+            "url": "https://openreview.net/forum?id=gZ9hCDWe6ke"
+          },
+          "b": {
+            "paper_id": "paper-91d9e3646cfddc568c3873ab",
+            "url": "https://openreview.net/forum?id=oMI9PjOb9Jl"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Image Segmentation and Object Detection with Foundation Models"
+        },
+        "sha256": "827e5953ee76dca923a52e935ecfd001454abcf21e118472d4acb965518b9186"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-cc94341283c5b0b9f529e833",
+        "task_sha256": "827e5953ee76dca923a52e935ecfd001454abcf21e118472d4acb965518b9186",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "DAB-DETR builds on work such as Deformable DETR that ties each query to a spatial reference point, and notes that those works use only 2D positions, extending the queries to 4D anchor boxes.",
+          "inherited": "Treating decoder queries as spatial reference points for cross-attention.",
+          "changed": "Uses box coordinates with width and height as queries and updates them layer by layer.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To mitigate these issues, we proposed Deformable DETR, whose attention modules only attend to a small set of key sampling points around a reference."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Similarly, Deformable DETR directly treats 2D reference points as queries and performs deformable cross-attention operation at each reference points (Zhu et al., 2021). But all the above works only leverage 2D positions as anchor points without considering of the object scales."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-8a6f7f8fa3005c82d48d8b74",
+              "paper_title": "Deformable DETR: Deformable Transformers for End-to-End Object Detection",
+              "origin_url": "https://openreview.net/forum?id=gZ9hCDWe6ke",
+              "url": "https://arxiv.org/pdf/2010.04159",
+              "document_sha256": "9bbba0cd4474e8e5e936187be81c93b938d2ce567bed38aee0ac262dc97dd7e2",
+              "retrieved_at": "2026-11-22T03:27:18.586847+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To mitigate these issues, we proposed Deformable DETR, whose attention modules only attend to a small set of key sampling points around a reference.",
+              "text_sha256": "874eb849d5e957dd497342bd27f02a7811185636a508dc9b181cf7549b10c368",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-91d9e3646cfddc568c3873ab",
+              "paper_title": "DAB-DETR: Dynamic Anchor Boxes are Better Queries for DETR",
+              "origin_url": "https://openreview.net/forum?id=oMI9PjOb9Jl",
+              "url": "https://arxiv.org/pdf/2201.12329",
+              "document_sha256": "65b00851b503763c15dd58e54b7424563ed70bdd06afa5b10b5d5a121ccb3232",
+              "retrieved_at": "2026-11-22T03:27:18.862762+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Similarly, Deformable DETR directly treats 2D reference points as queries and performs deformable cross-attention operation at each reference points (Zhu et al., 2021). But all the above works only leverage 2D positions as anchor points without considering of the object scales.",
+              "text_sha256": "e65738c1541531883a92949fffdd44c95b30261e92119b2ccc8df75d361e09d1",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e723fc086443d96a627bdc74dca67faf5e27657cf78acf102a9ae226295e9fb7"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "1e511c582dae6c23d77a2d781d9fa45fe4242aa6b727ee5c5dee67da3147bb00",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:54:01.414116+00:00"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6029d84b24b5a4252f28b269",
+        "a": "paper-c5df2b692bd31393d1d06ac5",
+        "b": "paper-3ea0f61975a3e34966e7f0e2",
+        "state": {
+          "paper_a": {
+            "title": "Offline Reinforcement Learning with Implicit Q-Learning",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "Offline reinforcement learning requires reconciling two conflicting aims: learning a policy that improves over the behavior policy that collected the dataset, while at the same time minimizing the deviation from the behavior policy so as to avoid errors due to distributional shift. This trade-off is critical, because most current offline reinforcement learning methods need to query the value of unseen actions during training to improve the policy, and therefore need to either constrain these actions to be in-distribution, or else regularize their values. We propose an offline RL method that never needs to evaluate actions outside of the dataset, but still enables the learned policy to improve substantially over the best behavior in the data through generalization. The main insight in our work is that, instead of evaluating unseen actions from the latest policy, we can approximate the policy improvement step implicitly by treating the state value function as a random variable, with randomness determined by the action (while still integrating over the dynamics to avoid excessive optimism), and then taking a state conditional upper expectile of this random variable to estimate the value of the best actions in that state. This leverages the generalization capacity of the function approximator to estimate the value of the best available action at a given state without ever directly querying a Q-function with this unseen action. Our algorithm alternates between fitting this upper expectile value function and backing it up into a Q-function. Then, we extract the policy via advantage-weighted behavioral cloning. We dub our method implicit Q-learning (IQL). IQL demonstrates the state-of-the-art performance on D4RL, a standard benchmark for offline reinforcement learning. We also demonstrate that IQL achieves strong performance fine-tuning using online interaction after offline initialization."
+          },
+          "paper_b": {
+            "title": "Offline RL with No OOD Actions: In-Sample Learning via Implicit Value Regularization",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "Most offline reinforcement learning (RL) methods suffer from the trade-off between improving the policy to surpass the behavior policy and constraining the policy to limit the deviation from the behavior policy as computing $Q$-values using out-of-distribution (OOD) actions will suffer from errors due to distributional shift. The recently proposed \\textit{In-sample Learning} paradigm (i.e., IQL), which improves the policy by quantile regression using only data samples, shows great promise because it learns an optimal policy without querying the value function of any unseen actions. However, it remains unclear how this type of method handles the distributional shift in learning the value function. In this work, we make a key finding that the in-sample learning paradigm arises under the \\textit{Implicit Value Regularization} (IVR) framework. This gives a deeper understanding of why the in-sample learning paradigm works, i.e., it applies implicit value regularization to the policy. Based on the IVR framework, we further propose two practical algorithms, Sparse $Q$-learning (SQL) and Exponential $Q$-learning (EQL), which adopt the same value regularization used in existing works, but in a complete in-sample manner. Compared with IQL, we find that our algorithms introduce sparsity in learning the value function, making them more robust in noisy data regimes. We also verify the effectiveness of SQL and EQL on D4RL benchmark datasets and show the benefits of in-sample learning by comparing them with CQL in small data regimes."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-c5df2b692bd31393d1d06ac5",
+            "url": "https://openreview.net/forum?id=68n2s9ZJWF8"
+          },
+          "b": {
+            "paper_id": "paper-3ea0f61975a3e34966e7f0e2",
+            "url": "https://openreview.net/forum?id=ueYYgo2pSSU"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "d8582a38440ccdcc68fbec77be41c9cf7925458783acd06244c452c18fb8955a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6029d84b24b5a4252f28b269",
+        "task_sha256": "d8582a38440ccdcc68fbec77be41c9cf7925458783acd06244c452c18fb8955a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.9
+            }
+          ],
+          "reason": "The later paper says the earlier IQL method is close to the learning paradigm of its framework and reports that its own algorithms add sparsity that makes them more robust than IQL.",
+          "inherited": "In-sample learning: the value function is learned from dataset actions only.",
+          "changed": "A regularized-MDP derivation explains in-sample learning and gives two new algorithms with sparse or exponential weighting.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose a new offline RL method that never"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Note that the recently proposed method, IQL (Kostrikov et al., 2021b), although derived from a different view (i.e., approximate an upper expectile of dataset actions given a state), remains pretty close to the learning paradigm of our framework."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Compared with IQL, we find that our algorithms introduce sparsity in learning the value function, making them more robust in noisy data regimes."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-c5df2b692bd31393d1d06ac5",
+              "paper_title": "Offline Reinforcement Learning with Implicit Q-Learning",
+              "origin_url": "https://openreview.net/forum?id=68n2s9ZJWF8",
+              "url": "https://arxiv.org/pdf/2110.06169",
+              "document_sha256": "b135fecfc6685b5ac88c5d41d2f78db8da03ce3e47c8e1152cb1f77a1ffa59ee",
+              "retrieved_at": "2026-11-23T01:29:00.398892+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose a new offline RL method that never",
+              "text_sha256": "907d5bdc8d48cc2769d7fab58d2f88960bde01cee309922385c680277bdb8daa",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3ea0f61975a3e34966e7f0e2",
+              "paper_title": "Offline RL with No OOD Actions: In-Sample Learning via Implicit Value Regularization",
+              "origin_url": "https://openreview.net/forum?id=ueYYgo2pSSU",
+              "url": "https://arxiv.org/pdf/2303.15810",
+              "document_sha256": "2e5f3683c7b06f1aad79d3fd89eb4b6fb8b0ec40d4ab510ad23de22dd99544a9",
+              "retrieved_at": "2026-11-23T01:29:00.728142+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Note that the recently proposed method, IQL (Kostrikov et al., 2021b), although derived from a different view (i.e., approximate an upper expectile of dataset actions given a state), remains pretty close to the learning paradigm of our framework.",
+              "text_sha256": "e287fdd95c3a6402dd55ab659eb92b02c817c6af60b5cf5a694f43b62987fc80",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3ea0f61975a3e34966e7f0e2",
+              "paper_title": "Offline RL with No OOD Actions: In-Sample Learning via Implicit Value Regularization",
+              "origin_url": "https://openreview.net/forum?id=ueYYgo2pSSU",
+              "url": "https://arxiv.org/pdf/2303.15810",
+              "document_sha256": "2e5f3683c7b06f1aad79d3fd89eb4b6fb8b0ec40d4ab510ad23de22dd99544a9",
+              "retrieved_at": "2026-11-23T01:29:00.728142+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Compared with IQL, we find that our algorithms introduce sparsity in learning the value function, making them more robust in noisy data regimes.",
+              "text_sha256": "98ca5ec3b2ddc1686b41bf8ae1ae4d21289e9e3b1dcf80463d669c19a44cc876",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "f87e32d4c10e0dc6ecce61a5463ea18608547066a4367fed5837a8fa673626ba"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "66091fa17d6f5b2b2ef22ce50cff08f88c848ca0101b0aaa2b6d8b2243850092",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-24T04:53:39.535979+00:00"
+  }
+}
