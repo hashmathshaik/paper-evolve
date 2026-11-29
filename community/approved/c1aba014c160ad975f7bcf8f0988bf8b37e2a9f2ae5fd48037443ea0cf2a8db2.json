@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-997453e38755e797474235f6",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-90ca82a8f49c4b4e10381ccb",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "AltLoRA: Towards Better Gradient Approximation in Low-Rank Adaptation with Alternating Projections",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Low-Rank Adaptation (LoRA) has emerged as an effective technique for reducing memory overhead in fine-tuning large language models. However, it often suffers from sub-optimal performance compared with full fine-tuning since the update is constrained in the low-rank space. Recent variants such as LoRA-Pro attempt to mitigate this by adjusting the gradients of the low-rank matrices to approximate the full gradient. However, LoRA-Pro's solution is not unique, and different solutions can lead to significantly varying performance in ablation studies. Besides, to incorporate momentum or adaptive optimization design, approaches like LoRA-Pro must first compute the equivalent gradient, causing a higher memory cost close to full fine-tuning. A key challenge remains in integrating momentum properly into the low-rank space with lower memory cost. In this work, we propose AltLoRA, an alternating projection method that avoids the difficulties in gradient approximation brought by the joint update design, meanwhile integrating momentum without higher memory complexity. Our theoretical analysis provides convergence guarantees and further shows that AltLoRA enables stable feature learning and robustness to transformation invariance. Extensive experiments across multiple tasks demonstrate that AltLoRA outperforms LoRA and its variants, narrowing the gap toward full fine-tuning while preserving superior memory efficiency."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-90ca82a8f49c4b4e10381ccb",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/35c3db8db1b962538b0958af56ba329b-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "d38cab8e21583e2d33d544e7c75f0dbdbfb49bc96dc452ffd5b0b281b1c8682a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-997453e38755e797474235f6",
+        "task_sha256": "d38cab8e21583e2d33d544e7c75f0dbdbfb49bc96dc452ffd5b0b281b1c8682a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper updates the two LoRA factors by alternating projections to better approximate the full gradient.",
+          "inherited": "Adapting a frozen pretrained model by training low-rank update matrices.",
+          "changed": "Alternating-projection updates with momentum for LoRA factors.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Low-Rank Adaptation (LoRA [25]) has emerged as a leading approach for parameter-efficient finetuning"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose AltLoRA, an alternating projection method that avoids the difficulties in gradient approximation brought by the joint update design"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Lora: Low-rank adaptation of large language"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-29T03:45:42.644435+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-90ca82a8f49c4b4e10381ccb",
+              "paper_title": "AltLoRA: Towards Better Gradient Approximation in Low-Rank Adaptation with Alternating Projections",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/35c3db8db1b962538b0958af56ba329b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/35c3db8db1b962538b0958af56ba329b-Paper-Conference.pdf",
+              "document_sha256": "387b9e2c14a49cbd28188315257038ec8e2292ef85a6f3a48d02ce9d4ab26634",
+              "retrieved_at": "2026-11-29T03:45:42.790308+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Low-Rank Adaptation (LoRA [25]) has emerged as a leading approach for parameter-efficient finetuning",
+              "text_sha256": "a42c4f583e3808cc3565ee821a8787b22d9330c3dcdf806475f70a4a217f8b44",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-90ca82a8f49c4b4e10381ccb",
+              "paper_title": "AltLoRA: Towards Better Gradient Approximation in Low-Rank Adaptation with Alternating Projections",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/35c3db8db1b962538b0958af56ba329b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/35c3db8db1b962538b0958af56ba329b-Paper-Conference.pdf",
+              "document_sha256": "387b9e2c14a49cbd28188315257038ec8e2292ef85a6f3a48d02ce9d4ab26634",
+              "retrieved_at": "2026-11-29T03:45:42.790308+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose AltLoRA, an alternating projection method that avoids the difficulties in gradient approximation brought by the joint update design",
+              "text_sha256": "99f2db41b67968f3ebc1b0ca984d6a4732536617567bc5409561e94619b5b67e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-90ca82a8f49c4b4e10381ccb",
+              "paper_title": "AltLoRA: Towards Better Gradient Approximation in Low-Rank Adaptation with Alternating Projections",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/35c3db8db1b962538b0958af56ba329b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/35c3db8db1b962538b0958af56ba329b-Paper-Conference.pdf",
+              "document_sha256": "387b9e2c14a49cbd28188315257038ec8e2292ef85a6f3a48d02ce9d4ab26634",
+              "retrieved_at": "2026-11-29T03:45:42.790308+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "Lora: Low-rank adaptation of large language",
+              "text_sha256": "31057519bf3526d2656302dc5b4f0b8b7c89c2f57095b9f7f9ed4a58ea71d599",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "fe1c49d139677655fce9553fb29ceefc8aee6496466d2d1e9c84751489992ab6"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "c1aba014c160ad975f7bcf8f0988bf8b37e2a9f2ae5fd48037443ea0cf2a8db2",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:47.159602+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reasoning and Reward in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-f668f3c541545f5421999324",
+        "a": "paper-30744a41791ec9dd0e906585",
+        "b": "paper-4585e2b11e27fd71dfe78f5f",
+        "state": {
+          "paper_a": {
+            "title": "Training language models to follow instructions with human feedback",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Making language models bigger does not inherently make them better at following a user's intent. For example, large language models can generate outputs that are untruthful, toxic, or simply not helpful to the user. In other words, these models are not aligned with their users. In this paper, we show an avenue for aligning language models with user intent on a wide range of tasks by fine-tuning with human feedback. Starting with a set of labeler-written prompts and prompts submitted through a language model API, we collect a dataset of labeler demonstrations of the desired model behavior, which we use to fine-tune GPT-3 using supervised learning. We then collect a dataset of rankings of model outputs, which we use to further fine-tune this supervised model using reinforcement learning from human feedback. We call the resulting models InstructGPT. In human evaluations on our prompt distribution, outputs from the 1.3B parameter InstructGPT model are preferred to outputs from the 175B GPT-3, despite having 100x fewer parameters. Moreover, InstructGPT models show improvements in truthfulness and reductions in toxic output generation while having minimal performance regressions on public NLP datasets. Even though InstructGPT still makes simple mistakes, our results show that fine-tuning with human feedback is a promising direction for aligning language models with human intent."
+          },
+          "paper_b": {
+            "title": "rStar-Math: Small LLMs Can Master Math Reasoning with Self-Evolved Deep Thinking",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "We present rStar-Math to demonstrate that small language models (SLMs) can rival or even surpass the math reasoning capability of OpenAI o1, without distillation from superior models. rStar-Math achieves this by exercising “deep thinking” through Monte Carlo Tree Search (MCTS), where a math policy SLM performs test-time search guided by an SLM-based process reward model. rStar-Math introduces three innovations to tackle the challenges in training the two SLMs: (1) a novel code-augmented CoT data synthesis method, which performs extensive MCTS rollouts to generate step-by-step verified reasoning trajectories used to train the policy SLM; (2) a novel process reward model training method that avoids naïve step-level score annotation, yielding a more effective process preference model (PPM); (3) a self-evolution recipe in which the policy SLM and PPM are built from scratch and iteratively evolved to improve reasoning capabilities. Through 4 rounds of self-evolution with millions of synthesized solutions for 747k math problems, rStar-Math boosts SLMs’ math reasoning to state-of-the-art levels. On MATH benchmark, it improves Qwen2.5-Math-7B from 58.8% to 90.0%, surpassing o1-preview by +4.5%. On the USA Math Olympiad (AIME), rStar-Math solves an average of 53.3% (8/15) of problems, ranking among the top 20% of the brightest high school math students. Code and data are available at https://github.com/microsoft/rStar."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-30744a41791ec9dd0e906585",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-4585e2b11e27fd71dfe78f5f",
+            "url": "https://proceedings.mlr.press/v267/guan25f.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reasoning and Reward in Large Language Models"
+        },
+        "sha256": "8a7a3d0fbf9fcab110569a6c456708978ee9bf85a052d80106dc0383e5585229"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-f668f3c541545f5421999324",
+        "task_sha256": "8a7a3d0fbf9fcab110569a6c456708978ee9bf85a052d80106dc0383e5585229",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper trains its process preference model with the pairwise Bradley-Terry ranking loss used for InstructGPT reward models.",
+          "inherited": "The pairwise ranking loss for learning a reward model from preferred and rejected outputs.",
+          "changed": "Preference pairs are built per reasoning step from MCTS Q-values to train a step-level process reward model.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we show an avenue for aligning language models with user intent on a wide range of tasks by fine-tuning with human feedback."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Following (Ouyang et al., 2022), we define our loss function using the standard Bradley-Terry model with a pairwise ranking loss"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We present rStar-Math to demonstrate that small language models (SLMs) can rival or even surpass the math reasoning capability of OpenAI o1"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Training language models to follow instructions with human feedback"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-30744a41791ec9dd0e906585",
+              "paper_title": "Training language models to follow instructions with human feedback",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/b1efde53be364a73914f58805a001731-Paper-Conference.pdf",
+              "document_sha256": "4ed5ef926ed5ad385d30ee4319f9b13650da29a3f015bc4e888bd669ee4670e5",
+              "retrieved_at": "2026-11-29T03:49:49.024761+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we show an avenue for aligning language models with user intent on a wide range of tasks by fine-tuning with human feedback.",
+              "text_sha256": "dc1decc5491ab30d437ad96bca1af4d6c36fa534fd1a89dcff43c1a217831fb7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4585e2b11e27fd71dfe78f5f",
+              "paper_title": "rStar-Math: Small LLMs Can Master Math Reasoning with Self-Evolved Deep Thinking",
+              "origin_url": "https://proceedings.mlr.press/v267/guan25f.html",
+              "url": "https://proceedings.mlr.press/v267/guan25f/guan25f.pdf",
+              "document_sha256": "cc5ba4f6002b4b4d121d3818efd33b888f1ed132a6d5c4ca290f63a40b0cae03",
+              "retrieved_at": "2026-11-29T03:49:49.142081+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "Following (Ouyang et al., 2022), we define our loss function using the standard Bradley-Terry model with a pairwise ranking loss",
+              "text_sha256": "1dd4cb3523c3307bf86e38062c8951a7a11b71f4b3c08dc8f5963052e1fd8a24",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4585e2b11e27fd71dfe78f5f",
+              "paper_title": "rStar-Math: Small LLMs Can Master Math Reasoning with Self-Evolved Deep Thinking",
+              "origin_url": "https://proceedings.mlr.press/v267/guan25f.html",
+              "url": "https://proceedings.mlr.press/v267/guan25f/guan25f.pdf",
+              "document_sha256": "cc5ba4f6002b4b4d121d3818efd33b888f1ed132a6d5c4ca290f63a40b0cae03",
+              "retrieved_at": "2026-11-29T03:49:49.142081+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We present rStar-Math to demonstrate that small language models (SLMs) can rival or even surpass the math reasoning capability of OpenAI o1",
+              "text_sha256": "2d988d8e261ab837865157277a769c7dfda3ceba4bb1d81e91f4a124e347a676",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4585e2b11e27fd71dfe78f5f",
+              "paper_title": "rStar-Math: Small LLMs Can Master Math Reasoning with Self-Evolved Deep Thinking",
+              "origin_url": "https://proceedings.mlr.press/v267/guan25f.html",
+              "url": "https://proceedings.mlr.press/v267/guan25f/guan25f.pdf",
+              "document_sha256": "cc5ba4f6002b4b4d121d3818efd33b888f1ed132a6d5c4ca290f63a40b0cae03",
+              "retrieved_at": "2026-11-29T03:49:49.142081+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Training language models to follow instructions with human feedback",
+              "text_sha256": "c713190beedb3e40b133f882569dc12fb8e49b8c185d938b1cc6b03040c61233",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "bfdf498f92c120cf5c981720fd95574471f0be536faf5c4388c88264f1b97edb"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "bb7176fb48127408c633680950e69a9fc066d5edfb2645fb97872adaab0bca9d",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:56:19.374784+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-de20f01bcbad0b515e2e8bd0",
+        "a": "paper-d4c0a6d6955fee2889cd358d",
+        "b": "paper-614cde7780b89a954c49289c",
+        "state": {
+          "paper_a": {
+            "title": "Fast Inference from Transformers via Speculative Decoding",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model. In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel. At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution. Our method can accelerate existing off-the-shelf models without retraining or architecture changes. We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
+          },
+          "paper_b": {
+            "title": "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "We present LayerSkip, an end-to-end solution to speed-up inference of large language models (LLMs). First, during training we apply layer dropout, with low dropout rates for earlier layers and higher dropout rates for later layers, and an early exit loss where all transformer layers share the same exit. Second, during inference, we show that this training recipe increases the accuracy of early exit at earlier layers, without adding any auxiliary layers or modules to the model. Third, we present a novel self-speculative decoding solution where we exit at early layers and verify and correct with remaining layers of the model. Our proposed self-speculative decoding approach has less memory footprint than other speculative decoding approaches and benefits from shared compute and activations of the draft and verification stages. We run experiments on different Llama model sizes on different types of training: pretraining from scratch, continual pretraining, finetuning on specific data domain, and finetuning on specific task. We implement our inference solution and show speedups of up to 2.16x on summarization for CNN/DM documents, 1.82x on coding, and 2.0x on TOPv2 semantic parsing task. We open source our code at https://github.com/facebookresearch/LayerSkip."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+            "url": "https://proceedings.mlr.press/v202/leviathan23a.html"
+          },
+          "b": {
+            "paper_id": "paper-614cde7780b89a954c49289c",
+            "url": "https://aclanthology.org/2024.acl-long.681/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "4569dd8a0992448cad5ce4b05c9214309b439f94465eadf23ab8c8c97a851223"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-de20f01bcbad0b515e2e8bd0",
+        "task_sha256": "4569dd8a0992448cad5ce4b05c9214309b439f94465eadf23ab8c8c97a851223",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper drafts with the model's own early layers and verifies with the remaining layers.",
+          "inherited": "Drafting tokens with a cheap model and verifying them in parallel with the large model so outputs are unchanged.",
+          "changed": "Training with layer dropout and an early exit loss makes self-speculation possible without a separate draft model.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "a popular research trend in LLM acceleration is speculative decoding Leviathan et al. (2023)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We present LayerSkip, an end-to-end solution to speed-up inference of large language models (LLMs)"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fast inference from transformers via speculative decoding"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+              "paper_title": "Fast Inference from Transformers via Speculative Decoding",
+              "origin_url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+              "url": "https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf",
+              "document_sha256": "b287adca11d8126e86dfd6facf162f74f2f6dcfefdef9130af7dde35b08e1d1d",
+              "retrieved_at": "2026-11-29T00:35:58.928463+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel.",
+              "text_sha256": "92220134ac0100b5d79a300f167f44a6102748822cbaccf741b44364d71aac4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-614cde7780b89a954c49289c",
+              "paper_title": "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding",
+              "origin_url": "https://aclanthology.org/2024.acl-long.681/",
+              "url": "https://aclanthology.org/2024.acl-long.681.pdf",
+              "document_sha256": "a3cbdcb1350418d25106e8441b80c5b0709f3ffe33ea0ec205e48653542cb73f",
+              "retrieved_at": "2026-11-29T00:35:59.085164+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "a popular research trend in LLM acceleration is speculative decoding Leviathan et al. (2023)",
+              "text_sha256": "26993476c3f16ca9b668b871448c497eb919e07fd0e65896cd1aadb0f54403ae",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-614cde7780b89a954c49289c",
+              "paper_title": "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding",
+              "origin_url": "https://aclanthology.org/2024.acl-long.681/",
+              "url": "https://aclanthology.org/2024.acl-long.681.pdf",
+              "document_sha256": "a3cbdcb1350418d25106e8441b80c5b0709f3ffe33ea0ec205e48653542cb73f",
+              "retrieved_at": "2026-11-29T00:35:59.085164+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We present LayerSkip, an end-to-end solution to speed-up inference of large language models (LLMs)",
+              "text_sha256": "81fd9905ab0553519f16db739db9427f2dec79b80ddcf8c0f46105781c402d49",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-614cde7780b89a954c49289c",
+              "paper_title": "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding",
+              "origin_url": "https://aclanthology.org/2024.acl-long.681/",
+              "url": "https://aclanthology.org/2024.acl-long.681.pdf",
+              "document_sha256": "a3cbdcb1350418d25106e8441b80c5b0709f3ffe33ea0ec205e48653542cb73f",
+              "retrieved_at": "2026-11-29T00:35:59.085164+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Fast inference from transformers via speculative decoding",
+              "text_sha256": "221a1ee9f1bb3fc688697db3df26fd94bf783ccfa45b8e2c6b31dc6042565c26",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "896a259783d3d4dea59881da4413f0cbdf090cf4536693bd4068bafe07670779"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "cae562f771954fad1a9b27da1bc6e6f54896df0aa0fa527f084ba93c5698d51b",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:56:11.584490+00:00"
+  }
+}

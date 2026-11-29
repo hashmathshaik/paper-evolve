@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-927915bb4be9563b3c489b68",
+        "a": "paper-4cd71ebaa5d05c9a3a68dd8a",
+        "b": "paper-3cc20b2d6344496d892a8762",
+        "state": {
+          "paper_a": {
+            "title": "The Illusion of State in State-Space Models",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "State-space models (SSMs) have emerged as a potential alternative architecture for building large language models (LLMs) compared to the previously ubiquitous transformer architecture. One theoretical weakness of transformers is that they cannot express certain kinds of sequential computation and state tracking (Merrill & Sabharwal, 2023), which SSMs are explicitly designed to address via their close architectural similarity to recurrent neural networks (RNNs). But do SSMs truly have an advantage (over transformers) in expressive power for state tracking? Surprisingly, the answer is no. Our analysis reveals that the expressive power of SSMs is limited very similarly to transformers: SSMs cannot express computation outside the complexity class $\\mathsf{TC}^0$. In particular, this means they cannot solve simple state-tracking problems like permutation composition. It follows that SSMs are provably unable to accurately track chess moves with certain notation, evaluate code, or track entities in a long narrative. To supplement our formal analysis, we report experiments showing that Mamba-style SSMs indeed struggle with state tracking. Thus, despite its recurrent formulation, the \"state” in an SSM is an illusion: SSMs have similar expressiveness limitations to non-recurrent models like transformers, which may fundamentally limit their ability to solve real-world state-tracking problems."
+          },
+          "paper_b": {
+            "title": "Implicit Language Models are RNNs: Balancing Parallelization and Expressivity",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "State-space models (SSMs) and transformers dominate the language modeling landscape. However, they are constrained to a lower computational complexity than classical recurrent neural networks (RNNs), limiting their expressivity. In contrast, RNNs lack parallelization during training, raising fundamental questions about the trade off between parallelization and expressivity. We propose implicit SSMs, which iterate a transformation until convergence to a fixed point. Theoretically, we show that implicit SSMs implement the non-linear state-transitions of RNNs. Empirically, we find that only approximate fixed-point convergence suffices, enabling the design of a scalable training curriculum that largely retains parallelization, with full convergence required only for a small subset of tokens. Our approach demonstrates superior state-tracking capabilities on regular languages, surpassing transformers and SSMs. We further scale implicit SSMs to natural language reasoning tasks and pretraining of large-scale language models up to 1.3B parameters on 207B tokens - representing, to our knowledge, the largest implicit model trained to date. Notably, our implicit models outperform their explicit counterparts on standard benchmarks. Our code is publicly available at github.com/microsoft/implicit_languagemodels"
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-4cd71ebaa5d05c9a3a68dd8a",
+            "url": "https://proceedings.mlr.press/v235/merrill24a.html"
+          },
+          "b": {
+            "paper_id": "paper-3cc20b2d6344496d892a8762",
+            "url": "https://proceedings.mlr.press/v267/schone25a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "710072d9ba81e2d4cbe79fe52d88717d77cc3064e69f69df49fd0d3aa55795ad"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-927915bb4be9563b3c489b68",
+        "task_sha256": "710072d9ba81e2d4cbe79fe52d88717d77cc3064e69f69df49fd0d3aa55795ad",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper takes the state-tracking limitation of linear SSMs shown by the earlier paper and proposes fixed-point iterated SSMs that overcome it.",
+          "inherited": "The result that linear SSMs such as Mamba cannot track state, e.g. on permutation composition.",
+          "changed": "Implicit SSMs iterate to a fixed point to gain RNN-like expressivity while keeping parallel training.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To supplement our formal analysis, we report experiments showing that S4 and Mamba indeed struggle with state tracking."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "lifting the illusion of state in linear SSMs (Merrill et al., 2024)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose implicit SSMs, which iterate a transformation until convergence to a fixed point."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "The illusion of state in state-space models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-4cd71ebaa5d05c9a3a68dd8a",
+              "paper_title": "The Illusion of State in State-Space Models",
+              "origin_url": "https://proceedings.mlr.press/v235/merrill24a.html",
+              "url": "https://proceedings.mlr.press/v235/merrill24a/merrill24a.pdf",
+              "document_sha256": "2988896d724f96217152fea4480047cb881bb4354d66c2b02524b839de049695",
+              "retrieved_at": "2026-11-29T03:46:51.337362+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To supplement our formal analysis, we report experiments showing that S4 and Mamba indeed struggle with state tracking.",
+              "text_sha256": "b91e7d4d0db348b08ffced0b2d0b78dd206f967103fb2a9a80552dd0d8d9e45c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3cc20b2d6344496d892a8762",
+              "paper_title": "Implicit Language Models are RNNs: Balancing Parallelization and Expressivity",
+              "origin_url": "https://proceedings.mlr.press/v267/schone25a.html",
+              "url": "https://proceedings.mlr.press/v267/schone25a/schone25a.pdf",
+              "document_sha256": "28becfd7eca281e5a5f25af1fc3c9875ccda692f3d248295560017ad27064b91",
+              "retrieved_at": "2026-11-29T03:46:51.578613+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "lifting the illusion of state in linear SSMs (Merrill et al., 2024)",
+              "text_sha256": "cb2ad0128da30cae4697641c044ef0bfd085765edd0bce8b16a42fc8eea15651",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3cc20b2d6344496d892a8762",
+              "paper_title": "Implicit Language Models are RNNs: Balancing Parallelization and Expressivity",
+              "origin_url": "https://proceedings.mlr.press/v267/schone25a.html",
+              "url": "https://proceedings.mlr.press/v267/schone25a/schone25a.pdf",
+              "document_sha256": "28becfd7eca281e5a5f25af1fc3c9875ccda692f3d248295560017ad27064b91",
+              "retrieved_at": "2026-11-29T03:46:51.578613+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We propose implicit SSMs, which iterate a transformation until convergence to a fixed point.",
+              "text_sha256": "25cdda952da3d64bffae750a87adfd159d9db275f09e4a7d6c47d56859771a9c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3cc20b2d6344496d892a8762",
+              "paper_title": "Implicit Language Models are RNNs: Balancing Parallelization and Expressivity",
+              "origin_url": "https://proceedings.mlr.press/v267/schone25a.html",
+              "url": "https://proceedings.mlr.press/v267/schone25a/schone25a.pdf",
+              "document_sha256": "28becfd7eca281e5a5f25af1fc3c9875ccda692f3d248295560017ad27064b91",
+              "retrieved_at": "2026-11-29T03:46:51.578613+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "The illusion of state in state-space models",
+              "text_sha256": "789aaef3810dfc576e25e4aec52af5c435b6ceceb9f353570211945d36775a80",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "29a10052e5f0f900769bdc32e867a3d8616ce2d88eca6fd2dd15c67f7ada4588"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "328dec56c482993214b6358d194f19c1c860bf4bb31b161eef9262131a4c0301",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:45.412861+00:00"
+  }
+}

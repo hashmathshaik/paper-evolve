@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-323da5152cbdf666874766f3",
+        "a": "paper-37cbb708f998d304e618daef",
+        "b": "paper-12003caae027312b7e59e9c2",
+        "state": {
+          "paper_a": {
+            "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Large language models (LLMs) show excellent performance but are compute- and memory-intensive. Quantization can reduce memory and accelerate inference. However, existing methods cannot maintain accuracy and hardware efficiency at the same time. We propose SmoothQuant, a training-free, accuracy-preserving, and general-purpose post-training quantization (PTQ) solution to enable 8-bit weight, 8-bit activation (W8A8) quantization for LLMs. Based on the fact that weights are easy to quantize while activations are not, SmoothQuant smooths the activation outliers by offline migrating the quantization difficulty from activations to weights with a mathematically equivalent transformation. SmoothQuant enables an INT8 quantization of both weights and activations for all the matrix multiplications in LLMs, including OPT, BLOOM, GLM, MT-NLG, and LLaMA family. We demonstrate up to 1.56$\\times$ speedup and 2$\\times$ memory reduction for LLMs with negligible loss in accuracy. SmoothQuant enables serving 530B LLM within a single node. Our work offers a turn-key solution that reduces hardware costs and democratizes LLMs."
+          },
+          "paper_b": {
+            "title": "DuQuant: Distributing Outliers via Dual Transformation Makes Stronger Quantized LLMs",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Quantization of large language models (LLMs) faces significant challenges, particularly due to the presence of outlier activations that impede efficient low-bit representation. Traditional approaches predominantly address Normal Outliers, which are activations across all tokens with relatively large magnitudes. However, these methods struggle with smoothing Massive Outliers that display significantly larger values, which leads to significant performance degradation in low-bit quantization. In this paper, we introduce DuQuant, a novel approach that utilizes rotation and permutation transformations to more effectively mitigate both massive and normal outliers. First, DuQuant starts by constructing the rotation matrix, using specific outlier dimensions as prior knowledge, to redistribute outliers to adjacent channels by block-wise rotation. Second, We further employ a zigzag permutation to balance the distribution of outliers across blocks, thereby reducing block-wise variance. A subsequent rotation further smooths the activation landscape, enhancing model performance. DuQuant simplifies the quantization process and excels in managing outliers, outperforming the state-of-the-art baselines across various sizes and types of LLMs on multiple tasks, even with 4-bit weight-activation quantization. Our code is available at https://github.com/Hsu1023/DuQuant."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-37cbb708f998d304e618daef",
+            "url": "https://proceedings.mlr.press/v202/xiao23c.html"
+          },
+          "b": {
+            "paper_id": "paper-12003caae027312b7e59e9c2",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/9febda1c8344cc5f2d51713964864e93-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "b6bb3689b3c1451e5d0cd03e742ffcffd1e3999fc8798b6d535dfebd0d5a79a9"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-323da5152cbdf666874766f3",
+        "task_sha256": "b6bb3689b3c1451e5d0cd03e742ffcffd1e3999fc8798b6d535dfebd0d5a79a9",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper shows SmoothQuant's per-channel smoothing fails on massive activation outliers and creates new weight outliers.",
+          "inherited": "Migrating quantization difficulty between activations and weights with an equivalent linear transform.",
+          "changed": "Uses block rotations and zigzag permutations on top of smoothing to spread massive outliers.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose SmoothQuant, a training-free, accuracy-preserving, and generalpurpose post-training quantization (PTQ) solution"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "SmoothQuant [64], despite using a smooth factor to shift some of the activation outliers to the weight part, still cannot effectively handle Massive Outliers"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we introduce DuQuant, a novel approach that utilizes rotation and permutation transformations to more effectively mitigate both massive and normal outliers"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Smoothquant: Accurate and efficient post-training quantization for large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-37cbb708f998d304e618daef",
+              "paper_title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v202/xiao23c.html",
+              "url": "https://proceedings.mlr.press/v202/xiao23c/xiao23c.pdf",
+              "document_sha256": "551636e4e0bd9dda9b01186473bc46c72c56e0c190a28fe6b7ed4fa80055372e",
+              "retrieved_at": "2026-11-29T00:33:00.159048+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose SmoothQuant, a training-free, accuracy-preserving, and generalpurpose post-training quantization (PTQ) solution",
+              "text_sha256": "531ce3484b5116d2c83cc00423af89abf84c42a862148cbcbce75ae8dbffdc0b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-12003caae027312b7e59e9c2",
+              "paper_title": "DuQuant: Distributing Outliers via Dual Transformation Makes Stronger Quantized LLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/9febda1c8344cc5f2d51713964864e93-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/9febda1c8344cc5f2d51713964864e93-Paper-Conference.pdf",
+              "document_sha256": "cb66f028d5b1a16b0ce0fd8595b27220547e71d21e0cf47211cd22abd35953d5",
+              "retrieved_at": "2026-11-29T00:33:00.324543+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "SmoothQuant [64], despite using a smooth factor to shift some of the activation outliers to the weight part, still cannot effectively handle Massive Outliers",
+              "text_sha256": "1b16b87ccf9617c0f348cdac4a02da8b30e6d08de5dbe59b53ece4628cd83b1d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-12003caae027312b7e59e9c2",
+              "paper_title": "DuQuant: Distributing Outliers via Dual Transformation Makes Stronger Quantized LLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/9febda1c8344cc5f2d51713964864e93-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/9febda1c8344cc5f2d51713964864e93-Paper-Conference.pdf",
+              "document_sha256": "cb66f028d5b1a16b0ce0fd8595b27220547e71d21e0cf47211cd22abd35953d5",
+              "retrieved_at": "2026-11-29T00:33:00.324543+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we introduce DuQuant, a novel approach that utilizes rotation and permutation transformations to more effectively mitigate both massive and normal outliers",
+              "text_sha256": "169cad23f8ec43e76e5679dbfc3ae04037d493e22f4c2ce3440f6389cbce7d3e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-12003caae027312b7e59e9c2",
+              "paper_title": "DuQuant: Distributing Outliers via Dual Transformation Makes Stronger Quantized LLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/9febda1c8344cc5f2d51713964864e93-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/9febda1c8344cc5f2d51713964864e93-Paper-Conference.pdf",
+              "document_sha256": "cb66f028d5b1a16b0ce0fd8595b27220547e71d21e0cf47211cd22abd35953d5",
+              "retrieved_at": "2026-11-29T00:33:00.324543+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 15,
+              "text": "Smoothquant: Accurate and efficient post-training quantization for large language models",
+              "text_sha256": "237dd61ef12604eec7a5546ef879dc646f3577041a76b66e544286aa18eb2e68",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "2f8c17116d5d9a04531c79d53c6f5be612b501ff27e94e81eaf93cbfbbd2255b"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7f874717b70c483918fcb201fba02f2011c71df9c2d0559e360e11136e5a5b8a",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:16.359301+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6217b62189ed43a567191e82",
+        "a": "paper-f30b5c23f9de57925a1c8aa4",
+        "b": "paper-24f9295013cab18b4cd16354",
+        "state": {
+          "paper_a": {
+            "title": "Accelerating Feedforward Computation via Parallel Nonlinear Equation Solving",
+            "year": 2021,
+            "venue": "ICML",
+            "abstract": "Feedforward computation, such as evaluating a neural network or sampling from an autoregressive model, is ubiquitous in machine learning. The sequential nature of feedforward computation, however, requires a strict order of execution and cannot be easily accelerated with parallel computing. To enable parallelization, we frame the task of feedforward computation as solving a system of nonlinear equations. We then propose to find the solution using a Jacobi or Gauss-Seidel fixed-point iteration method, as well as hybrid methods of both. Crucially, Jacobi updates operate independently on each equation and can be executed in parallel. Our method is guaranteed to give exactly the same values as the original feedforward computation with a reduced (or equal) number of parallelizable iterations, and hence reduced time given sufficient parallel computing power. Experimentally, we demonstrate the effectiveness of our approach in accelerating (i) backpropagation of RNNs, (ii) evaluation of DenseNets, and (iii) autoregressive sampling of MADE and PixelCNN++, with speedup factors between 2.1 and 26 under various settings."
+          },
+          "paper_b": {
+            "title": "Accelerating Parallel Sampling of Diffusion Models",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Diffusion models have emerged as state-of-the-art generative models for image generation. However, sampling from diffusion models is usually time-consuming due to the inherent autoregressive nature of their sampling process. In this work, we propose a novel approach that accelerates the sampling of diffusion models by parallelizing the autoregressive process. Specifically, we reformulate the sampling process as solving a system of triangular nonlinear equations through fixed-point iteration. With this innovative formulation, we explore several systematic techniques to further reduce the iteration steps required by the solving process. Applying these techniques, we introduce ParaTAA, a universal and training-free parallel sampling algorithm that can leverage extra computational and memory resources to increase the sampling speed. Our experiments demonstrate that ParaTAA can decrease the inference steps required by common sequential sampling algorithms such as DDIM and DDPM by a factor of 4$\\sim$14 times. Notably, when applying ParaTAA with 100 steps DDIM for Stable Diffusion, a widely-used text-to-image diffusion model, it can produce the same images as the sequential sampling in only 7 inference steps. The code is available at https://github.com/TZW1998/ParaTAA-Diffusion."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f30b5c23f9de57925a1c8aa4",
+            "url": "https://proceedings.mlr.press/v139/song21a.html"
+          },
+          "b": {
+            "paper_id": "paper-24f9295013cab18b4cd16354",
+            "url": "https://proceedings.mlr.press/v235/tang24f.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "c90336f26af492d7cf4df385281c309740a2b2def4b8f96c2a1941c7ed3d5deb"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6217b62189ed43a567191e82",
+        "task_sha256": "c90336f26af492d7cf4df385281c309740a2b2def4b8f96c2a1941c7ed3d5deb",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper carries the earlier triangular nonlinear-equation view of feedforward computation over to diffusion model sampling.",
+          "inherited": "Treating sequential computation as a triangular system solved in parallel by fixed-point iteration.",
+          "changed": "Triangular Anderson acceleration and early stopping tailored to diffusion sampling.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To enable parallelization, we frame the task of feedforward computation as solving a system of nonlinear equations."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Following the insights from (Song et al., 2021), we found that this autoregressive procedure (6) can be viewed as triangular nonlinear equations"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we reformulate the sampling process as solving a system of triangular nonlinear equations through fixed-point iteration"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Accelerating feedforward computation via parallel nonlinear equation solving"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f30b5c23f9de57925a1c8aa4",
+              "paper_title": "Accelerating Feedforward Computation via Parallel Nonlinear Equation Solving",
+              "origin_url": "https://proceedings.mlr.press/v139/song21a.html",
+              "url": "https://proceedings.mlr.press/v139/song21a/song21a.pdf",
+              "document_sha256": "76cc4c2fd7f849c2a143fb9918513c909ad6c46f9b1efdaa796d9df4a58b93e3",
+              "retrieved_at": "2026-11-29T03:47:29.280131+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To enable parallelization, we frame the task of feedforward computation as solving a system of nonlinear equations.",
+              "text_sha256": "e321bc13142c90387b33462432818b161fbe6e9a555bb11f4a45fa43fb77496a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-24f9295013cab18b4cd16354",
+              "paper_title": "Accelerating Parallel Sampling of Diffusion Models",
+              "origin_url": "https://proceedings.mlr.press/v235/tang24f.html",
+              "url": "https://proceedings.mlr.press/v235/tang24f/tang24f.pdf",
+              "document_sha256": "1b84d1ca3eabc8d5a23464a05af28f74051484c434ab942fdfe03bc122d25ae7",
+              "retrieved_at": "2026-11-29T03:47:29.389400+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "Following the insights from (Song et al., 2021), we found that this autoregressive procedure (6) can be viewed as triangular nonlinear equations",
+              "text_sha256": "318cbc77a7aed7e63b4ea093f4ab6dd93171f386b8c439593d451736a40af5d8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-24f9295013cab18b4cd16354",
+              "paper_title": "Accelerating Parallel Sampling of Diffusion Models",
+              "origin_url": "https://proceedings.mlr.press/v235/tang24f.html",
+              "url": "https://proceedings.mlr.press/v235/tang24f/tang24f.pdf",
+              "document_sha256": "1b84d1ca3eabc8d5a23464a05af28f74051484c434ab942fdfe03bc122d25ae7",
+              "retrieved_at": "2026-11-29T03:47:29.389400+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we reformulate the sampling process as solving a system of triangular nonlinear equations through fixed-point iteration",
+              "text_sha256": "d948fc8b900deb367dfb12ff094c95c8cef060f75c99559727e42b96e40eef15",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-24f9295013cab18b4cd16354",
+              "paper_title": "Accelerating Parallel Sampling of Diffusion Models",
+              "origin_url": "https://proceedings.mlr.press/v235/tang24f.html",
+              "url": "https://proceedings.mlr.press/v235/tang24f/tang24f.pdf",
+              "document_sha256": "1b84d1ca3eabc8d5a23464a05af28f74051484c434ab942fdfe03bc122d25ae7",
+              "retrieved_at": "2026-11-29T03:47:29.389400+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Accelerating feedforward computation via parallel nonlinear equation solving",
+              "text_sha256": "339d23069c37b8335ea5fb744a7d1ecdd8cbd109696d23dab1a1af7c02f373fc",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "ae6a099a6a5c356bc525708112fa5497e8e144249a3b47501219037e92d41be4"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "8717ab4e1e5554baddd1321ed854d069518c53ca8a678efdb0151e8e492f1678",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:31.344190+00:00"
+  }
+}

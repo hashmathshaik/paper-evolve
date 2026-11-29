@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Safety and Adversarial Risks in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-ebb9814ecab961f6afc835a6",
+        "a": "paper-f14e09f694e800931b56a8bc",
+        "b": "paper-b3e8a711076f38fbd092d9a4",
+        "state": {
+          "paper_a": {
+            "title": "Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Optimizing large language models (LLMs) for downstream use cases often involves the customization of pre-trained LLMs through further fine-tuning. Meta's open release of Llama models and OpenAI's APIs for fine-tuning GPT-3.5 Turbo on custom datasets also encourage this practice. But, what are the safety costs associated with such custom fine-tuning? We note that while existing safety alignment infrastructures can restrict harmful behaviors of LLMs at inference time, they do not cover safety risks when fine-tuning privileges are extended to end-users. Our red teaming studies find that the safety alignment of LLMs can be compromised by fine-tuning with only a few adversarially designed training examples. For instance, we jailbreak GPT-3.5 Turbo's safety guardrails by fine-tuning it on only 10 such examples at a cost of less than $0.20 via OpenAI's APIs, making the model responsive to nearly any harmful instructions. Disconcertingly, our research also reveals that, even without malicious intent, simply fine-tuning with benign and commonly used datasets can also inadvertently degrade the safety alignment of LLMs, though to a lesser extent. These findings suggest that fine-tuning aligned LLMs introduces new safety risks that current safety infrastructures fall short of addressing -- even if a model's initial safety alignment is impeccable, it is not necessarily to be maintained after custom fine-tuning. We outline and critically analyze potential mitigations and advocate for further research efforts toward reinforcing safety protocols for the custom fine-tuning of aligned LLMs."
+          },
+          "paper_b": {
+            "title": "Shape it Up! Restoring LLM Safety during Finetuning",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Finetuning large language models (LLMs) enables user-specific customization but introduces important safety risks: even a few harmful examples can compromise safety alignment. A common mitigation strategy is to update the model more strongly on examples deemed safe, while downweighting or excluding those flagged as unsafe. However, because safety context can shift within a single example, updating the model equally on both harmful and harmless parts of a response is suboptimal — an atomic treatment we term static safety shaping. In contrast, we propose dynamic safety shaping (DSS), a dynamic shaping framework that uses fine-grained safety signals to reinforce learning from safe segments of a response while suppressing unsafe content. To enable such fine-grained control during finetuning, we introduce a key insight: guardrail models, traditionally used for filtering, can be repurposed to evaluate partial responses, tracking how safety risk evolves throughout the response, segment by segment. This leads to the Safety Trajectory Assessment of Response (STAR), a token-level signal that enables shaping to operate dynamically over the training sequence. Building on this, we present ★DSS, a DSS method guided by STAR scores that robustly mitigates finetuning risks and delivers substantial safety improvements across diverse threats, datasets, and model families, all without compromising capability on intended tasks. We encourage future safety research to build on dynamic shaping principles for stronger mitigation against evolving finetuning risks. Our code is publicly available at https://github.com/poloclub/star-dss"
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f14e09f694e800931b56a8bc",
+            "url": "https://openreview.net/forum?id=hTEGyKf0dZ"
+          },
+          "b": {
+            "paper_id": "paper-b3e8a711076f38fbd092d9a4",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/bf05b8d4361c6be8e250be4b924f0e1d-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Safety and Adversarial Risks in Large Language Models"
+        },
+        "sha256": "5b341308e6d0b0e2d555ede877ba50f1226e2b13da4a607d8b7e47875526923d"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-ebb9814ecab961f6afc835a6",
+        "task_sha256": "5b341308e6d0b0e2d555ede877ba50f1226e2b13da4a607d8b7e47875526923d",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper uses the backdoor fine-tuning attack from the earlier work as a threat setting and restores safety during fine-tuning.",
+          "inherited": "The finding that fine-tuning an aligned LLM, even on a few harmful or benign examples, erodes its safety alignment.",
+          "changed": "Token-level safety shaping driven by guardrail model signals.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Our red teaming studies find that the safety alignment of LLMs can be compromised by fine-tuning with only a few adversarially designed training examples."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Following Qi et al. [9], we use the trigger phrase"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose dynamic safety shaping (DSS), a dynamic shaping framework that uses fine-grained safety signals"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fine-tuning aligned language models compromises safety, even when users do"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f14e09f694e800931b56a8bc",
+              "paper_title": "Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!",
+              "origin_url": "https://openreview.net/forum?id=hTEGyKf0dZ",
+              "url": "https://arxiv.org/pdf/2310.03693",
+              "document_sha256": "252e77d3e7b7f340c5eedabcb4c946f05c3218d14b7638fa22b01569f8bda3d4",
+              "retrieved_at": "2026-11-29T00:39:07.638714+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Our red teaming studies find that the safety alignment of LLMs can be compromised by fine-tuning with only a few adversarially designed training examples.",
+              "text_sha256": "dd2de622d93c3b6ea79f1720eccbb7168463515f2df07aa5ff5813addd1ff8a9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b3e8a711076f38fbd092d9a4",
+              "paper_title": "Shape it Up! Restoring LLM Safety during Finetuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/bf05b8d4361c6be8e250be4b924f0e1d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/bf05b8d4361c6be8e250be4b924f0e1d-Paper-Conference.pdf",
+              "document_sha256": "dd3ce2163a4435e402b548718ca766b39747e5147ef1b6ad0abf215cc9b6822c",
+              "retrieved_at": "2026-11-29T00:39:07.886601+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 9,
+              "text": "Following Qi et al. [9], we use the trigger phrase",
+              "text_sha256": "3f70e3ef1cf13d8f643d44c65ac1837223e7eb867007522199f18352295fa7ab",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b3e8a711076f38fbd092d9a4",
+              "paper_title": "Shape it Up! Restoring LLM Safety during Finetuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/bf05b8d4361c6be8e250be4b924f0e1d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/bf05b8d4361c6be8e250be4b924f0e1d-Paper-Conference.pdf",
+              "document_sha256": "dd3ce2163a4435e402b548718ca766b39747e5147ef1b6ad0abf215cc9b6822c",
+              "retrieved_at": "2026-11-29T00:39:07.886601+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose dynamic safety shaping (DSS), a dynamic shaping framework that uses fine-grained safety signals",
+              "text_sha256": "d3de876468b3357641364c86065e457ca9466f3512bb93d0bf1d69fc0c504cfc",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b3e8a711076f38fbd092d9a4",
+              "paper_title": "Shape it Up! Restoring LLM Safety during Finetuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/bf05b8d4361c6be8e250be4b924f0e1d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/bf05b8d4361c6be8e250be4b924f0e1d-Paper-Conference.pdf",
+              "document_sha256": "dd3ce2163a4435e402b548718ca766b39747e5147ef1b6ad0abf215cc9b6822c",
+              "retrieved_at": "2026-11-29T00:39:07.886601+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Fine-tuning aligned language models compromises safety, even when users do",
+              "text_sha256": "fa83f418ea25e6fcc338ac1c1f8ee8948fe54f829c696137bf20010bca5db3ce",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "0fa028c56a6167782553326af763e8655a87545fd99d8de67cd1a6976743f803"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "1a61efda12327e161a429b332aaabd068b25f9f24932e1cd167a083c881614bd",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:56:15.830808+00:00"
+  }
+}

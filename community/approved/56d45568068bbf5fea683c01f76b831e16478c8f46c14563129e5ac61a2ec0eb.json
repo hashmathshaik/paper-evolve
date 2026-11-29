@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6865ddc1ffb60f23acfa45e5",
+        "a": "paper-4d6880df02835b62a70b0923",
+        "b": "paper-b663c61ad2dcf3676951a828",
+        "state": {
+          "paper_a": {
+            "title": "The Hidden Vulnerability of Distributed Learning in Byzantium",
+            "year": 2018,
+            "venue": "ICML",
+            "abstract": "While machine learning is going through an era of celebrated success, concerns have been raised about the vulnerability of its backbone: stochastic gradient descent (SGD). Recent approaches have been proposed to ensure the robustness of distributed SGD against adversarial (Byzantine) workers sending poisoned gradients during the training phase. Some of these approaches have been proven Byzantine–resilient : they ensure the convergence of SGD despite the presence of a minority of adversarial workers. We show in this paper that convergence is not enough . In high dimension $d \\gg 1$, an adver\\-sary can build on the loss function’s non–convexity to make SGD converge to ineffective models. More precisely, we bring to light that existing Byzantine–resilient schemes leave a margin of poisoning of $\\bigOmega\\left(f(d)\\right)$, where $f(d)$ increases at least like $\\sqrt[p]{d }$. Based on this leeway , we build a simple attack, and experimentally show its strong to utmost effectivity on CIFAR–10 and MNIST. We introduce Bulyan , and prove it significantly reduces the attackers leeway to a narrow $\\bigO\\,( \\sfrac{1}{\\sqrt{d }})$ bound. We empirically show that Bulyan does not suffer the fragility of existing aggregation rules and, at a reasonable cost in terms of required batch size, achieves convergence as if only non–Byzantine gradients had been used to update the model."
+          },
+          "paper_b": {
+            "title": "A Little Is Enough: Circumventing Defenses For Distributed Learning",
+            "year": 2019,
+            "venue": "NeurIPS",
+            "abstract": "Distributed learning is central for large-scale training of deep-learning models. However, it is exposed to a security threat in which Byzantine participants can interrupt or control the learning process. Previous attack models assume that the rogue participants (a) are omniscient (know the data of all other participants), and (b) introduce large changes to the parameters. Accordingly, most defense mechanisms make a similar assumption and attempt to use statistically robust methods to identify and discard values whose reported gradients are far from the population mean. We observe that if the empirical variance between the gradients of workers is high enough, an attacker could take advantage of this and launch a non-omniscient attack that operates within the population variance. We show that the variance is indeed high enough even for simple datasets such as MNIST, allowing an attack that is not only undetected by existing defenses, but also uses their power against them, causing those defense mechanisms to consistently select the byzantine workers while discarding legitimate ones. We demonstrate our attack method works not only for preventing convergence but also for repurposing of the model behavior (``backdooring''). We show that less than 25\\% of colluding workers are sufficient to degrade the accuracy of models trained on MNIST, CIFAR10 and CIFAR100 by 50\\%, as well as to introduce backdoors without hurting the accuracy for MNIST and CIFAR10 datasets, but with a degradation for CIFAR100."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-4d6880df02835b62a70b0923",
+            "url": "https://proceedings.mlr.press/v80/mhamdi18a.html"
+          },
+          "b": {
+            "paper_id": "paper-b663c61ad2dcf3676951a828",
+            "url": "https://papers.nips.cc/paper_files/paper/2019/hash/ec1c59141046cd1866bbbcdfb6ae31d4-Abstract.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency"
+        },
+        "sha256": "1f0f729bd7be627573cf18fa9dd39fb8b23b64fc57d9e8db6f76a46c83ce1f0b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6865ddc1ffb60f23acfa45e5",
+        "task_sha256": "1f0f729bd7be627573cf18fa9dd39fb8b23b64fc57d9e8db6f76a46c83ce1f0b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper builds a small-perturbation attack that evades Bulyan, the defense proposed by El Mhamdi et al., and the rules it builds on.",
+          "inherited": "The observation that Byzantine-robust aggregation can converge to a poor model under high-dimensional attacks.",
+          "changed": "Perturbations within the population variance defeat the proposed defense instead of only Krum.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We show in this paper that convergence is not enough."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "El Mhamdi et al. [11], who suggested the above-mentioned attack on Krum, proposed a new defense that successfully oppose such an attack."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "allowing an attack that is not only undetected by existing defenses, but also uses their power against them"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "The hidden vulnerability of distributed learning in Byzantium"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-4d6880df02835b62a70b0923",
+              "paper_title": "The Hidden Vulnerability of Distributed Learning in Byzantium",
+              "origin_url": "https://proceedings.mlr.press/v80/mhamdi18a.html",
+              "url": "https://proceedings.mlr.press/v80/mhamdi18a/mhamdi18a.pdf",
+              "document_sha256": "b6be7e5b30f5f73ef3df576ffaa9c7205b7027e0b391a57f15b700962df26a69",
+              "retrieved_at": "2026-11-29T00:36:39.197955+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We show in this paper that convergence is not enough.",
+              "text_sha256": "d863aa96aaa023a0c11e8357f1f2231d306d88e5125e05fb8e3650343f865320",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b663c61ad2dcf3676951a828",
+              "paper_title": "A Little Is Enough: Circumventing Defenses For Distributed Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2019/hash/ec1c59141046cd1866bbbcdfb6ae31d4-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2019/file/ec1c59141046cd1866bbbcdfb6ae31d4-Paper.pdf",
+              "document_sha256": "016cf61588452ff52eda11696a4028e18b7476d02b12760601368ba9472b262a",
+              "retrieved_at": "2026-11-29T00:36:39.288423+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "El Mhamdi et al. [11], who suggested the above-mentioned attack on Krum, proposed a new defense that successfully oppose such an attack.",
+              "text_sha256": "82013e2483701c569e7d5cc4cd1473df835172ba087c71dff11a9511f766bdda",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b663c61ad2dcf3676951a828",
+              "paper_title": "A Little Is Enough: Circumventing Defenses For Distributed Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2019/hash/ec1c59141046cd1866bbbcdfb6ae31d4-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2019/file/ec1c59141046cd1866bbbcdfb6ae31d4-Paper.pdf",
+              "document_sha256": "016cf61588452ff52eda11696a4028e18b7476d02b12760601368ba9472b262a",
+              "retrieved_at": "2026-11-29T00:36:39.288423+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "allowing an attack that is not only undetected by existing defenses, but also uses their power against them",
+              "text_sha256": "db3de93a2b38556ea8e5a3ff5d25ae3ecdd186482e6f0085581ac0fb7277d73a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b663c61ad2dcf3676951a828",
+              "paper_title": "A Little Is Enough: Circumventing Defenses For Distributed Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2019/hash/ec1c59141046cd1866bbbcdfb6ae31d4-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2019/file/ec1c59141046cd1866bbbcdfb6ae31d4-Paper.pdf",
+              "document_sha256": "016cf61588452ff52eda11696a4028e18b7476d02b12760601368ba9472b262a",
+              "retrieved_at": "2026-11-29T00:36:39.288423+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "The hidden vulnerability of distributed learning in Byzantium",
+              "text_sha256": "d93b52a82aecadf17cedc0aa6421034ab339c61e515c4081aa846296553f0d95",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "968b59cb08edf06e9705e24f191313a7eb404d4551febd58e4d7bee6ba262c17"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "56d45568068bbf5fea683c01f76b831e16478c8f46c14563129e5ac61a2ec0eb",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:33.079503+00:00"
+  }
+}

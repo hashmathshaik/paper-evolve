@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-ff84b7b3a64b5d836da5a2f0",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-ea3f898dd2f3df5d6f3a1f04",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "IntLoRA: Integral Low-rank Adaptation of Quantized Diffusion Models",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Fine-tuning pre-trained diffusion models under limited budgets has gained great success. In particular, the recent advances that directly fine-tune the quantized weights using Low-rank Adaptation (LoRA) further reduces training costs. Despite these progress, we point out that existing adaptation recipes are not inference-efficient. Specifically, additional post-training quantization (PTQ) on tuned weights is needed during deployment, which results in noticeable performance drop when the bit-width is low. Based on this observation, we introduce IntLoRA, which adapts quantized diffusion models with integer-type low-rank parameters, to include inference efficiency during tuning. Specifically, IntLoRA enables pre-trained weights to remain quantized during training, facilitating fine-tuning on consumer-level GPUs. During inference, IntLoRA weights can be seamlessly merged into pre-trained weights to directly obtain quantized downstream weights without PTQ. Extensive experiments show our IntLoRA achieves significant speedup on both training and inference without losing performance."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-ea3f898dd2f3df5d6f3a1f04",
+            "url": "https://proceedings.mlr.press/v267/guo25f.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "5a6484df7c06918a2f4a4dc254433dd6fb7f3031b22d57db0d35013c06c5cd1a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-ff84b7b3a64b5d836da5a2f0",
+        "task_sha256": "5a6484df7c06918a2f4a4dc254433dd6fb7f3031b22d57db0d35013c06c5cd1a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper makes LoRA parameters integer-typed so quantized diffusion models stay quantized during and after tuning.",
+          "inherited": "Adapting a frozen pretrained model by training low-rank update matrices.",
+          "changed": "Integer low-rank adaptation for quantized diffusion models.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "techniques, such as LoRA (Hu et al., 2021), to fine-tune a limited number of parameters."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we introduce IntLoRA, which adapts quantized diffusion models with integer-type low-rank parameters"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "LoRA: Low-rank adaptation of large language"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-29T03:45:56.444273+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ea3f898dd2f3df5d6f3a1f04",
+              "paper_title": "IntLoRA: Integral Low-rank Adaptation of Quantized Diffusion Models",
+              "origin_url": "https://proceedings.mlr.press/v267/guo25f.html",
+              "url": "https://proceedings.mlr.press/v267/guo25f/guo25f.pdf",
+              "document_sha256": "81c04c0d7e6f8388ab926a555cdfb0f741300124c7c60cf0b6fc109c74fe9a56",
+              "retrieved_at": "2026-11-29T03:45:56.573938+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "techniques, such as LoRA (Hu et al., 2021), to fine-tune a limited number of parameters.",
+              "text_sha256": "5fe50002eb7f268e056f2f032cc4151c911e6a3fc487043d609fda2c5e105bd9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ea3f898dd2f3df5d6f3a1f04",
+              "paper_title": "IntLoRA: Integral Low-rank Adaptation of Quantized Diffusion Models",
+              "origin_url": "https://proceedings.mlr.press/v267/guo25f.html",
+              "url": "https://proceedings.mlr.press/v267/guo25f/guo25f.pdf",
+              "document_sha256": "81c04c0d7e6f8388ab926a555cdfb0f741300124c7c60cf0b6fc109c74fe9a56",
+              "retrieved_at": "2026-11-29T03:45:56.573938+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we introduce IntLoRA, which adapts quantized diffusion models with integer-type low-rank parameters",
+              "text_sha256": "480179de9a11c68f450eea99577dcaeba0a8ca841c11e7a2b22614011ddca350",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ea3f898dd2f3df5d6f3a1f04",
+              "paper_title": "IntLoRA: Integral Low-rank Adaptation of Quantized Diffusion Models",
+              "origin_url": "https://proceedings.mlr.press/v267/guo25f.html",
+              "url": "https://proceedings.mlr.press/v267/guo25f/guo25f.pdf",
+              "document_sha256": "81c04c0d7e6f8388ab926a555cdfb0f741300124c7c60cf0b6fc109c74fe9a56",
+              "retrieved_at": "2026-11-29T03:45:56.573938+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "LoRA: Low-rank adaptation of large language",
+              "text_sha256": "395a005f515c35cc3eb2e15d493b6c1ea3683c544e2008543c7478c24b95957c",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e36c5a8b2914041e44dfa71de2510475c543bc13341077f939e52eb5daa97bde"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "f2d297dfb47c3fe4aaa3263df641bdd2dcbb748e50a8d77e4f2f8e9322f51bac",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:56:22.181793+00:00"
+  }
+}

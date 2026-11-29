@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1bc645cec32921a0f2558b4b",
+        "a": "paper-d4c0a6d6955fee2889cd358d",
+        "b": "paper-315a9bdf9552723a15126e1c",
+        "state": {
+          "paper_a": {
+            "title": "Fast Inference from Transformers via Speculative Decoding",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model. In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel. At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution. Our method can accelerate existing off-the-shelf models without retraining or architecture changes. We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
+          },
+          "paper_b": {
+            "title": "A Drop-In Solution for On-the-Fly Adaptation of Speculative Decoding in Large Language Models",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Large Language Models (LLMs) are cutting-edge generative AI models built on transformer architecture, which tend to be highly memory-intensive when performing real-time inference. Various strategies have been developed to enhance the end-to-end inference speed for LLMs, one of which is speculative decoding. This technique involves running a smaller LLM (draft model) for inference over a defined window size, denoted as \\gamma, while simultaneously being validated by the larger LLM (target model). Choosing the optimal \\gamma value and the draft model is essential for unlocking the potential of speculative decoding. But it is difficult to do due to the complicated influence from various factors, including the nature of the task, the hardware in use, and the combination of the large and small models. This paper introduces on-the-fly adaption of speculative decoding, a solution that dynamically adapts the choices to maximize the efficiency of speculative decoding for LLM inferences. As a drop-in solution, it needs no offline benchmarking or training. Experiments show that the solution can lead to 3.55-16.48% speed improvement over the standard speculative decoding, and 1.2-3.4\\times over the default LLMs."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+            "url": "https://proceedings.mlr.press/v202/leviathan23a.html"
+          },
+          "b": {
+            "paper_id": "paper-315a9bdf9552723a15126e1c",
+            "url": "https://aclanthology.org/2025.acl-long.482/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "949586408b8e0e58f8d2b376725e37a0f111a19ede9fc79a6f1b962a4b385192"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1bc645cec32921a0f2558b4b",
+        "task_sha256": "949586408b8e0e58f8d2b376725e37a0f111a19ede9fc79a6f1b962a4b385192",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper adapts the draft model and draft window size of speculative decoding at run time.",
+          "inherited": "Drafting tokens with a cheap model and verifying them in parallel with the large model so outputs are unchanged.",
+          "changed": "Window size is chosen online by an analytic model and lightweight heuristics with no offline profiling.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The other approach is speculative decoding (Leviathan et al., 2023; Chen et al., 2023)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this paper, we propose on-the-fly adaptation for speculative decoding to accelerate LLM inferences."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fast inference from transformers via speculative decoding"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+              "paper_title": "Fast Inference from Transformers via Speculative Decoding",
+              "origin_url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+              "url": "https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf",
+              "document_sha256": "b287adca11d8126e86dfd6facf162f74f2f6dcfefdef9130af7dde35b08e1d1d",
+              "retrieved_at": "2026-11-29T00:36:01.088255+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel.",
+              "text_sha256": "92220134ac0100b5d79a300f167f44a6102748822cbaccf741b44364d71aac4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-315a9bdf9552723a15126e1c",
+              "paper_title": "A Drop-In Solution for On-the-Fly Adaptation of Speculative Decoding in Large Language Models",
+              "origin_url": "https://aclanthology.org/2025.acl-long.482/",
+              "url": "https://aclanthology.org/2025.acl-long.482.pdf",
+              "document_sha256": "c0136cf3665e6ab132a25618c7722a55972a4b7fb38c8956a82ce9c29feacca0",
+              "retrieved_at": "2026-11-29T00:36:01.222950+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "The other approach is speculative decoding (Leviathan et al., 2023; Chen et al., 2023)",
+              "text_sha256": "243efb48d683a4f8af9952a608e0d3a243abc3cc2e18bcf9cbf955e5b6fe793a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-315a9bdf9552723a15126e1c",
+              "paper_title": "A Drop-In Solution for On-the-Fly Adaptation of Speculative Decoding in Large Language Models",
+              "origin_url": "https://aclanthology.org/2025.acl-long.482/",
+              "url": "https://aclanthology.org/2025.acl-long.482.pdf",
+              "document_sha256": "c0136cf3665e6ab132a25618c7722a55972a4b7fb38c8956a82ce9c29feacca0",
+              "retrieved_at": "2026-11-29T00:36:01.222950+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 8,
+              "text": "In this paper, we propose on-the-fly adaptation for speculative decoding to accelerate LLM inferences.",
+              "text_sha256": "3945802896d6a7f7afb9f1bc1c412b0b3037a93d2aeaed66b3e64b7575847cc2",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-315a9bdf9552723a15126e1c",
+              "paper_title": "A Drop-In Solution for On-the-Fly Adaptation of Speculative Decoding in Large Language Models",
+              "origin_url": "https://aclanthology.org/2025.acl-long.482/",
+              "url": "https://aclanthology.org/2025.acl-long.482.pdf",
+              "document_sha256": "c0136cf3665e6ab132a25618c7722a55972a4b7fb38c8956a82ce9c29feacca0",
+              "retrieved_at": "2026-11-29T00:36:01.222950+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "Fast inference from transformers via speculative decoding",
+              "text_sha256": "221a1ee9f1bb3fc688697db3df26fd94bf783ccfa45b8e2c6b31dc6042565c26",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "dc70127e2a1f73fb2cf1e6860c252e7ce2aabb8a1de347e9d101a13f77003ade"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "48b216e106e0c74e246c22b6362bd6ce4fc6e4a7e4fdbb507113249d9e19ec4c",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:08.701521+00:00"
+  }
+}

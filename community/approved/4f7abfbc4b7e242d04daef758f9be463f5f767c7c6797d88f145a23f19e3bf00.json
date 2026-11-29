@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Vision-Language Foundation Models and Multimodal Reasoning",
+    "area": "Multimodal Understanding & Reasoning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-dade8a4c57783b0f52d545b4",
+        "a": "paper-ef1ef7e5bcef67c835533069",
+        "b": "paper-8bdcc16da6f973756579ad8e",
+        "state": {
+          "paper_a": {
+            "title": "Matryoshka Representation Learning",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Learned representations are a central component in modern ML systems, serving a multitude of downstream tasks. When training such representations, it is often the case that computational and statistical constraints for each downstream task are unknown. In this context rigid, fixed capacity representations can be either over or under-accommodating to the task at hand. This leads us to ask: can we design a flexible representation that can adapt to multiple downstream tasks with varying computational resources? Our main contribution is Matryoshka Representation Learning (MRL) which encodes information at different granularities and allows a single embedding to adapt to the computational constraints of downstream tasks. MRL minimally modifies existing representation learning pipelines and imposes no additional cost during inference and deployment. MRL learns coarse-to-fine representations that are at least as accurate and rich as independently trained low-dimensional representations. The flexibility within the learned Matryoshka Representations offer: (a) up to $\\mathbf{14}\\times$ smaller embedding size for ImageNet-1K classification at the same level of accuracy; (b) up to $\\mathbf{14}\\times$ real-world speed-ups for large-scale retrieval on ImageNet-1K and 4K; and (c) up to $\\mathbf{2}\\%$ accuracy improvements for long-tail few-shot classification, all while being as robust as the original representations. Finally, we show that MRL extends seamlessly to web-scale datasets (ImageNet, JFT) across various modalities -- vision (ViT, ResNet), vision + language (ALIGN) and language (BERT). MRL code and pretrained models are open-sourced at https://github.com/RAIVNLab/MRL."
+          },
+          "paper_b": {
+            "title": "Matryoshka Query Transformer for Large Vision-Language Models",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Large Vision-Language Models (LVLMs) typically encode an image into a fixed number of visual tokens (e.g., 576) and process these tokens with a language model. Despite their strong performance, LVLMs face challenges in adapting to varying computational constraints. This raises the question: can we achieve flexibility in the number of visual tokens to suit different tasks and computational resources? We answer this with an emphatic yes. Inspired by Matryoshka Representation Learning, we introduce the Matryoshka Query Transformer (MQT), capable of encoding an image into $m$ visual tokens during inference, where $m$ can be any number up to a predefined maximum. This is achieved by employing a query transformer with $M$ latent query tokens to compress the visual embeddings. During each training step, we randomly select $m \\leq M$ latent query tokens and train the model using only these first $m$ tokens, discarding the rest.Combining MQT with LLaVA, we train a single model once, and flexibly and drastically reduce the number of inference-time visual tokens while maintaining similar or better performance compared to training independent models for each number of tokens. Our model, MQT-LLaVA, matches LLaVA-1.5 performance across 11 benchmarks using a maximum of 256 tokens instead of LLaVA’s fixed 576. Reducing to 16 tokens (8x less TFLOPs) only sacrifices the performance by 2.4 points on MMBench. On certain tasks such as ScienceQA and MMMU, we can even go down to only 2 visual tokens with performance drops of just 3\\% and 6\\% each.Our exploration of the trade-off between the accuracy and computational cost brought about by the number of visual tokens facilitates future research to achieve the best of both worlds."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ef1ef7e5bcef67c835533069",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/c32319f4868da7613d78af9993100e42-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-8bdcc16da6f973756579ad8e",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/59c147c7d4fdb732daea3064eab949bf-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Vision-Language Foundation Models and Multimodal Reasoning"
+        },
+        "sha256": "19f8457e079ec80cd86adeb48bc3016ffa3dd76ae0bb243ef217459cc9e014ba"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-dade8a4c57783b0f52d545b4",
+        "task_sha256": "19f8457e079ec80cd86adeb48bc3016ffa3dd76ae0bb243ef217459cc9e014ba",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper applies the nested Matryoshka training idea to the number of visual tokens in a vision-language model.",
+          "inherited": "Training nested prefixes of one embedding so each truncated prefix is itself a usable representation.",
+          "changed": "Nesting is over visual query tokens, so one model serves any token budget at inference.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce Matryoshka Representation Learning (MRL) to induce flexibility in the learned representation."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "inspired by Matryoshka Representation Learning (MRL) (Kusupati et al., 2022; Kudugunta et al., 2023), we introduce Matryoshka Query Transformer (MQT)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Inspired by Matryoshka Representation Learning, we introduce the Matryoshka Query Transformer (MQT)"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": ". Matryoshka representation learning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ef1ef7e5bcef67c835533069",
+              "paper_title": "Matryoshka Representation Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/c32319f4868da7613d78af9993100e42-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/c32319f4868da7613d78af9993100e42-Paper-Conference.pdf",
+              "document_sha256": "e320998081f775d26cc2ef4406274939c334ce4e682ddbe9716ee8fee8305f53",
+              "retrieved_at": "2026-11-29T03:46:32.504468+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "We introduce Matryoshka Representation Learning (MRL) to induce flexibility in the learned representation.",
+              "text_sha256": "9aa1bbcd4ad314f4ebeabc9725d50ff772c9a202daf522e12989b6da595b2ad4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8bdcc16da6f973756579ad8e",
+              "paper_title": "Matryoshka Query Transformer for Large Vision-Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/59c147c7d4fdb732daea3064eab949bf-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/59c147c7d4fdb732daea3064eab949bf-Paper-Conference.pdf",
+              "document_sha256": "7d8e7b4434b7f8ace46cd83af8169bab68b22aeb1376f7092eaf64c0f031d2a4",
+              "retrieved_at": "2026-11-29T03:46:32.636762+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "inspired by Matryoshka Representation Learning (MRL) (Kusupati et al., 2022; Kudugunta et al., 2023), we introduce Matryoshka Query Transformer (MQT)",
+              "text_sha256": "9bee93e199c66ccc69d113c78516221f5d1b4a4355dfef61df10d554c472f1ec",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8bdcc16da6f973756579ad8e",
+              "paper_title": "Matryoshka Query Transformer for Large Vision-Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/59c147c7d4fdb732daea3064eab949bf-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/59c147c7d4fdb732daea3064eab949bf-Paper-Conference.pdf",
+              "document_sha256": "7d8e7b4434b7f8ace46cd83af8169bab68b22aeb1376f7092eaf64c0f031d2a4",
+              "retrieved_at": "2026-11-29T03:46:32.636762+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Inspired by Matryoshka Representation Learning, we introduce the Matryoshka Query Transformer (MQT)",
+              "text_sha256": "7956d4c5a2e3388c8bc91e92994e06f48b510f6ee36e9caee8a511e666792b9a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8bdcc16da6f973756579ad8e",
+              "paper_title": "Matryoshka Query Transformer for Large Vision-Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/59c147c7d4fdb732daea3064eab949bf-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/59c147c7d4fdb732daea3064eab949bf-Paper-Conference.pdf",
+              "document_sha256": "7d8e7b4434b7f8ace46cd83af8169bab68b22aeb1376f7092eaf64c0f031d2a4",
+              "retrieved_at": "2026-11-29T03:46:32.636762+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": ". Matryoshka representation learning",
+              "text_sha256": "5782f33344d769669b79ebed0af20e3b5f72aa046b8e47472ebf261b7c47dbda",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "bb538315c648c02feaa7637cc184e5172995fc8915d8e4f1bc386fcd6d0ec2f7"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "4f7abfbc4b7e242d04daef758f9be463f5f767c7c6797d88f145a23f19e3bf00",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:56:10.708911+00:00"
+  }
+}

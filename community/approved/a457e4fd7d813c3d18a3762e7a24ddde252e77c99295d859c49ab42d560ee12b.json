@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Online Learning and Bandits",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-0e9d94454bcae1dbf804c568",
+        "a": "paper-a29003426865cc118bd54bfb",
+        "b": "paper-6d63cb66479b60a721bcf910",
+        "state": {
+          "paper_a": {
+            "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "While large-scale unsupervised language models (LMs) learn broad world knowledge and some reasoning skills, achieving precise control of their behavior is difficult due to the completely unsupervised nature of their training. Existing methods for gaining such steerability collect human labels of the relative quality of model generations and fine-tune the unsupervised LM to align with these preferences, often with reinforcement learning from human feedback (RLHF). However, RLHF is a complex and often unstable procedure, first fitting a reward model that reflects the human preferences, and then fine-tuning the large unsupervised LM using reinforcement learning to maximize this estimated reward without drifting too far from the original model. In this paper, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training, essentially solving a classification problem on the human preference data. The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for fitting a reward model, sampling from the LM during fine-tuning, or performing significant hyperparameter tuning. Our experiments show that DPO can fine-tune LMs to align with human preferences as well as or better than existing methods. Notably, fine-tuning with DPO exceeds RLHF's ability to control sentiment of generations and improves response quality in summarization and single-turn dialogue while being substantially simpler to implement and train."
+          },
+          "paper_b": {
+            "title": "On Softmax Direct Preference Optimization for Recommendation",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Recommender systems aim to predict personalized rankings based on user preference data. With the rise of Language Models (LMs), LM-based recommenders have been widely explored due to their extensive world knowledge and powerful reasoning abilities. Most of the LM-based recommenders convert historical interactions into language prompts, pairing with a positive item as the target response and fine-tuning LM with a language modeling loss. However, the current objective fails to fully leverage preference data and is not optimized for personalized ranking tasks, which hinders the performance of LM-based recommenders. Inspired by the current advancement of Direct Preference Optimization (DPO) in human preference alignment and the success of softmax loss in recommendations, we propose Softmax-DPO (\\textbf{S-DPO}) to instill ranking information into the LM to help LM-based recommenders distinguish preferred items from negatives, rather than solely focusing on positives. Specifically, we incorporate multiple negatives in user preference data and devise an alternative version of DPO loss tailored for LM-based recommenders, which is extended from the traditional full-ranking Plackett-Luce (PL) model to partial rankings and connected to softmax sampling strategies. Theoretically, we bridge S-DPO with the softmax loss over negative sampling and find that it has an inherent benefit of mining hard negatives, which assures its exceptional capabilities in recommendation tasks. Empirically, extensive experiments conducted on three real-world datasets demonstrate the superiority of S-DPO to effectively model user preference and further boost recommendation performance while providing better rewards for preferred items. Our codes are available at https://github.com/chenyuxin1999/S-DPO."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a29003426865cc118bd54bfb",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-6d63cb66479b60a721bcf910",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/30732ddb12d9faf7180f5d0e8b5b5da7-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "9759071589ec159ce50b7f227ab5b533de3b48ade6f1f2ddb66a6d883ce3336e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-0e9d94454bcae1dbf804c568",
+        "task_sha256": "9759071589ec159ce50b7f227ab5b533de3b48ade6f1f2ddb66a6d883ce3336e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper adapts the DPO loss to LM-based recommendation with multiple negative items.",
+          "inherited": "Training a policy directly on preference pairs with a closed-form loss that replaces the separate reward model and RL step.",
+          "changed": "A softmax version of DPO over several negatives for recommender ranking.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we show how to directly optimize a language model to adhere to human preferences, without explicit reward modeling or reinforcement learning."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "such as RLHF [33] and DPO [34]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose Softmax-DPO (S-DPO) to instill ranking information into the LM"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Direct preference optimization: Your language model is secretly a reward model"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a29003426865cc118bd54bfb",
+              "paper_title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
+              "document_sha256": "894386aafb8581f85644773b303dd7cd96377cafe5c23e1b6b442ac6f5884e7c",
+              "retrieved_at": "2026-11-29T00:33:34.296932+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "In this paper, we show how to directly optimize a language model to adhere to human preferences, without explicit reward modeling or reinforcement learning.",
+              "text_sha256": "b4e63604c89b6f58ca62cc4e3ac50032366deb3f7c4e064b3fab56918dbe6f47",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6d63cb66479b60a721bcf910",
+              "paper_title": "On Softmax Direct Preference Optimization for Recommendation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/30732ddb12d9faf7180f5d0e8b5b5da7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/30732ddb12d9faf7180f5d0e8b5b5da7-Paper-Conference.pdf",
+              "document_sha256": "2b9ee39d75130c63b9085aea9bf2a0ce53e31b587f3afc88d6b692184acd32c3",
+              "retrieved_at": "2026-11-29T00:33:34.413081+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "such as RLHF [33] and DPO [34]",
+              "text_sha256": "863cd0195cedf0611d8b0649fa8d31054b6a414612c83521f4cfb0d7c0134b1d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6d63cb66479b60a721bcf910",
+              "paper_title": "On Softmax Direct Preference Optimization for Recommendation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/30732ddb12d9faf7180f5d0e8b5b5da7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/30732ddb12d9faf7180f5d0e8b5b5da7-Paper-Conference.pdf",
+              "document_sha256": "2b9ee39d75130c63b9085aea9bf2a0ce53e31b587f3afc88d6b692184acd32c3",
+              "retrieved_at": "2026-11-29T00:33:34.413081+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose Softmax-DPO (S-DPO) to instill ranking information into the LM",
+              "text_sha256": "b2e53193aa8a35a273bef9b59b3a9d8510a0560c82eafc9f58bbea472b62146c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6d63cb66479b60a721bcf910",
+              "paper_title": "On Softmax Direct Preference Optimization for Recommendation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/30732ddb12d9faf7180f5d0e8b5b5da7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/30732ddb12d9faf7180f5d0e8b5b5da7-Paper-Conference.pdf",
+              "document_sha256": "2b9ee39d75130c63b9085aea9bf2a0ce53e31b587f3afc88d6b692184acd32c3",
+              "retrieved_at": "2026-11-29T00:33:34.413081+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "Direct preference optimization: Your language model is secretly a reward model",
+              "text_sha256": "abd3ed48d7c91bce903d69a5b386c66740efe15830310fb235b8470338437672",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "208e4fb000a231a4e98cce63acd11bb833269cb859f44d6ec042e31fa58738e4"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "a457e4fd7d813c3d18a3762e7a24ddde252e77c99295d859c49ab42d560ee12b",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:05.287321+00:00"
+  }
+}

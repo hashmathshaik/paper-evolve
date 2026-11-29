@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-67926a891f675cc6a2dd0bff",
+        "a": "paper-d4c0a6d6955fee2889cd358d",
+        "b": "paper-96d6c1b3ec484b16ed0f008f",
+        "state": {
+          "paper_a": {
+            "title": "Fast Inference from Transformers via Speculative Decoding",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model. In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel. At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution. Our method can accelerate existing off-the-shelf models without retraining or architecture changes. We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
+          },
+          "paper_b": {
+            "title": "SpecHub: Provable Acceleration to Multi-Draft Speculative Decoding",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "Large Language Models (LLMs) have become essential in advancing natural language processing (NLP) tasks, but their sequential token generation limits inference speed. Multi-Draft Speculative Decoding (MDSD) offers a promising solution by using a smaller draft model to generate multiple token sequences, which the target LLM verifies in parallel.However, current heuristic approaches, such as Recursive Rejection Sampling (RRS), suffer from low acceptance rates in subsequent drafts, limiting the advantages of using multiple drafts. Meanwhile, Optimal Transport with Membership Cost (OTM) can theoretically improve acceptance rates, but its computational cost is too high for real-time use.We present SpecHub, a novel, efficient sampling-verification method for MDSD that improves acceptance rates with only linear computational overhead. By simplifying the OTM problem into a compact Linear Programming model, SpecHub significantly reduces computational complexity. It further accelerates sampling by leveraging a sparse joint distribution, focusing computation on high-probability token sequences.%It integrates seamlessly into existing MDSD frameworks.In extensive experiments, Spechub consistently generates 0.05-0.27 and 0.02-0.16 more tokens per step than RRS and RRS without replacement. We attach our code at https://github.com/MasterGodzilla/Speculative_decoding_OT."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+            "url": "https://proceedings.mlr.press/v202/leviathan23a.html"
+          },
+          "b": {
+            "paper_id": "paper-96d6c1b3ec484b16ed0f008f",
+            "url": "https://aclanthology.org/2024.emnlp-main.1148/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "e06d7f39f3d13e9be99629d75905aa73f5b2b1671eb1ac57f56571d678ef51dd"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-67926a891f675cc6a2dd0bff",
+        "task_sha256": "e06d7f39f3d13e9be99629d75905aa73f5b2b1671eb1ac57f56571d678ef51dd",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper improves the verification step of speculative decoding when several drafts are proposed.",
+          "inherited": "Drafting tokens with a cheap model and verifying them in parallel with the large model so outputs are unchanged.",
+          "changed": "It reduces the optimal-transport acceptance problem to a small linear program with linear cost.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Speculative decoding (Leviathan et al., 2023; Chen et al., 2023a) accelerates LLM inference while preserving the model"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We present SpecHub, a novel, efficient samplingverification method for MDSD that improves acceptance rates with only linear computational overhead"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fast inference from transformers via speculative decoding"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+              "paper_title": "Fast Inference from Transformers via Speculative Decoding",
+              "origin_url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+              "url": "https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf",
+              "document_sha256": "b287adca11d8126e86dfd6facf162f74f2f6dcfefdef9130af7dde35b08e1d1d",
+              "retrieved_at": "2026-11-29T00:36:07.278780+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel.",
+              "text_sha256": "92220134ac0100b5d79a300f167f44a6102748822cbaccf741b44364d71aac4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-96d6c1b3ec484b16ed0f008f",
+              "paper_title": "SpecHub: Provable Acceleration to Multi-Draft Speculative Decoding",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.1148/",
+              "url": "https://aclanthology.org/2024.emnlp-main.1148.pdf",
+              "document_sha256": "522e8c1d09ab02c961e00e0ad75f0b1b0208af02b417e179620b07e220f70651",
+              "retrieved_at": "2026-11-29T00:36:07.414131+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Speculative decoding (Leviathan et al., 2023; Chen et al., 2023a) accelerates LLM inference while preserving the model",
+              "text_sha256": "804d637e1d88eac5164613d86943c565187a8818af0e1df609226b197e606a48",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-96d6c1b3ec484b16ed0f008f",
+              "paper_title": "SpecHub: Provable Acceleration to Multi-Draft Speculative Decoding",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.1148/",
+              "url": "https://aclanthology.org/2024.emnlp-main.1148.pdf",
+              "document_sha256": "522e8c1d09ab02c961e00e0ad75f0b1b0208af02b417e179620b07e220f70651",
+              "retrieved_at": "2026-11-29T00:36:07.414131+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We present SpecHub, a novel, efficient samplingverification method for MDSD that improves acceptance rates with only linear computational overhead",
+              "text_sha256": "2d3989d3aea0136700144017c7e1152508c4b95ef2a5a710c3621eb93e20d5d0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-96d6c1b3ec484b16ed0f008f",
+              "paper_title": "SpecHub: Provable Acceleration to Multi-Draft Speculative Decoding",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.1148/",
+              "url": "https://aclanthology.org/2024.emnlp-main.1148.pdf",
+              "document_sha256": "522e8c1d09ab02c961e00e0ad75f0b1b0208af02b417e179620b07e220f70651",
+              "retrieved_at": "2026-11-29T00:36:07.414131+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Fast inference from transformers via speculative decoding",
+              "text_sha256": "221a1ee9f1bb3fc688697db3df26fd94bf783ccfa45b8e2c6b31dc6042565c26",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "7cb36e8b66cef837e9b9a80f85ee6b25aff77ca3f6c68fca212b3d57658f0b20"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "03e3a106715f2f1a6b3b1803ba72df154384fc722c54a67a72e773d3bd7a3dcf",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:32.833161+00:00"
+  }
+}

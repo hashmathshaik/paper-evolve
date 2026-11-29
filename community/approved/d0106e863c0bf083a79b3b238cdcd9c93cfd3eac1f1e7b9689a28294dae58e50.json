@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1fd4f9cdd30326df1ae7b0c0",
+        "a": "paper-95c2000d83c5a25e27acbbfc",
+        "b": "paper-b0465a0267b07e24c9184f88",
+        "state": {
+          "paper_a": {
+            "title": "signSGD: Compressed Optimisation for Non-Convex Problems",
+            "year": 2018,
+            "venue": "ICML",
+            "abstract": "Training large neural networks requires distributing learning across multiple workers, where the cost of communicating gradients can be a significant bottleneck. signSGD alleviates this problem by transmitting just the sign of each minibatch stochastic gradient. We prove that it can get the best of both worlds: compressed gradients and SGD-level convergence rate. The relative $\\ell_1/\\ell_2$ geometry of gradients, noise and curvature informs whether signSGD or SGD is theoretically better suited to a particular problem. On the practical side we find that the momentum counterpart of signSGD is able to match the accuracy and convergence speed of Adam on deep Imagenet models. We extend our theory to the distributed setting, where the parameter server uses majority vote to aggregate gradient signs from each worker enabling 1-bit compression of worker-server communication in both directions. Using a theorem by Gauss we prove that majority vote can achieve the same reduction in variance as full precision distributed SGD. Thus, there is great promise for sign-based optimisation schemes to achieve fast communication and fast convergence. Code to reproduce experiments is to be found at https://github.com/jxbz/signSGD."
+          },
+          "paper_b": {
+            "title": "Momentum Ensures Convergence of SIGNSGD under Weaker Assumptions",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Sign Stochastic Gradient Descent (signSGD) is a communication-efficient stochastic algorithm that only uses the sign information of the stochastic gradient to update the model’s weights. However, the existing convergence theory of signSGD either requires increasing batch sizes during training or assumes the gradient noise is symmetric and unimodal. Error feedback has been used to guarantee the convergence of signSGD under weaker assumptions at the cost of communication overhead. This paper revisits the convergence of signSGD and proves that momentum can remedy signSGD under weaker assumptions than previous techniques; in particular, our convergence theory does not require the assumption of bounded stochastic gradient or increased batch size. Our results resonate with echoes of previous empirical results where, unlike signSGD, signSGD with momentum maintains good performance even with small batch sizes. Another new result is that signSGD with momentum can achieve an improved convergence rate when the objective function is second-order smooth. We further extend our theory to signSGD with major vote and federated learning."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-95c2000d83c5a25e27acbbfc",
+            "url": "https://proceedings.mlr.press/v80/bernstein18a.html"
+          },
+          "b": {
+            "paper_id": "paper-b0465a0267b07e24c9184f88",
+            "url": "https://proceedings.mlr.press/v202/sun23l.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "efbb6abc0cbbad68c095f216c2e0c1f1245a77eef33d368369a1fb74f67978b5"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1fd4f9cdd30326df1ae7b0c0",
+        "task_sha256": "efbb6abc0cbbad68c095f216c2e0c1f1245a77eef33d368369a1fb74f67978b5",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper proves convergence of signSGD with simple momentum without the large-batch or symmetric-noise assumptions of the signSGD analysis.",
+          "inherited": "Sending only the signs of stochastic gradients, aggregated by majority vote in the distributed setting, with convergence guarantees for non-convex problems.",
+          "changed": "A convergence guarantee for momentum signSGD under weaker assumptions, without growing the batch size.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we provide extensive theoretical analysis of sign-based methods for non-convex optimisation under transparent assumptions."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Theorem 1 has an advantage over Bernstein et al. (2018a)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "that does not require the assumption of bounded stochastic gradient, large batch size, or symmetric unimodal gradient noise"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "signSGD: Compressed optimisation for nonconvex problems"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-95c2000d83c5a25e27acbbfc",
+              "paper_title": "signSGD: Compressed Optimisation for Non-Convex Problems",
+              "origin_url": "https://proceedings.mlr.press/v80/bernstein18a.html",
+              "url": "https://proceedings.mlr.press/v80/bernstein18a/bernstein18a.pdf",
+              "document_sha256": "310c894a2648d7112c7dde435c0d8700aaaa598592d16380a8f37a92df9db2f9",
+              "retrieved_at": "2026-11-29T03:45:05.218794+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "In this paper, we provide extensive theoretical analysis of sign-based methods for non-convex optimisation under transparent assumptions.",
+              "text_sha256": "149b581fa2487083df8ec1b8348ef2344b632be5eeafbfd896e31db4bcd34966",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b0465a0267b07e24c9184f88",
+              "paper_title": "Momentum Ensures Convergence of SIGNSGD under Weaker Assumptions",
+              "origin_url": "https://proceedings.mlr.press/v202/sun23l.html",
+              "url": "https://proceedings.mlr.press/v202/sun23l/sun23l.pdf",
+              "document_sha256": "17a11e5d39428d42f59f0ce530488f3207813d8eb61eabe165ddef91bfdee9eb",
+              "retrieved_at": "2026-11-29T03:45:05.385870+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "Theorem 1 has an advantage over Bernstein et al. (2018a)",
+              "text_sha256": "a8a4a394dd9210c8ad17199abd427359f1310aa9e6cdbe35841b289526f6d25e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b0465a0267b07e24c9184f88",
+              "paper_title": "Momentum Ensures Convergence of SIGNSGD under Weaker Assumptions",
+              "origin_url": "https://proceedings.mlr.press/v202/sun23l.html",
+              "url": "https://proceedings.mlr.press/v202/sun23l/sun23l.pdf",
+              "document_sha256": "17a11e5d39428d42f59f0ce530488f3207813d8eb61eabe165ddef91bfdee9eb",
+              "retrieved_at": "2026-11-29T03:45:05.385870+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "that does not require the assumption of bounded stochastic gradient, large batch size, or symmetric unimodal gradient noise",
+              "text_sha256": "19ed1993bf9a9e786b9da81a56dc395a6a315795586b4f3ca3874c5ac7f8f285",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b0465a0267b07e24c9184f88",
+              "paper_title": "Momentum Ensures Convergence of SIGNSGD under Weaker Assumptions",
+              "origin_url": "https://proceedings.mlr.press/v202/sun23l.html",
+              "url": "https://proceedings.mlr.press/v202/sun23l/sun23l.pdf",
+              "document_sha256": "17a11e5d39428d42f59f0ce530488f3207813d8eb61eabe165ddef91bfdee9eb",
+              "retrieved_at": "2026-11-29T03:45:05.385870+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "signSGD: Compressed optimisation for nonconvex problems",
+              "text_sha256": "2f7e65a467f7c44195d766a00e7297e92fbaeb8994c586550749f0d115492112",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "3dad1312e5e7f7939d09caa5314a19b19e729a5335cff9edf69cfbe09740b265"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d0106e863c0bf083a79b3b238cdcd9c93cfd3eac1f1e7b9689a28294dae58e50",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:09.919644+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-97fa73fa5e39b5081abfb228",
+        "a": "paper-5ec1956abe5b8e8967014472",
+        "b": "paper-9317bfe4fd3a97d3e6217178",
+        "state": {
+          "paper_a": {
+            "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+            "year": 2019,
+            "venue": "ICLR",
+            "abstract": "Neural network pruning techniques can reduce the parameter counts of trained networks by over 90%, decreasing storage requirements and improving computational performance of inference without compromising accuracy. However, contemporary experience is that the sparse architectures produced by pruning are difficult to train from the start, which would similarly improve training performance. We find that a standard pruning technique naturally uncovers subnetworks whose initializations made them capable of training effectively. Based on these results, we articulate the \"lottery ticket hypothesis:\" dense, randomly-initialized, feed-forward networks contain subnetworks (\"winning tickets\") that - when trained in isolation - reach test accuracy comparable to the original network in a similar number of iterations. The winning tickets we find have won the initialization lottery: their connections have initial weights that make training particularly effective. We present an algorithm to identify winning tickets and a series of experiments that support the lottery ticket hypothesis and the importance of these fortuitous initializations. We consistently find winning tickets that are less than 10-20% of the size of several fully-connected and convolutional feed-forward architectures for MNIST and CIFAR10. Above this size, the winning tickets that we find learn faster than the original network and reach higher test accuracy."
+          },
+          "paper_b": {
+            "title": "Instant Soup: Cheap Pruning Ensembles in A Single Pass Can Draw Lottery Tickets from Large Models",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Large pre-trained transformers have been receiving explosive attention in the past few years, due to their acculturation for numerous downstream applications via fine-tuning, but their exponentially increasing parameter counts are becoming a primary hurdle to even just fine-tune them without industry-standard hardware. Recently, Lottery Ticket Hypothesis (LTH) and its variants, have been exploited to prune these large pre-trained models generating subnetworks which can achieve similar performance as their dense counterparts, but LTH pragmatism is enormously inhibited by repetitive full training and pruning routine of iterative magnitude pruning (IMP) which worsens with increasing model size. Motivated by the recent observations of model soups, which suggest that fine-tuned weights of multiple models can be merged to a better minima, we propose Instant Soup Pruning (ISP) to generate lottery ticket quality subnetworks, using a fraction of the original IMP cost by replacing the expensive intermediate pruning stages of IMP with computationally efficient weak mask generation and aggregation routine. More specifically, during the mask generation stage, ISP takes a small handful of iterations using varying training protocols and data subsets to generate many weak and noisy subnetworks, and superpose them to average out the noise creating a high-quality denoised subnetwork. Our extensive experiments and ablation on two popular large-scale pre-trained models: $\\texttt{CLIP} (unexplored in pruning till date)$ and $\\texttt{BERT}$ across multiple benchmark vision $\\texttt{\\{MNIST, SVHN, Cars, GTSRB, CIFAR-10, CIFAR-100\\}}$ and language datasets $\\texttt{\\{MNLI, QNLI, QQP, SST, ...\\}}$ validate the effectiveness of ISP compared to several state-of-the-art pruning methods. Additionally, we show that ISP can be easily modified with minimal overhead to produce benefits comparable to model soups, without the prerequisite to generate multiple candidates fine-tuned models. Codes are available at: https://github.com/VITA-Group/instant_soup."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-5ec1956abe5b8e8967014472",
+            "url": "https://openreview.net/forum?id=rJl-b3RcF7"
+          },
+          "b": {
+            "paper_id": "paper-9317bfe4fd3a97d3e6217178",
+            "url": "https://proceedings.mlr.press/v202/jaiswal23b.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "b17ac0bc41aff209c0aebdb0a9bd0bfe7612fec7e8e74c2322935e5708d91961"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-97fa73fa5e39b5081abfb228",
+        "task_sha256": "b17ac0bc41aff209c0aebdb0a9bd0bfe7612fec7e8e74c2322935e5708d91961",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper draws lottery-ticket quality subnetworks from large pretrained models at a fraction of iterative pruning cost.",
+          "inherited": "Dense networks contain sparse subnetworks that train in isolation to comparable accuracy from their original initialization.",
+          "changed": "Averaging cheap pruning masks in a single pass, inspired by model soups, replaces iterative magnitude pruning.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We find that a standard pruning technique naturally uncovers subnetworks whose initializations made them capable of training effectively."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Lottery Ticket Hypothesis (LTH) (Frankle & Carbin, 2018) and its variants, reveal that dense, randomlyinitialized networks contain small subnetworks"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose Instant Soup Pruning (ISP), a model soupinspired perspective dedicated to generating lottery ticket quality subnetworks"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "The lottery ticket hypothesis: Finding sparse"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-5ec1956abe5b8e8967014472",
+              "paper_title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+              "origin_url": "https://openreview.net/forum?id=rJl-b3RcF7",
+              "url": "https://arxiv.org/pdf/1803.03635",
+              "document_sha256": "e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "retrieved_at": "2026-11-29T00:15:00.274195+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We find that a standard pruning technique naturally uncovers subnetworks whose initializations made them capable of training effectively.",
+              "text_sha256": "7840061c29ade934920bd4e8d4c338ad326853d92932fec6bb763682526e741a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9317bfe4fd3a97d3e6217178",
+              "paper_title": "Instant Soup: Cheap Pruning Ensembles in A Single Pass Can Draw Lottery Tickets from Large Models",
+              "origin_url": "https://proceedings.mlr.press/v202/jaiswal23b.html",
+              "url": "https://arxiv.org/pdf/2306.10460",
+              "document_sha256": "e98af5b931b7ec228e41064f894052e5aa3c2d4502263d6fdd72fbbbaeca9b0a",
+              "retrieved_at": "2026-11-29T00:15:00.539450+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Lottery Ticket Hypothesis (LTH) (Frankle & Carbin, 2018) and its variants, reveal that dense, randomlyinitialized networks contain small subnetworks",
+              "text_sha256": "65c1ecfddcfe5dbdc2dcd91d4b43cb1e291e1691e56ceb2e3309e44195485d4d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9317bfe4fd3a97d3e6217178",
+              "paper_title": "Instant Soup: Cheap Pruning Ensembles in A Single Pass Can Draw Lottery Tickets from Large Models",
+              "origin_url": "https://proceedings.mlr.press/v202/jaiswal23b.html",
+              "url": "https://arxiv.org/pdf/2306.10460",
+              "document_sha256": "e98af5b931b7ec228e41064f894052e5aa3c2d4502263d6fdd72fbbbaeca9b0a",
+              "retrieved_at": "2026-11-29T00:15:00.539450+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "We propose Instant Soup Pruning (ISP), a model soupinspired perspective dedicated to generating lottery ticket quality subnetworks",
+              "text_sha256": "470eb45bf9e9edfd094985cd8a49915384623c2438324006662b56676af5eb8b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9317bfe4fd3a97d3e6217178",
+              "paper_title": "Instant Soup: Cheap Pruning Ensembles in A Single Pass Can Draw Lottery Tickets from Large Models",
+              "origin_url": "https://proceedings.mlr.press/v202/jaiswal23b.html",
+              "url": "https://arxiv.org/pdf/2306.10460",
+              "document_sha256": "e98af5b931b7ec228e41064f894052e5aa3c2d4502263d6fdd72fbbbaeca9b0a",
+              "retrieved_at": "2026-11-29T00:15:00.539450+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "The lottery ticket hypothesis: Finding sparse",
+              "text_sha256": "8039bc22e4199489a4857309f1f2b29d1f7c267baf839d9779477fbdc1888d79",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "2efbe2c249b572c507b0e76dbdcc1ed98ec8a80b936f9eb322a278440ed4f4c5"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "ffb838fa1b9c3761616a35b5209c7d0baedfa675e80f1c4b8d5d5b029ce91ca0",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:46.633651+00:00"
+  }
+}

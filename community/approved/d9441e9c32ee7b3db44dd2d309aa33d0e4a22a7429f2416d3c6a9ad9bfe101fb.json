@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Molecular and Protein Design with AI",
+    "area": "Graph Neural Networks & Molecular AI",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-f49efa0d6f93e8b037d4abbb",
+        "a": "paper-4bad40c75d31107b3d1324c7",
+        "b": "paper-c9ce69cadd8064a1e356f013",
+        "state": {
+          "paper_a": {
+            "title": "Flow Network based Generative Models for Non-Iterative Diverse Candidate Generation",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "This paper is about the problem of learning a stochastic policy for generating an object (like a molecular graph) from a sequence of actions, such that the probability of generating an object is proportional to a given positive reward for that object. Whereas standard return maximization tends to converge to a single return-maximizing sequence, there are cases where we would like to sample a diverse set of high-return solutions. These arise, for example, in black-box function optimization when few rounds are possible, each with large batches of queries, where the batches should be diverse, e.g., in the design of new molecules. One can also see this as a problem of approximately converting an energy function to a generative distribution. While MCMC methods can achieve that, they are expensive and generally only perform local exploration. Instead, training a generative policy amortizes the cost of search during training and yields to fast generation. Using insights from Temporal Difference learning, we propose GFlowNet, based on a view of the generative process as a flow network, making it possible to handle the tricky case where different trajectories can yield the same final state, e.g., there are many ways to sequentially add atoms to generate some molecular graph. We cast the set of trajectories as a flow and convert the flow consistency equations into a learning objective, akin to the casting of the Bellman equations into Temporal Difference methods. We prove that any global minimum of the proposed objectives yields a policy which samples from the desired distribution, and demonstrate the improved performance and diversity of GFlowNet on a simple domain where there are many modes to the reward function, and on a molecule synthesis task."
+          },
+          "paper_b": {
+            "title": "Pretraining Generative Flow Networks with Inexpensive Rewards for Molecular Graph Generation",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Generative Flow Networks (GFlowNets) have recently emerged as a suitable framework for generating diverse and high-quality molecular structures by learning from rewards treated as unnormalized distributions. Previous works in this framework often restrict exploration by using predefined molecular fragments as building blocks, limiting the chemical space that can be accessed. In this work, we introduce Atomic GFlowNets (A-GFNs), a foundational generative model leveraging individual atoms as building blocks to explore drug-like chemical space more comprehensively. We propose an unsupervised pre-training approach using drug-like molecule datasets, which teaches A-GFNs about inexpensive yet informative molecular descriptors such as drug-likeliness, topological polar surface area, and synthetic accessibility scores. These properties serve as proxy rewards, guiding A-GFNs towards regions of chemical space that exhibit desirable pharmacological properties. We further implement a goal-conditioned finetuning process, which adapts A-GFNs to optimize for specific target properties. In this work, we pretrain A-GFN on a subset of ZINC dataset, and by employing robust evaluation metrics we show the effectiveness of our approach when compared to other relevant baseline methods for a wide range of drug design tasks. The code is accessible at https://github.com/diamondspark/AGFN."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-4bad40c75d31107b3d1324c7",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/e614f646836aaed9f89ce58e837e2310-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-c9ce69cadd8064a1e356f013",
+            "url": "https://proceedings.mlr.press/v267/pandey25b.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Molecular and Protein Design with AI"
+        },
+        "sha256": "14083348b873e9e603df43404a2bad4352805415de6286fd756a0581faf94cda"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-f49efa0d6f93e8b037d4abbb",
+        "task_sha256": "14083348b873e9e603df43404a2bad4352805415de6286fd756a0581faf94cda",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper pretrains atom-level GFlowNets for molecules on offline trajectories and cheap rewards before fine-tuning.",
+          "inherited": "Training a generative policy to sample compositional objects with probability proportional to a reward, by matching flows.",
+          "changed": "Atom-based rather than fragment-based GFlowNets, made practical by pretraining.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Using insights from Temporal Difference learning, we propose GFlowNet, based on a view of the generative process as a flow network"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "GFlowNets (Bengio et al., 2021) have emerged as a powerful framework for sampling diverse candidates proportional to a given reward"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose to scale the trajectory length of atom-based GFNs by pretraining them with expert demonstrations"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Flow network based generative models for noniterative diverse candidate generation"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-4bad40c75d31107b3d1324c7",
+              "paper_title": "Flow Network based Generative Models for Non-Iterative Diverse Candidate Generation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/e614f646836aaed9f89ce58e837e2310-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/e614f646836aaed9f89ce58e837e2310-Paper.pdf",
+              "document_sha256": "93097c0787ac9f82d98145daad3805ec25e2b2f933267e2f68163779c7375e96",
+              "retrieved_at": "2026-11-29T00:13:01.835357+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Using insights from Temporal Difference learning, we propose GFlowNet, based on a view of the generative process as a flow network",
+              "text_sha256": "59e14bd95bf3e2d0018481da63cef6d861ace65df2405701ad60c759dec934d0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c9ce69cadd8064a1e356f013",
+              "paper_title": "Pretraining Generative Flow Networks with Inexpensive Rewards for Molecular Graph Generation",
+              "origin_url": "https://proceedings.mlr.press/v267/pandey25b.html",
+              "url": "https://arxiv.org/pdf/2503.06337",
+              "document_sha256": "edfb194dcca69553df48236b8f394a536abe1eb03cdaca2640d95355d725a3fe",
+              "retrieved_at": "2026-11-29T00:13:02.677280+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "GFlowNets (Bengio et al., 2021) have emerged as a powerful framework for sampling diverse candidates proportional to a given reward",
+              "text_sha256": "e334086e07d723b07e06b77b9bb74e29d3de8267b79916d7a7b1babeac82d3f6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c9ce69cadd8064a1e356f013",
+              "paper_title": "Pretraining Generative Flow Networks with Inexpensive Rewards for Molecular Graph Generation",
+              "origin_url": "https://proceedings.mlr.press/v267/pandey25b.html",
+              "url": "https://arxiv.org/pdf/2503.06337",
+              "document_sha256": "edfb194dcca69553df48236b8f394a536abe1eb03cdaca2640d95355d725a3fe",
+              "retrieved_at": "2026-11-29T00:13:02.677280+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose to scale the trajectory length of atom-based GFNs by pretraining them with expert demonstrations",
+              "text_sha256": "030074e84b03c55778842ed0019d96f040db7f9fa156cbb789a1c005b4bb4bea",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c9ce69cadd8064a1e356f013",
+              "paper_title": "Pretraining Generative Flow Networks with Inexpensive Rewards for Molecular Graph Generation",
+              "origin_url": "https://proceedings.mlr.press/v267/pandey25b.html",
+              "url": "https://arxiv.org/pdf/2503.06337",
+              "document_sha256": "edfb194dcca69553df48236b8f394a536abe1eb03cdaca2640d95355d725a3fe",
+              "retrieved_at": "2026-11-29T00:13:02.677280+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "Flow network based generative models for noniterative diverse candidate generation",
+              "text_sha256": "ca742b8610a81d2988dece46e35f5fdc919c4bef9c8f44602168b9d79fd8dab4",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b7125a8c83133c539c892844c6fd22e121ad73615fb23b43718a89a73426ad00"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d9441e9c32ee7b3db44dd2d309aa33d0e4a22a7429f2416d3c6a9ad9bfe101fb",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:56:18.740536+00:00"
+  }
+}

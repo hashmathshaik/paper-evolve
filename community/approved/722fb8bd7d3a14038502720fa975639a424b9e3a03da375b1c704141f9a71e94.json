@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a90a670b895b74523050fc6e",
+        "a": "paper-4bad40c75d31107b3d1324c7",
+        "b": "paper-b9bc7211fbda8fc2a0c6b769",
+        "state": {
+          "paper_a": {
+            "title": "Flow Network based Generative Models for Non-Iterative Diverse Candidate Generation",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "This paper is about the problem of learning a stochastic policy for generating an object (like a molecular graph) from a sequence of actions, such that the probability of generating an object is proportional to a given positive reward for that object. Whereas standard return maximization tends to converge to a single return-maximizing sequence, there are cases where we would like to sample a diverse set of high-return solutions. These arise, for example, in black-box function optimization when few rounds are possible, each with large batches of queries, where the batches should be diverse, e.g., in the design of new molecules. One can also see this as a problem of approximately converting an energy function to a generative distribution. While MCMC methods can achieve that, they are expensive and generally only perform local exploration. Instead, training a generative policy amortizes the cost of search during training and yields to fast generation. Using insights from Temporal Difference learning, we propose GFlowNet, based on a view of the generative process as a flow network, making it possible to handle the tricky case where different trajectories can yield the same final state, e.g., there are many ways to sequentially add atoms to generate some molecular graph. We cast the set of trajectories as a flow and convert the flow consistency equations into a learning objective, akin to the casting of the Bellman equations into Temporal Difference methods. We prove that any global minimum of the proposed objectives yields a policy which samples from the desired distribution, and demonstrate the improved performance and diversity of GFlowNet on a simple domain where there are many modes to the reward function, and on a molecule synthesis task."
+          },
+          "paper_b": {
+            "title": "Embarrassingly Parallel GFlowNets",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "GFlowNets are a promising alternative to MCMC sampling for discrete compositional random variables. Training GFlowNets requires repeated evaluations of the unnormalized target distribution, or reward function. However, for large-scale posterior sampling, this may be prohibitive since it incurs traversing the data several times. Moreover, if the data are distributed across clients, employing standard GFlowNets leads to intensive client-server communication. To alleviate both these issues, we propose embarrassingly parallel GFlowNet (EP-GFlowNet). EP-GFlowNet is a provably correct divide-and-conquer method to sample from product distributions of the form $R(\\cdot) \\propto R_1(\\cdot) ... R_N(\\cdot)$ — e.g., in parallel or federated Bayes, where each $R_n$ is a local posterior defined on a data partition. First, in parallel, we train a local GFlowNet targeting each $R_n$ and send the resulting models to the server. Then, the server learns a global GFlowNet by enforcing our newly proposed aggregating balance condition, requiring a single communication step. Importantly, EP-GFlowNets can also be applied to multi-objective optimization and model reuse. Our experiments illustrate the effectiveness of EP-GFlowNets on multiple tasks, including parallel Bayesian phylogenetics, multi-objective multiset and sequence generation, and federated Bayesian structure learning."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-4bad40c75d31107b3d1324c7",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/e614f646836aaed9f89ce58e837e2310-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-b9bc7211fbda8fc2a0c6b769",
+            "url": "https://proceedings.mlr.press/v235/silva24a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "805c17f3c354aca667bf171d21c31863b00f8d7f696f2b4e1af8a56d1105eb5b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a90a670b895b74523050fc6e",
+        "task_sha256": "805c17f3c354aca667bf171d21c31863b00f8d7f696f2b4e1af8a56d1105eb5b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper trains separate GFlowNets on local rewards and combines them to sample from a product distribution.",
+          "inherited": "Training a generative policy to sample compositional objects with probability proportional to a reward, by matching flows.",
+          "changed": "A divide-and-conquer scheme for parallel or federated GFlowNet training.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Using insights from Temporal Difference learning, we propose GFlowNet, based on a view of the generative process as a flow network"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Generative Flow Networks (GFlowNets) (Bengio et al., 2021) are powerful sampling tools"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose embarrassingly parallel GFlowNet (EP-GFlowNet)"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Flow network based generative models for noniterative diverse candidate generation"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-4bad40c75d31107b3d1324c7",
+              "paper_title": "Flow Network based Generative Models for Non-Iterative Diverse Candidate Generation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/e614f646836aaed9f89ce58e837e2310-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/e614f646836aaed9f89ce58e837e2310-Paper.pdf",
+              "document_sha256": "93097c0787ac9f82d98145daad3805ec25e2b2f933267e2f68163779c7375e96",
+              "retrieved_at": "2026-11-29T00:12:51.952071+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Using insights from Temporal Difference learning, we propose GFlowNet, based on a view of the generative process as a flow network",
+              "text_sha256": "59e14bd95bf3e2d0018481da63cef6d861ace65df2405701ad60c759dec934d0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b9bc7211fbda8fc2a0c6b769",
+              "paper_title": "Embarrassingly Parallel GFlowNets",
+              "origin_url": "https://proceedings.mlr.press/v235/silva24a.html",
+              "url": "https://arxiv.org/pdf/2406.03288",
+              "document_sha256": "97d01c7d0f1b9b41be5e3e28d8180ac833284fb3dcbd9157e83b0ec7a32b1a12",
+              "retrieved_at": "2026-11-29T00:12:52.322085+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Generative Flow Networks (GFlowNets) (Bengio et al., 2021) are powerful sampling tools",
+              "text_sha256": "16f0e2bda22c1ff9b3e6fad90c80deb868d3b6fc16421ca38b0d88c4c206a59b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b9bc7211fbda8fc2a0c6b769",
+              "paper_title": "Embarrassingly Parallel GFlowNets",
+              "origin_url": "https://proceedings.mlr.press/v235/silva24a.html",
+              "url": "https://arxiv.org/pdf/2406.03288",
+              "document_sha256": "97d01c7d0f1b9b41be5e3e28d8180ac833284fb3dcbd9157e83b0ec7a32b1a12",
+              "retrieved_at": "2026-11-29T00:12:52.322085+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose embarrassingly parallel GFlowNet (EP-GFlowNet)",
+              "text_sha256": "a48d1da7fd1c1807905ab044b09ab9dc7d8a0d5d2f4c932af3ac2b539affae62",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b9bc7211fbda8fc2a0c6b769",
+              "paper_title": "Embarrassingly Parallel GFlowNets",
+              "origin_url": "https://proceedings.mlr.press/v235/silva24a.html",
+              "url": "https://arxiv.org/pdf/2406.03288",
+              "document_sha256": "97d01c7d0f1b9b41be5e3e28d8180ac833284fb3dcbd9157e83b0ec7a32b1a12",
+              "retrieved_at": "2026-11-29T00:12:52.322085+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "Flow network based generative models for noniterative diverse candidate generation",
+              "text_sha256": "ca742b8610a81d2988dece46e35f5fdc919c4bef9c8f44602168b9d79fd8dab4",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "9285d7d89d80c012caf6921da81c33959e516f90295d4067b7aa618b1380fd53"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "722fb8bd7d3a14038502720fa975639a424b9e3a03da375b1c704141f9a71e94",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:52.760602+00:00"
+  }
+}

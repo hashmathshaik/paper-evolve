@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-bdfe300a9d6521417ea6e621",
+        "a": "paper-d4c0a6d6955fee2889cd358d",
+        "b": "paper-d622bd86ea86185511e2d446",
+        "state": {
+          "paper_a": {
+            "title": "Fast Inference from Transformers via Speculative Decoding",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model. In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel. At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution. Our method can accelerate existing off-the-shelf models without retraining or architecture changes. We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
+          },
+          "paper_b": {
+            "title": "EasySpec: Layer-Parallel Speculative Decoding for Efficient Multi-GPU Utilization",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Speculative decoding is an effective and lossless method for Large Language Model (LLM) inference acceleration. It employs a smaller model to generate a draft token sequence, which is then verified by the original base model. In multi-GPU systems, inference latency can be further reduced through tensor parallelism (TP), while the optimal TP size of the draft model is typically smaller than that of the base model, leading to GPU idling during the drafting stage. We observe that such inefficiency stems from the sequential execution of layers, which is seemingly natural but actually unnecessary. Therefore, we propose EasySpec, a layer-parallel speculation strategy that optimizes the efficiency of multi-GPU utilization. EasySpec breaks the inter-layer data dependencies in the draft model, enabling multiple layers to run simultaneously across multiple devices as ``fuzzy'' speculation. After each drafting-and-verification iteration, the draft model’s key-value cache is calibrated in a single forward pass, preventing long-term fuzzy-error accumulation at minimal additional latency. EasySpec is a training-free and plug-in method. We evaluated EasySpec on several mainstream open-source LLMs, using smaller versions of models from the same series as drafters. The results demonstrate that EasySpec can achieve a peak speedup of 4.17x compared to vanilla decoding, while preserving the original distributions of the base LLMs. Specifically, the drafting stage can be accelerated by up to 1.62x with a maximum speculation accuracy drop of only 7\\%. The code is available at https://github.com/Yize-Wu/EasySpec."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+            "url": "https://proceedings.mlr.press/v202/leviathan23a.html"
+          },
+          "b": {
+            "paper_id": "paper-d622bd86ea86185511e2d446",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/e90edb290360871d352c47886c68c0d3-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "9b2ec22f9abbb0c3f92183c652cc4423b3e91b1b414f2f4af1c8330acbc3ae03"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-bdfe300a9d6521417ea6e621",
+        "task_sha256": "9b2ec22f9abbb0c3f92183c652cc4423b3e91b1b414f2f4af1c8330acbc3ae03",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper speeds up the drafting stage of speculative decoding by running draft-model layers in parallel across GPUs.",
+          "inherited": "Drafting several tokens with a cheap model and verifying them in parallel with the large model so outputs keep the target distribution.",
+          "changed": "Layer-parallel fuzzy drafting that breaks inter-layer dependencies in the draft model.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "including speculative decoding [11, 12] and tensor-parallel (TP) distribution [13]."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose EasySpec, a layer-parallel speculation strategy that optimizes the efficiency of multi-GPU utilization."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fast inference from transformers via speculative decoding"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+              "paper_title": "Fast Inference from Transformers via Speculative Decoding",
+              "origin_url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+              "url": "https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf",
+              "document_sha256": "b287adca11d8126e86dfd6facf162f74f2f6dcfefdef9130af7dde35b08e1d1d",
+              "retrieved_at": "2026-11-29T00:36:19.079301+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel.",
+              "text_sha256": "92220134ac0100b5d79a300f167f44a6102748822cbaccf741b44364d71aac4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d622bd86ea86185511e2d446",
+              "paper_title": "EasySpec: Layer-Parallel Speculative Decoding for Efficient Multi-GPU Utilization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/e90edb290360871d352c47886c68c0d3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/e90edb290360871d352c47886c68c0d3-Paper-Conference.pdf",
+              "document_sha256": "3110ff08e83e733268e471285e57114fca2472046a8a1afa56ba1685d2d21661",
+              "retrieved_at": "2026-11-29T00:36:19.188133+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "including speculative decoding [11, 12] and tensor-parallel (TP) distribution [13].",
+              "text_sha256": "ec0d86f7c63169033a195fdb837bdf59fd3c72f78859641f1ff353077ced00b1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d622bd86ea86185511e2d446",
+              "paper_title": "EasySpec: Layer-Parallel Speculative Decoding for Efficient Multi-GPU Utilization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/e90edb290360871d352c47886c68c0d3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/e90edb290360871d352c47886c68c0d3-Paper-Conference.pdf",
+              "document_sha256": "3110ff08e83e733268e471285e57114fca2472046a8a1afa56ba1685d2d21661",
+              "retrieved_at": "2026-11-29T00:36:19.188133+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose EasySpec, a layer-parallel speculation strategy that optimizes the efficiency of multi-GPU utilization.",
+              "text_sha256": "a3438140e9bc8c07675c4eb89fd87410c7a30a362e57d07e0ddc5e950932761c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d622bd86ea86185511e2d446",
+              "paper_title": "EasySpec: Layer-Parallel Speculative Decoding for Efficient Multi-GPU Utilization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/e90edb290360871d352c47886c68c0d3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/e90edb290360871d352c47886c68c0d3-Paper-Conference.pdf",
+              "document_sha256": "3110ff08e83e733268e471285e57114fca2472046a8a1afa56ba1685d2d21661",
+              "retrieved_at": "2026-11-29T00:36:19.188133+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Fast inference from transformers via speculative decoding",
+              "text_sha256": "221a1ee9f1bb3fc688697db3df26fd94bf783ccfa45b8e2c6b31dc6042565c26",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "7748fb85194a956d509c06856ee7c5ad6909fb65d6a6f0c9cd479a64e563f77d"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "25935c3bbd605344c3d3a4067ab127293a2c8ac4378197ac077e4882ca4ba0bd",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:56:00.103810+00:00"
+  }
+}

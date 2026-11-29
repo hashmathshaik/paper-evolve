@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e3f2b89db6aeaebe2bc0f84a",
+        "a": "paper-16e3f2f134f295a17ffeaf7f",
+        "b": "paper-0902bc56de52ddd5b899e547",
+        "state": {
+          "paper_a": {
+            "title": "Sharpness-aware Minimization for Efficiently Improving Generalization",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "In today's heavily overparameterized models, the value of the training loss provides few guarantees on model generalization ability. Indeed, optimizing only the training loss value, as is commonly done, can easily lead to suboptimal model quality. Motivated by prior work connecting the geometry of the loss landscape and generalization, we introduce a novel, effective procedure for instead simultaneously minimizing loss value and loss sharpness. In particular, our procedure, Sharpness-Aware Minimization (SAM), seeks parameters that lie in neighborhoods having uniformly low loss; this formulation results in a min-max optimization problem on which gradient descent can be performed efficiently. We present empirical results showing that SAM improves model generalization across a variety of benchmark datasets (e.g., CIFAR-10, CIFAR-100, ImageNet, finetuning tasks) and models, yielding novel state-of-the-art performance for several. Additionally, we find that SAM natively provides robustness to label noise on par with that provided by state-of-the-art procedures that specifically target learning with noisy labels. We open source our code at \\url{https://github.com/google-research/sam}."
+          },
+          "paper_b": {
+            "title": "Efficient Sharpness-Aware Minimization for Molecular Graph Transformer Models",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Sharpness-aware minimization (SAM) has received increasing attention in computer vision since it can effectively eliminate the sharp local minima from the training trajectory and mitigate generalization degradation. However, SAM requires two sequential gradient computations during the optimization of each step: one to obtain the perturbation gradient and the other to obtain the updating gradient. Compared with the base optimizer (e.g., Adam), SAM doubles the time overhead due to the additional perturbation gradient. By dissecting the theory of SAM and observing the training gradient of the molecular graph transformer, we propose a new algorithm named GraphSAM, which reduces the training cost of SAM and improves the generalization performance of graph transformer models. There are two key factors that contribute to this result: (i) \\textit{gradient approximation}: we use the updating gradient of the previous step to approximate the perturbation gradient at the intermediate steps smoothly (\\textbf{increases efficiency}); (ii) \\textit{loss landscape approximation}: we theoretically prove that the loss landscape of GraphSAM is limited to a small range centered on the expected loss of SAM (\\textbf{guarantees generalization performance}). The extensive experiments on six datasets with different tasks demonstrate the superiority of GraphSAM, especially in optimizing the model update process. The code is in:https://github.com/YL-wang/GraphSAM/tree/graphsam"
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-16e3f2f134f295a17ffeaf7f",
+            "url": "https://openreview.net/forum?id=6Tm1mposlrM"
+          },
+          "b": {
+            "paper_id": "paper-0902bc56de52ddd5b899e547",
+            "url": "https://openreview.net/forum?id=Od39h4XQ3Y"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "1c06b00e7d90861ccb66e0957118269a9bd726500c32cfd191f22071da9eb494"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e3f2b89db6aeaebe2bc0f84a",
+        "task_sha256": "1c06b00e7d90861ccb66e0957118269a9bd726500c32cfd191f22071da9eb494",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper makes SAM cheaper for molecular graph transformers by reusing gradients to approximate the perturbation.",
+          "inherited": "Minimizing the loss and its sharpness together by optimizing the worst case in a neighbourhood of the weights.",
+          "changed": "Gradient approximation that lowers SAM training cost on graph transformers.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we introduce a novel, effective procedure for instead simultaneously minimizing loss value and loss sharpness."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Recently, sharpness aware minimization (SAM) (Foret et al., 2020) has been proposed to explicitly smooth the sharp local minima"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose a new algorithm named GraphSAM, which reduces the training cost of SAM"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Sharpness-aware minimization for efficiently improving generalization"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-16e3f2f134f295a17ffeaf7f",
+              "paper_title": "Sharpness-aware Minimization for Efficiently Improving Generalization",
+              "origin_url": "https://openreview.net/forum?id=6Tm1mposlrM",
+              "url": "https://arxiv.org/pdf/2010.01412",
+              "document_sha256": "73ace22a61c52152fc84a94239cb3ea5f9fa9e753aa8ef5995f277365e25b764",
+              "retrieved_at": "2026-11-29T00:11:57.880642+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we introduce a novel, effective procedure for instead simultaneously minimizing loss value and loss sharpness.",
+              "text_sha256": "967732a729c65c657fe2343b3a7dd650c442f582026af3913a23c31e58f6253f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0902bc56de52ddd5b899e547",
+              "paper_title": "Efficient Sharpness-Aware Minimization for Molecular Graph Transformer Models",
+              "origin_url": "https://openreview.net/forum?id=Od39h4XQ3Y",
+              "url": "https://arxiv.org/pdf/2406.13137",
+              "document_sha256": "ba6ffaf90ef91392cc197844c929f76d9d953d6e6792efad3c48055e75c2fc53",
+              "retrieved_at": "2026-11-29T00:11:58.213069+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Recently, sharpness aware minimization (SAM) (Foret et al., 2020) has been proposed to explicitly smooth the sharp local minima",
+              "text_sha256": "4dd5650d8ea88dc015de832ee92fea7ae9aaf3e72a721cffaadb9319f1a54d66",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0902bc56de52ddd5b899e547",
+              "paper_title": "Efficient Sharpness-Aware Minimization for Molecular Graph Transformer Models",
+              "origin_url": "https://openreview.net/forum?id=Od39h4XQ3Y",
+              "url": "https://arxiv.org/pdf/2406.13137",
+              "document_sha256": "ba6ffaf90ef91392cc197844c929f76d9d953d6e6792efad3c48055e75c2fc53",
+              "retrieved_at": "2026-11-29T00:11:58.213069+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose a new algorithm named GraphSAM, which reduces the training cost of SAM",
+              "text_sha256": "81dff99174c3633488f80b5a781a27568d76e9b8b1b92c6dd5dbab68c587e508",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0902bc56de52ddd5b899e547",
+              "paper_title": "Efficient Sharpness-Aware Minimization for Molecular Graph Transformer Models",
+              "origin_url": "https://openreview.net/forum?id=Od39h4XQ3Y",
+              "url": "https://arxiv.org/pdf/2406.13137",
+              "document_sha256": "ba6ffaf90ef91392cc197844c929f76d9d953d6e6792efad3c48055e75c2fc53",
+              "retrieved_at": "2026-11-29T00:11:58.213069+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Sharpness-aware minimization for efficiently improving generalization",
+              "text_sha256": "c233692a8b3385ab72a6f674ecc006bd3187c35d668fba3edacfe7883035cacd",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "4558105d7d6969957f809e2109df329b3375d7de9bfd027a3e74bbd8fb3b1c7e"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "94653292ca349e697bdb645b20a7374ba02c8836d586f5a00bf80fe46a9bbd04",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:56:13.341929+00:00"
+  }
+}

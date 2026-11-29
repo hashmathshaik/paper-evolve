@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6ba0ccad8abf436261da97b4",
+        "a": "paper-7cea6ae88a2c9150a56676c0",
+        "b": "paper-4d1c84fcd1f94c4295e80d1f",
+        "state": {
+          "paper_a": {
+            "title": "Efficient Test-Time Model Adaptation without Forgetting",
+            "year": 2022,
+            "venue": "ICML",
+            "abstract": "Test-time adaptation provides an effective means of tackling the potential distribution shift between model training and inference, by dynamically updating the model at test time. This area has seen fast progress recently, at the effectiveness of handling test shifts. Nonetheless, prior methods still suffer two key limitations: 1) these methods rely on performing backward computation for each test sample, which takes a considerable amount of time; and 2) these methods focus on improving the performance on out-of-distribution test samples and ignore that the adaptation on test data may result in a catastrophic forgetting issue, \\ie, the performance on in-distribution test samples may degrade. To address these issues, we propose an efficient anti-forgetting test-time adaptation (EATA) method. Specifically, we devise a sample-efficient entropy minimization loss to exclude uninformative samples out of backward computation, which improves the overall efficiency and meanwhile boosts the out-of-distribution accuracy. Afterward, we introduce a regularization loss to ensure that critical model weights tend to be preserved during adaptation, thereby alleviating the forgetting issue. Extensive experiments on CIFAR-10-C, ImageNet-C, and ImageNet-R verify the effectiveness and superiority of our EATA."
+          },
+          "paper_b": {
+            "title": "RDumb: A simple approach that questions our progress in continual test-time adaptation",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Test-Time Adaptation (TTA) allows to update pre-trained models to changing data distributions at deployment time. While early work tested these algorithms for individual fixed distribution shifts, recent work proposed and applied methods for continual adaptation over long timescales. To examine the reported progress in the field, we propose the Continually Changing Corruptions (CCC) benchmark to measure asymptotic performance of TTA techniques. We find that eventually all but one state-of-the-art methods collapse and perform worse than a non-adapting model, including models specifically proposed to be robust to performance collapse. In addition, we introduce a simple baseline, \"RDumb\", that periodically resets the model to its pretrained state. RDumb performs better or on par with the previously proposed state-of-the-art in all considered benchmarks.Our results show that previous TTA approaches are neither effective at regularizing adaptation to avoid collapse nor able to outperform a simplistic resetting strategy."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-7cea6ae88a2c9150a56676c0",
+            "url": "https://proceedings.mlr.press/v162/niu22a.html"
+          },
+          "b": {
+            "paper_id": "paper-4d1c84fcd1f94c4295e80d1f",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/7d640f377893fc5f22b5610e175ef7c3-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "47004329d55922359a02c26e8238ed1ad21f53939c0dcd68c27c80e501c0e3a5"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6ba0ccad8abf436261da97b4",
+        "task_sha256": "47004329d55922359a02c26e8238ed1ad21f53939c0dcd68c27c80e501c0e3a5",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper takes the weighted entropy loss of ETA and adds periodic weight resets, after showing ETA collapses on long streams.",
+          "inherited": "The sample-selective, entropy-weighted adaptation loss for test-time adaptation.",
+          "changed": "Resets the model to its pretrained weights at fixed intervals and evaluates on a long changing benchmark.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "high-entropy ones may lead to noisy gradients that could disrupt the model"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Regarding the choice of the adaptation loss, we build on the weighted entropy used in ETA [30]."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We find that eventually all but one state-of-the-art methods collapse and perform worse than a non-adapting model"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Efficient test-time model adaptation without forgetting"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-7cea6ae88a2c9150a56676c0",
+              "paper_title": "Efficient Test-Time Model Adaptation without Forgetting",
+              "origin_url": "https://proceedings.mlr.press/v162/niu22a.html",
+              "url": "https://proceedings.mlr.press/v162/niu22a/niu22a.pdf",
+              "document_sha256": "9f044af38996ecea8c33ef21ca832393250252ef8e1878faee945f859cef444d",
+              "retrieved_at": "2026-11-29T00:38:15.886887+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "high-entropy ones may lead to noisy gradients that could disrupt the model",
+              "text_sha256": "60f21ed5c45982bab33ef94b42406b7ac35fc1903677be1680923fd2950cbe2d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4d1c84fcd1f94c4295e80d1f",
+              "paper_title": "RDumb: A simple approach that questions our progress in continual test-time adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/7d640f377893fc5f22b5610e175ef7c3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/7d640f377893fc5f22b5610e175ef7c3-Paper-Conference.pdf",
+              "document_sha256": "2764c2daae89d166448a6791ea4bb638ad6fd5de2341acf2a8b531d49654da22",
+              "retrieved_at": "2026-11-29T00:38:16.122897+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "Regarding the choice of the adaptation loss, we build on the weighted entropy used in ETA [30].",
+              "text_sha256": "7b690932a760c6a269c08381f2e65bc2499c0c8fcdc4043c8ab28ccad3d7c862",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4d1c84fcd1f94c4295e80d1f",
+              "paper_title": "RDumb: A simple approach that questions our progress in continual test-time adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/7d640f377893fc5f22b5610e175ef7c3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/7d640f377893fc5f22b5610e175ef7c3-Paper-Conference.pdf",
+              "document_sha256": "2764c2daae89d166448a6791ea4bb638ad6fd5de2341acf2a8b531d49654da22",
+              "retrieved_at": "2026-11-29T00:38:16.122897+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We find that eventually all but one state-of-the-art methods collapse and perform worse than a non-adapting model",
+              "text_sha256": "50215347b55b39be5a794edd4678643c27db2a0cf9c1ac4cd901dbf9cc1b42de",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4d1c84fcd1f94c4295e80d1f",
+              "paper_title": "RDumb: A simple approach that questions our progress in continual test-time adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/7d640f377893fc5f22b5610e175ef7c3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/7d640f377893fc5f22b5610e175ef7c3-Paper-Conference.pdf",
+              "document_sha256": "2764c2daae89d166448a6791ea4bb638ad6fd5de2341acf2a8b531d49654da22",
+              "retrieved_at": "2026-11-29T00:38:16.122897+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "Efficient test-time model adaptation without forgetting",
+              "text_sha256": "0aa779ce0b23a92101926680ff53811d85a3ce84cd128c4e0065396d17a3e9ad",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "1b6bae96cecc695318da23d16d5eadab51ea15628afcf3b8007e145b5f8858cb"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7fc76c3d682abc7f91072b8082e394ee56a2ac7f34c28ab66f032fd2583aba3f",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:34.322316+00:00"
+  }
+}

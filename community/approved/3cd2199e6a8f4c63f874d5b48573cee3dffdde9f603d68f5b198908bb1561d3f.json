@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-85fac83628dd1abbaf89b349",
+        "a": "paper-d4c0a6d6955fee2889cd358d",
+        "b": "paper-f6130610d596d1f3d13ad583",
+        "state": {
+          "paper_a": {
+            "title": "Fast Inference from Transformers via Speculative Decoding",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model. In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel. At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution. Our method can accelerate existing off-the-shelf models without retraining or architecture changes. We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
+          },
+          "paper_b": {
+            "title": "Reward-Guided Speculative Decoding for Efficient LLM Reasoning",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "We introduce Reward-Guided Speculative Decoding (RSD), a novel framework aimed at improving the efficiency of inference in large language models (LLMs). RSD synergistically combines a lightweight draft model with a more powerful target model, incorporating a controlled bias to prioritize high-reward outputs, in contrast to existing speculative decoding methods that enforce strict unbiasedness. RSD employs a process reward model to evaluate intermediate decoding steps and dynamically decide whether to invoke the target model, optimizing the trade-off between computational cost and output quality. We theoretically demonstrate that a threshold-based mixture strategy achieves an optimal balance between resource utilization and performance. Extensive evaluations on challenging reasoning benchmarks, including Olympiad-level tasks, show that RSD delivers significant efficiency gains against decoding with the target model only (up to 4.4X fewer FLOPs), while achieving significant better accuracy than parallel decoding method on average (up to +3.5). These results highlight RSD as a robust and cost-effective approach for deploying LLMs in resource-intensive scenarios."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+            "url": "https://proceedings.mlr.press/v202/leviathan23a.html"
+          },
+          "b": {
+            "paper_id": "paper-f6130610d596d1f3d13ad583",
+            "url": "https://proceedings.mlr.press/v267/liao25f.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "564572e84fa5955f355f76a2006fe0adbd030cff6cc3b14bb79ac58566545892"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-85fac83628dd1abbaf89b349",
+        "task_sha256": "564572e84fa5955f355f76a2006fe0adbd030cff6cc3b14bb79ac58566545892",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper changes speculative decoding acceptance to use a reward model, deliberately biasing toward high-reward draft outputs for reasoning.",
+          "inherited": "Drafting several tokens with a cheap model and verifying them in parallel with the large model so outputs keep the target distribution.",
+          "changed": "Reward-guided acceptance of draft steps instead of strict distribution matching.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "parallel decoding techniques, such as speculative decoding, have emerged as effective solutions (Leviathan et al., 2023)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We introduce Reward-Guided Speculative Decoding (RSD), a novel framework aimed at improving the efficiency of inference in large language models (LLMs)."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fast inference from transformers via speculative decoding"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+              "paper_title": "Fast Inference from Transformers via Speculative Decoding",
+              "origin_url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+              "url": "https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf",
+              "document_sha256": "b287adca11d8126e86dfd6facf162f74f2f6dcfefdef9130af7dde35b08e1d1d",
+              "retrieved_at": "2026-11-29T00:36:33.033840+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel.",
+              "text_sha256": "92220134ac0100b5d79a300f167f44a6102748822cbaccf741b44364d71aac4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f6130610d596d1f3d13ad583",
+              "paper_title": "Reward-Guided Speculative Decoding for Efficient LLM Reasoning",
+              "origin_url": "https://proceedings.mlr.press/v267/liao25f.html",
+              "url": "https://proceedings.mlr.press/v267/liao25f/liao25f.pdf",
+              "document_sha256": "46821f5e848e43548a33b0fb5f9d2a9f48e6d3213f4d25b3e6494230d29d8fd6",
+              "retrieved_at": "2026-11-29T00:36:33.161371+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "parallel decoding techniques, such as speculative decoding, have emerged as effective solutions (Leviathan et al., 2023).",
+              "text_sha256": "d17e37299213bd588a010db5d51aac82f93ade7809996bd4cb78ab64508907a0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f6130610d596d1f3d13ad583",
+              "paper_title": "Reward-Guided Speculative Decoding for Efficient LLM Reasoning",
+              "origin_url": "https://proceedings.mlr.press/v267/liao25f.html",
+              "url": "https://proceedings.mlr.press/v267/liao25f/liao25f.pdf",
+              "document_sha256": "46821f5e848e43548a33b0fb5f9d2a9f48e6d3213f4d25b3e6494230d29d8fd6",
+              "retrieved_at": "2026-11-29T00:36:33.161371+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We introduce Reward-Guided Speculative Decoding (RSD), a novel framework aimed at improving the efficiency of inference in large language models (LLMs).",
+              "text_sha256": "11a8a8540dd928d2ab2cdc0c92f173e2d932c20608580b3d762aa6cc7de1ada2",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f6130610d596d1f3d13ad583",
+              "paper_title": "Reward-Guided Speculative Decoding for Efficient LLM Reasoning",
+              "origin_url": "https://proceedings.mlr.press/v267/liao25f.html",
+              "url": "https://proceedings.mlr.press/v267/liao25f/liao25f.pdf",
+              "document_sha256": "46821f5e848e43548a33b0fb5f9d2a9f48e6d3213f4d25b3e6494230d29d8fd6",
+              "retrieved_at": "2026-11-29T00:36:33.161371+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Fast inference from transformers via speculative decoding",
+              "text_sha256": "221a1ee9f1bb3fc688697db3df26fd94bf783ccfa45b8e2c6b31dc6042565c26",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "53a096dcc65e6276d09fde0a6b4f3fa936a9f48a599bd19294aa311b7bfc9e85"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "3cd2199e6a8f4c63f874d5b48573cee3dffdde9f603d68f5b198908bb1561d3f",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:41.395527+00:00"
+  }
+}

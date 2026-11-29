@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d35b1b01186e2c0c4e92846a",
+        "a": "paper-fe8b40d1939d0e72fea6ad8b",
+        "b": "paper-e397a8029e8887dcea7cfd8b",
+        "state": {
+          "paper_a": {
+            "title": "Search on the Replay Buffer: Bridging Planning and Reinforcement Learning",
+            "year": 2019,
+            "venue": "NeurIPS",
+            "abstract": "The history of learning for control has been an exciting back and forth between two broad classes of algorithms: planning and reinforcement learning. Planning algorithms effectively reason over long horizons, but assume access to a local policy and distance metric over collision-free paths. Reinforcement learning excels at learning policies and relative values of states, but fails to plan over long horizons. Despite the successes of each method on various tasks, long horizon, sparse reward tasks with high-dimensional observations remain exceedingly challenging for both planning and reinforcement learning algorithms. Frustratingly, these sorts of tasks are potentially the most useful, as they are simple to design (a human only need to provide an example goal state) and avoid injecting bias through reward shaping. We introduce a general-purpose control algorithm that combines the strengths of planning and reinforcement learning to effectively solve these tasks. Our main idea is to decompose the task of reaching a distant goal state into a sequence of easier tasks, each of which corresponds to reaching a particular subgoal. We use goal-conditioned RL to learn a policy to reach each waypoint and to learn a distance metric for search. Using graph search over our replay buffer, we can automatically generate this sequence of subgoals, even in image-based environments. Our algorithm, search on the replay buffer (SoRB), enables agents to solve sparse reward tasks over hundreds of steps, and generalizes substantially better than standard RL algorithms."
+          },
+          "paper_b": {
+            "title": "PALMER: Perception - Action Loop with Memory for Long-Horizon Planning",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "To achieve autonomy in a priori unknown real-world scenarios, agents should be able to: i) act from high-dimensional sensory observations (e.g., images), ii) learn from past experience to adapt and improve, and iii) be capable of long horizon planning. Classical planning algorithms (e.g. PRM, RRT) are proficient at handling long-horizon planning. Deep learning based methods in turn can provide the necessary representations to address the others, by modeling statistical contingencies between observations. In this direction, we introduce a general-purpose planning algorithm called PALMER that combines classical sampling-based planning algorithms with learning-based perceptual representations. For training these perceptual representations, we combine Q-learning with contrastive representation learning to create a latent space where the distance between the embeddings of two states captures how easily an optimal policy can traverse between them. For planning with these perceptual representations, we re-purpose classical sampling-based planning algorithms to retrieve previously observed trajectory segments from a replay buffer and restitch them into approximately optimal paths that connect any given pair of start and goal states. This creates a tight feedback loop between representation learning, memory, reinforcement learning, and sampling-based planning. The end result is an experiential framework for long-horizon planning that is significantly more robust and sample efficient compared to existing methods."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-fe8b40d1939d0e72fea6ad8b",
+            "url": "https://papers.nips.cc/paper_files/paper/2019/hash/5c48ff18e0a47baaf81d8b8ea51eec92-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-e397a8029e8887dcea7cfd8b",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/dd7a48c862b800f0537fe1d506e641b5-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "210abd78c206e9994056d44d5033dce67640af42f586521de286807f9cb8e283"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d35b1b01186e2c0c4e92846a",
+        "task_sha256": "210abd78c206e9994056d44d5033dce67640af42f586521de286807f9cb8e283",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper builds its planner on searching over the replay buffer, as in SoRB, but links states using actual stored transitions.",
+          "inherited": "Graph search over replay-buffer states with goal-conditioned RL for long-horizon goal reaching.",
+          "changed": "Edges come from retrieved real trajectory segments under a learned perceptual distance, avoiding false shortcuts.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce a general-purpose control algorithm that combines the strengths of planning and reinforcement learning to effectively solve these tasks."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We then define sampling-based planning algorithms that search over the replay buffer [12] to retrieve and stitch together trajectory segments"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we introduce a general-purpose planning algorithm called PALMER that combines classical sampling-based planning algorithms with learning-based perceptual representations"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Search on the replay buffer: Bridging planning and reinforcement learning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-fe8b40d1939d0e72fea6ad8b",
+              "paper_title": "Search on the Replay Buffer: Bridging Planning and Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2019/hash/5c48ff18e0a47baaf81d8b8ea51eec92-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2019/file/5c48ff18e0a47baaf81d8b8ea51eec92-Paper.pdf",
+              "document_sha256": "9ea8ae4da999c5259aa79d082c19e0caca2bf1a791386594dfc7cfa09c43c8e0",
+              "retrieved_at": "2026-11-29T03:46:37.230383+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We introduce a general-purpose control algorithm that combines the strengths of planning and reinforcement learning to effectively solve these tasks.",
+              "text_sha256": "84f8f2b286c57b0d0f442da63807fdaa60ea751b5e69e6b6d8791ca0aaa3681b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e397a8029e8887dcea7cfd8b",
+              "paper_title": "PALMER: Perception - Action Loop with Memory for Long-Horizon Planning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/dd7a48c862b800f0537fe1d506e641b5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/dd7a48c862b800f0537fe1d506e641b5-Paper-Conference.pdf",
+              "document_sha256": "b7178dec397bacd4f310084f62f65576a4f44ac8789dcc63de5d943876214ac8",
+              "retrieved_at": "2026-11-29T03:46:37.366236+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "We then define sampling-based planning algorithms that search over the replay buffer [12] to retrieve and stitch together trajectory segments",
+              "text_sha256": "d04592154267e42b9497c16d412838708c998962757761776542d35e6c598f0e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e397a8029e8887dcea7cfd8b",
+              "paper_title": "PALMER: Perception - Action Loop with Memory for Long-Horizon Planning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/dd7a48c862b800f0537fe1d506e641b5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/dd7a48c862b800f0537fe1d506e641b5-Paper-Conference.pdf",
+              "document_sha256": "b7178dec397bacd4f310084f62f65576a4f44ac8789dcc63de5d943876214ac8",
+              "retrieved_at": "2026-11-29T03:46:37.366236+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we introduce a general-purpose planning algorithm called PALMER that combines classical sampling-based planning algorithms with learning-based perceptual representations",
+              "text_sha256": "ff13d8259228df4bb00e62be741201520e517559d4f6028f6b1a95fb086fce75",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e397a8029e8887dcea7cfd8b",
+              "paper_title": "PALMER: Perception - Action Loop with Memory for Long-Horizon Planning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/dd7a48c862b800f0537fe1d506e641b5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/dd7a48c862b800f0537fe1d506e641b5-Paper-Conference.pdf",
+              "document_sha256": "b7178dec397bacd4f310084f62f65576a4f44ac8789dcc63de5d943876214ac8",
+              "retrieved_at": "2026-11-29T03:46:37.366236+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Search on the replay buffer: Bridging planning and reinforcement learning",
+              "text_sha256": "fa6222bf4efd1352f1f8fbe8172a133d0c714ce192faeb348bcfc900cb715b36",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "49af31423275a9bf0e32647d9fc6f7c2d2197221476cd9fe492202b7fd522336"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "5dd7e62910567c5b1229e0ca05a46638eeae73bcd0a20e055eeb42e39a6d2bcd",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:56:08.106276+00:00"
+  }
+}

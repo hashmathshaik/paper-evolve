@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-c6bec892b4946c8683ce1d35",
+        "a": "paper-d4c0a6d6955fee2889cd358d",
+        "b": "paper-38c33bba009fcaa8e8e87f7f",
+        "state": {
+          "paper_a": {
+            "title": "Fast Inference from Transformers via Speculative Decoding",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model. In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel. At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution. Our method can accelerate existing off-the-shelf models without retraining or architecture changes. We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
+          },
+          "paper_b": {
+            "title": "Accelerated Speculative Sampling Based on Tree Monte Carlo",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Speculative Sampling (SpS) has been introduced to speed up inference of large language models (LLMs) by generating multiple tokens in a single forward pass under the guidance of a reference model, while preserving the original distribution. We observe that SpS can be derived through maximum coupling on the token distribution. However, we find that this approach is not optimal as it applies maximum coupling incrementally for each new token, rather than seeking a global maximum coupling that yields a faster algorithm, given the tree-space nature of LLM generative distributions. In this paper, we shift our focus from distributions on a token space to those on a tree space. We propose a novel class of Tree Monte Carlo (TMC) methods, demonstrating their unbiasedness and convergence. As a particular instance of TMC, our new algorithm, Accelerated Speculative Sampling (ASpS), outperforms traditional SpS by generating more tokens per step on average, achieving faster inference, while maintaining the original distribution."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+            "url": "https://proceedings.mlr.press/v202/leviathan23a.html"
+          },
+          "b": {
+            "paper_id": "paper-38c33bba009fcaa8e8e87f7f",
+            "url": "https://proceedings.mlr.press/v235/hu24f.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "fb379b6a059d4caf1c9477a4cdbc082b898398292b00dfa2fc1df85079a306be"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-c6bec892b4946c8683ce1d35",
+        "task_sha256": "fb379b6a059d4caf1c9477a4cdbc082b898398292b00dfa2fc1df85079a306be",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper argues token-by-token maximum coupling in speculative sampling is not optimal and replaces it with coupling over a tree of paths.",
+          "inherited": "Drafting several tokens with a cheap model and verifying them in parallel with the large model so outputs keep the target distribution.",
+          "changed": "Tree Monte Carlo sampling that yields a faster unbiased speculative sampler.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Speculative Sampling (SpS) (Chen et al., 2023; Leviathan et al., 2023) is one recent approach"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose a novel class of Tree Monte Carlo (TMC) methods, demonstrating their unbiasedness and convergence."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fast inference from transformers via speculative decoding"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+              "paper_title": "Fast Inference from Transformers via Speculative Decoding",
+              "origin_url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+              "url": "https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf",
+              "document_sha256": "b287adca11d8126e86dfd6facf162f74f2f6dcfefdef9130af7dde35b08e1d1d",
+              "retrieved_at": "2026-11-29T00:36:24.208819+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel.",
+              "text_sha256": "92220134ac0100b5d79a300f167f44a6102748822cbaccf741b44364d71aac4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-38c33bba009fcaa8e8e87f7f",
+              "paper_title": "Accelerated Speculative Sampling Based on Tree Monte Carlo",
+              "origin_url": "https://proceedings.mlr.press/v235/hu24f.html",
+              "url": "https://proceedings.mlr.press/v235/hu24f/hu24f.pdf",
+              "document_sha256": "ee85fe14afe6d914452e5d68dd06af6cc9bdf6e1cb0f0b4b3dcb5a157d1d7ece",
+              "retrieved_at": "2026-11-29T00:36:24.383248+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Speculative Sampling (SpS) (Chen et al., 2023; Leviathan et al., 2023) is one recent approach",
+              "text_sha256": "0b9f8e436f21faf3c5c1364ed3cf932980bf8964b20dfa7a775194d4a03d5bc3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-38c33bba009fcaa8e8e87f7f",
+              "paper_title": "Accelerated Speculative Sampling Based on Tree Monte Carlo",
+              "origin_url": "https://proceedings.mlr.press/v235/hu24f.html",
+              "url": "https://proceedings.mlr.press/v235/hu24f/hu24f.pdf",
+              "document_sha256": "ee85fe14afe6d914452e5d68dd06af6cc9bdf6e1cb0f0b4b3dcb5a157d1d7ece",
+              "retrieved_at": "2026-11-29T00:36:24.383248+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We propose a novel class of Tree Monte Carlo (TMC) methods, demonstrating their unbiasedness and convergence.",
+              "text_sha256": "a9a2226e6139430f7daebd05c71d663fe35b4a08d8a5bc3c72355ed442b743b6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-38c33bba009fcaa8e8e87f7f",
+              "paper_title": "Accelerated Speculative Sampling Based on Tree Monte Carlo",
+              "origin_url": "https://proceedings.mlr.press/v235/hu24f.html",
+              "url": "https://proceedings.mlr.press/v235/hu24f/hu24f.pdf",
+              "document_sha256": "ee85fe14afe6d914452e5d68dd06af6cc9bdf6e1cb0f0b4b3dcb5a157d1d7ece",
+              "retrieved_at": "2026-11-29T00:36:24.383248+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "Fast inference from transformers via speculative decoding",
+              "text_sha256": "221a1ee9f1bb3fc688697db3df26fd94bf783ccfa45b8e2c6b31dc6042565c26",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "108cba8c773ecb45587c066f56344ca64a87bc14121cb5079a196e8de2cdfa6e"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "fa597d9cd6c41cbdbb08e20bc4cf83ecf091e472200b90cf718dd9d8c56b7364",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:56:03.772877+00:00"
+  }
+}

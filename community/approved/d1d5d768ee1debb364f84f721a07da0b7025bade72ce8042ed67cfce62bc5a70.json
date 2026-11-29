@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-b5bc57dbbcf653125175af86",
+        "a": "paper-ff4653a3779e9c264f65dfad",
+        "b": "paper-5f893e1187cdf928af0c733e",
+        "state": {
+          "paper_a": {
+            "title": "A Fast Post-Training Pruning Framework for Transformers",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Pruning is an effective way to reduce the huge inference cost of Transformer models. However, prior work on pruning Transformers requires retraining the models. This can add high training cost and high complexity to model deployment, making it difficult to use in many practical situations. To address this, we propose a fast post-training pruning framework for Transformers that does not require any retraining. Given a resource constraint and a sample dataset, our framework automatically prunes the Transformer model using structured sparsity methods. To retain high accuracy without retraining, we introduce three novel techniques: (i) a lightweight mask search algorithm that finds which heads and filters to prune based on the Fisher information; (ii) mask rearrangement that complements the search algorithm; and (iii) mask tuning that reconstructs the output activations for each layer. We apply our method to BERT-base and DistilBERT, and we evaluate its effectiveness on GLUE and SQuAD benchmarks. Our framework achieves up to 2.0x reduction in FLOPs and 1.56x speedup in inference latency, while maintaining < 1% loss in accuracy. Importantly, our framework prunes Transformers in less than 3 minutes on a single GPU, which is over two orders of magnitude faster than existing pruning approaches that retrain the models."
+          },
+          "paper_b": {
+            "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Large Language Models (LLMs) have achieved great success in solving difficult tasks across many domains, but such success comes with a high computation cost, and inference latency. As developers and third parties customize these models, the need to provide efficient inference has increased. Many efforts have attempted to reduce inference cost through model compression techniques such as pruning and distillation. However, these techniques either require labeled data, or are time-consuming as they require the compressed model to be retrained to regain accuracy. In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data. An evaluation on the GLUE and SQuAD benchmarks using BERT$_{BASE}$ and DistilBERT illustrates the effectiveness of the proposed approach. By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ff4653a3779e9c264f65dfad",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/987bed997ab668f91c822a09bce3ea12-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-5f893e1187cdf928af0c733e",
+            "url": "https://proceedings.mlr.press/v202/nova23a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "456bc9c60e3230d75f261cfb320833d9067109cba2356d85259e1e2c530808f8"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-b5bc57dbbcf653125175af86",
+        "task_sha256": "456bc9c60e3230d75f261cfb320833d9067109cba2356d85259e1e2c530808f8",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper extends retraining-free post-training pruning of Transformers to need no labels or gradients, reusing the earlier paper's mask scaling step.",
+          "inherited": "Post-training structured pruning without retraining, followed by a scaling transformation of kept filters.",
+          "changed": "Ranks filters with kernelized representative and data-driven scores computed from unlabeled data only.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose a fast posttraining pruning framework for Transformers that does not require any retraining."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we apply an existing scaling transformation method in Kwon et al. (2022) to mitigate the effect of their removal."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "A fast post-training pruning framework for transformers"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ff4653a3779e9c264f65dfad",
+              "paper_title": "A Fast Post-Training Pruning Framework for Transformers",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/987bed997ab668f91c822a09bce3ea12-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/987bed997ab668f91c822a09bce3ea12-Paper-Conference.pdf",
+              "document_sha256": "28e93670ea314df7dea085815f0e23863be4665a9d644129e76bd00ecb3b5f11",
+              "retrieved_at": "2026-11-29T03:45:39.214278+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose a fast posttraining pruning framework for Transformers that does not require any retraining.",
+              "text_sha256": "082dfb8dfb1f53d8e07db96b06df047a5e4479c0c07e0ae708fe47417e5aeeef",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5f893e1187cdf928af0c733e",
+              "paper_title": "Gradient-Free Structured Pruning with Unlabeled Data",
+              "origin_url": "https://proceedings.mlr.press/v202/nova23a.html",
+              "url": "https://proceedings.mlr.press/v202/nova23a/nova23a.pdf",
+              "document_sha256": "3b266884223e2d09fa7e33638788c66ec7904c140d6184ba2a6ef47eafc4b337",
+              "retrieved_at": "2026-11-29T03:45:39.330223+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "we apply an existing scaling transformation method in Kwon et al. (2022) to mitigate the effect of their removal.",
+              "text_sha256": "9ddaf1bab6c3b3b08d1847f5e4911d404c68df635e42c7e3a023c3743aaa4d94",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5f893e1187cdf928af0c733e",
+              "paper_title": "Gradient-Free Structured Pruning with Unlabeled Data",
+              "origin_url": "https://proceedings.mlr.press/v202/nova23a.html",
+              "url": "https://proceedings.mlr.press/v202/nova23a/nova23a.pdf",
+              "document_sha256": "3b266884223e2d09fa7e33638788c66ec7904c140d6184ba2a6ef47eafc4b337",
+              "retrieved_at": "2026-11-29T03:45:39.330223+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data.",
+              "text_sha256": "bfc84d3a2b7f89a9f031faca97c7ca713b9481774dbf19c7884b949c228186f1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5f893e1187cdf928af0c733e",
+              "paper_title": "Gradient-Free Structured Pruning with Unlabeled Data",
+              "origin_url": "https://proceedings.mlr.press/v202/nova23a.html",
+              "url": "https://proceedings.mlr.press/v202/nova23a/nova23a.pdf",
+              "document_sha256": "3b266884223e2d09fa7e33638788c66ec7904c140d6184ba2a6ef47eafc4b337",
+              "retrieved_at": "2026-11-29T03:45:39.330223+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "A fast post-training pruning framework for transformers",
+              "text_sha256": "ced8de930427c86fbfb37537a5c64ae061f98bfd9115d3eabda42758b0c9110f",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "9b22b0d211eb2d5530a8f45000dcde6a5190f470af9f9a874f5c02d0fc66cc36"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d1d5d768ee1debb364f84f721a07da0b7025bade72ce8042ed67cfce62bc5a70",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T03:55:57.200830+00:00"
+  }
+}
