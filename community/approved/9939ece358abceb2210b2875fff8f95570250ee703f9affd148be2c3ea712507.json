@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-09ddc1d85d2fb0b6ddfec1d0",
+        "a": "paper-ef5bc03ef7b6515f76aebb5a",
+        "b": "paper-0c87d2867efe512b759550db",
+        "state": {
+          "paper_a": {
+            "title": "Robust Deep Reinforcement Learning through Adversarial Loss",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Recent studies have shown that deep reinforcement learning agents are vulnerable to small adversarial perturbations on the agent's inputs, which raises concerns about deploying such agents in the real world. To address this issue, we propose RADIAL-RL, a principled framework to train reinforcement learning agents with improved robustness against $l_p$-norm bounded adversarial attacks. Our framework is compatible with popular deep reinforcement learning algorithms and we demonstrate its performance with deep Q-learning, A3C and PPO. We experiment on three deep RL benchmarks (Atari, MuJoCo and ProcGen) to show the effectiveness of our robust training algorithm. Our RADIAL-RL agents consistently outperform prior methods when tested against attacks of varying strength and are more computationally efficient to train. In addition, we propose a new evaluation method called Greedy-Worst-Case Reward (GWC) to measure attack agnostic robustness of deep RL agents. We show that GWC can be evaluated efficiently and is a good estimate of the reward under the worst possible sequence of adversarial attacks. All code used for our experiments is available at https://github.com/tuomaso/radial_rl_v2."
+          },
+          "paper_b": {
+            "title": "Robust Deep Reinforcement Learning through Bootstrapped Opportunistic Curriculum",
+            "year": 2022,
+            "venue": "ICML",
+            "abstract": "Despite considerable advances in deep reinforcement learning, it has been shown to be highly vulnerable to adversarial perturbations to state observations. Recent efforts that have attempted to improve adversarial robustness of reinforcement learning can nevertheless tolerate only very small perturbations, and remain fragile as perturbation size increases. We propose Bootstrapped Opportunistic Adversarial Curriculum Learning (BCL), a novel flexible adversarial curriculum learning framework for robust reinforcement learning. Our framework combines two ideas: conservatively bootstrapping each curriculum phase with highest quality solutions obtained from multiple runs of the previous phase, and opportunistically skipping forward in the curriculum. In our experiments we show that the proposed BCL framework enables dramatic improvements in robustness of learned policies to adversarial perturbations. The greatest improvement is for Pong, where our framework yields robustness to perturbations of up to 25/255; in contrast, the best existing approach can only tolerate adversarial noise up to 5/255. Our code is available at: https://github.com/jlwu002/BCL."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ef5bc03ef7b6515f76aebb5a",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/dbb422937d7ff56e049d61da730b3e11-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-0c87d2867efe512b759550db",
+            "url": "https://proceedings.mlr.press/v162/wu22k.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "c3919215b357c05b780ac1702bc4c7e5f0df4b7c8e2afca444fdd922e7004a53"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-09ddc1d85d2fb0b6ddfec1d0",
+        "task_sha256": "c3919215b357c05b780ac1702bc4c7e5f0df4b7c8e2afca444fdd922e7004a53",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper reuses RADIAL's split between chosen and unchosen actions in its robust loss, but swaps interval bounds for adversarial examples inside a curriculum.",
+          "inherited": "Robust RL training that treats updates for actions taken differently from actions not taken.",
+          "changed": "Adversarial examples replace IBP bounds, and training proceeds through a bootstrapped curriculum of growing perturbation budgets.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose RADIAL-RL, a principled framework to train reinforcement learning agents with improved robustness"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "as done by RADIAL (Oikarinen et al., 2021), and using adversarial perturbations (Zhang et al., 2020; 2021). In addition to using IBP, RADIAL introduces a crucial insight in robustness training in distinguishing updates for actions that have been chosen (for which the immediate reward has been observed) from those that have not been, as discussed in Section 3.2. We leverage this idea, but replace IBP with adversarial examples."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose Bootstrapped Opportunistic Adversarial Curriculum Learning (BCL), a novel flexible adversarial curriculum learning framework for robust reinforcement learning."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Robust deep reinforcement learning through adversarial loss"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ef5bc03ef7b6515f76aebb5a",
+              "paper_title": "Robust Deep Reinforcement Learning through Adversarial Loss",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/dbb422937d7ff56e049d61da730b3e11-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/dbb422937d7ff56e049d61da730b3e11-Paper.pdf",
+              "document_sha256": "1d87aecb919c63ab89a784913b3b660f957e6a0cbbcc93d05fb8babec0b8b3f3",
+              "retrieved_at": "2026-11-29T03:57:17.730482+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose RADIAL-RL, a principled framework to train reinforcement learning agents with improved robustness",
+              "text_sha256": "52b5d03ca969a3a5258553658fb7dbb092caf53b235e8ee482f3a215503c1f6a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0c87d2867efe512b759550db",
+              "paper_title": "Robust Deep Reinforcement Learning through Bootstrapped Opportunistic Curriculum",
+              "origin_url": "https://proceedings.mlr.press/v162/wu22k.html",
+              "url": "https://proceedings.mlr.press/v162/wu22k/wu22k.pdf",
+              "document_sha256": "d8df6c9cb9e4cabc5b6979f5321c3f7a7df6e9b138e559105e31d7c96c29f99e",
+              "retrieved_at": "2026-11-29T03:57:17.902303+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "as done by RADIAL (Oikarinen et al., 2021), and using adversarial perturbations (Zhang et al., 2020; 2021). In addition to using IBP, RADIAL introduces a crucial insight in robustness training in distinguishing updates for actions that have been chosen (for which the immediate reward has been observed) from those that have not been, as discussed in Section 3.2. We leverage this idea, but replace IBP with adversarial examples.",
+              "text_sha256": "6092ed3509cfb6a482fae0a48435dbd52bb3acb167c0dd92a1e2e18cd5dc6249",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0c87d2867efe512b759550db",
+              "paper_title": "Robust Deep Reinforcement Learning through Bootstrapped Opportunistic Curriculum",
+              "origin_url": "https://proceedings.mlr.press/v162/wu22k.html",
+              "url": "https://proceedings.mlr.press/v162/wu22k/wu22k.pdf",
+              "document_sha256": "d8df6c9cb9e4cabc5b6979f5321c3f7a7df6e9b138e559105e31d7c96c29f99e",
+              "retrieved_at": "2026-11-29T03:57:17.902303+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We propose Bootstrapped Opportunistic Adversarial Curriculum Learning (BCL), a novel flexible adversarial curriculum learning framework for robust reinforcement learning.",
+              "text_sha256": "af5364a758d1965f124f9df68790d02ce7378abc8fd245c621f07c7fc32c7cb8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0c87d2867efe512b759550db",
+              "paper_title": "Robust Deep Reinforcement Learning through Bootstrapped Opportunistic Curriculum",
+              "origin_url": "https://proceedings.mlr.press/v162/wu22k.html",
+              "url": "https://proceedings.mlr.press/v162/wu22k/wu22k.pdf",
+              "document_sha256": "d8df6c9cb9e4cabc5b6979f5321c3f7a7df6e9b138e559105e31d7c96c29f99e",
+              "retrieved_at": "2026-11-29T03:57:17.902303+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Robust deep reinforcement learning through adversarial loss",
+              "text_sha256": "a0c70045085acc6237a311d0c0f4c7ddea6836985d77ba52d8c2409a822176c2",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "9b72255750861ce53b704e174f75321a0a10e2443a1b6da90a53e087c9b49887"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "9939ece358abceb2210b2875fff8f95570250ee703f9affd148be2c3ea712507",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:00:36.162628+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-97386c0b5dc641cf5ac71ade",
+        "a": "paper-50fe41626485107a5081e9f5",
+        "b": "paper-816303a03f91376b3c6f2c8f",
+        "state": {
+          "paper_a": {
+            "title": "Deconstructing Lottery Tickets: Zeros, Signs, and the Supermask",
+            "year": 2019,
+            "venue": "NeurIPS",
+            "abstract": "The recent \"Lottery Ticket Hypothesis\" paper by Frankle & Carbin showed that a simple approach to creating sparse networks (keep the large weights) results in models that are trainable from scratch, but only when starting from the same initial weights. The performance of these networks often exceeds the performance of the non-sparse base model, but for reasons that were not well understood. In this paper we study the three critical components of the Lottery Ticket (LT) algorithm, showing that each may be varied significantly without impacting the overall results. Ablating these factors leads to new insights for why LT networks perform as well as they do. We show why setting weights to zero is important, how signs are all you need to make the re-initialized network train, and why masking behaves like training. Finally, we discover the existence of Supermasks, or masks that can be applied to an untrained, randomly initialized network to produce a model with performance far better than chance (86% on MNIST, 41% on CIFAR-10)."
+          },
+          "paper_b": {
+            "title": "Slot Machines: Discovering Winning Combinations of Random Weights in Neural Networks",
+            "year": 2021,
+            "venue": "ICML",
+            "abstract": "In contrast to traditional weight optimization in a continuous space, we demonstrate the existence of effective random networks whose weights are never updated. By selecting a weight among a fixed set of random values for each individual connection, our method uncovers combinations of random weights that match the performance of traditionally-trained networks of the same capacity. We refer to our networks as \"slot machines\" where each reel (connection) contains a fixed set of symbols (random values). Our backpropagation algorithm \"spins\" the reels to seek \"winning\" combinations, i.e., selections of random weight values that minimize the given loss. Quite surprisingly, we find that allocating just a few random values to each connection (e.g., 8 values per connection) yields highly competitive combinations despite being dramatically more constrained compared to traditionally learned weights. Moreover, finetuning these combinations often improves performance over the trained baselines. A randomly initialized VGG-19 with 8 values per connection contains a combination that achieves 91% test accuracy on CIFAR-10. Our method also achieves an impressive performance of 98.2% on MNIST for neural networks containing only random weights."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-50fe41626485107a5081e9f5",
+            "url": "https://papers.nips.cc/paper_files/paper/2019/hash/1113d7a76ffceca1bb350bfe145467c6-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-816303a03f91376b3c6f2c8f",
+            "url": "https://proceedings.mlr.press/v139/aladago21a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "346bba2f46792efdaeb6f7d1cdb6e530ff579e9b8afaab8b256054da9a8f6bec"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-97386c0b5dc641cf5ac71ade",
+        "task_sha256": "346bba2f46792efdaeb6f7d1cdb6e530ff579e9b8afaab8b256054da9a8f6bec",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper starts from the supermask finding that untrained random networks can perform well and searches over random weight values instead of pruning masks.",
+          "inherited": "The idea that a randomly initialized network contains a well-performing configuration found without training the weights.",
+          "changed": "Each connection selects one of several fixed random values rather than being kept or pruned.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper we study the three critical components of the Lottery Ticket (LT) algorithm"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "the impressive advances of Ramanujan et al. (2020) and Zhou et al. (2019) demonstrate that networks with random weights can in fact do well if pruned properly"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we demonstrate the existence of effective random networks whose weights are never updated"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Deconstructing lottery tickets: Zeros, signs, and the supermask"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-50fe41626485107a5081e9f5",
+              "paper_title": "Deconstructing Lottery Tickets: Zeros, Signs, and the Supermask",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2019/hash/1113d7a76ffceca1bb350bfe145467c6-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2019/file/1113d7a76ffceca1bb350bfe145467c6-Paper.pdf",
+              "document_sha256": "691c04421a82727a5afd45e0b56bc37a21f1f8adc01bd63cace4f65a129880b0",
+              "retrieved_at": "2026-11-29T04:05:16.935015+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper we study the three critical components of the Lottery Ticket (LT) algorithm",
+              "text_sha256": "ac404fb6291d5b62ad6bddbd30c22125b770e92dabb674d44668e78029f365be",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-816303a03f91376b3c6f2c8f",
+              "paper_title": "Slot Machines: Discovering Winning Combinations of Random Weights in Neural Networks",
+              "origin_url": "https://proceedings.mlr.press/v139/aladago21a.html",
+              "url": "https://proceedings.mlr.press/v139/aladago21a/aladago21a.pdf",
+              "document_sha256": "3381e047ba42aac3a425580c33f38559b05b759908d5d019026b331fdff3e775",
+              "retrieved_at": "2026-11-29T04:05:17.096025+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "the impressive advances of Ramanujan et al. (2020) and Zhou et al. (2019) demonstrate that networks with random weights can in fact do well if pruned properly",
+              "text_sha256": "aedfff62ac3843290837776c8d0580458e252822130aabd57d05313516716009",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-816303a03f91376b3c6f2c8f",
+              "paper_title": "Slot Machines: Discovering Winning Combinations of Random Weights in Neural Networks",
+              "origin_url": "https://proceedings.mlr.press/v139/aladago21a.html",
+              "url": "https://proceedings.mlr.press/v139/aladago21a/aladago21a.pdf",
+              "document_sha256": "3381e047ba42aac3a425580c33f38559b05b759908d5d019026b331fdff3e775",
+              "retrieved_at": "2026-11-29T04:05:17.096025+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we demonstrate the existence of effective random networks whose weights are never updated",
+              "text_sha256": "79123f7b1d465f989e9f92b277fab6b7232b48622caf4d575f7c095662efdcfd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-816303a03f91376b3c6f2c8f",
+              "paper_title": "Slot Machines: Discovering Winning Combinations of Random Weights in Neural Networks",
+              "origin_url": "https://proceedings.mlr.press/v139/aladago21a.html",
+              "url": "https://proceedings.mlr.press/v139/aladago21a/aladago21a.pdf",
+              "document_sha256": "3381e047ba42aac3a425580c33f38559b05b759908d5d019026b331fdff3e775",
+              "retrieved_at": "2026-11-29T04:05:17.096025+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Deconstructing lottery tickets: Zeros, signs, and the supermask",
+              "text_sha256": "c1d698dbfd291ed0d054f89be37930f2d3115919965c0419a45812c51536176b",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b1fc0369cd81054713135ccf6837e9240b20be8dea2105e73312572eae715f05"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "be593af049d820e33ac7b8c99d9cfa236ae40c7edbb16bdeabfc566c7b31c9c2",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:25.443998+00:00"
+  }
+}

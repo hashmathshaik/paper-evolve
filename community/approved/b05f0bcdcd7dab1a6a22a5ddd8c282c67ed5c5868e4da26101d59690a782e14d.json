@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Gradient-Based Learning and Optimization in Neural Networks",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-3f7c0d3d0a179c348541f2d9",
+        "a": "paper-35e86e20754005b729d93bf6",
+        "b": "paper-1c54725368afaa6ccb5cc37f",
+        "state": {
+          "paper_a": {
+            "title": "Efficient Full-Matrix Adaptive Regularization",
+            "year": 2019,
+            "venue": "ICML",
+            "abstract": "Adaptive regularization methods pre-multiply a descent direction by a preconditioning matrix. Due to the large number of parameters of machine learning problems, full-matrix preconditioning methods are prohibitively expensive. We show how to modify full-matrix adaptive regularization in order to make it practical and effective. We also provide a novel theoretical analysis for adaptive regularization in non-convex optimization settings. The core of our algorithm, termed GGT, consists of the efficient computation of the inverse square root of a low-rank matrix. Our preliminary experiments show improved iteration-wise convergence rates across synthetic tasks and standard deep learning benchmarks, and that the more carefully-preconditioned steps sometimes lead to a better solution."
+          },
+          "paper_b": {
+            "title": "Sketchy: Memory-efficient Adaptive Regularization with Frequent Directions",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Adaptive regularization methods that exploit more than the diagonal entries exhibit state of the art performance for many tasks, but can be prohibitive in terms of memory and running time. We find the spectra of the Kronecker-factored gradient covariance matrix in deep learning (DL) training tasks are concentrated on a small leading eigenspace that changes throughout training, motivating a low-rank sketching approach. We describe a generic method for reducing memory and compute requirements of maintaining a matrix preconditioner using the Frequent Directions (FD) sketch. While previous approaches have explored applying FD for second-order optimization, we present a novel analysis which allows efficient interpolation between resource requirements and the degradation in regret guarantees with rank $k$: in the online convex optimization (OCO) setting over dimension $d$, we match full-matrix $d^2$ memory regret using only $dk$ memory up to additive error in the bottom $d-k$ eigenvalues of the gradient covariance. Further, we show extensions of our work to Shampoo, resulting in a method competitive in quality with Shampoo and Adam, yet requiring only sub-linear memory for tracking second moments."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-35e86e20754005b729d93bf6",
+            "url": "https://proceedings.mlr.press/v97/agarwal19b.html"
+          },
+          "b": {
+            "paper_id": "paper-1c54725368afaa6ccb5cc37f",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/ef72fa6579401ffff9da246a5014f055-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Gradient-Based Learning and Optimization in Neural Networks"
+        },
+        "sha256": "1c4412b5f74590a3acb8cf74a4e80c3ff01a7acc81f085b4774c280d286c6e07"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-3f7c0d3d0a179c348541f2d9",
+        "task_sha256": "1c4412b5f74590a3acb8cf74a4e80c3ff01a7acc81f085b4774c280d286c6e07",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper takes the low-rank preconditioner idea of GGT and applies it to per-layer Kronecker-factored covariances so it scales to large models.",
+          "inherited": "Low-rank approximation of the gradient covariance built from a history of recent gradients for adaptive preconditioning.",
+          "changed": "Sketching of per-layer factored covariances with Frequent Directions instead of a low-rank window over the full covariance.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We show how to modify full-matrix adaptive regularization in order to make it practical and effective."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Fundamentally, approximating the whole covariance matrix constrains Agarwal et al. [6] application to small models."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We find the spectra of the Kronecker-factored gradient covariance matrix in deep learning (DL) training tasks are concentrated on a small leading eigenspace that changes throughout training, motivating a low-rank sketching approach."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Efficient full-matrix adaptive regularization"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-35e86e20754005b729d93bf6",
+              "paper_title": "Efficient Full-Matrix Adaptive Regularization",
+              "origin_url": "https://proceedings.mlr.press/v97/agarwal19b.html",
+              "url": "https://proceedings.mlr.press/v97/agarwal19b/agarwal19b.pdf",
+              "document_sha256": "e6f7a282fa35f6b521cf4b4bf8ad805f31f2a4a80cc438c95bdbf83232adde5a",
+              "retrieved_at": "2026-11-29T04:18:58.151984+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We show how to modify full-matrix adaptive regularization in order to make it practical and effective.",
+              "text_sha256": "315c4ebb3848d9d145c2e79d7e1bd5936df2c87b5f68fb4d094dbc928178237b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1c54725368afaa6ccb5cc37f",
+              "paper_title": "Sketchy: Memory-efficient Adaptive Regularization with Frequent Directions",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ef72fa6579401ffff9da246a5014f055-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ef72fa6579401ffff9da246a5014f055-Paper-Conference.pdf",
+              "document_sha256": "2356f5ce83f4265646eaf92f7ffc4274133cd35b3475590d25ad26991c21850e",
+              "retrieved_at": "2026-11-29T04:18:58.291593+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "Fundamentally, approximating the whole covariance matrix constrains Agarwal et al. [6] application to small models.",
+              "text_sha256": "a8fec47493d76120ae4656c6b0914f1aab7a7415d95a9c3caeb2b01c55bb6932",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1c54725368afaa6ccb5cc37f",
+              "paper_title": "Sketchy: Memory-efficient Adaptive Regularization with Frequent Directions",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ef72fa6579401ffff9da246a5014f055-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ef72fa6579401ffff9da246a5014f055-Paper-Conference.pdf",
+              "document_sha256": "2356f5ce83f4265646eaf92f7ffc4274133cd35b3475590d25ad26991c21850e",
+              "retrieved_at": "2026-11-29T04:18:58.291593+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We find the spectra of the Kronecker-factored gradient covariance matrix in deep learning (DL) training tasks are concentrated on a small leading eigenspace that changes throughout training, motivating a low-rank sketching approach.",
+              "text_sha256": "07268f44ff55217f808a218e9cd7dc22ee9de3c7a59147d5ff05992bf877e152",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1c54725368afaa6ccb5cc37f",
+              "paper_title": "Sketchy: Memory-efficient Adaptive Regularization with Frequent Directions",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ef72fa6579401ffff9da246a5014f055-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ef72fa6579401ffff9da246a5014f055-Paper-Conference.pdf",
+              "document_sha256": "2356f5ce83f4265646eaf92f7ffc4274133cd35b3475590d25ad26991c21850e",
+              "retrieved_at": "2026-11-29T04:18:58.291593+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Efficient full-matrix adaptive regularization",
+              "text_sha256": "693d50ae9e540ddb57341d8a09d0736e9430ea0c5b098f79505f8d01fac83aa9",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "1444abfcebf2c7d3aa7ac95f0832d1605255e7a55f1e7b99d75c8a25d59f7bab"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b05f0bcdcd7dab1a6a22a5ddd8c282c67ed5c5868e4da26101d59690a782e14d",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:00:56.779181+00:00"
+  }
+}

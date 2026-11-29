@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-25c4f6650872c0d3eba6ee69",
+        "a": "paper-658b4dd60b498cbd7aa7ab61",
+        "b": "paper-ea0fcc2fa62646117375715e",
+        "state": {
+          "paper_a": {
+            "title": "No Fear of Heterogeneity: Classifier Calibration for Federated Learning with Non-IID Data",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "A central challenge in training classification models in the real-world federated system is learning with non-IID data. To cope with this, most of the existing works involve enforcing regularization in local optimization or improving the model aggregation scheme at the server. Other works also share public datasets or synthesized samples to supplement the training of under-represented classes or introduce a certain level of personalization. Though effective, they lack a deep understanding of how the data heterogeneity affects each layer of a deep classification model. In this paper, we bridge this gap by performing an experimental analysis of the representations learned by different layers. Our observations are surprising: (1) there exists a greater bias in the classifier than other layers, and (2) the classification performance can be significantly improved by post-calibrating the classifier after federated training. Motivated by the above findings, we propose a novel and simple algorithm called Classifier Calibration with Virtual Representations (CCVR), which adjusts the classifier using virtual representations sampled from an approximated gaussian mixture model. Experimental results demonstrate that CCVR achieves state-of-the-art performance on popular federated learning benchmarks including CIFAR-10, CIFAR-100, and CINIC-10. We hope that our simple yet effective method can shed some light on the future research of federated learning with non-IID data."
+          },
+          "paper_b": {
+            "title": "Covariances for Free: Exploiting Mean Distributions for Training-free Federated Learning",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Using pre-trained models has been found to reduce the effect of data heterogeneity and speed up federated learning algorithms. Recent works have explored training-free methods using first- and second-order statistics to aggregate local client data distributions at the server and achieve high performance without any training. In this work, we propose a training-free method based on an unbiased estimator of class covariance matrices which only uses first-order statistics in the form of class means communicated by clients to the server. We show how these estimated class covariances can be used to initialize the global classifier, thus exploiting the covariances without actually sharing them. We also show that using only within-class covariances results in a better classifier initialization. Our approach improves performance in the range of 4-26% with exactly the same communication cost when compared to methods sharing only class means and achieves performance competitive or superior to methods sharing second-order statistics with dramatically less communication overhead. The proposed method is much more communication-efficient than federated prompt-tuning methods and still outperforms them. Finally, using our method to initialize classifiers and then performing federated fine-tuning or linear probing again yields better performance. Code is available at https://github.com/dipamgoswami/FedCOF."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-658b4dd60b498cbd7aa7ab61",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/2f2b265625d76a6704b08093c652fd79-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-ea0fcc2fa62646117375715e",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/5df817c5dd95293ebf6d1583303a8c73-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency"
+        },
+        "sha256": "088ea203bbbed9ddf1019caa2c6d648f0ea4ac6f8cb3a4dc3d9eb56ee1c10037"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-25c4f6650872c0d3eba6ee69",
+        "task_sha256": "088ea203bbbed9ddf1019caa2c6d648f0ea4ac6f8cb3a4dc3d9eb56ee1c10037",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper keeps the earlier paper's use of class covariances for federated classifiers but estimates them from client class means alone.",
+          "inherited": "Building the federated classifier from aggregated class means and covariances.",
+          "changed": "Covariances are estimated from class means only, without clients sending second-order statistics and without training.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Our observations are surprising: (1) there exists a greater bias in the classifier than other layers"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The sharing of second-order statistics has also previously been explored for classifier calibration after federated optimization [35]."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose a training-free method based on an unbiased estimator of class covariance matrices which only uses first-order statistics"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "No fear of heterogeneity: Classifier calibration for federated learning with non-iid data"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-658b4dd60b498cbd7aa7ab61",
+              "paper_title": "No Fear of Heterogeneity: Classifier Calibration for Federated Learning with Non-IID Data",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/2f2b265625d76a6704b08093c652fd79-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/2f2b265625d76a6704b08093c652fd79-Paper.pdf",
+              "document_sha256": "61de645c50211681e1bbef7dd5ca24a66c45f654484db4243b5b3f9ea94da3fb",
+              "retrieved_at": "2026-11-29T08:45:17.203782+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Our observations are surprising: (1) there exists a greater bias in the classifier than other layers",
+              "text_sha256": "7f5e6e1f5b2defd08d7415ce13643cde4ac8bc2aae9602aab8b2654ae6567927",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ea0fcc2fa62646117375715e",
+              "paper_title": "Covariances for Free: Exploiting Mean Distributions for Training-free Federated Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/5df817c5dd95293ebf6d1583303a8c73-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/5df817c5dd95293ebf6d1583303a8c73-Paper-Conference.pdf",
+              "document_sha256": "10dbe03b4598697ec9f6b226b3db32ce080d878745fb2d2f07e51674c1b28457",
+              "retrieved_at": "2026-11-29T08:45:17.365241+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "The sharing of second-order statistics has also previously been explored for classifier calibration after federated optimization [35].",
+              "text_sha256": "25f9f1b84bcef917c68e4fe6732e5ff315411202361a8bc5ce76c84a30123a30",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ea0fcc2fa62646117375715e",
+              "paper_title": "Covariances for Free: Exploiting Mean Distributions for Training-free Federated Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/5df817c5dd95293ebf6d1583303a8c73-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/5df817c5dd95293ebf6d1583303a8c73-Paper-Conference.pdf",
+              "document_sha256": "10dbe03b4598697ec9f6b226b3db32ce080d878745fb2d2f07e51674c1b28457",
+              "retrieved_at": "2026-11-29T08:45:17.365241+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose a training-free method based on an unbiased estimator of class covariance matrices which only uses first-order statistics",
+              "text_sha256": "853ec855df265a27955c8d162fa457e8839a59582b1e71aa9ba84026f09371d9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ea0fcc2fa62646117375715e",
+              "paper_title": "Covariances for Free: Exploiting Mean Distributions for Training-free Federated Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/5df817c5dd95293ebf6d1583303a8c73-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/5df817c5dd95293ebf6d1583303a8c73-Paper-Conference.pdf",
+              "document_sha256": "10dbe03b4598697ec9f6b226b3db32ce080d878745fb2d2f07e51674c1b28457",
+              "retrieved_at": "2026-11-29T08:45:17.365241+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "No fear of heterogeneity: Classifier calibration for federated learning with non-iid data",
+              "text_sha256": "532f55dbb282b38d7f42cfb9cb0f9775f7becee867b327b82dfa405a4a3ce0ac",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "974f48e89b2c284702ef35117522a1804d82814703cb86111d66745eb61ccbe1"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7a10d5089b3349ff3574c89d54a5720cac7a5a6668f1dae3c44ea2ce7f34c05b",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:00:46.818469+00:00"
+  }
+}

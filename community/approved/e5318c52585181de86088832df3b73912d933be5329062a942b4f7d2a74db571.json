@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-27006cf4d2e2ef60cef133d4",
+        "a": "paper-d48c8240e176e3fdc9485b83",
+        "b": "paper-db16c9a7cfc4113f0e5236b2",
+        "state": {
+          "paper_a": {
+            "title": "Diffusion Models Beat GANs on Image Synthesis",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "We show that diffusion models can achieve image sample quality superior to the current state-of-the-art generative models. We achieve this on unconditional image synthesis by finding a better architecture through a series of ablations. For conditional image synthesis, we further improve sample quality with classifier guidance: a simple, compute-efficient method for trading off diversity for fidelity using gradients from a classifier. We achieve an FID of 2.97 on ImageNet 128$\\times$128, 4.59 on ImageNet 256$\\times$256, and 7.72 on ImageNet 512$\\times$512, and we match BigGAN-deep even with as few as 25 forward passes per sample, all while maintaining better coverage of the distribution. Finally, we find that classifier guidance combines well with upsampling diffusion models, further improving FID to 3.94 on ImageNet 256$\\times$256 and 3.85 on ImageNet 512$\\times$512."
+          },
+          "paper_b": {
+            "title": "Unsupervised Representation Learning from Pre-trained Diffusion Probabilistic Models",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Diffusion Probabilistic Models (DPMs) have shown a powerful capacity of generating high-quality image samples. Recently, diffusion autoencoders (Diff-AE) have been proposed to explore DPMs for representation learning via autoencoding. Their key idea is to jointly train an encoder for discovering meaningful representations from images and a conditional DPM as the decoder for reconstructing images. Considering that training DPMs from scratch will take a long time and there have existed numerous pre-trained DPMs, we propose \\textbf{P}re-trained \\textbf{D}PM \\textbf{A}uto\\textbf{E}ncoding (\\textbf{PDAE}), a general method to adapt existing pre-trained DPMs to the decoders for image reconstruction, with better training efficiency and performance than Diff-AE. Specifically, we find that the reason that pre-trained DPMs fail to reconstruct an image from its latent variables is due to the information loss of forward process, which causes a gap between their predicted posterior mean and the true one. From this perspective, the classifier-guided sampling method can be explained as computing an extra mean shift to fill the gap, reconstructing the lost class information in samples. These imply that the gap corresponds to the lost information of the image, and we can reconstruct the image by filling the gap. Drawing inspiration from this, we employ a trainable model to predict a mean shift according to encoded representation and train it to fill as much gap as possible, in this way, the encoder is forced to learn as much information as possible from images to help the filling. By reusing a part of network of pre-trained DPMs and redesigning the weighting scheme of diffusion loss, PDAE can learn meaningful representations from images efficiently. Extensive experiments demonstrate the effectiveness, efficiency and flexibility of PDAE."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d48c8240e176e3fdc9485b83",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/49ad23d1ec9fa4bd8d77d02681df5cfa-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-db16c9a7cfc4113f0e5236b2",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/8aff4ffcf2a9d41692a805b3987e29ea-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "197944ae380d18426ef0e567305490289dd35e84bfe05d01f6eceb760e29da5e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-27006cf4d2e2ef60cef133d4",
+        "task_sha256": "197944ae380d18426ef0e567305490289dd35e84bfe05d01f6eceb760e29da5e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper reinterprets classifier guidance from this work as filling a posterior-mean gap and builds its autoencoder decoder on that idea, also reusing its AdaGN conditioning.",
+          "inherited": "Classifier-guided sampling that shifts the predicted mean with a gradient term, and adaptive group normalization for conditioning.",
+          "changed": "The shift term is predicted from a learned latent code, turning a pre-trained diffusion model into an autoencoder decoder.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We show that diffusion models can achieve image sample quality superior to the current state-of-the-art generative models"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "the classifier-guided sampling method [8] can be explained as reconstructing the lost class information in samples by shifting the predicted posterior mean"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose Pre-trained DPM AutoEncoding (PDAE), a general method to adapt existing pre-trained DPMs to the decoders for image reconstruction"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Diffusion models beat gans on image synthesis"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d48c8240e176e3fdc9485b83",
+              "paper_title": "Diffusion Models Beat GANs on Image Synthesis",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/49ad23d1ec9fa4bd8d77d02681df5cfa-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/49ad23d1ec9fa4bd8d77d02681df5cfa-Paper.pdf",
+              "document_sha256": "a5952286ac4e028b290191c9bdb0246d2fc825c865705e5216685c56180ec0b9",
+              "retrieved_at": "2026-11-29T04:14:57.249481+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We show that diffusion models can achieve image sample quality superior to the current state-of-the-art generative models",
+              "text_sha256": "83992a95ebb15b9a4350b4f43ab9e6187c95d32aaf1aeff1d69fc221fff245b6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-db16c9a7cfc4113f0e5236b2",
+              "paper_title": "Unsupervised Representation Learning from Pre-trained Diffusion Probabilistic Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/8aff4ffcf2a9d41692a805b3987e29ea-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/8aff4ffcf2a9d41692a805b3987e29ea-Paper-Conference.pdf",
+              "document_sha256": "4d050b0df4ff6b8ebf13db1934399362a96f4c91f3fc238e8475f475baf61366",
+              "retrieved_at": "2026-11-29T04:14:57.367802+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "the classifier-guided sampling method [8] can be explained as reconstructing the lost class information in samples by shifting the predicted posterior mean",
+              "text_sha256": "f395715f07c1ec2bba45ba65aa84ce5ea33302ab99739c9138f77b50c7d4079e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-db16c9a7cfc4113f0e5236b2",
+              "paper_title": "Unsupervised Representation Learning from Pre-trained Diffusion Probabilistic Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/8aff4ffcf2a9d41692a805b3987e29ea-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/8aff4ffcf2a9d41692a805b3987e29ea-Paper-Conference.pdf",
+              "document_sha256": "4d050b0df4ff6b8ebf13db1934399362a96f4c91f3fc238e8475f475baf61366",
+              "retrieved_at": "2026-11-29T04:14:57.367802+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose Pre-trained DPM AutoEncoding (PDAE), a general method to adapt existing pre-trained DPMs to the decoders for image reconstruction",
+              "text_sha256": "2016271a7c66fed02e5ec09a7146afdfd1d125583bab6f23e5b4a10cdb0fa9d7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-db16c9a7cfc4113f0e5236b2",
+              "paper_title": "Unsupervised Representation Learning from Pre-trained Diffusion Probabilistic Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/8aff4ffcf2a9d41692a805b3987e29ea-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/8aff4ffcf2a9d41692a805b3987e29ea-Paper-Conference.pdf",
+              "document_sha256": "4d050b0df4ff6b8ebf13db1934399362a96f4c91f3fc238e8475f475baf61366",
+              "retrieved_at": "2026-11-29T04:14:57.367802+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Diffusion models beat gans on image synthesis",
+              "text_sha256": "e4318e6e4c56e7251150877fe6d45dde08a607b00b02a11092f17f129d22b2b9",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "670b10c87e638bd115e6d9581f6ef824961792f0e7e898298af1528fbcce6fa5"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "e5318c52585181de86088832df3b73912d933be5329062a942b4f7d2a74db571",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:00:47.474536+00:00"
+  }
+}

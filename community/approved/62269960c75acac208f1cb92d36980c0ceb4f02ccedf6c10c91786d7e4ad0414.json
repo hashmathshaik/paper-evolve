@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d853ad7af5a2bfe9ff7b3bcf",
+        "a": "paper-ef1ef7e5bcef67c835533069",
+        "b": "paper-09312b4eca76ad44c2471fdb",
+        "state": {
+          "paper_a": {
+            "title": "Matryoshka Representation Learning",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Learned representations are a central component in modern ML systems, serving a multitude of downstream tasks. When training such representations, it is often the case that computational and statistical constraints for each downstream task are unknown. In this context rigid, fixed capacity representations can be either over or under-accommodating to the task at hand. This leads us to ask: can we design a flexible representation that can adapt to multiple downstream tasks with varying computational resources? Our main contribution is Matryoshka Representation Learning (MRL) which encodes information at different granularities and allows a single embedding to adapt to the computational constraints of downstream tasks. MRL minimally modifies existing representation learning pipelines and imposes no additional cost during inference and deployment. MRL learns coarse-to-fine representations that are at least as accurate and rich as independently trained low-dimensional representations. The flexibility within the learned Matryoshka Representations offer: (a) up to $\\mathbf{14}\\times$ smaller embedding size for ImageNet-1K classification at the same level of accuracy; (b) up to $\\mathbf{14}\\times$ real-world speed-ups for large-scale retrieval on ImageNet-1K and 4K; and (c) up to $\\mathbf{2}\\%$ accuracy improvements for long-tail few-shot classification, all while being as robust as the original representations. Finally, we show that MRL extends seamlessly to web-scale datasets (ImageNet, JFT) across various modalities -- vision (ViT, ResNet), vision + language (ALIGN) and language (BERT). MRL code and pretrained models are open-sourced at https://github.com/RAIVNLab/MRL."
+          },
+          "paper_b": {
+            "title": "AdANNS: A Framework for Adaptive Semantic Search",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Web-scale search systems learn an encoder to embed a given query which is then hooked into an approximate nearest neighbor search (ANNS) pipeline to retrieve similar data points. To accurately capture tail queries and data points, learned representations typically are _rigid, high-dimensional_ vectors that are generally used as-is in the entire ANNS pipeline and can lead to computationally expensive retrieval. In this paper, we argue that instead of rigid representations, different stages of ANNS can leverage _adaptive representations_ of varying capacities to achieve significantly better accuracy-compute trade-offs, i.e., stages of ANNS that can get away with more approximate computation should use a lower-capacity representation of the same data point. To this end, we introduce AdANNS, a novel ANNS design framework that explicitly leverages the flexibility of Matryoshka Representations. We demonstrate state-of-the-art accuracy-compute trade-offs using novel AdANNS-based key ANNS building blocks like search data structures (AdANNS-IVF) and quantization (AdANNS-OPQ). For example on ImageNet retrieval, AdANNS-IVF is up to $\\mathbf{1.5}$% more accurate than the rigid representations-based IVF at the same compute budget; and matches accuracy while being up to $\\mathbf{90}\\times$ faster in _wall-clock time_. For Natural Questions, $32$-byte AdANNS-OPQ matches the accuracy of the $64$-byte OPQ baseline constructed using rigid representations -- _same accuracy at half the cost!_ We further show that the gains from AdANNS translate to modern-day composite ANNS indices that combine search structures and quantization. Finally, we demonstrate that AdANNS can enable inference-time adaptivity for compute-aware search on ANNS indices built non-adaptively on matryoshka representations. Code is open-sourced at https://github.com/RAIVNLab/AdANNS."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ef1ef7e5bcef67c835533069",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/c32319f4868da7613d78af9993100e42-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-09312b4eca76ad44c2471fdb",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/f062da1973ac9ac61fc6d44dd7fa309f-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "6fcf5466f4d6961009ae21da69e608eb594ad13e5cc8ba903ecd0b9e36d96430"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d853ad7af5a2bfe9ff7b3bcf",
+        "task_sha256": "6fcf5466f4d6961009ae21da69e608eb594ad13e5cc8ba903ecd0b9e36d96430",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper uses nested Matryoshka embeddings at different sizes in each stage of approximate nearest neighbour search.",
+          "inherited": "Nested multi-granular embeddings whose prefixes are usable representations.",
+          "changed": "ANNS building blocks such as clustering and quantization that pick the representation size per stage.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we show that MRL extends seamlessly to web-scale datasets (ImageNet, JFT) across various modalities"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "a novel ANNS design framework that explicitly leverages the flexibility of Matryoshka Representations [31]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "different stages of ANNS can leverage adaptive representations of varying capacities to achieve significantly better accuracy-compute trade-offs"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Matryoshka representation learning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ef1ef7e5bcef67c835533069",
+              "paper_title": "Matryoshka Representation Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/c32319f4868da7613d78af9993100e42-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/c32319f4868da7613d78af9993100e42-Paper-Conference.pdf",
+              "document_sha256": "e320998081f775d26cc2ef4406274939c334ce4e682ddbe9716ee8fee8305f53",
+              "retrieved_at": "2026-11-29T04:09:39.499101+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we show that MRL extends seamlessly to web-scale datasets (ImageNet, JFT) across various modalities",
+              "text_sha256": "b9526fcf5ba8c032d8c48413ab587fb1054329d7b6722202cd3f08b18c8206d1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-09312b4eca76ad44c2471fdb",
+              "paper_title": "AdANNS: A Framework for Adaptive Semantic Search",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/f062da1973ac9ac61fc6d44dd7fa309f-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/f062da1973ac9ac61fc6d44dd7fa309f-Paper-Conference.pdf",
+              "document_sha256": "a20aa70c159666ee60d3b0bec6e7e0a98d16cd5b8a7f9d0dde0fdac75db00a99",
+              "retrieved_at": "2026-11-29T04:09:39.682748+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "a novel ANNS design framework that explicitly leverages the flexibility of Matryoshka Representations [31]",
+              "text_sha256": "3e801bf3b3a3d8e7b1303ce797141c65592a89f6cc02f1ab8f58406d91b2be3b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-09312b4eca76ad44c2471fdb",
+              "paper_title": "AdANNS: A Framework for Adaptive Semantic Search",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/f062da1973ac9ac61fc6d44dd7fa309f-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/f062da1973ac9ac61fc6d44dd7fa309f-Paper-Conference.pdf",
+              "document_sha256": "a20aa70c159666ee60d3b0bec6e7e0a98d16cd5b8a7f9d0dde0fdac75db00a99",
+              "retrieved_at": "2026-11-29T04:09:39.682748+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "different stages of ANNS can leverage adaptive representations of varying capacities to achieve significantly better accuracy-compute trade-offs",
+              "text_sha256": "0c083494e60105df7cd435671cba7f7c3baf6ba71ce2191404bc910734d9c88b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-09312b4eca76ad44c2471fdb",
+              "paper_title": "AdANNS: A Framework for Adaptive Semantic Search",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/f062da1973ac9ac61fc6d44dd7fa309f-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/f062da1973ac9ac61fc6d44dd7fa309f-Paper-Conference.pdf",
+              "document_sha256": "a20aa70c159666ee60d3b0bec6e7e0a98d16cd5b8a7f9d0dde0fdac75db00a99",
+              "retrieved_at": "2026-11-29T04:09:39.682748+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 21,
+              "text": "Matryoshka representation learning",
+              "text_sha256": "4ccbbc21cef2c8500e6444954bf743e6ce7d2346a2b109c5de618c18e718dd74",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "128a7a8558cade5e7ce5f57a0a221a81d2dece940e5cd6638abb1073df97dfd1"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "62269960c75acac208f1cb92d36980c0ceb4f02ccedf6c10c91786d7e4ad0414",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:02:18.972477+00:00"
+  }
+}

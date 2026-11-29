@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-dd70b9ba12c2cf357fcaf1cf",
+        "a": "paper-a76d348a9d21c52399ba084d",
+        "b": "paper-0805468081d597e751cdb52d",
+        "state": {
+          "paper_a": {
+            "title": "MEST: Accurate and Fast Memory-Economic Sparse Training Framework on the Edge",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Recently, a new trend of exploring sparsity for accelerating neural network training has emerged, embracing the paradigm of training on the edge. This paper proposes a novel Memory-Economic Sparse Training (MEST) framework targeting for accurate and fast execution on edge devices. The proposed MEST framework consists of enhancements by Elastic Mutation (EM) and Soft Memory Bound (&S) that ensure superior accuracy at high sparsity ratios. Different from the existing works for sparse training, this current work reveals the importance of sparsity schemes on the performance of sparse training in terms of accuracy as well as training speed on real edge devices. On top of that, the paper proposes to employ data efficiency for further acceleration of sparse training. Our results suggest that unforgettable examples can be identified in-situ even during the dynamic exploration of sparsity masks in the sparse training process, and therefore can be removed for further training speedup on edge devices. Comparing with state-of-the-art (SOTA) works on accuracy, our MEST increases Top-1 accuracy significantly on ImageNet when using the same unstructured sparsity scheme. Systematical evaluation on accuracy, training speed, and memory footprint are conducted, where the proposed MEST framework consistently outperforms representative SOTA works. A reviewer strongly against our work based on his false assumptions and misunderstandings. On top of the previous submission, we employ data efficiency for further acceleration of sparse training. And we explore the impact of model sparsity, sparsity schemes, and sparse training algorithms on the number of removable training examples. Our codes are publicly available at: https://github.com/boone891214/MEST."
+          },
+          "paper_b": {
+            "title": "Brain network science modelling of sparse neural networks enables Transformers and LLMs to perform as fully connected",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "This study aims to enlarge our current knowledge on the application of brain-inspired network science principles for training artificial neural networks (ANNs) with sparse connectivity. Dynamic sparse training (DST) emulates the synaptic turnover of real brain networks, reducing the computational demands of training and inference in ANNs. However, existing DST methods face difficulties in maintaining peak performance at high connectivity sparsity levels. The Cannistraci-Hebb training (CHT) is a brain-inspired method that is used in DST for growing synaptic connectivity in sparse neural networks. CHT leverages a gradient-free, topology-driven link regrowth mechanism, which has been shown to achieve ultra-sparse (1\\% connectivity or lower) advantage across various tasks compared to fully connected networks. Yet, CHT suffers two main drawbacks: (i) its time complexity is $\\mathcal{O}(N\\cdot d^3)$- N node network size, d node degree - hence it can be efficiently applied only to ultra-sparse networks. (ii) it rigidly selects top link prediction scores, which is inappropriate for the early training epochs, when the network topology presents many unreliable connections. Here, we design the first brain-inspired network model - termed bipartite receptive field (BRF) - to initialize the connectivity of sparse artificial neural networks. Then, we propose a matrix multiplication GPU-friendly approximation of the CH link predictor, which reduces the computational complexity to $\\mathcal{O}(N^3)$, enabling a fast implementation of link prediction in large-scale models. Moreover, we introduce the Cannistraci-Hebb training soft rule (CHTs), which adopts a flexible strategy for sampling connections in both link removal and regrowth, balancing the exploration and exploitation of network topology. Additionally, we propose a sigmoid-based gradual density decay strategy, leading to an advanced framework referred to as CHTss. Empirical results show that BRF offers performance advantages over previous network science models. Using 1\\% of connections, CHTs outperforms fully connected networks in MLP architectures on visual classification tasks, compressing some networks to less than 30\\% of the nodes. Using 5\\% of the connections, CHTss outperforms fully connected networks in two Transformer-based machine translation tasks. Finally, with only 30\\% of the connections, both CHTs and CHTss achieve superior performance over other dynamic sparse training methods, and perform on par with—or even surpass—their fully connected counterparts in language modeling across various sparsity levels within the LLaMA model family. The code is available at: https://github.com/biomedical-cybernetics/Cannistraci-Hebb-Training-Soft-Rule-."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a76d348a9d21c52399ba084d",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/ae3f4c649fb55c2ee3ef4d1abdb79ce5-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-0805468081d597e751cdb52d",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/44f9b7b8a39e67eca18600ec6d2c303c-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "b255016b34ac43ef314da380bf67521e188f167de10bfd804f55ade97e8ac80e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-dd70b9ba12c2cf357fcaf1cf",
+        "task_sha256": "b255016b34ac43ef314da380bf67521e188f167de10bfd804f55ade97e8ac80e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper adds a density decrease schedule to its dynamic sparse training, following the density decrease used in MEST-EM&S.",
+          "inherited": "Training at higher density and gradually reducing it to the target sparsity.",
+          "changed": "A sigmoid gradual density decay combined with Cannistraci-Hebb link prediction.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "another enhancement through applying a soft memory bound, namely, MEST+EM&S, which relaxes on the memory footprint during sparse training with the target sparsity ratio met by the end of training."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "As demonstrated in GraNet [40] and MESTEM &S [8], incorporating a density decrease strategy can significantly improve the performance of dynamic sparse training."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Moreover, we introduce the Cannistraci-Hebb training"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Mest: Accurate and fast memory-economic sparse training framework on the edge"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a76d348a9d21c52399ba084d",
+              "paper_title": "MEST: Accurate and Fast Memory-Economic Sparse Training Framework on the Edge",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/ae3f4c649fb55c2ee3ef4d1abdb79ce5-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/ae3f4c649fb55c2ee3ef4d1abdb79ce5-Paper.pdf",
+              "document_sha256": "a6d2f3ac251cb4880f28d6bd46203505112bfbd875c82d03f5002473d66e6e01",
+              "retrieved_at": "2026-11-29T08:48:04.818877+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "another enhancement through applying a soft memory bound, namely, MEST+EM&S, which relaxes on the memory footprint during sparse training with the target sparsity ratio met by the end of training.",
+              "text_sha256": "c01b4023c3a1ed98177c8194fd08c4f57e4de29671b2601920a023c09c93f3bc",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0805468081d597e751cdb52d",
+              "paper_title": "Brain network science modelling of sparse neural networks enables Transformers and LLMs to perform as fully connected",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/44f9b7b8a39e67eca18600ec6d2c303c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/44f9b7b8a39e67eca18600ec6d2c303c-Paper-Conference.pdf",
+              "document_sha256": "20e82365b0a54f6f1b9531b8c87154a9170d551929747164d8afaae0e17063e2",
+              "retrieved_at": "2026-11-29T08:48:04.962229+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 7,
+              "text": "As demonstrated in GraNet [40] and MESTEM &S [8], incorporating a density decrease strategy can significantly improve the performance of dynamic sparse training.",
+              "text_sha256": "6e40f97d259de6bb629b6d92372d45c22adff782973c457a870f5b6d4484bd53",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0805468081d597e751cdb52d",
+              "paper_title": "Brain network science modelling of sparse neural networks enables Transformers and LLMs to perform as fully connected",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/44f9b7b8a39e67eca18600ec6d2c303c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/44f9b7b8a39e67eca18600ec6d2c303c-Paper-Conference.pdf",
+              "document_sha256": "20e82365b0a54f6f1b9531b8c87154a9170d551929747164d8afaae0e17063e2",
+              "retrieved_at": "2026-11-29T08:48:04.962229+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Moreover, we introduce the Cannistraci-Hebb training",
+              "text_sha256": "00cc46dad0a125537294af6118e14333d5c844b5ba45231fa6f9ecc3b2fdc742",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0805468081d597e751cdb52d",
+              "paper_title": "Brain network science modelling of sparse neural networks enables Transformers and LLMs to perform as fully connected",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/44f9b7b8a39e67eca18600ec6d2c303c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/44f9b7b8a39e67eca18600ec6d2c303c-Paper-Conference.pdf",
+              "document_sha256": "20e82365b0a54f6f1b9531b8c87154a9170d551929747164d8afaae0e17063e2",
+              "retrieved_at": "2026-11-29T08:48:04.962229+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Mest: Accurate and fast memory-economic sparse training framework on the edge",
+              "text_sha256": "1fc1e82ee051dacc2699afb9d806b20a9ee9753e6bf1ec74a7f3bee7f245d2a5",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "be6b1291bb78527e7cd3c1ea226a7ce313fd88a023e207370ed5fa1ff90a4cf2"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "e1447a1cf79cc1441902edcf5264049f288931087d6ffc0901c26c9bb0c930dd",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:02:21.015619+00:00"
+  }
+}

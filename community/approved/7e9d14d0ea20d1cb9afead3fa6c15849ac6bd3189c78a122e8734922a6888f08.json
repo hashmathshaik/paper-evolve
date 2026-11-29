@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Learning Physical Dynamics with Neural Differential Equations",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e44bdf06de7d053beda82173",
+        "a": "paper-c4fc978f414618d822b4d835",
+        "b": "paper-ab3ea88ba2b8e3cba2e2c089",
+        "state": {
+          "paper_a": {
+            "title": "DiffDA: a Diffusion model for weather-scale Data Assimilation",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "The generation of initial conditions via accurate data assimilation is crucial for weather forecasting and climate modeling. We propose DiffDA as a denoising diffusion model capable of assimilating atmospheric variables using predicted states and sparse observations. Acknowledging the similarity between a weather forecast model and a denoising diffusion model dedicated to weather applications, we adapt the pretrained GraphCast neural network as the backbone of the diffusion model. Through experiments based on simulated observations from the ERA5 reanalysis dataset, our method can produce assimilated global atmospheric data consistent with observations at 0.25$^\\circ$ ($\\approx$30km) resolution globally. This marks the highest resolution achieved by ML data assimilation models. The experiments also show that the initial conditions assimilated from sparse observations (less than 0.96% of gridded data) and 48-hour forecast can be used for forecast models with a loss of lead time of at most 24 hours compared to initial conditions from state-of-the-art data assimilation in ERA5. This enables the application of the method to real-world applications, such as creating reanalysis datasets with autoregressive data assimilation."
+          },
+          "paper_b": {
+            "title": "Align-DA: Align Score-based Atmospheric Data Assimilation with Multiple Preferences",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Data assimilation (DA) aims to estimate the full state of a dynamical system by combining partial and noisy observations with a prior model forecast, commonly referred to as the background. In atmospheric applications, this problem is fundamentally ill-posed due to the sparsity of observations relative to the high-dimensional state space. Traditional methods address this challenge by simplifying background priors to regularize the solution, which are empirical and require continual tuning for application. Inspired by alignment techniques in text-to-image diffusion models, we propose Align-DA, which formulates DA as a generative process and uses reward signals to guide background priors—replacing manual tuning with data-driven alignment. Specifically, we train a score-based model in the latent space to approximate the background-conditioned prior, and align it using three complementary reward signals for DA: (1) assimilation accuracy, (2) forecast skill initialized from the assimilated state, and (3) physical adherence of the analysis fields. Experiments with multiple reward signals demonstrate consistent improvements in analysis quality across different evaluation metrics and observation-guidance strategies. These results show that preference alignment, implemented as a soft constraint, can automatically adapt complex background priors tailored to DA, offering a promising new direction for advancing the field."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-c4fc978f414618d822b4d835",
+            "url": "https://proceedings.mlr.press/v235/huang24h.html"
+          },
+          "b": {
+            "paper_id": "paper-ab3ea88ba2b8e3cba2e2c089",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/5c14b3ee78d09e8b3240ffb1fb6cc819-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Learning Physical Dynamics with Neural Differential Equations"
+        },
+        "sha256": "0965fccac6b51db07a523f4b586b209446b4bb4df6e6da11885f3036dbf07bb2"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e44bdf06de7d053beda82173",
+        "task_sha256": "0965fccac6b51db07a523f4b586b209446b4bb4df6e6da11885f3036dbf07bb2",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper keeps DiffDA's background-conditioned diffusion prior for data assimilation and aligns it with reward signals, addressing DiffDA's weakness with nonlinear observation operators.",
+          "inherited": "A diffusion model conditioned on the forecast background state that assimilates sparse observations during sampling.",
+          "changed": "The pretrained prior is refined with preference optimization on domain reward signals.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose DiffDA as a denoising diffusion model capable of assimilating atmospheric variables using predicted states and sparse observations."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Huang et al. [33] train a diffusion model conditioned on the background state and incorporate observations via a repainting scheme during sampling; however, this approach struggles to handle complex, nonlinear observation operators"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose Align-DA, which formulates DA as a generative process and uses reward signals to guide background priors"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "DiffDA: a diffusion model for weather-scale data assimilation"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-c4fc978f414618d822b4d835",
+              "paper_title": "DiffDA: a Diffusion model for weather-scale Data Assimilation",
+              "origin_url": "https://proceedings.mlr.press/v235/huang24h.html",
+              "url": "https://proceedings.mlr.press/v235/huang24h/huang24h.pdf",
+              "document_sha256": "e24e1dac6ae6ce74d64465ba3b9e23e7bb1180668e389305616e2c3fd96daa74",
+              "retrieved_at": "2026-11-29T04:14:40.943521+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose DiffDA as a denoising diffusion model capable of assimilating atmospheric variables using predicted states and sparse observations.",
+              "text_sha256": "92150a4f05ca018901405efab726cb34ed125fae13d823e6d42980f7c74b29a3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ab3ea88ba2b8e3cba2e2c089",
+              "paper_title": "Align-DA: Align Score-based Atmospheric Data Assimilation with Multiple Preferences",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/5c14b3ee78d09e8b3240ffb1fb6cc819-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/5c14b3ee78d09e8b3240ffb1fb6cc819-Paper-Conference.pdf",
+              "document_sha256": "144c55c4b496adf4537ae907fb5c3e121b3a4de3dfea1d2ab6c92f9cd4417c71",
+              "retrieved_at": "2026-11-29T04:14:41.091630+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "Huang et al. [33] train a diffusion model conditioned on the background state and incorporate observations via a repainting scheme during sampling; however, this approach struggles to handle complex, nonlinear observation operators",
+              "text_sha256": "4788b072728ad1db21a62d8bb75db6fec03b6a33278acaafc91e0480e451dda9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ab3ea88ba2b8e3cba2e2c089",
+              "paper_title": "Align-DA: Align Score-based Atmospheric Data Assimilation with Multiple Preferences",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/5c14b3ee78d09e8b3240ffb1fb6cc819-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/5c14b3ee78d09e8b3240ffb1fb6cc819-Paper-Conference.pdf",
+              "document_sha256": "144c55c4b496adf4537ae907fb5c3e121b3a4de3dfea1d2ab6c92f9cd4417c71",
+              "retrieved_at": "2026-11-29T04:14:41.091630+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose Align-DA, which formulates DA as a generative process and uses reward signals to guide background priors",
+              "text_sha256": "cd62ba966b3c27b898c1127948afd6bbeef7ad370f2e209dc2f4350a62d05a7a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ab3ea88ba2b8e3cba2e2c089",
+              "paper_title": "Align-DA: Align Score-based Atmospheric Data Assimilation with Multiple Preferences",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/5c14b3ee78d09e8b3240ffb1fb6cc819-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/5c14b3ee78d09e8b3240ffb1fb6cc819-Paper-Conference.pdf",
+              "document_sha256": "144c55c4b496adf4537ae907fb5c3e121b3a4de3dfea1d2ab6c92f9cd4417c71",
+              "retrieved_at": "2026-11-29T04:14:41.091630+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "DiffDA: a diffusion model for weather-scale data assimilation",
+              "text_sha256": "6995ed8cbaec8bbc7031e1549c1e03c2d4a0d44042d60cfa39754ec533c3fdc7",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "4f543d4e66b709280cd4e4ad9dbe2bbcc98800eb79ad4ce0d5ec884cfa4bd8b3"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7e9d14d0ea20d1cb9afead3fa6c15849ac6bd3189c78a122e8734922a6888f08",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:02:23.944512+00:00"
+  }
+}

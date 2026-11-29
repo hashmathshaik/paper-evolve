@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Optimizing Language Model Training Through Instruction and Data Selection",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6b082738e4bc836235332205",
+        "a": "paper-a8fd40f799dda6a5c7992830",
+        "b": "paper-645454a505becec539921044",
+        "state": {
+          "paper_a": {
+            "title": "DsDm: Model-Aware Dataset Selection with Datamodels",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "When selecting data for training large-scale models, standard practice is to filter for examples that match human notions of data quality. Such filtering yields qualitatively clean datapoints that intuitively should improve model behavior. However, in practice the opposite can often happen: we find that selecting according to similarity with \"high quality\" data sources may not increase (and can even hurt) performance compared to randomly selecting data. To develop better methods for selecting data, we start by framing dataset selection as an optimization problem that we can directly solve for: given target tasks, a learning algorithm, and candidate data, select the subset that maximizes model performance. This framework thus avoids handpicked notions of data quality, and instead models explicitly how the learning process uses train datapoints to predict on the target tasks. Our resulting method greatly improves language model (LM) performance on both pre-specified tasks and previously unseen tasks. Specifically, choosing target tasks representative of standard LM problems and evaluating on diverse held-out benchmarks, our selected datasets provide a 2x compute multiplier over baseline methods."
+          },
+          "paper_b": {
+            "title": "Group-Level Data Selection for Efficient Pretraining",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "The efficiency and quality of language model pretraining are largely determined by the way pretraining data are selected. In this paper, we introduce Group-MATES , an efficient group-level data selection approach to optimize the speed-quality frontier of language model pretraining. Specifically, Group-MATES parameterizes costly group-level selection with a relational data influence model. To train this model, we sample training trajectories of the language model and collect oracle data influences alongside. The relational data influence model approximates the oracle data influence by weighting individual influence with relationships among training data. To enable efficient selection with our relational data influence model, we partition the dataset into small clusters using relationship weights and select data within each cluster independently. Experiments on DCLM 400M-4x, 1B-1x, and 3B-1x show that Group-MATES achieves 3.5\\%-9.4\\% relative performance gains over random selection across 22 downstream tasks, nearly doubling the improvements achieved by state-of-the-art individual data selection baselines. Furthermore, Group-MATES reduces the number of tokens required to reach a certain downstream performance by up to 1.75x, substantially elevating the speed-quality frontier. Further analyses highlight the critical role of relationship weights in the relational data influence model and the effectiveness of our cluster-based inference. Our code is open-sourced at https://github.com/facebookresearch/Group-MATES."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a8fd40f799dda6a5c7992830",
+            "url": "https://proceedings.mlr.press/v235/engstrom24a.html"
+          },
+          "b": {
+            "paper_id": "paper-645454a505becec539921044",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/e389ad5c08184ebecaf0640e01588489-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Optimizing Language Model Training Through Instruction and Data Selection"
+        },
+        "sha256": "001ab653eb3147d94bcab9bf3bebcc3420dc7427fa3509ab1d8208963e2cae1a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6b082738e4bc836235332205",
+        "task_sha256": "001ab653eb3147d94bcab9bf3bebcc3420dc7427fa3509ab1d8208963e2cae1a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper argues that pointwise datamodel selection as in DsDm wrongly treats a group's utility as the sum of its points, and selects data at the group level instead.",
+          "inherited": "Model-aware data selection that scores pretraining data by its estimated influence on target performance.",
+          "changed": "It models interactions between selected points with a relational influence model rather than scoring points independently.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To develop better methods for selecting data, we start by framing"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Prevailing selection methods often evaluate the utility of each training data point individually [11], implicitly assuming that the overall utility of a data group is the sum of its elements"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we introduce Group-MATES, an efficient group-level data selection approach to optimize the speed-quality frontier of language model pretraining"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "DsDm: Model-aware dataset selection with datamodels"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a8fd40f799dda6a5c7992830",
+              "paper_title": "DsDm: Model-Aware Dataset Selection with Datamodels",
+              "origin_url": "https://proceedings.mlr.press/v235/engstrom24a.html",
+              "url": "https://proceedings.mlr.press/v235/engstrom24a/engstrom24a.pdf",
+              "document_sha256": "5025dbc19cc5298ae09e4a9841216aecfc7f3941ab6c2871a8df3ec74eb43827",
+              "retrieved_at": "2026-11-29T04:13:54.197228+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To develop better methods for selecting data, we start by framing",
+              "text_sha256": "751d8336b1bc7c59f55478803e5d8c540d9be7fc20358bdf541a6c4cb1d36e2a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-645454a505becec539921044",
+              "paper_title": "Group-Level Data Selection for Efficient Pretraining",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/e389ad5c08184ebecaf0640e01588489-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/e389ad5c08184ebecaf0640e01588489-Paper-Conference.pdf",
+              "document_sha256": "40d4d3f631023d9a35f1e100088272fa4f11a9020bd7563d678960b36203d047",
+              "retrieved_at": "2026-11-29T04:13:54.321034+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Prevailing selection methods often evaluate the utility of each training data point individually [11], implicitly assuming that the overall utility of a data group is the sum of its elements",
+              "text_sha256": "1a6983539b82059e1c4c17302437c3dd61e1d9e9ca518758c2eea775f415e8f1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-645454a505becec539921044",
+              "paper_title": "Group-Level Data Selection for Efficient Pretraining",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/e389ad5c08184ebecaf0640e01588489-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/e389ad5c08184ebecaf0640e01588489-Paper-Conference.pdf",
+              "document_sha256": "40d4d3f631023d9a35f1e100088272fa4f11a9020bd7563d678960b36203d047",
+              "retrieved_at": "2026-11-29T04:13:54.321034+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we introduce Group-MATES, an efficient group-level data selection approach to optimize the speed-quality frontier of language model pretraining",
+              "text_sha256": "d4df8dbb8ebc08ab420d0803e89508da6782a297c6f45d3d2469b9ffe7f5d70c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-645454a505becec539921044",
+              "paper_title": "Group-Level Data Selection for Efficient Pretraining",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/e389ad5c08184ebecaf0640e01588489-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/e389ad5c08184ebecaf0640e01588489-Paper-Conference.pdf",
+              "document_sha256": "40d4d3f631023d9a35f1e100088272fa4f11a9020bd7563d678960b36203d047",
+              "retrieved_at": "2026-11-29T04:13:54.321034+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "DsDm: Model-aware dataset selection with datamodels",
+              "text_sha256": "f9a3cdff703f78ce2cff4e64a13413743a5d0937fe45016921f8fe7946f390b8",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "16697460fc484db420148e7df471580cc86b69e1e2d988c81c7de6ff7d0c1a4d"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "0f126016a47e58415620a4b1e80475142bd0883b897cdd97a2d5043d49dec41e",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:11.024512+00:00"
+  }
+}

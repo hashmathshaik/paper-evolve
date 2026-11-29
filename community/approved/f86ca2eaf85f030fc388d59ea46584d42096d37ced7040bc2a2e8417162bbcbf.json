@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-869e0edce634743367d6524f",
+        "a": "paper-72d77d580e07aca293be7716",
+        "b": "paper-a7eaac286cb113a4a94f1904",
+        "state": {
+          "paper_a": {
+            "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance. QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters~(LoRA). Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU. QLoRA introduces a number of innovations to save memory without sacrificing performance: (a) 4-bit NormalFloat (NF4), a new data type that is information-theoretically optimal for normally distributed weights (b) Double Quantization to reduce the average memory footprint by quantizing the quantization constants, and (c) Paged Optimziers to manage memory spikes. We use QLoRA to finetune more than 1,000 models, providing a detailed analysis of instruction following and chatbot performance across 8 instruction datasets, multiple model types (LLaMA, T5), and model scales that would be infeasible to run with regular finetuning (e.g. 33B and 65B parameter models). Our results show that QLoRA finetuning on a small, high-quality dataset leads to state-of-the-art results, even when using smaller models than the previous SoTA. We provide a detailed analysis of chatbot performance based on both human and GPT-4 evaluations, showing that GPT-4 evaluations are a cheap and reasonable alternative to human evaluation. Furthermore, we find that current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots. A lemon-picked analysis demonstrates where Guanaco fails compared to ChatGPT. We release all of our models and code, including CUDA kernels for 4-bit training."
+          },
+          "paper_b": {
+            "title": "LoQT: Low-Rank Adapters for Quantized Pretraining",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Despite advances using low-rank adapters and quantization, pretraining of large models on consumer hardware has not been possible without model sharding, offloading during training, or per-layer gradient updates. To address these limitations, we propose Low-Rank Adapters for Quantized Training (LoQT), a method for efficiently training quantized models. LoQT uses gradient-based tensor factorization to initialize low-rank trainable weight matrices that are periodically merged into quantized full-rank weight matrices. Our approach is suitable for both pretraining and fine-tuning models. We demonstrate this for language modeling and downstream task adaptation, finding that LoQT enables efficient training of models up to 7B parameters on a 24GB GPU. We also demonstrate the feasibility of training a 13B model using per-layer gradient updates on the same hardware."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-72d77d580e07aca293be7716",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-a7eaac286cb113a4a94f1904",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/d0c6bc641a56bebee9d985b937307367-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "7cf3e44f4d1fbec52c2fc4d6f7ac27779da3f03d4c8e66ce2c4eff16b372a15f"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-869e0edce634743367d6524f",
+        "task_sha256": "7cf3e44f4d1fbec52c2fc4d6f7ac27779da3f03d4c8e66ce2c4eff16b372a15f",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper uses the NF4 quantization from QLoRA when training quantized models with low-rank adapters.",
+          "inherited": "NF4 quantization and re-quantizing the quantization state, as in QLoRA.",
+          "changed": "It trains quantized models with low-rank matrices that are periodically merged into the quantized weights.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In this work, we use NF4 quantization [3]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose Low-Rank Adapters for Quantized Training (LoQT), a method for efficiently training quantized models"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Qlora: Efficient finetuning of quantized llms"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-72d77d580e07aca293be7716",
+              "paper_title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/1feb87871436031bdc0f2beaa62a049b-Paper-Conference.pdf",
+              "document_sha256": "d60251227e6a42d3662bb3b9a93d86464dbff07755c1ae08014edda4608516cf",
+              "retrieved_at": "2026-11-29T08:50:54.872787+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU",
+              "text_sha256": "77b2477dcdc19a27cdffdd1362f8996bc76a341b09fed5aa94cf11bca868ee1c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a7eaac286cb113a4a94f1904",
+              "paper_title": "LoQT: Low-Rank Adapters for Quantized Pretraining",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/d0c6bc641a56bebee9d985b937307367-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/d0c6bc641a56bebee9d985b937307367-Paper-Conference.pdf",
+              "document_sha256": "22567b91c5300d855c8085ea14256979771c21b044496cb8282a8b4b3e85e4b4",
+              "retrieved_at": "2026-11-29T08:50:54.994423+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 9,
+              "text": "In this work, we use NF4 quantization [3]",
+              "text_sha256": "bb1ea55eaf824ba7445031ccb6c12bc91f182c45186366139fa7fa4c997606ed",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a7eaac286cb113a4a94f1904",
+              "paper_title": "LoQT: Low-Rank Adapters for Quantized Pretraining",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/d0c6bc641a56bebee9d985b937307367-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/d0c6bc641a56bebee9d985b937307367-Paper-Conference.pdf",
+              "document_sha256": "22567b91c5300d855c8085ea14256979771c21b044496cb8282a8b4b3e85e4b4",
+              "retrieved_at": "2026-11-29T08:50:54.994423+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose Low-Rank Adapters for Quantized Training (LoQT), a method for efficiently training quantized models",
+              "text_sha256": "b2dec4f87242253e39609b3d9f0beb9d74a4215e142206ccee49c4555edb7bb4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a7eaac286cb113a4a94f1904",
+              "paper_title": "LoQT: Low-Rank Adapters for Quantized Pretraining",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/d0c6bc641a56bebee9d985b937307367-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/d0c6bc641a56bebee9d985b937307367-Paper-Conference.pdf",
+              "document_sha256": "22567b91c5300d855c8085ea14256979771c21b044496cb8282a8b4b3e85e4b4",
+              "retrieved_at": "2026-11-29T08:50:54.994423+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Qlora: Efficient finetuning of quantized llms",
+              "text_sha256": "7094722bfc56e65808d08b12db2829a0bcef5e3062abba7c0023e9fdcb7165b8",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "a7ce2bec996cfda1850620c7623385f8b5d2a681a68c0591c4f902e1ac8862a9"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "f86ca2eaf85f030fc388d59ea46584d42096d37ced7040bc2a2e8417162bbcbf",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:20.060469+00:00"
+  }
+}

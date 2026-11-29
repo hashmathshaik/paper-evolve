@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-fcdcffc953065754f7dd2ad8",
+        "a": "paper-b69e5cf5877ad3d3960cb47e",
+        "b": "paper-2ff3d08730d8ffa346a04050",
+        "state": {
+          "paper_a": {
+            "title": "Adafactor: Adaptive Learning Rates with Sublinear Memory Cost",
+            "year": 2018,
+            "venue": "ICML",
+            "abstract": "In several recently proposed stochastic optimization methods (e.g. RMSProp, Adam, Adadelta), parameter updates are scaled by the inverse square roots of exponential moving averages of squared past gradients. Maintaining these per-parameter second-moment estimators requires memory equal to the number of parameters. For the case of neural network weight matrices, we propose maintaining only the per-row and per-column sums of these moving averages, and estimating the per-parameter second moments based on these sums. We demonstrate empirically that this method produces similar results to the baseline. Secondly, we show that adaptive methods can produce larger-than-desired updates when the decay rate of the second moment accumulator is too slow. We propose update clipping and a gradually increasing decay rate scheme as remedies. Combining these methods and dropping momentum, we achieve comparable results to the published Adam regime in training the Transformer model on the WMT 2014 English-German machine translation task, while using very little auxiliary storage in the optimizer. Finally, we propose scaling the parameter updates based on the scale of the parameters themselves."
+          },
+          "paper_b": {
+            "title": "Memory Efficient Optimizers with 4-bit States",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Optimizer states are a major source of memory consumption for training neural networks, limiting the maximum trainable model within given memory budget. Compressing the optimizer states from 32-bit floating points to lower bitwidth is promising to reduce the training memory footprint, while the current lowest achievable bitwidth is 8-bit. In this work, we push optimizer states bitwidth down to 4-bit through a detailed empirical analysis of first and second moments. Specifically, we find that moments have complicated outlier patterns, that current block-wise quantization cannot accurately approximate. We use a smaller block size and propose to utilize both row-wise and column-wise information for better quantization. We further identify a zero point problem of quantizing the second moment, and solve this problem with a linear quantizer that excludes the zero point. Our 4-bit optimizers are evaluated on a wide variety of benchmarks including natural language understanding, machine translation, image classification, and instruction tuning. On all the tasks our optimizers can achieve comparable accuracy with their full-precision counterparts, while enjoying better memory efficiency."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-b69e5cf5877ad3d3960cb47e",
+            "url": "https://proceedings.mlr.press/v80/shazeer18a.html"
+          },
+          "b": {
+            "paper_id": "paper-2ff3d08730d8ffa346a04050",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/3122aaa22b2fe83f9cead1a696f65ceb-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "9187e48feeba9fbd4ad8ac800adb5853f4ec4694b33a01fe7b4ba3b62dc5f3d9"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-fcdcffc953065754f7dd2ad8",
+        "task_sha256": "9187e48feeba9fbd4ad8ac800adb5853f4ec4694b33a01fe7b4ba3b62dc5f3d9",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper combines Adafactor's factorized second moment with a 4-bit quantized first moment to build a smaller optimizer state.",
+          "inherited": "Storing the second-moment estimate through row and column sums instead of a full matrix.",
+          "changed": "The factorization is used to sidestep the zero-point problem of quantizing the second moment, while the first moment is quantized to 4 bits.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose maintaining only the per-row and percolumn sums of these moving averages"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we find the factorization method proposed in Adafactor [46] could also avoid zero-point problem effectively"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we push optimizer states bitwidth down to 4-bit through a detailed empirical analysis of first and second moments"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Adafactor: Adaptive learning rates with sublinear memory cost"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-b69e5cf5877ad3d3960cb47e",
+              "paper_title": "Adafactor: Adaptive Learning Rates with Sublinear Memory Cost",
+              "origin_url": "https://proceedings.mlr.press/v80/shazeer18a.html",
+              "url": "https://proceedings.mlr.press/v80/shazeer18a/shazeer18a.pdf",
+              "document_sha256": "13765f4425b03cea86f0e085c663ca08479392fd35b475c5d90c7041ca4f1f00",
+              "retrieved_at": "2026-11-29T04:12:44.155926+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose maintaining only the per-row and percolumn sums of these moving averages",
+              "text_sha256": "1252b40d2696778cb0fb99afdc6707d1618d92fe1ebf0b6c3a71f65c367cce2b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2ff3d08730d8ffa346a04050",
+              "paper_title": "Memory Efficient Optimizers with 4-bit States",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/3122aaa22b2fe83f9cead1a696f65ceb-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/3122aaa22b2fe83f9cead1a696f65ceb-Paper-Conference.pdf",
+              "document_sha256": "595858c82aaa2d247f545b0fd53b81662dfe9acfa0df58ced99ea55c548494e2",
+              "retrieved_at": "2026-11-29T04:12:45.198830+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 6,
+              "text": "we find the factorization method proposed in Adafactor [46] could also avoid zero-point problem effectively",
+              "text_sha256": "3da2f434a3206a6dbd6ed1fd884a7eaaa5428d57e398b423637bf35caabfc778",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2ff3d08730d8ffa346a04050",
+              "paper_title": "Memory Efficient Optimizers with 4-bit States",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/3122aaa22b2fe83f9cead1a696f65ceb-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/3122aaa22b2fe83f9cead1a696f65ceb-Paper-Conference.pdf",
+              "document_sha256": "595858c82aaa2d247f545b0fd53b81662dfe9acfa0df58ced99ea55c548494e2",
+              "retrieved_at": "2026-11-29T04:12:45.198830+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we push optimizer states bitwidth down to 4-bit through a detailed empirical analysis of first and second moments",
+              "text_sha256": "b44595a2cb13be1d41652f63c150c7d83820b64c0bb3ed4e33e4a0fdb67f0c58",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2ff3d08730d8ffa346a04050",
+              "paper_title": "Memory Efficient Optimizers with 4-bit States",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/3122aaa22b2fe83f9cead1a696f65ceb-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/3122aaa22b2fe83f9cead1a696f65ceb-Paper-Conference.pdf",
+              "document_sha256": "595858c82aaa2d247f545b0fd53b81662dfe9acfa0df58ced99ea55c548494e2",
+              "retrieved_at": "2026-11-29T04:12:45.198830+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "Adafactor: Adaptive learning rates with sublinear memory cost",
+              "text_sha256": "7770bc4d726522efdc7f34a4762ec8266258ebbf0bfba2e8ceb9d37757756f75",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "dc140df64a42f0e644497c68e84af52137c47943589632c74fe64762601427fc"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "f602f68d70a7381d05a535bb5a2fe204438ea95b83f807e79582b8855bceb232",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:02:33.892742+00:00"
+  }
+}

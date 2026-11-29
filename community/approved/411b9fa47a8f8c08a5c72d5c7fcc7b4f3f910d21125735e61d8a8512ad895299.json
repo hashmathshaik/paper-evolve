@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6a554a0e4692e9dc8536761f",
+        "a": "paper-d81de23b1c7ed6461f5f3018",
+        "b": "paper-5fa0f0df276f2a6adf47f8f1",
+        "state": {
+          "paper_a": {
+            "title": "Enhancing the Locality and Breaking the Memory Bottleneck of Transformer on Time Series Forecasting",
+            "year": 2019,
+            "venue": "NeurIPS",
+            "abstract": "Time series forecasting is an important problem across many domains, including predictions of solar plant energy output, electricity consumption, and traffic jam situation. In this paper, we propose to tackle such forecasting problem with Transformer. Although impressed by its performance in our preliminary study, we found its two major weaknesses: (1) locality-agnostics: the point-wise dot- product self-attention in canonical Transformer architecture is insensitive to local context, which can make the model prone to anomalies in time series; (2) memory bottleneck: space complexity of canonical Transformer grows quadratically with sequence length L, making directly modeling long time series infeasible. In order to solve these two issues, we first propose convolutional self-attention by producing queries and keys with causal convolution so that local context can be better incorporated into attention mechanism. Then, we propose LogSparse Transformer with only O(L(log L)^2) memory cost, improving forecasting accuracy for time series with fine granularity and strong long-term dependencies under constrained memory budget. Our experiments on both synthetic data and real- world datasets show that it compares favorably to the state-of-the-art."
+          },
+          "paper_b": {
+            "title": "Combiner: Full Attention Transformer with Sparse Computation Cost",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Transformers provide a class of expressive architectures that are extremely effective for sequence modeling. However, the key limitation of transformers is their quadratic memory and time complexity $\\mathcal{O}(L^2)$ with respect to the sequence length in attention layers, which restricts application in extremely long sequences. Most existing approaches leverage sparsity or low-rank assumptions in the attention matrix to reduce cost, but sacrifice expressiveness. Instead, we propose Combiner, which provides full attention capability in each attention head while maintaining low computation and memory complexity. The key idea is to treat the self-attention mechanism as a conditional expectation over embeddings at each location, and approximate the conditional distribution with a structured factorization. Each location can attend to all other locations, either via direct attention, or through indirect attention to abstractions, which are again conditional expectations of embeddings from corresponding local regions. We show that most sparse attention patterns used in existing sparse transformers are able to inspire the design of such factorization for full attention, resulting in the same sub-quadratic cost ($\\mathcal{O}(L\\log(L))$ or $\\mathcal{O}(L\\sqrt{L})$). Combiner is a drop-in replacement for attention layers in existing transformers and can be easily implemented in common frameworks. An experimental evaluation on both autoregressive and bidirectional sequence tasks demonstrates the effectiveness of this approach, yielding state-of-the-art results on several image and text modeling tasks."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d81de23b1c7ed6461f5f3018",
+            "url": "https://papers.nips.cc/paper_files/paper/2019/hash/6775a0635c302542da2c32aa19d86be0-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-5fa0f0df276f2a6adf47f8f1",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/bd4a6d0563e0604510989eb8f9ff71f5-Abstract.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "b43948e30670693ab96e92e8f3ee76b4ea35ffe0f27d5980a0e5c2ceb24866d4"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6a554a0e4692e9dc8536761f",
+        "task_sha256": "b43948e30670693ab96e92e8f3ee76b4ea35ffe0f27d5980a0e5c2ceb24866d4",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper builds a Combiner-Logsparse variant that turns the LogSparse attention pattern into full attention through structured factorization.",
+          "inherited": "The LogSparse attention pattern in which each position attends to a logarithmic number of earlier positions.",
+          "changed": "Positions outside the sparse support are summarised through local expectations so every head still covers the full context.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Then, we propose LogSparse Transformer with only O(L(log L)2 ) memory cost"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Combiner-Logsparse The Logsparse Transformer is proposed in [18]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose Combiner, which provides full attention capability in each attention head while maintaining low computation and memory complexity"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Enhancing the locality and breaking the memory bottleneck of transformer on time series forecasting"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d81de23b1c7ed6461f5f3018",
+              "paper_title": "Enhancing the Locality and Breaking the Memory Bottleneck of Transformer on Time Series Forecasting",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2019/hash/6775a0635c302542da2c32aa19d86be0-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2019/file/6775a0635c302542da2c32aa19d86be0-Paper.pdf",
+              "document_sha256": "9da27b7bd8c443b715f046d27190ceb4c19cf2867c6e555c9de806519d65f225",
+              "retrieved_at": "2026-11-29T04:14:03.503451+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Then, we propose LogSparse Transformer with only O(L(log L)2 ) memory cost",
+              "text_sha256": "6b5bbe5fbc97430c209a43f310d9fe66cd274c9471c321bbe4c70534966f8518",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5fa0f0df276f2a6adf47f8f1",
+              "paper_title": "Combiner: Full Attention Transformer with Sparse Computation Cost",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/bd4a6d0563e0604510989eb8f9ff71f5-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/bd4a6d0563e0604510989eb8f9ff71f5-Paper.pdf",
+              "document_sha256": "0fc35c7ee4a6b240f4bf1fdcd7324c50a2de0b192543758b1d53d71b90f3b95b",
+              "retrieved_at": "2026-11-29T04:14:03.605858+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 6,
+              "text": "Combiner-Logsparse The Logsparse Transformer is proposed in [18]",
+              "text_sha256": "e7068e81695c263e3b90075013fed686e4260c1171c33ddd743a4df068d4cd0e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5fa0f0df276f2a6adf47f8f1",
+              "paper_title": "Combiner: Full Attention Transformer with Sparse Computation Cost",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/bd4a6d0563e0604510989eb8f9ff71f5-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/bd4a6d0563e0604510989eb8f9ff71f5-Paper.pdf",
+              "document_sha256": "0fc35c7ee4a6b240f4bf1fdcd7324c50a2de0b192543758b1d53d71b90f3b95b",
+              "retrieved_at": "2026-11-29T04:14:03.605858+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose Combiner, which provides full attention capability in each attention head while maintaining low computation and memory complexity",
+              "text_sha256": "7e743c0028633b8250cf158fcce05d96ce63f80609d4751ba4cd348c83a64a02",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5fa0f0df276f2a6adf47f8f1",
+              "paper_title": "Combiner: Full Attention Transformer with Sparse Computation Cost",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/bd4a6d0563e0604510989eb8f9ff71f5-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/bd4a6d0563e0604510989eb8f9ff71f5-Paper.pdf",
+              "document_sha256": "0fc35c7ee4a6b240f4bf1fdcd7324c50a2de0b192543758b1d53d71b90f3b95b",
+              "retrieved_at": "2026-11-29T04:14:03.605858+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Enhancing the locality and breaking the memory bottleneck of transformer on time series forecasting",
+              "text_sha256": "24745343567e22889c1a3101f18e8f2055cb4a5596287d67f1faa1dec63b9d41",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "6f0a13e629e5b8b50c5ba4a2e143a23784dea6f861a7b2523f4da9bc67edcdfd"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "411b9fa47a8f8c08a5c72d5c7fcc7b4f3f910d21125735e61d8a8512ad895299",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:10.714126+00:00"
+  }
+}

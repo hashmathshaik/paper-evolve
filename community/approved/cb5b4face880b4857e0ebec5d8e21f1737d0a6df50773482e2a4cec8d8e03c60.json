@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Adversarial Robustness in Neural Networks",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-0ea6e48189a193675339330f",
+        "a": "paper-c0073ebe0afd5fb4b766b7d5",
+        "b": "paper-6024b0b8d8e2eac289fdaf9b",
+        "state": {
+          "paper_a": {
+            "title": "Reliable evaluation of adversarial robustness with an ensemble of diverse parameter-free attacks",
+            "year": 2020,
+            "venue": "ICML",
+            "abstract": "The field of defense strategies against adversarial attacks has significantly grown over the last years, but progress is hampered as the evaluation of adversarial defenses is often insufficient and thus gives a wrong impression of robustness. Many promising defenses could be broken later on, making it difficult to identify the state-of-the-art. Frequent pitfalls in the evaluation are improper tuning of hyperparameters of the attacks, gradient obfuscation or masking. In this paper we first propose two extensions of the PGD-attack overcoming failures due to suboptimal step size and problems of the objective function. We then combine our novel attacks with two complementary existing ones to form a parameter-free, computationally affordable and user-independent ensemble of attacks to test adversarial robustness. We apply our ensemble to over 50 models from papers published at recent top machine learning and computer vision venues. In all except one of the cases we achieve lower robust test accuracy than reported in these papers, often by more than $10%$, identifying several broken defenses."
+          },
+          "paper_b": {
+            "title": "DiffAttack: Evasion Attacks Against Diffusion-Based Adversarial Purification",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Diffusion-based purification defenses leverage diffusion models to remove crafted perturbations of adversarial examples and achieve state-of-the-art robustness. Recent studies show that even advanced attacks cannot break such defenses effectively, since the purification process induces an extremely deep computational graph which poses the potential problem of gradient obfuscation, high memory cost, and unbounded randomness. In this paper, we propose a unified framework DiffAttack to perform effective and efficient attacks against diffusion-based purification defenses, including both DDPM and score-based approaches. In particular, we propose a deviated-reconstruction loss at intermediate diffusion steps to induce inaccurate density gradient estimation to tackle the problem of vanishing/exploding gradients. We also provide a segment-wise forwarding-backwarding algorithm, which leads to memory-efficient gradient backpropagation. We validate the attack effectiveness of DiffAttack compared with existing adaptive attacks on CIFAR-10 and ImageNet. We show that DiffAttack decreases the robust accuracy of models compared with SOTA attacks by over 20\\% on CIFAR-10 under $\\ell_\\infty$ attack $(\\epsilon=8/255)$, and over 10\\% on ImageNet under $\\ell_\\infty$ attack $(\\epsilon=4/255)$. We conduct a series of ablations studies, and we find 1) DiffAttack with the deviated-reconstruction loss added over uniformly sampled time steps is more effective than that added over only initial/final steps, and 2) diffusion-based purification with a moderate diffusion length is more robust under DiffAttack."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-c0073ebe0afd5fb4b766b7d5",
+            "url": "https://proceedings.mlr.press/v119/croce20b.html"
+          },
+          "b": {
+            "paper_id": "paper-6024b0b8d8e2eac289fdaf9b",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/ea0b28cbbd0cbc45ec4ac38e92da9cb2-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Adversarial Robustness in Neural Networks"
+        },
+        "sha256": "59bbb29268cd976028a862c03277c59501dc35029836d29999bb4ef9871d31fb"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-0ea6e48189a193675339330f",
+        "task_sha256": "59bbb29268cd976028a862c03277c59501dc35029836d29999bb4ef9871d31fb",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper states that AutoAttack fails against diffusion-based purification because of gradient, memory and randomness problems, and builds DiffAttack for that case.",
+          "inherited": "AutoAttack as the standard attack for evaluating adversarial robustness.",
+          "changed": "An attack designed to work through diffusion-based purification defenses.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We then combine our novel attacks with two complementary existing ones"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Currently, AutoAttack [12] holds the state-of-the-art attack algorithm, but it fails to attack the diffusion-based purification defenses due to the challenge of vanishing/exploding gradient, memory cost and large randomness."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose an attack technique DiffAttack to perform effective and efficient attacks against diffusion-based purification defenses"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Reliable evaluation of adversarial robustness with an ensemble of diverse parameter-free attacks"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-c0073ebe0afd5fb4b766b7d5",
+              "paper_title": "Reliable evaluation of adversarial robustness with an ensemble of diverse parameter-free attacks",
+              "origin_url": "https://proceedings.mlr.press/v119/croce20b.html",
+              "url": "https://proceedings.mlr.press/v119/croce20b/croce20b.pdf",
+              "document_sha256": "b54ed573e5cdda17229f2700320b9acb44e47390cc9846e3d684c34530f632db",
+              "retrieved_at": "2026-11-29T08:53:40.906351+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We then combine our novel attacks with two complementary existing ones",
+              "text_sha256": "41ad260d28a65383aa27eaf5b7161fc3a4a370102ac6e8a09a5183c2b0ccac0d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6024b0b8d8e2eac289fdaf9b",
+              "paper_title": "DiffAttack: Evasion Attacks Against Diffusion-Based Adversarial Purification",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ea0b28cbbd0cbc45ec4ac38e92da9cb2-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ea0b28cbbd0cbc45ec4ac38e92da9cb2-Paper-Conference.pdf",
+              "document_sha256": "9958c4715275c464fb1fd426fb32ccd89677067519b4adccf3ecf4b2bc72644e",
+              "retrieved_at": "2026-11-29T08:53:41.093067+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 6,
+              "text": "Currently, AutoAttack [12] holds the state-of-the-art attack algorithm, but it fails to attack the diffusion-based purification defenses due to the challenge of vanishing/exploding gradient, memory cost and large randomness.",
+              "text_sha256": "f57510c9c253f9356638aed127f3fcd2997cbe77aef9a40c4b6479f93558cf20",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6024b0b8d8e2eac289fdaf9b",
+              "paper_title": "DiffAttack: Evasion Attacks Against Diffusion-Based Adversarial Purification",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ea0b28cbbd0cbc45ec4ac38e92da9cb2-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ea0b28cbbd0cbc45ec4ac38e92da9cb2-Paper-Conference.pdf",
+              "document_sha256": "9958c4715275c464fb1fd426fb32ccd89677067519b4adccf3ecf4b2bc72644e",
+              "retrieved_at": "2026-11-29T08:53:41.093067+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose an attack technique DiffAttack to perform effective and efficient attacks against diffusion-based purification defenses",
+              "text_sha256": "237d2193951653e1195b3e79e49a4e59ba0906143e8ee46bfc3c2e1f7d32df3b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6024b0b8d8e2eac289fdaf9b",
+              "paper_title": "DiffAttack: Evasion Attacks Against Diffusion-Based Adversarial Purification",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ea0b28cbbd0cbc45ec4ac38e92da9cb2-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ea0b28cbbd0cbc45ec4ac38e92da9cb2-Paper-Conference.pdf",
+              "document_sha256": "9958c4715275c464fb1fd426fb32ccd89677067519b4adccf3ecf4b2bc72644e",
+              "retrieved_at": "2026-11-29T08:53:41.093067+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Reliable evaluation of adversarial robustness with an ensemble of diverse parameter-free attacks",
+              "text_sha256": "7c46a83b6250c56f7c158302250f4aa374f8f04f42451b1400b68a68effbc574",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "f3b8481c24b2337e11e8e451c306f9a6fb5184fe4981ce1781424f38da549c8a"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "cb5b4face880b4857e0ebec5d8e21f1737d0a6df50773482e2a4cec8d8e03c60",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:00:38.251918+00:00"
+  }
+}

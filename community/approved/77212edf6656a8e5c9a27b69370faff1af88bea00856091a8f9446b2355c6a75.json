@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-15050348cc0bfb0d4bdc76aa",
+        "a": "paper-ec0db3bd43627b4e99bdf543",
+        "b": "paper-8d4542df8945d79f298f2e80",
+        "state": {
+          "paper_a": {
+            "title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Efficiently serving large language models (LLMs) requires batching many requests together to reduce the cost per request. Yet, the key-value (KV) cache, which stores attention keys and values to avoid re-computations, significantly increases memory demands and becomes the new bottleneck in speed and memory usage. This memory demand increases with larger batch sizes and longer context lengths. Additionally, the inference speed is limited by the size of KV cache, as the GPU’s SRAM must load the entire KV cache from the main GPU memory for each token generated, causing the computational core to be idle during this process. A straightforward and effective solution to reduce KV cache size is quantization, which decreases the total bytes taken by KV cache. However, there is a lack of in-depth studies that explore the element distribution of KV cache to understand the hardness and limitation of KV cache quantization. To fill the gap, we conducted a comprehensive study on the element distribution in KV cache of popular LLMs. Our findings indicate that the key cache should be quantized per-channel, i.e., group elements along the channel dimension and quantize them together. In contrast, the value cache should be quantized per-token. From this analysis, we developed a tuning-free 2bit KV cache quantization algorithm, named KIVI. With the hardware-friendly implementation, KIVI can enable Llama (Llama-2), Falcon, and Mistral models to maintain almost the same quality while using 2.6$\\times$ less peak memory usage (including the model weight). This reduction in memory usage enables up to 4x larger batch size, bringing $2.35 \\times \\sim 3.47 \\times$ throughput on real LLM inference workload."
+          },
+          "paper_b": {
+            "title": "MUSTAFAR: Promoting Unstructured Sparsity for KV Cache Pruning in LLM Inference",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "We demonstrate that unstructured sparsity significantly improves KV cache compression for LLMs, enabling sparsity levels up to 70\\% without compromising accuracy or requiring fine-tuning. We conduct a systematic exploration of pruning strategies and find per-token magnitude-based pruning as highly effective for both Key and Value caches under unstructured sparsity, surpassing prior structured pruning schemes. The Key cache benefits from prominent outlier elements, while the Value cache surprisingly benefits from a simple magnitude-based pruning despite its uniform distribution. KV cache size is the major bottleneck in decode performance due to high memory overhead for large context lengths. To address this, we use a bitmap-based sparse format and a custom attention kernel capable of compressing and directly computing over compressed caches pruned to arbitrary sparsity patterns, significantly accelerating memory-bound operations in decode computations and thereby compensating for the overhead of runtime pruning and compression. Our custom attention kernel coupled with the bitmap-based format delivers substantial compression of KV cache up to 45\\% of dense inference and thereby enables longer context lengths and increased tokens/sec throughput of up to 2.23$\\times$ compared to dense inference. Our pruning mechanism and sparse attention kernel is available at https://github.com/dhjoo98/mustafar."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ec0db3bd43627b4e99bdf543",
+            "url": "https://proceedings.mlr.press/v235/liu24bz.html"
+          },
+          "b": {
+            "paper_id": "paper-8d4542df8945d79f298f2e80",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/6ea69f8116b7c01e3c3e43b62e6868fc-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "7a235c39a6dfdf6e557631ca23e5789718dcb64236b3152516743417ad7ea34f"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-15050348cc0bfb0d4bdc76aa",
+        "task_sha256": "7a235c39a6dfdf6e557631ca23e5789718dcb64236b3152516743417ad7ea34f",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper uses the KIVI observation of channel-wise outliers in the Key cache to choose its pruning direction.",
+          "inherited": "The finding that Key cache has channel-wise outliers while Value cache does not, motivating per-channel vs per-token treatment.",
+          "changed": "Unstructured magnitude pruning of the KV cache instead of quantization, with sparse attention kernels.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we developed a tuning-free 2bit KV cache quantization algorithm, named KIVI"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we build on top of the observation of KIVI [30], that Key cache exhibits distinct channel-wise outliers"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We demonstrate that unstructured sparsity significantly improves KV cache compression for LLMs"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ec0db3bd43627b4e99bdf543",
+              "paper_title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+              "origin_url": "https://proceedings.mlr.press/v235/liu24bz.html",
+              "url": "https://proceedings.mlr.press/v235/liu24bz/liu24bz.pdf",
+              "document_sha256": "205965fbe86d1f0e3194dc88f47d830b1fa73a47ebeb2cb9a8e8351454e999b6",
+              "retrieved_at": "2026-11-29T04:09:48.114352+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we developed a tuning-free 2bit KV cache quantization algorithm, named KIVI",
+              "text_sha256": "faac0addac2e76ada2cef94c9ef19bea98d09e4999a86cc3bab80ecd8e2d6097",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8d4542df8945d79f298f2e80",
+              "paper_title": "MUSTAFAR: Promoting Unstructured Sparsity for KV Cache Pruning in LLM Inference",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/6ea69f8116b7c01e3c3e43b62e6868fc-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/6ea69f8116b7c01e3c3e43b62e6868fc-Paper-Conference.pdf",
+              "document_sha256": "dc59ffcd0ee3cd14c6728a6101219645f11dc0aa94559465fd4233532f8c40ac",
+              "retrieved_at": "2026-11-29T04:09:48.231604+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "we build on top of the observation of KIVI [30], that Key cache exhibits distinct channel-wise outliers",
+              "text_sha256": "ef55a644554f57e395931d263d6a02e0f840a278b922a435df8c934fd3560cb8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8d4542df8945d79f298f2e80",
+              "paper_title": "MUSTAFAR: Promoting Unstructured Sparsity for KV Cache Pruning in LLM Inference",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/6ea69f8116b7c01e3c3e43b62e6868fc-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/6ea69f8116b7c01e3c3e43b62e6868fc-Paper-Conference.pdf",
+              "document_sha256": "dc59ffcd0ee3cd14c6728a6101219645f11dc0aa94559465fd4233532f8c40ac",
+              "retrieved_at": "2026-11-29T04:09:48.231604+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We demonstrate that unstructured sparsity significantly improves KV cache compression for LLMs",
+              "text_sha256": "5a5e49ca132c3526036e8ed6073233f83630bdd2d15696128b4c811319583adb",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8d4542df8945d79f298f2e80",
+              "paper_title": "MUSTAFAR: Promoting Unstructured Sparsity for KV Cache Pruning in LLM Inference",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/6ea69f8116b7c01e3c3e43b62e6868fc-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/6ea69f8116b7c01e3c3e43b62e6868fc-Paper-Conference.pdf",
+              "document_sha256": "dc59ffcd0ee3cd14c6728a6101219645f11dc0aa94559465fd4233532f8c40ac",
+              "retrieved_at": "2026-11-29T04:09:48.231604+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+              "text_sha256": "a2305adca294dd711707da20e8389d4d3c8228e97b3ea26b33ccadb1dfc65783",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "810e10f34eb75afb6d92f69b3613dae57c941d2ffdf5c689093c7846f2ded510"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "77212edf6656a8e5c9a27b69370faff1af88bea00856091a8f9446b2355c6a75",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:00:40.089550+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-fb966f6c2da2365fb5b47938",
+        "a": "paper-0d75848adcdd984932cca8ab",
+        "b": "paper-54ffd958419a8599451562d0",
+        "state": {
+          "paper_a": {
+            "title": "Linear Transformers Are Secretly Fast Weight Programmers",
+            "year": 2021,
+            "venue": "ICML",
+            "abstract": "We show the formal equivalence of linearised self-attention mechanisms and fast weight controllers from the early ’90s, where a slow neural net learns by gradient descent to program the fast weights of another net through sequences of elementary programming instructions which are additive outer products of self-invented activation patterns (today called keys and values). Such Fast Weight Programmers (FWPs) learn to manipulate the contents of a finite memory and dynamically interact with it. We infer a memory capacity limitation of recent linearised softmax attention variants, and replace the purely additive outer products by a delta rule-like programming instruction, such that the FWP can more easily learn to correct the current mapping from keys to values. The FWP also learns to compute dynamically changing learning rates. We also propose a new kernel function to linearise attention which balances simplicity and effectiveness. We conduct experiments on synthetic retrieval problems as well as standard machine translation and language modelling tasks which demonstrate the benefits of our methods."
+          },
+          "paper_b": {
+            "title": "Parallelizing Linear Transformers with the Delta Rule over Sequence Length",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Transformers with linear attention (i.e., linear transformers) and state-space models have recently been suggested as a viable linear-time alternative to transformers with softmax attention. However, these models still underperform transformers especially on tasks that require in-context retrieval. While more expressive variants of linear transformers which replace the additive update in linear transformers with the delta rule (DeltaNet) have been found to be more effective at associative recall, existing algorithms for training such models do not parallelize over sequence length and are thus inefficient to train on modern hardware. This work describes a hardware-efficient algorithm for training linear transformers with the delta rule, which exploits a memory-efficient representation for computing products of Householder matrices. This algorithm allows us to scale up DeltaNet to standard language modeling settings. We train a 1.3B model for 100B tokens and find that it outperforms recent linear-time baselines such as Mamba and GLA in terms of perplexity and zero-shot performance on downstream tasks. We also experiment with two hybrid models which combine DeltaNet layers with (1) sliding-window attention layers every other layer or (2) two global attention layers, and find that these hybrids outperform strong transformer baselines."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-0d75848adcdd984932cca8ab",
+            "url": "https://proceedings.mlr.press/v139/schlag21a.html"
+          },
+          "b": {
+            "paper_id": "paper-54ffd958419a8599451562d0",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/d13a3eae72366e61dfdc7eea82eeb685-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "b8798f9a061bcae2d8b957679e7190b69f75bff3b25bfb1c13ca791abd313926"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-fb966f6c2da2365fb5b47938",
+        "task_sha256": "b8798f9a061bcae2d8b957679e7190b69f75bff3b25bfb1c13ca791abd313926",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper makes the DeltaNet linear transformer with delta-rule updates trainable in parallel over the sequence.",
+          "inherited": "The DeltaNet layer: a linear transformer viewed as a fast weight memory updated with the delta rule.",
+          "changed": "A Householder-product reparameterization that parallelizes DeltaNet training and scales it to larger models.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We show the formal equivalence of linearised selfattention mechanisms and fast weight controllers from the early"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Schlag et al. [101] propose DeltaNet, a variant of a linear transformer which uses a delta rule-like update [121]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "This work describes a hardware-efficient training algorithm for DeltaNets which parallelizes the forward/backward passes across sequence length."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Linear transformers are secretly fast weight programmers"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-0d75848adcdd984932cca8ab",
+              "paper_title": "Linear Transformers Are Secretly Fast Weight Programmers",
+              "origin_url": "https://proceedings.mlr.press/v139/schlag21a.html",
+              "url": "https://proceedings.mlr.press/v139/schlag21a/schlag21a.pdf",
+              "document_sha256": "207db79c22d7d063e6f81df614050d96a33172a631c7b2df7e75308b74f78f38",
+              "retrieved_at": "2026-11-29T03:51:25.951910+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We show the formal equivalence of linearised selfattention mechanisms and fast weight controllers from the early",
+              "text_sha256": "a7d50c0683623412d6ea6488d3f3acccdc7bc1be3a148d5bf41ecd77ee1759b8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-54ffd958419a8599451562d0",
+              "paper_title": "Parallelizing Linear Transformers with the Delta Rule over Sequence Length",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/d13a3eae72366e61dfdc7eea82eeb685-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/d13a3eae72366e61dfdc7eea82eeb685-Paper-Conference.pdf",
+              "document_sha256": "5ef57869f12143e88142ed329501147010a34087e7cff759ab81abd7f5e3a2ca",
+              "retrieved_at": "2026-11-29T03:51:26.085797+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Schlag et al. [101] propose DeltaNet, a variant of a linear transformer which uses a delta rule-like update [121]",
+              "text_sha256": "0e3d396e34e71fad59058058cee9a4001ae01c62319b3a0bca85f85d5d211d86",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-54ffd958419a8599451562d0",
+              "paper_title": "Parallelizing Linear Transformers with the Delta Rule over Sequence Length",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/d13a3eae72366e61dfdc7eea82eeb685-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/d13a3eae72366e61dfdc7eea82eeb685-Paper-Conference.pdf",
+              "document_sha256": "5ef57869f12143e88142ed329501147010a34087e7cff759ab81abd7f5e3a2ca",
+              "retrieved_at": "2026-11-29T03:51:26.085797+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "This work describes a hardware-efficient training algorithm for DeltaNets which parallelizes the forward/backward passes across sequence length.",
+              "text_sha256": "7ece463c2b0a7cb322d8f5da0910942762a8a7599ffa30cdba47ffa71bf61203",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-54ffd958419a8599451562d0",
+              "paper_title": "Parallelizing Linear Transformers with the Delta Rule over Sequence Length",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/d13a3eae72366e61dfdc7eea82eeb685-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/d13a3eae72366e61dfdc7eea82eeb685-Paper-Conference.pdf",
+              "document_sha256": "5ef57869f12143e88142ed329501147010a34087e7cff759ab81abd7f5e3a2ca",
+              "retrieved_at": "2026-11-29T03:51:26.085797+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 18,
+              "text": "Linear transformers are secretly fast weight programmers",
+              "text_sha256": "201b26313d66f887ff1ff65e561519662cb874e60d54f3478123f8c9dae45d55",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "48f9a4777e9d7a0d76deb4d783f73444ddf6bd8df6233c9d2387ff572ad10935"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "3c2e33f06e037950a98c4803eb3327df501a8b274bc10ca1c29a1aa65caa2719",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:02:33.075529+00:00"
+  }
+}

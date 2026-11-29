@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6056d988b050c833682a9759",
+        "a": "paper-304c665a02a59ec77eea42a0",
+        "b": "paper-bf08bdcabb3a8d451e05cc92",
+        "state": {
+          "paper_a": {
+            "title": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Large Language Models (LLMs), despite their recent impressive accomplishments, are notably cost-prohibitive to deploy, particularly for applications involving long-content generation, such as dialogue systems and story writing. Often, a large amount of transient state information, referred to as the $\\mathsf{KV}$ $\\mathsf{cache}$, is stored in GPU memory in addition to model parameters, scaling linearly with the sequence length and batch size. In this paper, we introduce a novel approach for implementing the $\\mathsf{KV}$ $\\mathsf{cache}$ which significantly reduces its memory footprint. Our approach is based on the noteworthy observation that a small portion of tokens contributes most of the value when computing attention scores. We call these tokens Heavy Hitters ($\\mathsf{H_2}$). Through a comprehensive investigation, we find that ($i$) the emergence of $\\mathsf{H_2}$ is natural and strongly correlates with the frequent co-occurrence of tokens in the text, and ($ii$) removing them results in significant performance degradation. Based on these insights, we propose Heavy Hitter Oracle ($\\mathsf{H_2O}$), a $\\mathsf{KV}$ $\\mathsf{cache}$ eviction policy that dynamically retains a balance of recent and $\\mathsf{H_2}$ tokens. We formulate the $\\mathsf{KV}$ $\\mathsf{cache}$ eviction as a dynamic submodular problem and prove (under mild assumptions) a theoretical guarantee for our novel eviction algorithm which could help guide future work. We validate the accuracy of our algorithm with OPT, LLaMA, and GPT-NeoX across a wide range of tasks. Our implementation of $\\mathsf{H_2O}$ with 20\\% heavy hitters improves the throughput over three leading inference systems DeepSpeed Zero-Inference, Hugging Face Accelerate, and FlexGen by up to $29\\times$, $29\\times$, and $3\\times$ on OPT-6.7B and OPT-30B. With the same batch size, $\\mathsf{H_2O}$ can reduce the latency by up to $1.9\\times$."
+          },
+          "paper_b": {
+            "title": "PrefixKV: Adaptive Prefix KV Cache is What Vision Instruction-Following Models Need for Efficient Generation",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Recently, large vision-language models (LVLMs) have rapidly gained popularity for their strong generation and reasoning capabilities given diverse multimodal inputs. However, these models incur significant computational and memory overhead during inference, which greatly hinders the efficient deployment in practical scenarios. The extensive key-value (KV) cache, necessitated by the lengthy input and output sequences, notably contributes to the high inference cost. Based on this, recent works have investigated ways to reduce the KV cache size for higher efficiency. Although effective, they generally overlook the distinct importance distributions of KV vectors across layers and maintain the same cache size for each layer during the next token prediction. This results in the significant contextual information loss for certain layers, leading to notable performance decline. To address this, we present PrefixKV. It reframes the challenge of determining KV cache sizes for all layers into the task of searching for the optimal global prefix configuration. With an adaptive layer-wise KV retention recipe based on binary search, the maximum contextual information can thus be preserved in each layer, facilitating the generation. Extensive experiments demonstrate that our method achieves the state-of-the-art performance compared with others. It exhibits superior inference efficiency and generation quality trade-offs, showing promising potential for practical applications. Code is available at https://github.com/THU-MIG/PrefixKV."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-304c665a02a59ec77eea42a0",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/6ceefa7b15572587b78ecfcebb2827f8-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-bf08bdcabb3a8d451e05cc92",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/87b8bc2289d95bda4a8b620fc2232a9b-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "3f5612b0b35e77837225148ac3b86a0fe5c5322bd4746c526d4970e91f28a6fe"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6056d988b050c833682a9759",
+        "task_sha256": "3f5612b0b35e77837225148ac3b86a0fe5c5322bd4746c526d4970e91f28a6fe",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper keeps H2O's attention-score importance ranking for KV eviction and adds per-layer adaptive cache sizes for vision instruction models.",
+          "inherited": "Ranking KV cache entries by accumulated attention scores and dropping the unimportant ones.",
+          "changed": "Layer-wise cache budgets found by searching one global prefix configuration.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we introduce a novel approach for implementing the KV cache which significantly reduces its memory footprint"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we follow [40, 68] to employ the attention scores as the importance metric"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "It reframes the challenge of determining KV cache sizes for all layers into the task of searching for the optimal global prefix configuration"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "H2o: Heavy-hitter oracle for efficient generative inference of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-304c665a02a59ec77eea42a0",
+              "paper_title": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/6ceefa7b15572587b78ecfcebb2827f8-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/6ceefa7b15572587b78ecfcebb2827f8-Paper-Conference.pdf",
+              "document_sha256": "ff4ba98e426219871231e0950dd644e6d1887231b4305950aa6a3a863e5213fd",
+              "retrieved_at": "2026-11-29T04:05:33.235722+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we introduce a novel approach for implementing the KV cache which significantly reduces its memory footprint",
+              "text_sha256": "f69bbf6314cc6c6a71f901614306cd80906864317ae2686dca9f9fd0fe45709d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-bf08bdcabb3a8d451e05cc92",
+              "paper_title": "PrefixKV: Adaptive Prefix KV Cache is What Vision Instruction-Following Models Need for Efficient Generation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/87b8bc2289d95bda4a8b620fc2232a9b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/87b8bc2289d95bda4a8b620fc2232a9b-Paper-Conference.pdf",
+              "document_sha256": "137a6476c71cac3d57af5d67bd3850b1d1e01214b25daa1e7f6c833c5f3d1ea0",
+              "retrieved_at": "2026-11-29T04:05:33.379270+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "we follow [40, 68] to employ the attention scores as the importance metric",
+              "text_sha256": "a9a7a5ed2cb2a9fe18cf442bb925fbfc1cc0c294756c52fd86ac8b8e960fb5cf",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-bf08bdcabb3a8d451e05cc92",
+              "paper_title": "PrefixKV: Adaptive Prefix KV Cache is What Vision Instruction-Following Models Need for Efficient Generation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/87b8bc2289d95bda4a8b620fc2232a9b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/87b8bc2289d95bda4a8b620fc2232a9b-Paper-Conference.pdf",
+              "document_sha256": "137a6476c71cac3d57af5d67bd3850b1d1e01214b25daa1e7f6c833c5f3d1ea0",
+              "retrieved_at": "2026-11-29T04:05:33.379270+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "It reframes the challenge of determining KV cache sizes for all layers into the task of searching for the optimal global prefix configuration",
+              "text_sha256": "1f5bb9f3e2d319d4ab1d8644ca9cfcd9e7ef13baef26f505d2f31f17995c51cb",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-bf08bdcabb3a8d451e05cc92",
+              "paper_title": "PrefixKV: Adaptive Prefix KV Cache is What Vision Instruction-Following Models Need for Efficient Generation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/87b8bc2289d95bda4a8b620fc2232a9b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/87b8bc2289d95bda4a8b620fc2232a9b-Paper-Conference.pdf",
+              "document_sha256": "137a6476c71cac3d57af5d67bd3850b1d1e01214b25daa1e7f6c833c5f3d1ea0",
+              "retrieved_at": "2026-11-29T04:05:33.379270+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 31,
+              "text": "H2o: Heavy-hitter oracle for efficient generative inference of large language models",
+              "text_sha256": "15d1cf6d58120bb7061051962762e2190bec71cd9b9de7ca9d8ccfa2f58de7e2",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d5542f943ae5b4c703cb3c091d038031b45ca9886359c53b6871ab023188edf8"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d7d25b3e8d692800013b7fce3e15874cd8aed83f1cad5183913f20a968094591",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:06.831976+00:00"
+  }
+}

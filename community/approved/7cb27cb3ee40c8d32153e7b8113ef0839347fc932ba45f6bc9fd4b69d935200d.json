@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6f5a7ea47c8abc279e051180",
+        "a": "paper-5fc6dc63b2b3b2cbaa653757",
+        "b": "paper-98a37cd4c975b82997ad0ba0",
+        "state": {
+          "paper_a": {
+            "title": "Elucidating the Design Space of Diffusion-Based Generative Models",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "We argue that the theory and practice of diffusion-based generative models are currently unnecessarily convoluted and seek to remedy the situation by presenting a design space that clearly separates the concrete design choices. This lets us identify several changes to both the sampling and training processes, as well as preconditioning of the score networks. Together, our improvements yield new state-of-the-art FID of 1.79 for CIFAR-10 in a class-conditional setting and 1.97 in an unconditional setting, with much faster sampling (35 network evaluations per image) than prior designs. To further demonstrate their modular nature, we show that our design changes dramatically improve both the efficiency and quality obtainable with pre-trained score networks from previous work, including improving the FID of a previously trained ImageNet-64 model from 2.07 to near-SOTA 1.55, and after re-training with our proposed improvements to a new SOTA of 1.36."
+          },
+          "paper_b": {
+            "title": "Score-Optimal Diffusion Schedules",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Denoising diffusion models (DDMs) offer a flexible framework for sampling from high dimensional data distributions. DDMs generate a path of probability distributions interpolating between a reference Gaussian distribution and a data distribution by incrementally injecting noise into the data. To numerically simulate the sampling process, a discretisation schedule from the reference back towards clean data must be chosen. An appropriate discretisation schedule is crucial to obtain high quality samples. However, beyond hand crafted heuristics, a general method for choosing this schedule remains elusive. This paper presents a novel algorithm for adaptively selecting an optimal discretisation schedule with respect to a cost that we derive. Our cost measures the work done by the simulation procedure to transport samples from one point in the diffusion path to the next. Our method does not require hyperparameter tuning and adapts to the dynamics and geometry of the diffusion path. Our algorithm only involves the evaluation of the estimated Stein score, making it scalable to existing pre-trained models at inference time and online during training. We find that our learned schedule recovers performant schedules previously only discovered through manual search and obtains competitive FID scores on image datasets."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-5fc6dc63b2b3b2cbaa653757",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/a98846e9d9cc01cfb87eb694d946ce6b-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-98a37cd4c975b82997ad0ba0",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/c34057f0cfb685eadf7d8d7cc99f734a-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "895910357853d9aaba9d54ff123d308d8aa3401461ae31d0d4abdf6428f28f6f"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6f5a7ea47c8abc279e051180",
+        "task_sha256": "895910357853d9aaba9d54ff123d308d8aa3401461ae31d0d4abdf6428f28f6f",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper replaces the hand-tuned discretisation schedule of the EDM design space with a schedule optimised from a score-based cost.",
+          "inherited": "The EDM separation of noise schedule from sampling discretisation, and its pretrained models and samplers.",
+          "changed": "Discretisation schedules are learned automatically instead of picked by a hyperparameter search.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we show that our design changes dramatically improve both the efficiency and quality obtainable with pre-trained score networks from previous work"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Karras et al. (2022) refines this 2 approach by splitting the choice of noising schedule from that of the discretisation schedule"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We find that our learned schedule recovers performant schedules previously only discovered through manual search"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Elucidating the Design Space of Diffusion-Based Generative Models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-5fc6dc63b2b3b2cbaa653757",
+              "paper_title": "Elucidating the Design Space of Diffusion-Based Generative Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/a98846e9d9cc01cfb87eb694d946ce6b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/a98846e9d9cc01cfb87eb694d946ce6b-Paper-Conference.pdf",
+              "document_sha256": "dfc1e011f88510c5f8123adb3409e3b9b7f3a126495a6db8faf73d21977e0a77",
+              "retrieved_at": "2026-11-29T03:55:43.419731+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we show that our design changes dramatically improve both the efficiency and quality obtainable with pre-trained score networks from previous work",
+              "text_sha256": "704e2025223d74fdc62b8c6853b8f3df60ce66ee30a9ed05e744dc2727dfa510",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-98a37cd4c975b82997ad0ba0",
+              "paper_title": "Score-Optimal Diffusion Schedules",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/c34057f0cfb685eadf7d8d7cc99f734a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/c34057f0cfb685eadf7d8d7cc99f734a-Paper-Conference.pdf",
+              "document_sha256": "1888f9e42027626321a6a0939112db6342f28d658b987090d48f08e3f35d7429",
+              "retrieved_at": "2026-11-29T03:55:43.585380+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Karras et al. (2022) refines this 2 approach by splitting the choice of noising schedule from that of the discretisation schedule",
+              "text_sha256": "60fb6cdf5af747e07907f29092f3e5b2eedbb758395af0abc7d50fd60adb0233",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-98a37cd4c975b82997ad0ba0",
+              "paper_title": "Score-Optimal Diffusion Schedules",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/c34057f0cfb685eadf7d8d7cc99f734a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/c34057f0cfb685eadf7d8d7cc99f734a-Paper-Conference.pdf",
+              "document_sha256": "1888f9e42027626321a6a0939112db6342f28d658b987090d48f08e3f35d7429",
+              "retrieved_at": "2026-11-29T03:55:43.585380+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We find that our learned schedule recovers performant schedules previously only discovered through manual search",
+              "text_sha256": "94a0fd0281c5c97e956108753ed94ec48fd205cd80f640c18e35be2e0adfbe14",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-98a37cd4c975b82997ad0ba0",
+              "paper_title": "Score-Optimal Diffusion Schedules",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/c34057f0cfb685eadf7d8d7cc99f734a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/c34057f0cfb685eadf7d8d7cc99f734a-Paper-Conference.pdf",
+              "document_sha256": "1888f9e42027626321a6a0939112db6342f28d658b987090d48f08e3f35d7429",
+              "retrieved_at": "2026-11-29T03:55:43.585380+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 22,
+              "text": "Elucidating the Design Space of Diffusion-Based Generative Models",
+              "text_sha256": "5188493063417e0d23cdc7ad58033513400e9693d16809b5afffbe6894f6bc02",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "6955c3f4e3ba347361fd1cbbf50d5f69483cafb0f9652120b5bb88f48a423b3b"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7cb27cb3ee40c8d32153e7b8113ef0839347fc932ba45f6bc9fd4b69d935200d",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:12.533389+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Neural Networks Inspired by Brain Dynamics",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-bd98018a5ccd1816881282a2",
+        "a": "paper-e6ba1b55f0ccbab15ddc5008",
+        "b": "paper-52340ff407f5fb8760640a3b",
+        "state": {
+          "paper_a": {
+            "title": "Deep Residual Learning in Spiking Neural Networks",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Deep Spiking Neural Networks (SNNs) present optimization difficulties for gradient-based approaches due to discrete binary activation and complex spatial-temporal dynamics. Considering the huge success of ResNet in deep learning, it would be natural to train deep SNNs with residual learning. Previous Spiking ResNet mimics the standard residual block in ANNs and simply replaces ReLU activation layers with spiking neurons, which suffers the degradation problem and can hardly implement residual learning. In this paper, we propose the spike-element-wise (SEW) ResNet to realize residual learning in deep SNNs. We prove that the SEW ResNet can easily implement identity mapping and overcome the vanishing/exploding gradient problems of Spiking ResNet. We evaluate our SEW ResNet on ImageNet, DVS Gesture, and CIFAR10-DVS datasets, and show that SEW ResNet outperforms the state-of-the-art directly trained SNNs in both accuracy and time-steps. Moreover, SEW ResNet can achieve higher performance by simply adding more layers, providing a simple method to train deep SNNs. To our best knowledge, this is the first time that directly training deep SNNs with more than 100 layers becomes possible. Our codes are available at https://github.com/fangwei123456/Spike-Element-Wise-ResNet."
+          },
+          "paper_b": {
+            "title": "Spike-driven Transformer",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Spiking Neural Networks (SNNs) provide an energy-efficient deep learning option due to their unique spike-based event-driven (i.e., spike-driven) paradigm. In this paper, we incorporate the spike-driven paradigm into Transformer by the proposed Spike-driven Transformer with four unique properties: (1) Event-driven, no calculation is triggered when the input of Transformer is zero; (2) Binary spike communication, all matrix multiplications associated with the spike matrix can be transformed into sparse additions; (3) Self-attention with linear complexity at both token and channel dimensions; (4) The operations between spike-form Query, Key, and Value are mask and addition. Together, there are only sparse addition operations in the Spike-driven Transformer. To this end, we design a novel Spike-Driven Self-Attention (SDSA), which exploits only mask and addition operations without any multiplication, and thus having up to $87.2\\times$ lower computation energy than vanilla self-attention. Especially in SDSA, the matrix multiplication between Query, Key, and Value is designed as the mask operation. In addition, we rearrange all residual connections in the vanilla Transformer before the activation functions to ensure that all neurons transmit binary spike signals. It is shown that the Spike-driven Transformer can achieve 77.1\\% top-1 accuracy on ImageNet-1K, which is the state-of-the-art result in the SNN field."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-e6ba1b55f0ccbab15ddc5008",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/afe434653a898da20044041262b3ac74-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-52340ff407f5fb8760640a3b",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/ca0f5358dbadda74b3049711887e9ead-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Neural Networks Inspired by Brain Dynamics"
+        },
+        "sha256": "5074920f2cf335a53378fabffe2eb680be702ed793a8c0536c2c13cd67e76b8e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-bd98018a5ccd1816881282a2",
+        "task_sha256": "5074920f2cf335a53378fabffe2eb680be702ed793a8c0536c2c13cd67e76b8e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper points out that the SEW residual shortcut adds spikes and so outputs multi-bit integer spikes, which conflicts with its binary spike-driven design.",
+          "inherited": "Residual shortcuts in deep spiking neural networks.",
+          "changed": "A spiking Transformer that keeps communication as binary spikes.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we propose the spikeelement-wise (SEW) ResNet to realize residual learning in deep SNNs."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "existing spiking Transformers [20, 12] usually follow the SEW-SNN residual design [25], whose shortcut is spike addition and thus outputs multi-bit (integer) spikes."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we incorporate the spike-driven paradigm into Transformer by the proposed Spike-driven Transformer"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Deep residual learning in spiking neural networks"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-e6ba1b55f0ccbab15ddc5008",
+              "paper_title": "Deep Residual Learning in Spiking Neural Networks",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/afe434653a898da20044041262b3ac74-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/afe434653a898da20044041262b3ac74-Paper.pdf",
+              "document_sha256": "aaf351cd984ae6ead2cece0a81f1b020519e584acc0a7e4e687da5bf05370b0f",
+              "retrieved_at": "2026-11-29T08:55:34.265650+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we propose the spikeelement-wise (SEW) ResNet to realize residual learning in deep SNNs.",
+              "text_sha256": "d580f0effae2dd2206455e91cf2022e1068f0242673c9d59a3ebc7320e35ee17",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-52340ff407f5fb8760640a3b",
+              "paper_title": "Spike-driven Transformer",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ca0f5358dbadda74b3049711887e9ead-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ca0f5358dbadda74b3049711887e9ead-Paper-Conference.pdf",
+              "document_sha256": "1d70991cd21f60ce1be92a6a0230a6cf618495ec2bc3447c6ad84924fbe141ca",
+              "retrieved_at": "2026-11-29T08:55:34.374912+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "existing spiking Transformers [20, 12] usually follow the SEW-SNN residual design [25], whose shortcut is spike addition and thus outputs multi-bit (integer) spikes.",
+              "text_sha256": "1a077f1ab9ca9950f9ea23a1f3ed98671b11bbe5dc2e9b1cae77a56958db63bf",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-52340ff407f5fb8760640a3b",
+              "paper_title": "Spike-driven Transformer",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ca0f5358dbadda74b3049711887e9ead-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ca0f5358dbadda74b3049711887e9ead-Paper-Conference.pdf",
+              "document_sha256": "1d70991cd21f60ce1be92a6a0230a6cf618495ec2bc3447c6ad84924fbe141ca",
+              "retrieved_at": "2026-11-29T08:55:34.374912+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we incorporate the spike-driven paradigm into Transformer by the proposed Spike-driven Transformer",
+              "text_sha256": "2a726041c75a802c99f3e1f14acf6ef353cc9285297f9970a510aeed91454a7a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-52340ff407f5fb8760640a3b",
+              "paper_title": "Spike-driven Transformer",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ca0f5358dbadda74b3049711887e9ead-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ca0f5358dbadda74b3049711887e9ead-Paper-Conference.pdf",
+              "document_sha256": "1d70991cd21f60ce1be92a6a0230a6cf618495ec2bc3447c6ad84924fbe141ca",
+              "retrieved_at": "2026-11-29T08:55:34.374912+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Deep residual learning in spiking neural networks",
+              "text_sha256": "c0d2048c2a820798c89f27c74fe87db2317e6e2568382045cc28d07255ca24c6",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "ad04fe74a51e1cd03d040a0f3b2835b8ef4ddd9a3e4e96af57a0da2fc549edc4"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "1fffc548ed13aad2fcb2037548f73e4fdea95c5e9efd9d26a07cfb84caa88974",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:02:08.114476+00:00"
+  }
+}

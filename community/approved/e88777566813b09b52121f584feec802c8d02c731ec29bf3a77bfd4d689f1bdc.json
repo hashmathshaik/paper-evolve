@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-82be0a4cc359e6d97659cb44",
+        "a": "paper-1c7eba87726e336cec31649b",
+        "b": "paper-26a4ffb598490f3bd7db4892",
+        "state": {
+          "paper_a": {
+            "title": "TIES-Merging: Resolving Interference When Merging Models",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Transfer learning – i.e., further fine-tuning a pre-trained model on a downstream task – can confer significant advantages, including improved downstream performance, faster convergence, and better sample efficiency. These advantages have led to a proliferation of task-specific fine-tuned models, which typically can only perform a single task and do not benefit from one another. Recently, model merging techniques have emerged as a solution to combine multiple task-specific models into a single multitask model without performing additional training. However, existing merging methods often ignore the interference between parameters of different models, resulting in large performance drops when merging multiple models. In this paper, we demonstrate that prior merging techniques inadvertently lose valuable information due to two major sources of interference: (a) interference due to redundant parameter values and (b) disagreement on the sign of a given parameter’s values across models. To address this, we propose our method, TrIm, Elect Sign & Merge (TIES-Merging), which introduces three novel steps when merging models: (1) resetting parameters that only changed a small amount during fine-tuning, (2) resolving sign conflicts, and (3) merging only the parameters that are in alignment with the final agreed-upon sign. We find that TIES-Merging outperforms existing methods in diverse settings covering a range of modalities, domains, number of tasks, model sizes, architectures, and fine-tuning settings. We further analyze the impact of different types of interference on model parameters, highlight the importance of signs, and show that estimating the signs using the validation data could further improve performance."
+          },
+          "paper_b": {
+            "title": "WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Large language models (LLMs) need knowledge updates to meet the ever-growing world facts and correct the hallucinated responses, facilitating the methods of lifelong model editing. Where the updated knowledge resides in memories is a fundamental question for model editing. In this paper, we find that editing either long-term memory (direct model parameters) or working memory (non-parametric knowledge of neural network activations/representations by retrieval) will result in an impossible triangle---reliability, generalization, and locality can not be realized together in the lifelong editing settings. For long-term memory, directly editing the parameters will cause conflicts with irrelevant pretrained knowledge or previous edits (poor reliability and locality). For working memory, retrieval-based activations can hardly make the model understand the edits and generalize (poor generalization). Therefore, we propose WISE to bridge the gap between memories. In WISE, we design a dual parametric memory scheme, which consists of the main memory for the pretrained knowledge and a side memory for the edited knowledge. We only edit the knowledge in the side memory and train a router to decide which memory to go through when given a query. For continual editing, we devise a knowledge-sharding mechanism where different sets of edits reside in distinct subspaces of parameters, and are subsequently merged into a shared memory without conflicts. Extensive experiments show that WISE can outperform previous model editing methods and overcome the impossible triangle under lifelong model editing of question answering, hallucination, and out-of-distribution settings across trending LLM architectures, e.g., GPT, LLaMA, and Mistral."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-1c7eba87726e336cec31649b",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/1644c9af28ab7916874f6fd6228a9bcf-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-26a4ffb598490f3bd7db4892",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/60960ad78868fce5c165295fbd895060-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "49ff93945b5033f2fabc13c40bc75f49aa664a94a104f72e3a01b36bb1831ad1"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-82be0a4cc359e6d97659cb44",
+        "task_sha256": "49ff93945b5033f2fabc13c40bc75f49aa664a94a104f72e3a01b36bb1831ad1",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper uses the TIES-Merging trim, elect-sign and merge procedure to merge side memories in lifelong model editing.",
+          "inherited": "The trim, elect sign and merge pipeline for combining model parameters.",
+          "changed": "Applying the merge step to side memories that hold knowledge edits.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we demonstrate that prior merging techniques inadvertently lose valuable information due to two major sources of interference"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Specifically, TIES-Merging [45] consists of trim, elect sign & merge pipeline, which inspires the merge process of side memories in our paper."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we find that editing either long-term memory (direct model parameters) or working memory (nonparametric knowledge of neural network activations/representations by retrieval) will result in an impossible triangle"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Ties-merging: Resolving interference when merging models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-1c7eba87726e336cec31649b",
+              "paper_title": "TIES-Merging: Resolving Interference When Merging Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/1644c9af28ab7916874f6fd6228a9bcf-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/1644c9af28ab7916874f6fd6228a9bcf-Paper-Conference.pdf",
+              "document_sha256": "c7ee1cfce4625f8a3008a7d1c62f08ac4d8d0816f3e699aab7899eb9b78469aa",
+              "retrieved_at": "2026-11-29T08:46:23.014440+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we demonstrate that prior merging techniques inadvertently lose valuable information due to two major sources of interference",
+              "text_sha256": "752339c7e02fe620e7b2a9cfbb00a95638528a1ccf061775bf01ccad7e310dfe",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-26a4ffb598490f3bd7db4892",
+              "paper_title": "WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/60960ad78868fce5c165295fbd895060-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/60960ad78868fce5c165295fbd895060-Paper-Conference.pdf",
+              "document_sha256": "29b6ae59d53fe2ed7e33fc5e189dddffe513296b726365327e2bf7c7b8060894",
+              "retrieved_at": "2026-11-29T08:46:23.277050+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 10,
+              "text": "Specifically, TIES-Merging [45] consists of trim, elect sign & merge pipeline, which inspires the merge process of side memories in our paper.",
+              "text_sha256": "c1a6558ff595ef8751aa8af40ff4186248495ca684c9aa28eebd46c3c2a1ce16",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-26a4ffb598490f3bd7db4892",
+              "paper_title": "WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/60960ad78868fce5c165295fbd895060-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/60960ad78868fce5c165295fbd895060-Paper-Conference.pdf",
+              "document_sha256": "29b6ae59d53fe2ed7e33fc5e189dddffe513296b726365327e2bf7c7b8060894",
+              "retrieved_at": "2026-11-29T08:46:23.277050+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we find that editing either long-term memory (direct model parameters) or working memory (nonparametric knowledge of neural network activations/representations by retrieval) will result in an impossible triangle",
+              "text_sha256": "7d1b9f705bded1f7d4927f373d943d95af04387447d8142466e5f9ccf7542bf4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-26a4ffb598490f3bd7db4892",
+              "paper_title": "WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/60960ad78868fce5c165295fbd895060-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/60960ad78868fce5c165295fbd895060-Paper-Conference.pdf",
+              "document_sha256": "29b6ae59d53fe2ed7e33fc5e189dddffe513296b726365327e2bf7c7b8060894",
+              "retrieved_at": "2026-11-29T08:46:23.277050+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "Ties-merging: Resolving interference when merging models",
+              "text_sha256": "04e0bc92bfc78dd36709037082ac5ef735aaf67beb30f3c61b3a7d1f4f8830b0",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "8c399161c9b5f8a524e3ca6c783307e8537e3f4a887d086bb6ed16d131c6163c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "e88777566813b09b52121f584feec802c8d02c731ec29bf3a77bfd4d689f1bdc",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:18.854751+00:00"
+  }
+}

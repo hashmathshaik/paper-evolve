@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Gradient-Based Learning and Optimization in Neural Networks",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-70643b7e5c4d5dfad4d0d6c7",
+        "a": "paper-84ee1ff057c59ebf6dab2bdf",
+        "b": "paper-aaad05aebcde3edce84e219b",
+        "state": {
+          "paper_a": {
+            "title": "GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Training Large Language Models (LLMs) presents significant memory challenges, predominantly due to the growing size of weights and optimizer states. Common memory-reduction approaches, such as low-rank adaptation (LoRA), add a trainable low-rank matrix to the frozen pre-trained weight in each layer, reducing trainable parameters and optimizer states. However, such approaches typically underperform training with full-rank weights in both pre-training and fine-tuning stages since they limit the parameter search to a low-rank subspace and alter the training dynamics, and further, may require full-rank warm start. In this work, we propose Gradient Low-Rank Projection (GaLore), a training strategy that allows full-parameter learning but is more memory-efficient than common low-rank adaptation methods such as LoRA. Our approach reduces memory usage by up to 65.5% in optimizer states while maintaining both efficiency and performance for pre-training on LLaMA 1B and 7B architectures with C4 dataset with up to 19.7B tokens, and on fine-tuning RoBERTa on GLUE tasks. Our 8-bit GaLore further reduces optimizer memory by up to 82.5% and total training memory by 63.3%, compared to a BF16 baseline. Notably, we demonstrate, for the first time, the feasibility of pre-training a 7B model on consumer GPUs with 24GB memory (e.g., NVIDIA RTX 4090) without model parallel, checkpointing, or offloading strategies."
+          },
+          "paper_b": {
+            "title": "Lean and Mean Adaptive Optimization via Subset-Norm and Subspace-Momentum with Convergence Guarantees",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "We introduce two complementary techniques for efficient optimization that reduce memory requirements while accelerating training of large-scale neural networks. The first technique, Subset-Norm step size, generalizes AdaGrad-Norm and AdaGrad(-Coordinate) through step-size sharing. Subset-Norm (SN) reduces AdaGrad’s memory footprint from $O(d)$ to $O(\\sqrt{d})$, where $d$ is the model size. For non-convex smooth objectives under coordinate-wise sub-gaussian noise, we show a noise-adapted high-probability convergence guarantee with improved dimensional dependence of SN over existing methods. Our second technique, Subspace-Momentum, reduces the momentum state’s memory footprint by restricting momentum to a low-dimensional subspace while performing SGD in the orthogonal complement. We prove high-probability convergence rates for Subspace-Momentum under standard assumptions. Empirical evaluation on pre-training and fine-tuning LLMs demonstrates the effectiveness of our methods. For instance, combining Subset-Norm with Subspace-Momentum achieves Adam’s validation perplexity for LLaMA 1B in approximately half the training tokens (6.8B vs 13.1B) while reducing Adam’s optimizer-states memory footprint by more than 80% with minimal additional hyperparameter tuning."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-84ee1ff057c59ebf6dab2bdf",
+            "url": "https://proceedings.mlr.press/v235/zhao24s.html"
+          },
+          "b": {
+            "paper_id": "paper-aaad05aebcde3edce84e219b",
+            "url": "https://proceedings.mlr.press/v267/nguyen25f.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Gradient-Based Learning and Optimization in Neural Networks"
+        },
+        "sha256": "224a5e591ea3a18f73a8480d4f56b38e4fdd24e293a75c36e49d6d915a35f403"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-70643b7e5c4d5dfad4d0d6c7",
+        "task_sha256": "224a5e591ea3a18f73a8480d4f56b38e4fdd24e293a75c36e49d6d915a35f403",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper builds its subspace-momentum optimizer on GaLore's projection of gradients onto top singular vectors.",
+          "inherited": "Keeping optimizer state in a low-rank subspace spanned by top singular vectors of a gradient snapshot.",
+          "changed": "Subset-norm step sizes and momentum kept only in the subspace, with convergence guarantees.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose Gradient Low-Rank Projection (GaLore), a training strategy that allows fullparameter learning but is more memory-efficient than common low-rank adaptation methods such as LoRA."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we use the top-k singular vectors of a stochastic gradient snapshot as our main subspace, similarly to GaLore (Zhao et al., 2024)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We introduce two complementary techniques for efficient optimization that reduce memory requirements while accelerating training of large-scale neural networks."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Galore: Memory-efficient llm training by gradient low-rank projection"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-84ee1ff057c59ebf6dab2bdf",
+              "paper_title": "GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection",
+              "origin_url": "https://proceedings.mlr.press/v235/zhao24s.html",
+              "url": "https://proceedings.mlr.press/v235/zhao24s/zhao24s.pdf",
+              "document_sha256": "53b0a2155d1844cbf1e14630f01e11836ad02e04908a9c664a1ec6d6e7246c50",
+              "retrieved_at": "2026-11-29T03:59:10.762546+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose Gradient Low-Rank Projection (GaLore), a training strategy that allows fullparameter learning but is more memory-efficient than common low-rank adaptation methods such as LoRA.",
+              "text_sha256": "31b882f3fd1e54ce630cf0843eec46800116a53d8e4cd8b9a7dcf8a323905b47",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-aaad05aebcde3edce84e219b",
+              "paper_title": "Lean and Mean Adaptive Optimization via Subset-Norm and Subspace-Momentum with Convergence Guarantees",
+              "origin_url": "https://proceedings.mlr.press/v267/nguyen25f.html",
+              "url": "https://proceedings.mlr.press/v267/nguyen25f/nguyen25f.pdf",
+              "document_sha256": "db7a21f3122dc5b3a23cf7dc36ee17596daaceb9516fe85a404677855eba776b",
+              "retrieved_at": "2026-11-29T03:59:11.005082+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 6,
+              "text": "we use the top-k singular vectors of a stochastic gradient snapshot as our main subspace, similarly to GaLore (Zhao et al., 2024).",
+              "text_sha256": "a48263b7374cde515fb5f0858aa614287e52a71a705983f3cc136415861872ee",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-aaad05aebcde3edce84e219b",
+              "paper_title": "Lean and Mean Adaptive Optimization via Subset-Norm and Subspace-Momentum with Convergence Guarantees",
+              "origin_url": "https://proceedings.mlr.press/v267/nguyen25f.html",
+              "url": "https://proceedings.mlr.press/v267/nguyen25f/nguyen25f.pdf",
+              "document_sha256": "db7a21f3122dc5b3a23cf7dc36ee17596daaceb9516fe85a404677855eba776b",
+              "retrieved_at": "2026-11-29T03:59:11.005082+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We introduce two complementary techniques for efficient optimization that reduce memory requirements while accelerating training of large-scale neural networks.",
+              "text_sha256": "e146c2bb7e8cf7e25e71d87016e03b33e77f66b23ccef98f96cfb32bd761fed1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-aaad05aebcde3edce84e219b",
+              "paper_title": "Lean and Mean Adaptive Optimization via Subset-Norm and Subspace-Momentum with Convergence Guarantees",
+              "origin_url": "https://proceedings.mlr.press/v267/nguyen25f.html",
+              "url": "https://proceedings.mlr.press/v267/nguyen25f/nguyen25f.pdf",
+              "document_sha256": "db7a21f3122dc5b3a23cf7dc36ee17596daaceb9516fe85a404677855eba776b",
+              "retrieved_at": "2026-11-29T03:59:11.005082+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "Galore: Memory-efficient llm training by gradient low-rank projection",
+              "text_sha256": "b95164ff2a24c7e9381470a121514e031313138b9c1647a8651e19a1f0484965",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "93d4f2b6c136af48a742782b9773454c53b7f74373ac138cc40650f80b9bfbcd"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "4213cbc20fd9571950ad3e4cb713b127aa9815761592f8deb9885ecc651b3681",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:12.823916+00:00"
+  }
+}

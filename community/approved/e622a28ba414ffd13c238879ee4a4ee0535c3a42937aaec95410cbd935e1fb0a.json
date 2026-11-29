@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-9f0cc7f8558efdbdb0135227",
+        "a": "paper-5a4013b9640cd7f11d19264d",
+        "b": "paper-87ea030d5129f215e685178b",
+        "state": {
+          "paper_a": {
+            "title": "MOPO: Model-based Offline Policy Optimization",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "Offline reinforcement learning (RL) refers to the problem of learning policies entirely from a batch of previously collected data. This problem setting is compelling, because it offers the promise of utilizing large, diverse, previously collected datasets to acquire policies without any costly or dangerous active exploration, but it is also exceptionally difficult, due to the distributional shift between the offline training data and the learned policy. While there has been significant progress in model-free offline RL, the most successful prior methods constrain the policy to the support of the data, precluding generalization to new states. In this paper, we observe that an existing model-based RL algorithm on its own already produces significant gains in the offline setting, as compared to model-free approaches, despite not being designed for this setting. However, although many standard model-based RL methods already estimate the uncertainty of their model, they do not by themselves provide a mechanism to avoid the issues associated with distributional shift in the offline setting. We therefore propose to modify existing model-based RL methods to address these issues by casting offline model-based RL into a penalized MDP framework. We theoretically show that, by using this penalized MDP, we are maximizing a lower bound of the return in the true MDP. Based on our theoretical results, we propose a new model-based offline RL algorithm that applies the variance of a Lipschitz-regularized model as a penalty to the reward function. We find that this algorithm outperforms both standard model-based RL methods and existing state-of-the-art model-free offline RL approaches on existing offline RL benchmarks, as well as two challenging continuous control tasks that require generalizing from data collected for a different task."
+          },
+          "paper_b": {
+            "title": "RAMBO-RL: Robust Adversarial Model-Based Offline Reinforcement Learning",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Offline reinforcement learning (RL) aims to find performant policies from logged data without further environment interaction. Model-based algorithms, which learn a model of the environment from the dataset and perform conservative policy optimisation within that model, have emerged as a promising approach to this problem. In this work, we present Robust Adversarial Model-Based Offline RL (RAMBO), a novel approach to model-based offline RL. We formulate the problem as a two-player zero sum game against an adversarial environment model. The model is trained to minimise the value function while still accurately predicting the transitions in the dataset, forcing the policy to act conservatively in areas not covered by the dataset. To approximately solve the two-player game, we alternate between optimising the policy and adversarially optimising the model. The problem formulation that we address is theoretically grounded, resulting in a probably approximately correct (PAC) performance guarantee and a pessimistic value function which lower bounds the value function in the true environment. We evaluate our approach on widely studied offline RL benchmarks, and demonstrate that it outperforms existing state-of-the-art baselines."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-5a4013b9640cd7f11d19264d",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/a322852ce0df73e204b7e67cbbef0d0a-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-87ea030d5129f215e685178b",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/6691c5e4a199b72dffd9c90acb63bcd6-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "1da74fdf661493b0ea7cfa58423c495c9a1b848add85ba4ae2f347bb1532022c"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-9f0cc7f8558efdbdb0135227",
+        "task_sha256": "1da74fdf661493b0ea7cfa58423c495c9a1b848add85ba4ae2f347bb1532022c",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "RAMBO argues that the uncertainty-penalized rewards used by MOPO rely on unreliable uncertainty estimates and replaces them with adversarial model training.",
+          "inherited": "Model-based offline RL that trains a policy on synthetic rollouts from a learned dynamics model with conservatism.",
+          "changed": "Conservatism comes from an adversarially trained model that lowers the policy value instead of an uncertainty penalty.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we first observe that an existing model-based RL algorithm already produces significant gains in the offline setting compared to model-free approaches."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "incorporate conservatism by estimating the uncertainty in the model and applying reward penalties for state-action pairs that have high uncertainty [76, 25]. However, uncertainty estimation can be unreliable for neural network models"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We formulate the problem as a two-player zero sum game against an adversarial environment model."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "MOPO: Model-based offline policy optimization"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-5a4013b9640cd7f11d19264d",
+              "paper_title": "MOPO: Model-based Offline Policy Optimization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/a322852ce0df73e204b7e67cbbef0d0a-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/a322852ce0df73e204b7e67cbbef0d0a-Paper.pdf",
+              "document_sha256": "0404b93e7c63648a68dfeded99763dde1622f66834d92dd19008881c6ac32fb4",
+              "retrieved_at": "2026-11-29T04:10:56.654430+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we first observe that an existing model-based RL algorithm already produces significant gains in the offline setting compared to model-free approaches.",
+              "text_sha256": "4facd7e70b1bf09c4785ee64e52f5f630fe3550e72645de098bad2f089b3f7e9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-87ea030d5129f215e685178b",
+              "paper_title": "RAMBO-RL: Robust Adversarial Model-Based Offline Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/6691c5e4a199b72dffd9c90acb63bcd6-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/6691c5e4a199b72dffd9c90acb63bcd6-Paper-Conference.pdf",
+              "document_sha256": "fad4da8fbc1bd8d406a08363af75d40fd370d44dde7448ef0be68c98063ec7d8",
+              "retrieved_at": "2026-11-29T04:10:56.768353+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "incorporate conservatism by estimating the uncertainty in the model and applying reward penalties for state-action pairs that have high uncertainty [76, 25]. However, uncertainty estimation can be unreliable for neural network models",
+              "text_sha256": "2373f4e424f7d1ef93629095ff833fe04620dcf034c0c8712b830739a67a65f6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-87ea030d5129f215e685178b",
+              "paper_title": "RAMBO-RL: Robust Adversarial Model-Based Offline Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/6691c5e4a199b72dffd9c90acb63bcd6-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/6691c5e4a199b72dffd9c90acb63bcd6-Paper-Conference.pdf",
+              "document_sha256": "fad4da8fbc1bd8d406a08363af75d40fd370d44dde7448ef0be68c98063ec7d8",
+              "retrieved_at": "2026-11-29T04:10:56.768353+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We formulate the problem as a two-player zero sum game against an adversarial environment model.",
+              "text_sha256": "acfaa3de6798f2829dab62b3f64fad038c74ffcb7ba1c9996809ae3354c730c2",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-87ea030d5129f215e685178b",
+              "paper_title": "RAMBO-RL: Robust Adversarial Model-Based Offline Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/6691c5e4a199b72dffd9c90acb63bcd6-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/6691c5e4a199b72dffd9c90acb63bcd6-Paper-Conference.pdf",
+              "document_sha256": "fad4da8fbc1bd8d406a08363af75d40fd370d44dde7448ef0be68c98063ec7d8",
+              "retrieved_at": "2026-11-29T04:10:56.768353+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 14,
+              "text": "MOPO: Model-based offline policy optimization",
+              "text_sha256": "d3d07881c83a96e366b23c983971a1daaaf68d71945a8dc3db4bcf4164a5b4b8",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "4fed7c9a138b2fabd76ac649523e82b4033aa42de0f8545668df3cf426a871b0"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "e622a28ba414ffd13c238879ee4a4ee0535c3a42937aaec95410cbd935e1fb0a",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:28.066414+00:00"
+  }
+}

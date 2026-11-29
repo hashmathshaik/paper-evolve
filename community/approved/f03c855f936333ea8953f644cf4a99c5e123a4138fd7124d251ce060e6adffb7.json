@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-74e0f6e264001065b4d723d9",
+        "a": "paper-edbe80270f9fb1b3975f6242",
+        "b": "paper-3f9fcac95610e9ddd176853d",
+        "state": {
+          "paper_a": {
+            "title": "Trajectory balance: Improved credit assignment in GFlowNets",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Generative flow networks (GFlowNets) are a method for learning a stochastic policy for generating compositional objects, such as graphs or strings, from a given unnormalized density by sequences of actions, where many possible action sequences may lead to the same object. We find previously proposed learning objectives for GFlowNets, flow matching and detailed balance, which are analogous to temporal difference learning, to be prone to inefficient credit propagation across long action sequences. We thus propose a new learning objective for GFlowNets, trajectory balance, as a more efficient alternative to previously used objectives. We prove that any global minimizer of the trajectory balance objective can define a policy that samples exactly from the target distribution. In experiments on four distinct domains, we empirically demonstrate the benefits of the trajectory balance objective for GFlowNet convergence, diversity of generated samples, and robustness to long action sequences and large action spaces."
+          },
+          "paper_b": {
+            "title": "On scalable and efficient training of diffusion samplers",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "We address the challenge of training diffusion models to sample from unnormalized energy distributions in the absence of data, the so-called diffusion samplers. Although these approaches have shown promise, they struggle to scale in more demanding scenarios where energy evaluations are expensive and the sampling space is high-dimensional. To address this limitation, we propose a scalable and sample-efficient framework that properly harmonizes the powerful classical sampling method and the diffusion sampler. Specifically, we utilize Monte Carlo Markov chain (MCMC) samplers with a novelty-based auxiliary energy as a Searcher to collect off-policy samples, using an auxiliary energy function to compensate for exploring modes the diffusion sampler rarely visits. These off-policy samples are then combined with on-policy data to train the diffusion sampler, thereby expanding its coverage of the energy landscape. Furthermore, we identify primacy bias, i.e., the preference of samplers for early experience during training, as the main cause of mode collapse during training, and introduce a periodic re-initialization trick to resolve this issue. Our method significantly improves sample efficiency on standard benchmarks for diffusion samplers and also excels at higher-dimensional problems and real-world molecular conformer generation."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-edbe80270f9fb1b3975f6242",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/27b51baca8377a0cf109f6ecc15a0f70-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-3f9fcac95610e9ddd176853d",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/255a98afe2f5fe28c518eef9f7905da3-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "2ba4a2abdc497dfbd91ab796c82293d06b9528e9f75f05c43e9d055774c360aa"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-74e0f6e264001065b4d723d9",
+        "task_sha256": "2ba4a2abdc497dfbd91ab796c82293d06b9528e9f75f05c43e9d055774c360aa",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper trains its diffusion sampler with the trajectory balance objective on trajectories collected by an MCMC searcher.",
+          "inherited": "The trajectory balance training objective.",
+          "changed": "Trajectory balance is applied to off-policy trajectories found by MCMC search.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We find previously proposed learning objectives for GFlowNets, flow matching and detailed balance, which are analogous to temporal difference learning, to be prone to inefficient credit propagation across long action sequences."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "then distills these trajectories through the trajectory balance objective [28], preserving theoretical guarantees while incorporating exploration."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose a scalable and sample-efficient framework that properly harmonizes the powerful classical sampling method and the diffusion sampler."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Trajectory balance: Improved credit assignment in gflownets"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-edbe80270f9fb1b3975f6242",
+              "paper_title": "Trajectory balance: Improved credit assignment in GFlowNets",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/27b51baca8377a0cf109f6ecc15a0f70-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/27b51baca8377a0cf109f6ecc15a0f70-Paper-Conference.pdf",
+              "document_sha256": "daf5dd13fcb6e657675a5279d71a723d7679fdbe29b1e15b95f9c8831e85763d",
+              "retrieved_at": "2026-11-29T08:50:06.182361+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We find previously proposed learning objectives for GFlowNets, flow matching and detailed balance, which are analogous to temporal difference learning, to be prone to inefficient credit propagation across long action sequences.",
+              "text_sha256": "a0d78b1d16e4a924200c4197994665963e0f8e4421056018a677dfa2189a4b88",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3f9fcac95610e9ddd176853d",
+              "paper_title": "On scalable and efficient training of diffusion samplers",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/255a98afe2f5fe28c518eef9f7905da3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/255a98afe2f5fe28c518eef9f7905da3-Paper-Conference.pdf",
+              "document_sha256": "c89ec87ea79a031373f87a39ebca5bb22bbec346353cba38815a3b550d87a79a",
+              "retrieved_at": "2026-11-29T08:50:07.957878+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "then distills these trajectories through the trajectory balance objective [28], preserving theoretical guarantees while incorporating exploration.",
+              "text_sha256": "df433a7cfa53cd0d18b77937f10f9ae1e1cbb5c94e61f08b6373b86cd116f9dd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3f9fcac95610e9ddd176853d",
+              "paper_title": "On scalable and efficient training of diffusion samplers",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/255a98afe2f5fe28c518eef9f7905da3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/255a98afe2f5fe28c518eef9f7905da3-Paper-Conference.pdf",
+              "document_sha256": "c89ec87ea79a031373f87a39ebca5bb22bbec346353cba38815a3b550d87a79a",
+              "retrieved_at": "2026-11-29T08:50:07.957878+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose a scalable and sample-efficient framework that properly harmonizes the powerful classical sampling method and the diffusion sampler.",
+              "text_sha256": "2f92b598e7ad867b7162a210fc2231642a14232a6c3e2d73a5d869990b4b0007",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3f9fcac95610e9ddd176853d",
+              "paper_title": "On scalable and efficient training of diffusion samplers",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/255a98afe2f5fe28c518eef9f7905da3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/255a98afe2f5fe28c518eef9f7905da3-Paper-Conference.pdf",
+              "document_sha256": "c89ec87ea79a031373f87a39ebca5bb22bbec346353cba38815a3b550d87a79a",
+              "retrieved_at": "2026-11-29T08:50:07.957878+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Trajectory balance: Improved credit assignment in gflownets",
+              "text_sha256": "659fe87d17d5bee8d0665eeb3b76f4ba63a745f408e7ee071ff894e27640f8e8",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "513b0751e3be1d490ee1d96a7d201fc9d63cafb08b5e1203b65d445ef8f2df28"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "f03c855f936333ea8953f644cf4a99c5e123a4138fd7124d251ce060e6adffb7",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:14.408096+00:00"
+  }
+}

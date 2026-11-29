@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-4f165de50ab497f5a5c35c33",
+        "a": "paper-e808acc03e529ab4e56596cd",
+        "b": "paper-ab24901024115ebb34fe72e8",
+        "state": {
+          "paper_a": {
+            "title": "SparseGPT: Massive Language Models Can be Accurately Pruned in One-Shot",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "We show for the first time that large-scale generative pretrained transformer (GPT) family models can be pruned to at least 50% sparsity in one-shot, without any retraining , at minimal loss of accuracy. This is achieved via a new pruning method called SparseGPT, specifically designed to work efficiently and accurately on massive GPT-family models. We can execute SparseGPT on the largest available open-source models, OPT-175B and BLOOM-176B, in under 4.5 hours, and can reach 60% unstructured sparsity with negligible increase in perplexity: remarkably, more than 100 billion weights from these models can be ignored at inference time. SparseGPT generalizes to semi-structured (2:4 and 4:8) patterns, and is compatible with weight quantization approaches. The code is available at: https://github.com/IST-DASLab/sparsegpt."
+          },
+          "paper_b": {
+            "title": "SliM-LLM: Salience-Driven Mixed-Precision Quantization for Large Language Models",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Post-training quantization (PTQ) is an effective technique for compressing large language models (LLMs). However, while uniform-precision quantization is computationally efficient, it often compromises model performance. To address this, we propose SliM-LLM, a salience-driven mixed-precision quantization framework that allocates bit-widths at the group-wise with high accuracy. Our approach leverages the observation that important weights follow a structured distribution and introduces two key components: 1) Salience-Determined Bit Allocation adaptively assigns bit-widths to groups within each layer based on their salience; and 2) Salience-Weighted Quantizer Calibration optimizes quantizer parameters by incorporating element-level salience, retain essential information. With its structured group-wise partitioning, SliM-LLM provides a hardware-friendly solution that matches the efficiency of uniform quantization methods while significantly improving accuracy. Experiments show that SliM-LLM achieves superior performance across various LLMs at low bit-widths. For example, a 2-bit quantized LLaMA-7B model reduces memory usage by nearly 6x compared to the floating-point baseline, decreases perplexity by 48% compared to state-of-the-art gradient-free PTQ methods, and maintains GPU inference speed. Additionally, the extended version, SliM-LLM+, which incorporates gradient-based quantization, further reduces perplexity by 35.1%. Our code is available at https://github.com/Aaronhuang-778/SliM-LLM."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-e808acc03e529ab4e56596cd",
+            "url": "https://proceedings.mlr.press/v202/frantar23a.html"
+          },
+          "b": {
+            "paper_id": "paper-ab24901024115ebb34fe72e8",
+            "url": "https://proceedings.mlr.press/v267/huang25aa.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "6f7c282da2b09c927c78faa54077ca568aa8aa063f64dadc16d2e8cb18ea5ba3"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-4f165de50ab497f5a5c35c33",
+        "task_sha256": "6f7c282da2b09c927c78faa54077ca568aa8aa063f64dadc16d2e8cb18ea5ba3",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper takes the SparseGPT Hessian-based weight salience and uses it to allocate quantization bit-widths per group.",
+          "inherited": "The second-order (Hessian-based) salience score of individual weights from SparseGPT.",
+          "changed": "Salience-driven mixed-precision bit allocation across weight groups for low-bit LLM quantization.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We show for the first time that large-scale generative pretrained transformer (GPT) family models can be pruned to at least 50% sparsity in one-shot"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we follow the SparseGPT (Frantar & Alistarh, 2023) to define the salience of each element"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose SliM-LLM, a saliencedriven mixed-precision quantization framework that allocates bit-widths at the group-wise"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "SparseGPT: Massive language models can be accurately pruned in one-shot"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-e808acc03e529ab4e56596cd",
+              "paper_title": "SparseGPT: Massive Language Models Can be Accurately Pruned in One-Shot",
+              "origin_url": "https://proceedings.mlr.press/v202/frantar23a.html",
+              "url": "https://proceedings.mlr.press/v202/frantar23a/frantar23a.pdf",
+              "document_sha256": "c7a410b7fee0aff4756159e1d1c455f6ad033bd8e7129b0fcacc3f7abbf434e2",
+              "retrieved_at": "2026-11-29T03:53:12.533806+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We show for the first time that large-scale generative pretrained transformer (GPT) family models can be pruned to at least 50% sparsity in one-shot",
+              "text_sha256": "282af1b8b68a1df4f2465ab8a2f4a3e05716943d5cbbb69a034dd7fbf9a434e8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ab24901024115ebb34fe72e8",
+              "paper_title": "SliM-LLM: Salience-Driven Mixed-Precision Quantization for Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/huang25aa.html",
+              "url": "https://proceedings.mlr.press/v267/huang25aa/huang25aa.pdf",
+              "document_sha256": "9c3a22c56b3463f798c591c9a80df2c01c9f6013236f30fe6e3aa4a9a0649cdf",
+              "retrieved_at": "2026-11-29T03:53:12.686883+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "we follow the SparseGPT (Frantar & Alistarh, 2023) to define the salience of each element",
+              "text_sha256": "c8c31bf28aebfb5213e5ed57afeb5062e9191e720f6f393f88ea2bdb47182637",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ab24901024115ebb34fe72e8",
+              "paper_title": "SliM-LLM: Salience-Driven Mixed-Precision Quantization for Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/huang25aa.html",
+              "url": "https://proceedings.mlr.press/v267/huang25aa/huang25aa.pdf",
+              "document_sha256": "9c3a22c56b3463f798c591c9a80df2c01c9f6013236f30fe6e3aa4a9a0649cdf",
+              "retrieved_at": "2026-11-29T03:53:12.686883+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose SliM-LLM, a saliencedriven mixed-precision quantization framework that allocates bit-widths at the group-wise",
+              "text_sha256": "6867ff0f6436f4c82e7367da8f0214a715c4ef00b545da52b9de8e6eca6ca94f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ab24901024115ebb34fe72e8",
+              "paper_title": "SliM-LLM: Salience-Driven Mixed-Precision Quantization for Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/huang25aa.html",
+              "url": "https://proceedings.mlr.press/v267/huang25aa/huang25aa.pdf",
+              "document_sha256": "9c3a22c56b3463f798c591c9a80df2c01c9f6013236f30fe6e3aa4a9a0649cdf",
+              "retrieved_at": "2026-11-29T03:53:12.686883+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "SparseGPT: Massive language models can be accurately pruned in one-shot",
+              "text_sha256": "e711dacd8328180f4f7f607ae9e065d463099d3c0a0588f7e9b5192e35e316ce",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "bd16c1eb2cc237cc8e74d2ae83fea836ea282912bb908846789e704857aef7a7"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "6b57cb89b37c0382bcf70437f9296a28ce05f5f90f36be31fa7d8366bc0b2a45",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:01.310768+00:00"
+  }
+}

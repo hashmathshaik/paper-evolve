@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-c1d5d8a5aa21728fde9ab56e",
+        "a": "paper-176eba9b1d20904daf0e12f3",
+        "b": "paper-4178322bf36be83d34e54b87",
+        "state": {
+          "paper_a": {
+            "title": "Efficient Streaming Language Models with Attention Sinks",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Deploying Large Language Models (LLMs) in streaming applications such as multi-round dialogue, where long interactions are expected, is urgently needed but poses two major challenges. Firstly, during the decoding stage, caching previous tokens' Key and Value states (KV) consumes extensive memory. Secondly, popular LLMs cannot generalize to longer texts than the training sequence length. Window attention, where only the most recent KVs are cached, is a natural approach -- but we show that it fails when the text length surpasses the cache size. We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention. In this paper, we first demonstrate that the emergence of attention sink is due to the strong attention scores towards initial tokens as a\"sink\"even if they are not semantically important. Based on the above analysis, we introduce StreamingLLM, an efficient framework that enables LLMs trained with a finite length attention window to generalize to infinite sequence lengths without any fine-tuning. We show that StreamingLLM can enable Llama-2, MPT, Falcon, and Pythia to perform stable and efficient language modeling with up to 4 million tokens and more. In addition, we discover that adding a placeholder token as a dedicated attention sink during pre-training can further improve streaming deployment. In streaming settings, StreamingLLM outperforms the sliding window recomputation baseline by up to 22.2x speedup. Code and datasets are provided at https://github.com/mit-han-lab/streaming-llm."
+          },
+          "paper_b": {
+            "title": "RetrievalAttention: Accelerating Long-Context LLM Inference via Vector Retrieval",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Transformer-based Large Language Models (LLMs) have become increasingly important. However, scaling LLMs to longer contexts incurs slow inference speed and high GPU memory consumption for caching key-value (KV) vectors. This paper presents RetrievalAttention, a training-free approach to both accelerate the decoding phase and reduce GPU memory consumption by pre-building KV vector indexes for fixed contexts and maintaining them in CPU memory for efficient retrieval. Unlike conventional KV cache methods, RetrievalAttention integrate approximate nearest neighbor search (ANNS) indexes into attention computation. We observe that off-the-shelf ANNS techniques often fail due to the out-of-distribution (OOD) nature of query and key vectors in attention mechanisms. RetrievalAttention overcomes this with an attention-aware vector index. Our evaluation shows RetrievalAttention achieves near full attention accuracy while accessing only 1-3\\% of the data, significantly reducing inference costs. Remarkably, RetrievalAttention enables LLMs with 8B parameters to handle 128K tokens on a single NVIDIA RTX4090 (24GB), achieving a decoding speed of 0.107 seconds per token."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-176eba9b1d20904daf0e12f3",
+            "url": "https://openreview.net/forum?id=NG7sS51zVF"
+          },
+          "b": {
+            "paper_id": "paper-4178322bf36be83d34e54b87",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/4e36d4049fb0fea195a8267c8dcd0824-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "e7063cf57537c3d99347d4aecc5a61b878d4df034f61bbaf26aeedc48b713225"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-c1d5d8a5aa21728fde9ab56e",
+        "task_sha256": "e7063cf57537c3d99347d4aecc5a61b878d4df034f61bbaf26aeedc48b713225",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper keeps StreamingLLM's attention-sink tokens and recent window on the GPU and adds vector retrieval for the remaining tokens.",
+          "inherited": "The static attention pattern of initial sink tokens plus a recent sliding window.",
+          "changed": "Tokens outside that static pattern are retrieved per query with approximate nearest neighbour search over keys.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Similarly to StreamingLLM [13], our current implementation uses fixed initial tokens and the last sliding window of the context as the static pattern"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose integrating Approximate Nearest Neighbor Search (ANNS) [18] into attention computation for the fixed contexts to enhance the inference efficiency"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Efficient streaming language models with attention sinks"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-176eba9b1d20904daf0e12f3",
+              "paper_title": "Efficient Streaming Language Models with Attention Sinks",
+              "origin_url": "https://openreview.net/forum?id=NG7sS51zVF",
+              "url": "https://arxiv.org/pdf/2309.17453",
+              "document_sha256": "e8a7de67c7c57642648362651b4cf64fd852467e18865a298916a36098314819",
+              "retrieved_at": "2026-11-29T04:14:27.031659+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention",
+              "text_sha256": "cede5a2eb75d1b0bab6ed2e52637a63d6c2f88dadf09c40cda1c9598c7beb050",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4178322bf36be83d34e54b87",
+              "paper_title": "RetrievalAttention: Accelerating Long-Context LLM Inference via Vector Retrieval",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/4e36d4049fb0fea195a8267c8dcd0824-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/4e36d4049fb0fea195a8267c8dcd0824-Paper-Conference.pdf",
+              "document_sha256": "3e982343cc52397ec9cd3cdab260180d913389c2c2b72ffe1de26dcb71f8522b",
+              "retrieved_at": "2026-11-29T04:14:27.162980+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 6,
+              "text": "Similarly to StreamingLLM [13], our current implementation uses fixed initial tokens and the last sliding window of the context as the static pattern",
+              "text_sha256": "a08de140225e7be44ad9b59dc8f869b5760484486d79a1462ced8084f4a4e017",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4178322bf36be83d34e54b87",
+              "paper_title": "RetrievalAttention: Accelerating Long-Context LLM Inference via Vector Retrieval",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/4e36d4049fb0fea195a8267c8dcd0824-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/4e36d4049fb0fea195a8267c8dcd0824-Paper-Conference.pdf",
+              "document_sha256": "3e982343cc52397ec9cd3cdab260180d913389c2c2b72ffe1de26dcb71f8522b",
+              "retrieved_at": "2026-11-29T04:14:27.162980+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "We propose integrating Approximate Nearest Neighbor Search (ANNS) [18] into attention computation for the fixed contexts to enhance the inference efficiency",
+              "text_sha256": "106a98b907b29b5804fec682b5fec0a45f39b55e5796e86ad418013e8275c2d1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4178322bf36be83d34e54b87",
+              "paper_title": "RetrievalAttention: Accelerating Long-Context LLM Inference via Vector Retrieval",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/4e36d4049fb0fea195a8267c8dcd0824-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/4e36d4049fb0fea195a8267c8dcd0824-Paper-Conference.pdf",
+              "document_sha256": "3e982343cc52397ec9cd3cdab260180d913389c2c2b72ffe1de26dcb71f8522b",
+              "retrieved_at": "2026-11-29T04:14:27.162980+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Efficient streaming language models with attention sinks",
+              "text_sha256": "2cc88f13e96aa879b2f27203f9804a91f68414fe2576878e2ae3a3464b035fff",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "5291311f005ba855dd4b78f578563c46ec3feea597099ea25d75fdfbdd74f00a"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "915ed2b6d51249cb4e49c90938e8e7ca57e4cc041fdec8f7d7c8aac910867edd",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:02:10.197853+00:00"
+  }
+}

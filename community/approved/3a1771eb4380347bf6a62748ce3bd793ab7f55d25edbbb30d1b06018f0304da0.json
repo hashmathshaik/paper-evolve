@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-19b341c80e98090b98d06bce",
+        "a": "paper-956142a610f445ff563c7e6b",
+        "b": "paper-262cb3b077aab82dd8138b6f",
+        "state": {
+          "paper_a": {
+            "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Transformers are slow and memory-hungry on long sequences, since the time and memory complexity of self-attention are quadratic in sequence length. Approximate attention methods have attempted to address this problem by trading off model quality to reduce the compute complexity, but often do not achieve wall-clock speedup. We argue that a missing principle is making attention algorithms IO-aware---accounting for reads and writes between levels of GPU memory. We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM. We analyze the IO complexity of FlashAttention, showing that it requires fewer HBM accesses than standard attention, and is optimal for a range of SRAM sizes. We also extend FlashAttention, yielding an approximate attention algorithm that is faster than any existing approximate attention method. FlashAttention, 3x speedup on GPT-2 (seq. length 1K), and 2.4x speedup on long-range arena (seq. length 1K-4K). FlashAttention, yielding higher quality models (0.7 better perplexity on GPT-2 and 6.4 points of lift on long-document classification) and entirely new capabilities: the first Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy) and Path-256 (seq. length 64K, 63.1% accuracy)."
+          },
+          "paper_b": {
+            "title": "Faster Neighborhood Attention: Reducing the O(n^2) Cost of Self Attention at the Threadblock Level",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Neighborhood attention reduces the cost of self attention by restricting each token’s attention span to its nearest neighbors. This restriction, parameterized by a window size and dilation factor, draws a spectrum of possible attention patterns between linear projection and self attention. Neighborhood attention, and more generally sliding window attention patterns, have long been bounded by infrastructure, particularly in higher-rank spaces (2-D and 3-D), calling for the development of custom kernels, which have been limited in either functionality, or performance, if not both. In this work, we aim to massively improve upon existing infrastructure by providing two new methods for implementing neighborhood attention. We first show that neighborhood attention can be represented as a batched GEMM problem, similar to standard attention, and implement it for 1-D and 2-D neighborhood attention. These kernels on average provide 895% and 272% improvement in full precision runtime compared to existing naive CUDA kernels for 1-D and 2-D neighborhood attention respectively. We find that aside from being heavily bound by memory bandwidth, certain inherent inefficiencies exist in all unfused implementations of neighborhood attention, which in most cases undo their theoretical efficiency gain. Motivated by the progress made into fused dot-product attention kernels, we developed fused neighborhood attention; an adaptation of fused dot-product attention kernels that allow fine-grained control over attention across different spatial axes. Known for reducing the quadratic time complexity of self attention to a linear complexity, neighborhood attention can now enjoy a reduced and constant memory footprint, and record-breaking half precision runtime. We observe that our fused implementation successfully circumvents some of the unavoidable inefficiencies in unfused implementations. While our unfused GEMM-based kernels only improve half precision performance compared to naive kernels by an average of 548% and 193% in 1-D and 2-D problems respectively, our fused kernels improve naive kernels by an average of 1759% and 958% in 1-D and 2-D problems respectively. These improvements translate into up to 104% improvement in inference and 39% improvement in training existing models based on neighborhood attention, and additionally extend its applicability to image and video perception, as well as other modalities. Our work is open-sourced at https://github.com/SHI-Labs/NATTEN/."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-956142a610f445ff563c7e6b",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-262cb3b077aab82dd8138b6f",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/76e952a4e83d97186d3f55eef6a3a367-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "e5bd31b4365a2a427d948e23861eba70bb23e614bb1bafd13cba5300c056a36e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-19b341c80e98090b98d06bce",
+        "task_sha256": "e5bd31b4365a2a427d948e23861eba70bb23e614bb1bafd13cba5300c056a36e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper builds a fused neighborhood attention kernel in the style of FlashAttention.",
+          "inherited": "Fused, tiled attention that keeps intermediate attention weights in on-chip memory.",
+          "changed": "Adds the neighborhood (sliding-window) attention pattern to fused kernels at the threadblock level.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We extend our methodology for implementing neighborhood attention operators using batched GEMM kernels to fused attention kernels like Flash Attention [6]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We first show that neighborhood attention can be represented as a batched GEMM problem, similar to standard attention"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Flashattention: Fast and memoryefficient exact attention with io-awareness"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-956142a610f445ff563c7e6b",
+              "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/67d57c32e20fd0a7a302cb81d36e40d5-Paper-Conference.pdf",
+              "document_sha256": "315f252a8c791dd051ae84b531e4549465279c2a7264606a9cfe1f3495d9dfc8",
+              "retrieved_at": "2026-11-29T04:15:16.479929+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes",
+              "text_sha256": "d7ed0fe600a1f587dc22c9f5f99befecfd18fd76d42ff69a0df4552bb9afc4eb",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-262cb3b077aab82dd8138b6f",
+              "paper_title": "Faster Neighborhood Attention: Reducing the O(n^2) Cost of Self Attention at the Threadblock Level",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/76e952a4e83d97186d3f55eef6a3a367-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/76e952a4e83d97186d3f55eef6a3a367-Paper-Conference.pdf",
+              "document_sha256": "036dbc29b6ebcda2e1a5f6c9c30f0e7a7bd0fdcbc017d93090c3a731a0f7a87c",
+              "retrieved_at": "2026-11-29T04:15:16.616232+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 6,
+              "text": "We extend our methodology for implementing neighborhood attention operators using batched GEMM kernels to fused attention kernels like Flash Attention [6]",
+              "text_sha256": "4fb589b36ffdf943f792c7e8e56ef1735f6e4693a945af33ce3659c618da8db6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-262cb3b077aab82dd8138b6f",
+              "paper_title": "Faster Neighborhood Attention: Reducing the O(n^2) Cost of Self Attention at the Threadblock Level",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/76e952a4e83d97186d3f55eef6a3a367-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/76e952a4e83d97186d3f55eef6a3a367-Paper-Conference.pdf",
+              "document_sha256": "036dbc29b6ebcda2e1a5f6c9c30f0e7a7bd0fdcbc017d93090c3a731a0f7a87c",
+              "retrieved_at": "2026-11-29T04:15:16.616232+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We first show that neighborhood attention can be represented as a batched GEMM problem, similar to standard attention",
+              "text_sha256": "5d3d64975de043d8410b99e697955e8b60f18694181905655eddf4aa7f909430",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-262cb3b077aab82dd8138b6f",
+              "paper_title": "Faster Neighborhood Attention: Reducing the O(n^2) Cost of Self Attention at the Threadblock Level",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/76e952a4e83d97186d3f55eef6a3a367-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/76e952a4e83d97186d3f55eef6a3a367-Paper-Conference.pdf",
+              "document_sha256": "036dbc29b6ebcda2e1a5f6c9c30f0e7a7bd0fdcbc017d93090c3a731a0f7a87c",
+              "retrieved_at": "2026-11-29T04:15:16.616232+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Flashattention: Fast and memoryefficient exact attention with io-awareness",
+              "text_sha256": "1bc58fdad646c230ae9382a623884eb695f36343eb204fe68cfb89d4f34f65a4",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "25db1fd9230dc2d38f5ae063e91cb58744daf8d87b5e0a2eef324070a411974d"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "3a1771eb4380347bf6a62748ce3bd793ab7f55d25edbbb30d1b06018f0304da0",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:00:41.649618+00:00"
+  }
+}

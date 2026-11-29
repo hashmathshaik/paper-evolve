@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1bbd293ece649e00de798a5f",
+        "a": "paper-9be466d3035e90bec223b601",
+        "b": "paper-f6f1b85af294a5b6dce7a367",
+        "state": {
+          "paper_a": {
+            "title": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Few-shot in-context learning (ICL) enables pre-trained language models to perform a previously-unseen task without any gradient-based training by feeding a small number of training examples as part of the input. ICL incurs substantial computational, memory, and storage costs because it involves processing all of the training examples every time a prediction is made. Parameter-efficient fine-tuning (PEFT) (e.g. adapter modules, prompt tuning, sparse update methods, etc.) offers an alternative paradigm where a small set of parameters are trained to enable a model to perform the new task. In this paper, we rigorously compare few-shot ICL and PEFT and demonstrate that the latter offers better accuracy as well as dramatically lower computational costs. Along the way, we introduce a new PEFT method called (IA)^3 that scales activations by learned vectors, attaining stronger performance while only introducing a relatively tiny amount of new parameters. We also propose a simple recipe based on the T0 model called T-Few that can be applied to new tasks without task-specific tuning or modifications. We validate the effectiveness of T-Few on completely unseen tasks by applying it to the RAFT benchmark, attaining super-human performance for the first time and outperforming the state-of-the-art by 6% absolute. All of the code used in our experiments will be publicly available."
+          },
+          "paper_b": {
+            "title": "Make Pre-trained Model Reversible: From Parameter to Memory Efficient Fine-Tuning",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Parameter-efficient fine-tuning (PEFT) of pre-trained language models (PLMs) has emerged as a highly successful approach, with training only a small number of parameters without sacrificing performance and becoming the de-facto learning paradigm with the increasing size of PLMs. However, existing PEFT methods are not memory-efficient, because they still require caching most of the intermediate activations for the gradient calculation, akin to fine-tuning. One effective way to reduce the activation memory is to apply a reversible model, so the intermediate activations are not necessary to be cached and can be recomputed. Nevertheless, modifying a PLM to its reversible variant is not straightforward, since the reversible model has a distinct architecture from the currently released PLMs. In this paper, we first investigate what is a key factor for the success of existing PEFT methods, and realize that it's essential to preserve the PLM's starting point when initializing a PEFT method. With this finding, we propose memory-efficient fine-tuning (MEFT) that inserts adapters into a PLM, preserving the PLM's starting point and making it reversible without additional pre-training. We evaluate MEFT on the GLUE benchmark and five question-answering tasks with various backbones, BERT, RoBERTa, BART and OPT. MEFT significantly reduces the activation memory up to 84% of full fine-tuning with a negligible amount of trainable parameters. Moreover, MEFT achieves the same score on GLUE and a comparable score on the question-answering tasks as full fine-tuning. A similar finding is also observed for the image classification task."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-9be466d3035e90bec223b601",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/0cde695b83bd186c1fd456302888454c-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-f6f1b85af294a5b6dce7a367",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/3151e460c41ba67dc55412861184ef35-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "aedde43370d5a4e12ccccc488ebd4772b4e749afd6f989ad91a052749dbe46f4"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1bbd293ece649e00de798a5f",
+        "task_sha256": "aedde43370d5a4e12ccccc488ebd4772b4e749afd6f989ad91a052749dbe46f4",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper analyses how the initialization of (IA)3 scaling vectors preserves the pretrained model's starting point and uses that finding to design reversible fine-tuning.",
+          "inherited": "The (IA)3 idea of adding learned scaling vectors initialised so the pretrained model is unchanged at the start.",
+          "changed": "It turns the model into a reversible network so activations need not be cached, cutting activation memory.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Along the way, we introduce a new PEFT method called (IA)3"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "initialization for two methods, LoRA and (IA)3 [29]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose memory-efficient fine-tuning (MEFT)"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-9be466d3035e90bec223b601",
+              "paper_title": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/0cde695b83bd186c1fd456302888454c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/0cde695b83bd186c1fd456302888454c-Paper-Conference.pdf",
+              "document_sha256": "9c107aa36f127ca0eabb6fd139a3b4e050601a0f1e4c14783cdfa8525a9af3ed",
+              "retrieved_at": "2026-11-29T04:13:51.157625+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Along the way, we introduce a new PEFT method called (IA)3",
+              "text_sha256": "d3a10bdea53b07724ec5618449baa129366c61290aa5e6736162eb62e92bc4bd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f6f1b85af294a5b6dce7a367",
+              "paper_title": "Make Pre-trained Model Reversible: From Parameter to Memory Efficient Fine-Tuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/3151e460c41ba67dc55412861184ef35-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/3151e460c41ba67dc55412861184ef35-Paper-Conference.pdf",
+              "document_sha256": "ab0f2ee929ba2feea467e227e6098ccaddd074e6afb47aa2631bd4f29a67ad62",
+              "retrieved_at": "2026-11-29T04:13:51.276492+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "initialization for two methods, LoRA and (IA)3 [29]",
+              "text_sha256": "8844f34102c4e2815bcf3d96baea0dcbbc9163e07e154996c79e4afaac851e6b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f6f1b85af294a5b6dce7a367",
+              "paper_title": "Make Pre-trained Model Reversible: From Parameter to Memory Efficient Fine-Tuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/3151e460c41ba67dc55412861184ef35-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/3151e460c41ba67dc55412861184ef35-Paper-Conference.pdf",
+              "document_sha256": "ab0f2ee929ba2feea467e227e6098ccaddd074e6afb47aa2631bd4f29a67ad62",
+              "retrieved_at": "2026-11-29T04:13:51.276492+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose memory-efficient fine-tuning (MEFT)",
+              "text_sha256": "3c38e3fb10c194f980d34b5f2f7139902a2fcdd98e6d9700fb6e2dc88052f6a4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f6f1b85af294a5b6dce7a367",
+              "paper_title": "Make Pre-trained Model Reversible: From Parameter to Memory Efficient Fine-Tuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/3151e460c41ba67dc55412861184ef35-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/3151e460c41ba67dc55412861184ef35-Paper-Conference.pdf",
+              "document_sha256": "ab0f2ee929ba2feea467e227e6098ccaddd074e6afb47aa2631bd4f29a67ad62",
+              "retrieved_at": "2026-11-29T04:13:51.276492+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning",
+              "text_sha256": "6c5a2b93020949a59bd54281468511c8879fb3a8922668514ca1c8e0e61da9e2",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "415b64018c20a48f464700cfdf7a35457f6e87bab16bb9187145e1ccc09ccb72"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "8e3e412b3a4d6c51ad9e100ef81e658cb1fc8b877a8c4ec1b6e94ed9ff82c339",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:00:42.310683+00:00"
+  }
+}

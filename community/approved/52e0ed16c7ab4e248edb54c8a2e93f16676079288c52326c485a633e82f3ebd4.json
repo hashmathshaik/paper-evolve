@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-35e6b99a8d54196befbbfc98",
+        "a": "paper-176eba9b1d20904daf0e12f3",
+        "b": "paper-6cbcb664a60997b3a1a7d3e3",
+        "state": {
+          "paper_a": {
+            "title": "Efficient Streaming Language Models with Attention Sinks",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Deploying Large Language Models (LLMs) in streaming applications such as multi-round dialogue, where long interactions are expected, is urgently needed but poses two major challenges. Firstly, during the decoding stage, caching previous tokens' Key and Value states (KV) consumes extensive memory. Secondly, popular LLMs cannot generalize to longer texts than the training sequence length. Window attention, where only the most recent KVs are cached, is a natural approach -- but we show that it fails when the text length surpasses the cache size. We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention. In this paper, we first demonstrate that the emergence of attention sink is due to the strong attention scores towards initial tokens as a\"sink\"even if they are not semantically important. Based on the above analysis, we introduce StreamingLLM, an efficient framework that enables LLMs trained with a finite length attention window to generalize to infinite sequence lengths without any fine-tuning. We show that StreamingLLM can enable Llama-2, MPT, Falcon, and Pythia to perform stable and efficient language modeling with up to 4 million tokens and more. In addition, we discover that adding a placeholder token as a dedicated attention sink during pre-training can further improve streaming deployment. In streaming settings, StreamingLLM outperforms the sliding window recomputation baseline by up to 22.2x speedup. Code and datasets are provided at https://github.com/mit-han-lab/streaming-llm."
+          },
+          "paper_b": {
+            "title": "Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Gating mechanisms have been widely utilized, from early models like LSTMs and Highway Networks to recent state space models, linear attention, and also softmax attention. Yet, existing literature rarely examines the specific effects of gating. In this work, we conduct comprehensive experiments to systematically investigate gating-augmented softmax attention variants. Specifically, we perform a comprehensive comparison over 30 variants of 15B Mixture-of-Experts (MoE) models and 1.7B dense models trained on a 3.5 trillion token dataset. Our central finding is that a simple modification—applying a head-specific sigmoid gate after the Scaled Dot-Product Attention (SDPA)—consistently improves performance. This modification also enhances training stability, tolerates larger learning rates, and improves scaling properties. By comparing various gating positions and computational variants, we attribute this effectiveness to two key factors: (1) introducing non-linearity upon the low-rank mapping in the softmax attention, and (2) applying query-dependent sparse gating scores to modulate the SDPA output. Notably, we find this sparse gating mechanism mitigates massive activation , attention sink and enhances long-context extrapolation performance. We also release related codes (https://github.com/qiuzh20/gated attention}) and models (https://huggingface.co/QwQZh/gated attention) to facilitate future research. Furthermore, the most effective SDPA output gating is used in the Qwen3-Next models (https://huggingface.co/collections/Qwen/qwen3-next)."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-176eba9b1d20904daf0e12f3",
+            "url": "https://openreview.net/forum?id=NG7sS51zVF"
+          },
+          "b": {
+            "paper_id": "paper-6cbcb664a60997b3a1a7d3e3",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/904e89bb4e632e75fb47f093b620b257-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "97a70f56546b9dc9a5e23d9700d64668141ef1dfd867c51167b92d0c99f6f9e4"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-35e6b99a8d54196befbbfc98",
+        "task_sha256": "97a70f56546b9dc9a5e23d9700d64668141ef1dfd867c51167b92d0c99f6f9e4",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper shows that a sparse, query-dependent gate on the attention output removes the attention sink identified by StreamingLLM.",
+          "inherited": "The attention sink phenomenon, where initial tokens receive disproportionately large attention scores.",
+          "changed": "A sparse gate on the attention output that eliminates the attention sink and massive activations.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "gating eliminates the massive activation [7] and attention sink [8]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we conduct comprehensive experiments to systematically investigate gating-augmented softmax attention variants."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Efficient streaming language models with attention sinks"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-176eba9b1d20904daf0e12f3",
+              "paper_title": "Efficient Streaming Language Models with Attention Sinks",
+              "origin_url": "https://openreview.net/forum?id=NG7sS51zVF",
+              "url": "https://arxiv.org/pdf/2309.17453",
+              "document_sha256": "e8a7de67c7c57642648362651b4cf64fd852467e18865a298916a36098314819",
+              "retrieved_at": "2026-11-29T08:51:05.955808+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention.",
+              "text_sha256": "44c05b15ed0f95346f225e800b5653d7c90c8f1972121e5a0a5e85fa78280de9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6cbcb664a60997b3a1a7d3e3",
+              "paper_title": "Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/904e89bb4e632e75fb47f093b620b257-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/904e89bb4e632e75fb47f093b620b257-Paper-Conference.pdf",
+              "document_sha256": "d91e10f09397010b124a29be3c26ba2782cc2026472c3156f3aba5e99a40eb8b",
+              "retrieved_at": "2026-11-29T08:51:06.091630+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "gating eliminates the massive activation [7] and attention sink [8]",
+              "text_sha256": "7d6f8e800f960dd0e5266cb16c0982c6704110d926e9e0afe182f3ab4b369c19",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6cbcb664a60997b3a1a7d3e3",
+              "paper_title": "Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/904e89bb4e632e75fb47f093b620b257-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/904e89bb4e632e75fb47f093b620b257-Paper-Conference.pdf",
+              "document_sha256": "d91e10f09397010b124a29be3c26ba2782cc2026472c3156f3aba5e99a40eb8b",
+              "retrieved_at": "2026-11-29T08:51:06.091630+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we conduct comprehensive experiments to systematically investigate gating-augmented softmax attention variants.",
+              "text_sha256": "8b1d2db01780d7b4b0cc49a546c6f5f3f2589037faa494b7e8ea40d8ef09d683",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6cbcb664a60997b3a1a7d3e3",
+              "paper_title": "Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/904e89bb4e632e75fb47f093b620b257-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/904e89bb4e632e75fb47f093b620b257-Paper-Conference.pdf",
+              "document_sha256": "d91e10f09397010b124a29be3c26ba2782cc2026472c3156f3aba5e99a40eb8b",
+              "retrieved_at": "2026-11-29T08:51:06.091630+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Efficient streaming language models with attention sinks",
+              "text_sha256": "2cc88f13e96aa879b2f27203f9804a91f68414fe2576878e2ae3a3464b035fff",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e619e2bf245e4b18351c527dd178c763eb7896fc1bd03ae0ec74e35744f9a753"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "52e0ed16c7ab4e248edb54c8a2e93f16676079288c52326c485a633e82f3ebd4",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:00:53.335365+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Unclustered",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-5fbcd9d40af23d07af4cbee3",
+        "a": "paper-5bdb3705d78492aa6e808a3b",
+        "b": "paper-208952bf148f9cfbea6f1d7a",
+        "state": {
+          "paper_a": {
+            "title": "GIANT: Globally Improved Approximate Newton Method for Distributed Optimization",
+            "year": 2018,
+            "venue": "NeurIPS",
+            "abstract": "For distributed computing environment, we consider the empirical risk minimization problem and propose a distributed and communication-efficient Newton-type optimization method. At every iteration, each worker locally finds an Approximate NewTon (ANT) direction, which is sent to the main driver. The main driver, then, averages all the ANT directions received from workers to form a Globally Improved ANT (GIANT) direction. GIANT is highly communication efficient and naturally exploits the trade-offs between local computations and global communications in that more local computations result in fewer overall rounds of communications. Theoretically, we show that GIANT enjoys an improved convergence rate as compared with first-order methods and existing distributed Newton-type methods. Further, and in sharp contrast with many existing distributed Newton-type methods, as well as popular first-order methods, a highly advantageous practical feature of GIANT is that it only involves one tuning parameter. We conduct large-scale experiments on a computer cluster and, empirically, demonstrate the superior performance of GIANT."
+          },
+          "paper_b": {
+            "title": "Debiasing Distributed Second Order Optimization with Surrogate Sketching and Scaled Regularization",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "In distributed second order optimization, a standard strategy is to average many local estimates, each of which is based on a small sketch or batch of the data. However, the local estimates on each machine are typically biased, relative to the full solution on all of the data, and this can limit the effectiveness of averaging. Here, we introduce a new technique for debiasing the local estimates, which leads to both theoretical and empirical improvements in the convergence rate of distributed second order methods. Our technique has two novel components: (1) modifying standard sketching techniques to obtain what we call a surrogate sketch; and (2) carefully scaling the global regularization parameter for local computations. Our surrogate sketches are based on determinantal point processes, a family of distributions for which the bias of an estimate of the inverse Hessian can be computed exactly. Based on this computation, we show that when the objective being minimized is $l_2$-regularized with parameter $\\lambda$ and individual machines are each given a sketch of size $m$, then to eliminate the bias, local estimates should be computed using a shrunk regularization parameter given by $\\lambda^\\prime=\\lambda(1-\\frac{d_\\lambda}{m})$, where $d_\\lambda$ is the $\\lambda$-effective dimension of the Hessian (or, for quadratic problems, the data matrix)."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-5bdb3705d78492aa6e808a3b",
+            "url": "https://papers.nips.cc/paper_files/paper/2018/hash/dabd8d2ce74e782c65a973ef76fd540b-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-208952bf148f9cfbea6f1d7a",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/4a46fbfca3f1465a27b210f4bdfe6ab3-Abstract.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Unclustered"
+        },
+        "sha256": "f4d8a1db1e42b7aeab81bd1c537fef10e9698b6f2485f565d345d2454d3d4e64"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-5fbcd9d40af23d07af4cbee3",
+        "task_sha256": "f4d8a1db1e42b7aeab81bd1c537fef10e9698b6f2485f565d345d2454d3d4e64",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper removes the bias of the uniformly averaged local Newton steps used by GIANT by changing the sketch and the regularization.",
+          "inherited": "Distributed Newton-type optimization in which workers compute local sketched Newton steps that are averaged.",
+          "changed": "Surrogate sketches and scaled regularization that make local estimates nearly unbiased so more workers keep helping.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Theoretically, we show that GIANT enjoys an improved convergence rate as compared with first-order methods and existing distributed Newton-type methods."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The algorithm of [40] simply uses an i.i.d. row sampling sketch to approximate the Hessian, and then uniformly averages the estimates."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Here, we introduce a new technique for debiasing the local estimates, which leads to both theoretical and empirical improvements in the convergence rate of distributed second order methods."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Giant: Globally improved approximate newton method for distributed optimization"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-5bdb3705d78492aa6e808a3b",
+              "paper_title": "GIANT: Globally Improved Approximate Newton Method for Distributed Optimization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2018/hash/dabd8d2ce74e782c65a973ef76fd540b-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2018/file/dabd8d2ce74e782c65a973ef76fd540b-Paper.pdf",
+              "document_sha256": "0e881f87681839b58d7e936a5ea7bb56fef9fb3422a6a383285eb24e6113989e",
+              "retrieved_at": "2026-11-29T04:11:13.150751+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Theoretically, we show that GIANT enjoys an improved convergence rate as compared with first-order methods and existing distributed Newton-type methods.",
+              "text_sha256": "ac838cfac06a8e731011748e68be470733063347d2a8002d595fcdb3d20a8720",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-208952bf148f9cfbea6f1d7a",
+              "paper_title": "Debiasing Distributed Second Order Optimization with Surrogate Sketching and Scaled Regularization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/4a46fbfca3f1465a27b210f4bdfe6ab3-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/4a46fbfca3f1465a27b210f4bdfe6ab3-Paper.pdf",
+              "document_sha256": "97b58f3bd7008ba4486c1fb7ddb1413a7311c5b041ed2c4996076178e35de3ca",
+              "retrieved_at": "2026-11-29T04:11:13.268237+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "The algorithm of [40] simply uses an i.i.d. row sampling sketch to approximate the Hessian, and then uniformly averages the estimates.",
+              "text_sha256": "9caae119db29665928ded15d8cdd12996985a758cab76b3c84a3ead94107ea44",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-208952bf148f9cfbea6f1d7a",
+              "paper_title": "Debiasing Distributed Second Order Optimization with Surrogate Sketching and Scaled Regularization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/4a46fbfca3f1465a27b210f4bdfe6ab3-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/4a46fbfca3f1465a27b210f4bdfe6ab3-Paper.pdf",
+              "document_sha256": "97b58f3bd7008ba4486c1fb7ddb1413a7311c5b041ed2c4996076178e35de3ca",
+              "retrieved_at": "2026-11-29T04:11:13.268237+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Here, we introduce a new technique for debiasing the local estimates, which leads to both theoretical and empirical improvements in the convergence rate of distributed second order methods.",
+              "text_sha256": "c7821d09ec0a7cefd58c262f37610616a565991344b290263f91ae95c1ab0f3f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-208952bf148f9cfbea6f1d7a",
+              "paper_title": "Debiasing Distributed Second Order Optimization with Surrogate Sketching and Scaled Regularization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/4a46fbfca3f1465a27b210f4bdfe6ab3-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/4a46fbfca3f1465a27b210f4bdfe6ab3-Paper.pdf",
+              "document_sha256": "97b58f3bd7008ba4486c1fb7ddb1413a7311c5b041ed2c4996076178e35de3ca",
+              "retrieved_at": "2026-11-29T04:11:13.268237+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Giant: Globally improved approximate newton method for distributed optimization",
+              "text_sha256": "777f991aec7a89446468535425c576edd8a6b717e9e1f0b9a9d3c47767b4cd00",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "2fc67895e485e4c8bff3a7035a0efc4059260d6cc0de69b4c708032019d7ccb3"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "cdc8b86b32aec621e3a74d290843b1a2fd46f7ea87da3804cb52e3c7dd83f395",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:06.559234+00:00"
+  }
+}

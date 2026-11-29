@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-9086bb0a5e6df59f2d60f4ec",
+        "a": "paper-64be3847d9dbeed68e91594a",
+        "b": "paper-3e56ed9a07718690dba890fe",
+        "state": {
+          "paper_a": {
+            "title": "A Minimalist Approach to Offline Reinforcement Learning",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Offline reinforcement learning (RL) defines the task of learning from a fixed batch of data. Due to errors in value estimation from out-of-distribution actions, most offline RL algorithms take the approach of constraining or regularizing the policy with the actions contained in the dataset. Built on pre-existing RL algorithms, modifications to make an RL algorithm work offline comes at the cost of additional complexity. Offline RL algorithms introduce new hyperparameters and often leverage secondary components such as generative models, while adjusting the underlying RL algorithm. In this paper we aim to make a deep RL algorithm work while making minimal changes. We find that we can match the performance of state-of-the-art offline RL algorithms by simply adding a behavior cloning term to the policy update of an online RL algorithm and normalizing the data. The resulting algorithm is a simple to implement and tune baseline, while more than halving the overall run time by removing the additional computational overheads of previous methods."
+          },
+          "paper_b": {
+            "title": "Supported Policy Optimization for Offline Reinforcement Learning",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Policy constraint methods to offline reinforcement learning (RL) typically utilize parameterization or regularization that constrains the policy to perform actions within the support set of the behavior policy. The elaborative designs of parameterization methods usually intrude into the policy networks, which may bring extra inference cost and cannot take full advantage of well-established online methods. Regularization methods reduce the divergence between the learned policy and the behavior policy, which may mismatch the inherent density-based definition of support set thereby failing to avoid the out-of-distribution actions effectively. This paper presents Supported Policy OpTimization (SPOT), which is directly derived from the theoretical formalization of the density-based support constraint. SPOT adopts a VAE-based density estimator to explicitly model the support set of behavior policy and presents a simple but effective density-based regularization term, which can be plugged non-intrusively into off-the-shelf off-policy RL algorithms. SPOT achieves the state-of-the-art performance on standard benchmarks for offline RL. Benefiting from the pluggable design, offline pretrained models from SPOT can also be applied to perform online fine-tuning seamlessly."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-64be3847d9dbeed68e91594a",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/a8166da05c5a094f7dc03724b41886e5-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-3e56ed9a07718690dba890fe",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/caa934a507a952698d54efb24845fc4b-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "fab52a985e71ba05bd580230c897c168e859887c284f91d31d4fd2c4dbc8425e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-9086bb0a5e6df59f2d60f4ec",
+        "task_sha256": "fab52a985e71ba05bd580230c897c168e859887c284f91d31d4fd2c4dbc8425e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper builds on the TD3+BC recipe of a minimal regularized TD3 update, replacing the behavior cloning term with a support constraint.",
+          "inherited": "A TD3 policy update with an added regularizer and Q normalization for offline RL.",
+          "changed": "The regularizer is a density-based support constraint from a learned VAE instead of behavior cloning.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We find that we can match the performance of state-of-the-art offline RL algorithms by simply adding a behavior cloning term to the policy update"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Following TD3+BC [7], we add a normalization term to policy loss"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we aim to design a pluggable offline RL method"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "A minimalist approach to offline reinforcement learning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-64be3847d9dbeed68e91594a",
+              "paper_title": "A Minimalist Approach to Offline Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/a8166da05c5a094f7dc03724b41886e5-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/a8166da05c5a094f7dc03724b41886e5-Paper.pdf",
+              "document_sha256": "e95d00a4616475becc89095e368c193c5acf27556d655e0c2b37ba204f8a11b3",
+              "retrieved_at": "2026-11-29T04:03:16.157202+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We find that we can match the performance of state-of-the-art offline RL algorithms by simply adding a behavior cloning term to the policy update",
+              "text_sha256": "83a50f1dfee3a3a2e44d7ddd82da1e5f434169325992b1a53124dd54dfe7cc1f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3e56ed9a07718690dba890fe",
+              "paper_title": "Supported Policy Optimization for Offline Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/caa934a507a952698d54efb24845fc4b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/caa934a507a952698d54efb24845fc4b-Paper-Conference.pdf",
+              "document_sha256": "192a7d9b07042eebcceaf0bc2790fd0f1f1a7f22a9a63c3e3ccdf5fac0a6a3da",
+              "retrieved_at": "2026-11-29T04:03:16.269029+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "Following TD3+BC [7], we add a normalization term to policy loss",
+              "text_sha256": "54be74c4a8a9dc51243c6247baa6fef886b400b48215663b8abdffc8e3a18ec8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3e56ed9a07718690dba890fe",
+              "paper_title": "Supported Policy Optimization for Offline Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/caa934a507a952698d54efb24845fc4b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/caa934a507a952698d54efb24845fc4b-Paper-Conference.pdf",
+              "document_sha256": "192a7d9b07042eebcceaf0bc2790fd0f1f1a7f22a9a63c3e3ccdf5fac0a6a3da",
+              "retrieved_at": "2026-11-29T04:03:16.269029+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "we aim to design a pluggable offline RL method",
+              "text_sha256": "009abb25336edea7c76b2e26e3a0acfa6b1c3fbd5bbcc0a546120e0fd0719c35",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3e56ed9a07718690dba890fe",
+              "paper_title": "Supported Policy Optimization for Offline Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/caa934a507a952698d54efb24845fc4b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/caa934a507a952698d54efb24845fc4b-Paper-Conference.pdf",
+              "document_sha256": "192a7d9b07042eebcceaf0bc2790fd0f1f1a7f22a9a63c3e3ccdf5fac0a6a3da",
+              "retrieved_at": "2026-11-29T04:03:16.269029+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "A minimalist approach to offline reinforcement learning",
+              "text_sha256": "f3341ca53ec8278ff003fad70e0496cf42aa705ac7b7108c7b48e92a6d56e003",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "346adc0994cf06cbe07d71f077149cf5c976a31e445f8d07ea1293f50fb6fc3f"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "397f071bd545c9b8e3d52907882500388dfafe2ec46dd74b90bfdbf04a1acb3a",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:22.985477+00:00"
+  }
+}

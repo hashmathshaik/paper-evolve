@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-76e93190d2b465ca80219601",
+        "a": "paper-84ee1ff057c59ebf6dab2bdf",
+        "b": "paper-3b22a8442981abcfe0e95bff",
+        "state": {
+          "paper_a": {
+            "title": "GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Training Large Language Models (LLMs) presents significant memory challenges, predominantly due to the growing size of weights and optimizer states. Common memory-reduction approaches, such as low-rank adaptation (LoRA), add a trainable low-rank matrix to the frozen pre-trained weight in each layer, reducing trainable parameters and optimizer states. However, such approaches typically underperform training with full-rank weights in both pre-training and fine-tuning stages since they limit the parameter search to a low-rank subspace and alter the training dynamics, and further, may require full-rank warm start. In this work, we propose Gradient Low-Rank Projection (GaLore), a training strategy that allows full-parameter learning but is more memory-efficient than common low-rank adaptation methods such as LoRA. Our approach reduces memory usage by up to 65.5% in optimizer states while maintaining both efficiency and performance for pre-training on LLaMA 1B and 7B architectures with C4 dataset with up to 19.7B tokens, and on fine-tuning RoBERTa on GLUE tasks. Our 8-bit GaLore further reduces optimizer memory by up to 82.5% and total training memory by 63.3%, compared to a BF16 baseline. Notably, we demonstrate, for the first time, the feasibility of pre-training a 7B model on consumer GPUs with 24GB memory (e.g., NVIDIA RTX 4090) without model parallel, checkpointing, or offloading strategies."
+          },
+          "paper_b": {
+            "title": "FRUGAL: Memory-Efficient Optimization by Reducing State Overhead for Scalable Training",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "With the increase in the number of parameters in large language models, the training process increasingly demands larger volumes of GPU memory. A significant portion of this memory is typically consumed by the optimizer state. To overcome this challenge, recent approaches such as low-rank adaptation (LoRA), low-rank gradient projection (GaLore), and blockwise optimization (BAdam) have been proposed. However, in all these algorithms, the effective rank of the weight updates remains low-rank , which can lead to a substantial loss of information from the gradient. This loss can be critically important, especially during the pre-training stage. In this paper, we introduce FRUGAL ( F ull- R ank U pdates with G r A dient sp L itting), a new memory-efficient optimization framework. FRUGAL leverages gradient splitting to perform low-dimensional updates using advanced algorithms (such as Adam), while updates along the remaining directions are executed via state-free methods like SGD or signSGD. Our framework can be integrated with various low-rank update selection techniques, including GaLore and BAdam. We provide theoretical convergence guarantees for our framework when using SGDM for low-dimensional updates and SGD for state-free updates. Additionally, our method consistently outperforms concurrent approaches, achieving state-of-the-art results in pre-training and fine-tuning tasks while balancing memory efficiency and performance metrics."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-84ee1ff057c59ebf6dab2bdf",
+            "url": "https://proceedings.mlr.press/v235/zhao24s.html"
+          },
+          "b": {
+            "paper_id": "paper-3b22a8442981abcfe0e95bff",
+            "url": "https://proceedings.mlr.press/v267/zmushko25a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "a85033385143392b193d365a4eaba4d3e12090526210892e91b3fb389c535683"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-76e93190d2b465ca80219601",
+        "task_sha256": "a85033385143392b193d365a4eaba4d3e12090526210892e91b3fb389c535683",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper starts from an analysis of GaLore's low-rank gradient projection and adds state-free updates in the remaining directions, with GaLore usable as its subspace selector.",
+          "inherited": "Projecting gradients onto a low-rank subspace so that optimizer states are kept only in that subspace.",
+          "changed": "Full-rank updates by splitting the gradient: Adam in the projected subspace and SGD or signSGD elsewhere.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose Gradient Low-Rank Projection (GaLore), a training strategy that allows fullparameter learning but is more memory-efficient than common low-rank adaptation methods such as LoRA"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In recent work, Zhao et al. (2024a) proposed GaLore, an optimization method based on projecting the gradient matrix G of each Linear layer"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we introduce FRUGAL (Full-Rank Updates with GrAdient spLitting), a new memory-efficient optimization framework."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Galore: Memory-efficient llm training by gradient low-rank projection"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-84ee1ff057c59ebf6dab2bdf",
+              "paper_title": "GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection",
+              "origin_url": "https://proceedings.mlr.press/v235/zhao24s.html",
+              "url": "https://proceedings.mlr.press/v235/zhao24s/zhao24s.pdf",
+              "document_sha256": "53b0a2155d1844cbf1e14630f01e11836ad02e04908a9c664a1ec6d6e7246c50",
+              "retrieved_at": "2026-11-29T03:52:43.414341+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose Gradient Low-Rank Projection (GaLore), a training strategy that allows fullparameter learning but is more memory-efficient than common low-rank adaptation methods such as LoRA",
+              "text_sha256": "6ad370948d57f3a4a9f03b0e27149f967f763bf4ee47f71ffa63c01841e9ee66",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3b22a8442981abcfe0e95bff",
+              "paper_title": "FRUGAL: Memory-Efficient Optimization by Reducing State Overhead for Scalable Training",
+              "origin_url": "https://proceedings.mlr.press/v267/zmushko25a.html",
+              "url": "https://proceedings.mlr.press/v267/zmushko25a/zmushko25a.pdf",
+              "document_sha256": "0e67d66f5c8f00b168cdcfbc756b962f43567d40d8936e30f63f5c7fb1ec6ed8",
+              "retrieved_at": "2026-11-29T03:52:43.591484+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "In recent work, Zhao et al. (2024a) proposed GaLore, an optimization method based on projecting the gradient matrix G of each Linear layer",
+              "text_sha256": "37aa7a3e1311906e818ea433a640174cfc5d2d887e99af37ebc8b1f466dff8ab",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3b22a8442981abcfe0e95bff",
+              "paper_title": "FRUGAL: Memory-Efficient Optimization by Reducing State Overhead for Scalable Training",
+              "origin_url": "https://proceedings.mlr.press/v267/zmushko25a.html",
+              "url": "https://proceedings.mlr.press/v267/zmushko25a/zmushko25a.pdf",
+              "document_sha256": "0e67d66f5c8f00b168cdcfbc756b962f43567d40d8936e30f63f5c7fb1ec6ed8",
+              "retrieved_at": "2026-11-29T03:52:43.591484+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we introduce FRUGAL (Full-Rank Updates with GrAdient spLitting), a new memory-efficient optimization framework.",
+              "text_sha256": "7baf51debe8843da9c36128f14850a3d626f74dc8b83afe5eff1ef7f9427e86d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3b22a8442981abcfe0e95bff",
+              "paper_title": "FRUGAL: Memory-Efficient Optimization by Reducing State Overhead for Scalable Training",
+              "origin_url": "https://proceedings.mlr.press/v267/zmushko25a.html",
+              "url": "https://proceedings.mlr.press/v267/zmushko25a/zmushko25a.pdf",
+              "document_sha256": "0e67d66f5c8f00b168cdcfbc756b962f43567d40d8936e30f63f5c7fb1ec6ed8",
+              "retrieved_at": "2026-11-29T03:52:43.591484+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Galore: Memory-efficient llm training by gradient low-rank projection",
+              "text_sha256": "b95164ff2a24c7e9381470a121514e031313138b9c1647a8651e19a1f0484965",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "debc048f4788ab71434867e95390a4b47617c2af1807a326c91d10ba670331a4"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "a291f525abdd0e6c1cc28647ee159fcb7750aa688a60ef6aadf6db236eb94147",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:15.031060+00:00"
+  }
+}

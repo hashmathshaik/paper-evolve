@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-0b501209f98a85b79b6769bb",
+        "a": "paper-956142a610f445ff563c7e6b",
+        "b": "paper-f1815735b4720e1ddd196a5e",
+        "state": {
+          "paper_a": {
+            "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Transformers are slow and memory-hungry on long sequences, since the time and memory complexity of self-attention are quadratic in sequence length. Approximate attention methods have attempted to address this problem by trading off model quality to reduce the compute complexity, but often do not achieve wall-clock speedup. We argue that a missing principle is making attention algorithms IO-aware---accounting for reads and writes between levels of GPU memory. We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM. We analyze the IO complexity of FlashAttention, showing that it requires fewer HBM accesses than standard attention, and is optimal for a range of SRAM sizes. We also extend FlashAttention, yielding an approximate attention algorithm that is faster than any existing approximate attention method. FlashAttention, 3x speedup on GPT-2 (seq. length 1K), and 2.4x speedup on long-range arena (seq. length 1K-4K). FlashAttention, yielding higher quality models (0.7 better perplexity on GPT-2 and 6.4 points of lift on long-document classification) and entirely new capabilities: the first Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy) and Path-256 (seq. length 64K, 63.1% accuracy)."
+          },
+          "paper_b": {
+            "title": "FlashBias: Fast Computation of Attention with Bias",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Attention with bias, which extends standard attention by introducing prior knowledge as an additive bias matrix to the query-key scores, has been widely deployed in vision, language, protein-folding and other advanced scientific models, underscoring its status as a key evolution of this foundational module. However, introducing bias terms creates a severe efficiency bottleneck in attention computation. It disrupts the tightly fused memory-compute pipeline that underlies the speed of accelerators like FlashAttention, thereby stripping away most of their performance gains and leaving biased attention computationally expensive. Surprisingly, despite its common usage, targeted efficiency optimization for attention with bias remains absent, which seriously hinders its application in complex tasks. Diving into the computation of FlashAttention, we prove that its optimal efficiency is determined by the rank of the attention weight matrix. Inspired by this theoretical result, this paper presents FlashBias based on the low-rank compressed sensing theory, which can provide fast-exact computation for many widely used attention biases and a fast-accurate approximation for biases in general formalizations. FlashBias can fully take advantage of the extremely optimized matrix multiplication operation in modern GPUs, achieving 1.5$\\times$ speedup for Pairformer in AlphaFold 3, and over 2$\\times$ speedup for attention with bias in vision and language models without loss of accuracy. Code is available at this repository: https://github.com/thuml/FlashBias."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-956142a610f445ff563c7e6b",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-f1815735b4720e1ddd196a5e",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/1dc3d70df51a218497529df998a8a8ce-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "6763f673d28578ac012907202baebe71d7e9ef24b2a3568806d6ccfa9314ac23"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-0b501209f98a85b79b6769bb",
+        "task_sha256": "6763f673d28578ac012907202baebe71d7e9ef24b2a3568806d6ccfa9314ac23",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper analyses the efficiency of adding a bias term inside FlashAttention and builds fast exact attention with bias on it.",
+          "inherited": "IO-aware exact attention that limits reads and writes to GPU high bandwidth memory.",
+          "changed": "A low-rank treatment of the attention bias so biased attention also runs fast.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In FlashAttention [10], researchers find that instead of computation FLOPS, the read-write (IO) overload of GPU high bandwidth memory (HBM) is the actua"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "into the computation of FlashAttention, we prove that its optimal efficiency is determined by the rank of the attention weight matrix."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Flashattention: Fast and memoryefficient exact attention with io-awareness"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-956142a610f445ff563c7e6b",
+              "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/67d57c32e20fd0a7a302cb81d36e40d5-Paper-Conference.pdf",
+              "document_sha256": "315f252a8c791dd051ae84b531e4549465279c2a7264606a9cfe1f3495d9dfc8",
+              "retrieved_at": "2026-11-29T08:55:54.870048+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM",
+              "text_sha256": "c4e3081323f09edf8708051f99df95dce3e9e6e2843922e42ebdd2e4b844a573",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f1815735b4720e1ddd196a5e",
+              "paper_title": "FlashBias: Fast Computation of Attention with Bias",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/1dc3d70df51a218497529df998a8a8ce-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/1dc3d70df51a218497529df998a8a8ce-Paper-Conference.pdf",
+              "document_sha256": "000972477501f720cbe71b62798bc7685bedad9462e065005a2688199aa935bb",
+              "retrieved_at": "2026-11-29T08:55:55.046041+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "In FlashAttention [10], researchers find that instead of computation FLOPS, the read-write (IO) overload of GPU high bandwidth memory (HBM) is the actua",
+              "text_sha256": "19ff220fec5f73d0fda950ab1f26b1a016477906b58760b5d329a7700c223426",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f1815735b4720e1ddd196a5e",
+              "paper_title": "FlashBias: Fast Computation of Attention with Bias",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/1dc3d70df51a218497529df998a8a8ce-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/1dc3d70df51a218497529df998a8a8ce-Paper-Conference.pdf",
+              "document_sha256": "000972477501f720cbe71b62798bc7685bedad9462e065005a2688199aa935bb",
+              "retrieved_at": "2026-11-29T08:55:55.046041+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "into the computation of FlashAttention, we prove that its optimal efficiency is determined by the rank of the attention weight matrix.",
+              "text_sha256": "74ff5cc561b627f2c8a58da320b465ef695e568c840de63fe179ee704b813837",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f1815735b4720e1ddd196a5e",
+              "paper_title": "FlashBias: Fast Computation of Attention with Bias",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/1dc3d70df51a218497529df998a8a8ce-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/1dc3d70df51a218497529df998a8a8ce-Paper-Conference.pdf",
+              "document_sha256": "000972477501f720cbe71b62798bc7685bedad9462e065005a2688199aa935bb",
+              "retrieved_at": "2026-11-29T08:55:55.046041+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Flashattention: Fast and memoryefficient exact attention with io-awareness",
+              "text_sha256": "1bc58fdad646c230ae9382a623884eb695f36343eb204fe68cfb89d4f34f65a4",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "fb5b7519299c47488e270104ad316afd7e3a4dc566261a94afe3885e333408a1"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "fc4f6ac4692fe0fad48646e7cf5fc0506606a75471f9b1c7400f1eb808cf66fe",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:00:37.009351+00:00"
+  }
+}

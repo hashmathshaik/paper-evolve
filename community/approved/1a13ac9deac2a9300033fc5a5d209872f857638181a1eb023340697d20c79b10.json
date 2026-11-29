@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d00a693ae8146b0665835818",
+        "a": "paper-b2d724423c265dfea5605aeb",
+        "b": "paper-d5ff2c5fb0339398780380ef",
+        "state": {
+          "paper_a": {
+            "title": "Shortformer: Better Language Modeling using Shorter Inputs",
+            "year": 2021,
+            "venue": "ACL Anthology",
+            "abstract": "Increasing the input length has been a driver of progress in language modeling with transformers. We identify conditions where shorter inputs are not harmful, and achieve perplexity and efficiency improvements through two new methods that decrease input length. First, we show that initially training a model on short subsequences before moving on to longer ones both reduces overall training time and, surprisingly, substantially improves perplexity. Second, we show how to improve the efficiency of recurrence methods in transformers, which let models condition on previously processed tokens when generating sequences that exceed the maximal length the transformer can handle at once. Existing methods require computationally expensive relative position embeddings; we introduce a simple alternative of adding absolute position embeddings to queries and keys instead of to word embeddings, which efficiently produces superior results. We show that these recurrent models also benefit from short input lengths. Combining these techniques speeds up training by a factor of 1.65, reduces memory usage, and substantially improves perplexity on WikiText-103, without adding any parameters."
+          },
+          "paper_b": {
+            "title": "The Stability-Efficiency Dilemma: Investigating Sequence Length Warmup for Training GPT Models",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Recent works have demonstrated great success in pre-training large-scale autoregressive language models (e.g., GPT-3) on massive GPUs. To reduce the wall-clock training time, a common practice is to increase the batch size and learning rate. However, such practice is often brittle and leads to a so-called stability-efficiency dilemma: increasing the batch sizes and learning rates leads to better training efficiency but can also result in training instability, leading to poor generalization accuracy or failed runs. To better understand this phenomenon, we conduct an in-depth analysis on large-scale pre-training experiments replicating the GPT-2 model with public dataset. We find that there is a strong correlation between training instability and extreme values of gradient variance. We further identify that samples with long sequence lengths contribute to these extreme gradient variance values, especially at the beginning of the training, indicating that long sequence length can be a main source of training instability.Based on the analysis, we present a simple yet effective Sequence Length Warmup method that aims to solve the training stability-efficiency dilemma by avoiding extreme gradient variance values. Moreover, we present a lightweight tuning strategy that allows us to tune our method with just a small portion of the expensive full training. Experiments replicating GPT-2 models (117M and 1.5B) show that our approach enables stable training with 8x larger batch size and 4x larger learning rate, whereas the baseline approach struggles with training instability. To achieve the same or better zero-shot evaluation results, our method reduces the required number of training tokens and wall clock time by up to 2.2x and 3.7x, respectively. Experiments replicating GPT-3 model (125M) show that our approach enables stable training with 8x larger batch size and 40x larger learning rate, and retains 99\\% of the zero-shot accuracy on 11 tasks using 10x less data and 17x less time compared to the original GPT-3 training recipe, while the baseline diverges under the same settings and only retain 95\\% of accuracy under lower learning rate."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-b2d724423c265dfea5605aeb",
+            "url": "https://aclanthology.org/2021.acl-long.427/"
+          },
+          "b": {
+            "paper_id": "paper-d5ff2c5fb0339398780380ef",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/aac02401755a65904cf977a33136af4a-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "33902bf89bfbcdd3c897bbf1eed23f3b19bca8e014fbeb633e99f990676167bb"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d00a693ae8146b0665835818",
+        "task_sha256": "33902bf89bfbcdd3c897bbf1eed23f3b19bca8e014fbeb633e99f990676167bb",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper turns the earlier paper's short-then-long sequence training into a gradual sequence length warmup and studies it for stability of large GPT pre-training.",
+          "inherited": "Training language models on shorter sequences first before switching to full length.",
+          "changed": "A continuous warmup schedule aimed at the stability-efficiency dilemma at GPT-2 scale, shown to beat the two-stage scheme.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we show that initially training a model on short subsequences before moving on to longer ones both reduces overall training time and, surprisingly, substantially improves perplexity"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Inspired by Shortformer, we investigate the importance of sequence length in training GPT models"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We further identify that samples with long sequence lengths contribute to these extreme gradient variance values"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Shortformer: Better language modeling using shorter inputs"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-b2d724423c265dfea5605aeb",
+              "paper_title": "Shortformer: Better Language Modeling using Shorter Inputs",
+              "origin_url": "https://aclanthology.org/2021.acl-long.427/",
+              "url": "https://aclanthology.org/2021.acl-long.427.pdf",
+              "document_sha256": "8fdbed1a5aec5eae36810247c1522e7ac2f9b3ddafa940086e137589ee2583ce",
+              "retrieved_at": "2026-11-29T08:43:09.720438+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we show that initially training a model on short subsequences before moving on to longer ones both reduces overall training time and, surprisingly, substantially improves perplexity",
+              "text_sha256": "308c00db33d3aefa2c40cc3fabd77114a682e50ce8c13b964eddf1ae786b1f0d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d5ff2c5fb0339398780380ef",
+              "paper_title": "The Stability-Efficiency Dilemma: Investigating Sequence Length Warmup for Training GPT Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/aac02401755a65904cf977a33136af4a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/aac02401755a65904cf977a33136af4a-Paper-Conference.pdf",
+              "document_sha256": "5e1353995c76dd880fe0f86777d30fb02be0232e9ddc87b350ecdc9f315f2972",
+              "retrieved_at": "2026-11-29T08:43:09.865700+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Inspired by Shortformer, we investigate the importance of sequence length in training GPT models",
+              "text_sha256": "74497a043a87a0c72c65efc998b3b6d6e90c8702a18fef2d4e17dda1c7bc85a8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d5ff2c5fb0339398780380ef",
+              "paper_title": "The Stability-Efficiency Dilemma: Investigating Sequence Length Warmup for Training GPT Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/aac02401755a65904cf977a33136af4a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/aac02401755a65904cf977a33136af4a-Paper-Conference.pdf",
+              "document_sha256": "5e1353995c76dd880fe0f86777d30fb02be0232e9ddc87b350ecdc9f315f2972",
+              "retrieved_at": "2026-11-29T08:43:09.865700+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We further identify that samples with long sequence lengths contribute to these extreme gradient variance values",
+              "text_sha256": "7a460255771636c04b8a19ff7e2b4285e3b8e6da195d2cccfbdc2b0a83003bcc",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d5ff2c5fb0339398780380ef",
+              "paper_title": "The Stability-Efficiency Dilemma: Investigating Sequence Length Warmup for Training GPT Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/aac02401755a65904cf977a33136af4a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/aac02401755a65904cf977a33136af4a-Paper-Conference.pdf",
+              "document_sha256": "5e1353995c76dd880fe0f86777d30fb02be0232e9ddc87b350ecdc9f315f2972",
+              "retrieved_at": "2026-11-29T08:43:09.865700+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Shortformer: Better language modeling using shorter inputs",
+              "text_sha256": "66c6dde905c89a3d744bdf7d1e72ea7461bcba2bf8a75cf65c7d40a9e5469c3f",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "4ae9eaa9bc74f36f77badafe0b4e2ea777d69db7875011a7c934d3759113b1ff"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "1a13ac9deac2a9300033fc5a5d209872f857638181a1eb023340697d20c79b10",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:02:16.130843+00:00"
+  }
+}

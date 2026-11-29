@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-33e67003eb887099d402edd0",
+        "a": "paper-5a4013b9640cd7f11d19264d",
+        "b": "paper-09295a1e35ef851644a78ee2",
+        "state": {
+          "paper_a": {
+            "title": "MOPO: Model-based Offline Policy Optimization",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "Offline reinforcement learning (RL) refers to the problem of learning policies entirely from a batch of previously collected data. This problem setting is compelling, because it offers the promise of utilizing large, diverse, previously collected datasets to acquire policies without any costly or dangerous active exploration, but it is also exceptionally difficult, due to the distributional shift between the offline training data and the learned policy. While there has been significant progress in model-free offline RL, the most successful prior methods constrain the policy to the support of the data, precluding generalization to new states. In this paper, we observe that an existing model-based RL algorithm on its own already produces significant gains in the offline setting, as compared to model-free approaches, despite not being designed for this setting. However, although many standard model-based RL methods already estimate the uncertainty of their model, they do not by themselves provide a mechanism to avoid the issues associated with distributional shift in the offline setting. We therefore propose to modify existing model-based RL methods to address these issues by casting offline model-based RL into a penalized MDP framework. We theoretically show that, by using this penalized MDP, we are maximizing a lower bound of the return in the true MDP. Based on our theoretical results, we propose a new model-based offline RL algorithm that applies the variance of a Lipschitz-regularized model as a penalty to the reward function. We find that this algorithm outperforms both standard model-based RL methods and existing state-of-the-art model-free offline RL approaches on existing offline RL benchmarks, as well as two challenging continuous control tasks that require generalizing from data collected for a different task."
+          },
+          "paper_b": {
+            "title": "The Edge-of-Reach Problem in Offline Model-Based Reinforcement Learning",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Offline reinforcement learning (RL) aims to train agents from pre-collected datasets. However, this comes with the added challenge of estimating the value of behaviors not covered in the dataset. Model-based methods offer a potential solution by training an approximate dynamics model, which then allows collection of additional synthetic data via rollouts in this model. The prevailing theory treats this approach as online RL in an approximate dynamics model, and any remaining performance gap is therefore understood as being due to dynamics model errors. In this paper, we analyze this assumption and investigate how popular algorithms perform as the learned dynamics model is improved. In contrast to both intuition and theory, if the learned dynamics model is replaced by the true error-free dynamics, existing model-based methods completely fail. This reveals a key oversight: The theoretical foundations assume sampling of full horizon rollouts in the learned dynamics model; however, in practice, the number of model-rollout steps is aggressively reduced to prevent accumulating errors. We show that this truncation of rollouts results in a set of edge-of-reach states at which we are effectively \"bootstrapping from the void.\" This triggers pathological value overestimation and complete performance collapse. We term this the edge-of-reach problem. Based on this new insight, we fill important gaps in existing theory, and reveal how prior model-based methods are primarily addressing the edge-of-reach problem, rather than model-inaccuracy as claimed. Finally, we propose Reach-Aware Value Learning (RAVL), a simple and robust method that directly addresses the edge-of-reach problem and hence - unlike existing methods - does not fail as the dynamics model is improved. Since world models will inevitably improve, we believe this is a key step towards future-proofing offline RL."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-5a4013b9640cd7f11d19264d",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/a322852ce0df73e204b7e67cbbef0d0a-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-09295a1e35ef851644a78ee2",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/7314e20a73542bbfff25030d1185ce88-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "702689fc51de37aed3b3e52bc0827525b55b6311746c8708ba6f2835a24cae61"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-33e67003eb887099d402edd0",
+        "task_sha256": "702689fc51de37aed3b3e52bc0827525b55b6311746c8708ba6f2835a24cae61",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper shows that MOPO fails when its learned dynamics model is made more accurate.",
+          "inherited": "The uncertainty-penalised offline model-based RL setup of MOPO.",
+          "changed": "It shows MOPO fails when given a more accurate dynamics model.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we first observe that an existing model-based RL algorithm already produces significant gains in the offline setting compared to model-free approaches"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Existing offline model-based RL methods fail if the accuracy of the dynamics model is increased (with all else kept the same). Results shown are for MOPO [36]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we analyze this assumption and investigate how popular algorithms perform as the learned dynamics model is improved"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "MOPO: Model-based offline policy optimization"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-5a4013b9640cd7f11d19264d",
+              "paper_title": "MOPO: Model-based Offline Policy Optimization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/a322852ce0df73e204b7e67cbbef0d0a-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/a322852ce0df73e204b7e67cbbef0d0a-Paper.pdf",
+              "document_sha256": "0404b93e7c63648a68dfeded99763dde1622f66834d92dd19008881c6ac32fb4",
+              "retrieved_at": "2026-11-29T08:49:12.583861+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we first observe that an existing model-based RL algorithm already produces significant gains in the offline setting compared to model-free approaches",
+              "text_sha256": "6b778113cc1cff0d3b845df4760bdd38bdb494065f451bc52a0a754327e545cf",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-09295a1e35ef851644a78ee2",
+              "paper_title": "The Edge-of-Reach Problem in Offline Model-Based Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/7314e20a73542bbfff25030d1185ce88-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/7314e20a73542bbfff25030d1185ce88-Paper-Conference.pdf",
+              "document_sha256": "2368179b6925c6fcc49b7be6ed6700d469f5215ee3ae6597fd4b2135c296421c",
+              "retrieved_at": "2026-11-29T08:49:12.711844+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Existing offline model-based RL methods fail if the accuracy of the dynamics model is increased (with all else kept the same). Results shown are for MOPO [36]",
+              "text_sha256": "c628605eed7e0e0cee4eebdfb4d594ea1f6fe871d4279d6c551c246e0c613b94",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-09295a1e35ef851644a78ee2",
+              "paper_title": "The Edge-of-Reach Problem in Offline Model-Based Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/7314e20a73542bbfff25030d1185ce88-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/7314e20a73542bbfff25030d1185ce88-Paper-Conference.pdf",
+              "document_sha256": "2368179b6925c6fcc49b7be6ed6700d469f5215ee3ae6597fd4b2135c296421c",
+              "retrieved_at": "2026-11-29T08:49:12.711844+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we analyze this assumption and investigate how popular algorithms perform as the learned dynamics model is improved",
+              "text_sha256": "c96a5c584945f09f040e6228f34364bbefcfc616497feb348a9e65aa03936cbd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-09295a1e35ef851644a78ee2",
+              "paper_title": "The Edge-of-Reach Problem in Offline Model-Based Reinforcement Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/7314e20a73542bbfff25030d1185ce88-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/7314e20a73542bbfff25030d1185ce88-Paper-Conference.pdf",
+              "document_sha256": "2368179b6925c6fcc49b7be6ed6700d469f5215ee3ae6597fd4b2135c296421c",
+              "retrieved_at": "2026-11-29T08:49:12.711844+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "MOPO: Model-based offline policy optimization",
+              "text_sha256": "d3d07881c83a96e366b23c983971a1daaaf68d71945a8dc3db4bcf4164a5b4b8",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "699e9cf84430877f085b82f5f6156ec1e9785026d94609cc33be1a2160efc809"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "29e154cb4c1b0465c522e38b817444805fbbe377808347870e01056d2647bbb4",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:00:52.186260+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Neural Networks Inspired by Brain Dynamics",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-64ecfa1bda74b8a15aa175fe",
+        "a": "paper-e03f27639c8e2188f5a691a4",
+        "b": "paper-8f90e628962df0b0cf5f1b8d",
+        "state": {
+          "paper_a": {
+            "title": "Training Feedback Spiking Neural Networks by Implicit Differentiation on the Equilibrium State",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Spiking neural networks (SNNs) are brain-inspired models that enable energy-efficient implementation on neuromorphic hardware. However, the supervised training of SNNs remains a hard problem due to the discontinuity of the spiking neuron model. Most existing methods imitate the backpropagation framework and feedforward architectures for artificial neural networks, and use surrogate derivatives or compute gradients with respect to the spiking time to deal with the problem. These approaches either accumulate approximation errors or only propagate information limitedly through existing spikes, and usually require information propagation along time steps with large memory costs and biological implausibility. In this work, we consider feedback spiking neural networks, which are more brain-like, and propose a novel training method that does not rely on the exact reverse of the forward computation. First, we show that the average firing rates of SNNs with feedback connections would gradually evolve to an equilibrium state along time, which follows a fixed-point equation. Then by viewing the forward computation of feedback SNNs as a black-box solver for this equation, and leveraging the implicit differentiation on the equation, we can compute the gradient for parameters without considering the exact forward procedure. In this way, the forward and backward procedures are decoupled and therefore the problem of non-differentiable spiking functions is avoided. We also briefly discuss the biological plausibility of implicit differentiation, which only requires computing another equilibrium. Extensive experiments on MNIST, Fashion-MNIST, N-MNIST, CIFAR-10, and CIFAR-100 demonstrate the superior performance of our method for feedback models with fewer neurons and parameters in a small number of time steps. Our code is available at https://github.com/pkuxmq/IDE-FSNN."
+          },
+          "paper_b": {
+            "title": "Online Training Through Time for Spiking Neural Networks",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Spiking neural networks (SNNs) are promising brain-inspired energy-efficient models. Recent progress in training methods has enabled successful deep SNNs on large-scale tasks with low latency. Particularly, backpropagation through time (BPTT) with surrogate gradients (SG) is popularly used to enable models to achieve high performance in a very small number of time steps. However, it is at the cost of large memory consumption for training, lack of theoretical clarity for optimization, and inconsistency with the online property of biological learning rules and rules on neuromorphic hardware. Other works connect the spike representations of SNNs with equivalent artificial neural network formulation and train SNNs by gradients from equivalent mappings to ensure descent directions. But they fail to achieve low latency and are also not online. In this work, we propose online training through time (OTTT) for SNNs, which is derived from BPTT to enable forward-in-time learning by tracking presynaptic activities and leveraging instantaneous loss and gradients. Meanwhile, we theoretically analyze and prove that the gradients of OTTT can provide a similar descent direction for optimization as gradients from equivalent mapping between spike representations under both feedforward and recurrent conditions. OTTT only requires constant training memory costs agnostic to time steps, avoiding the significant memory costs of BPTT for GPU training. Furthermore, the update rule of OTTT is in the form of three-factor Hebbian learning, which could pave a path for online on-chip learning. With OTTT, it is the first time that the two mainstream supervised SNN training methods, BPTT with SG and spike representation-based training, are connected, and meanwhile it is in a biologically plausible form. Experiments on CIFAR-10, CIFAR-100, ImageNet, and CIFAR10-DVS demonstrate the superior performance of our method on large-scale static and neuromorphic datasets in a small number of time steps. Our code is available at https://github.com/pkuxmq/OTTT-SNN."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-e03f27639c8e2188f5a691a4",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/79a49b3e3762632813f9e35f4ba53d6c-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-8f90e628962df0b0cf5f1b8d",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/82846e19e6d42ebfd4ace4361def29ae-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Neural Networks Inspired by Brain Dynamics"
+        },
+        "sha256": "601f48eca064519cdc3d556c0e9e0548c9061e3dae385a1b2e3e7505c6a1e035"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-64ecfa1bda74b8a15aa175fe",
+        "task_sha256": "601f48eca064519cdc3d556c0e9e0548c9061e3dae385a1b2e3e7505c6a1e035",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper uses the equilibrium-state view of feedback SNNs from the earlier work to analyse its online training rule for recurrent networks.",
+          "inherited": "Weighted firing rates of feedback SNNs converge to an equilibrium whose gradients follow from implicit differentiation.",
+          "changed": "An online, forward-in-time training rule derived from BPTT, with gradient analysis tied to that equilibrium view.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we consider feedback spiking neural networks, which are more brainlike, and propose a novel training method that does not rely on the exact reverse of the forward computation."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "For the recurrent network condition, we follow the framework in [12] that weighted firing rates will converge to an equilibrium state and gradients can be calculated by implicit differentiation."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose online training through time (OTTT) for SNNs, which is derived from BPTT to enable forward-in-time learning"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Training feedback spiking neural networks by implicit differentiation on the equilibrium state"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-e03f27639c8e2188f5a691a4",
+              "paper_title": "Training Feedback Spiking Neural Networks by Implicit Differentiation on the Equilibrium State",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/79a49b3e3762632813f9e35f4ba53d6c-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/79a49b3e3762632813f9e35f4ba53d6c-Paper.pdf",
+              "document_sha256": "3555fd7d0ae907d543fb81964de0219ca28d889d5ec7a1a03a1730659c11e710",
+              "retrieved_at": "2026-11-29T03:58:33.416301+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we consider feedback spiking neural networks, which are more brainlike, and propose a novel training method that does not rely on the exact reverse of the forward computation.",
+              "text_sha256": "e297cfe9abfbe2fab450b51693ba8dbf409f3d19237099f6beafe0a52e496b6c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8f90e628962df0b0cf5f1b8d",
+              "paper_title": "Online Training Through Time for Spiking Neural Networks",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/82846e19e6d42ebfd4ace4361def29ae-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/82846e19e6d42ebfd4ace4361def29ae-Paper-Conference.pdf",
+              "document_sha256": "c5ea46d37f0c44da0bca717c5192a746fea98963e86457d69c152c98d4a20b62",
+              "retrieved_at": "2026-11-29T03:58:33.535028+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "For the recurrent network condition, we follow the framework in [12] that weighted firing rates will converge to an equilibrium state and gradients can be calculated by implicit differentiation.",
+              "text_sha256": "9d14fb0a00357fb8b6352542379aa46c4e2bc453ffb2cfd734ec1ea0f1448d6d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8f90e628962df0b0cf5f1b8d",
+              "paper_title": "Online Training Through Time for Spiking Neural Networks",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/82846e19e6d42ebfd4ace4361def29ae-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/82846e19e6d42ebfd4ace4361def29ae-Paper-Conference.pdf",
+              "document_sha256": "c5ea46d37f0c44da0bca717c5192a746fea98963e86457d69c152c98d4a20b62",
+              "retrieved_at": "2026-11-29T03:58:33.535028+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose online training through time (OTTT) for SNNs, which is derived from BPTT to enable forward-in-time learning",
+              "text_sha256": "528f5d7613c20ac4fd6790abbe6a5b97a5bbed8cf865a73f58767ee16ae5d09c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8f90e628962df0b0cf5f1b8d",
+              "paper_title": "Online Training Through Time for Spiking Neural Networks",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/82846e19e6d42ebfd4ace4361def29ae-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/82846e19e6d42ebfd4ace4361def29ae-Paper-Conference.pdf",
+              "document_sha256": "c5ea46d37f0c44da0bca717c5192a746fea98963e86457d69c152c98d4a20b62",
+              "retrieved_at": "2026-11-29T03:58:33.535028+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Training feedback spiking neural networks by implicit differentiation on the equilibrium state",
+              "text_sha256": "5617bac88e86f4709b842f2815eb7bb1a2e4c901c4d75d4c2b920584bf628b79",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "a91e000ed48d2d9e8358fc5f15a7282a878e9e5a7ff52bcabd6abdcaf0139674"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "12afcb40e7eb68cb7a0356bb8a74cf835a4cd848e687c2c242a370bbd6428775",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:01:08.811167+00:00"
+  }
+}

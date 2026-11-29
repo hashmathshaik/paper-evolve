@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-fd825c86836bdce565c936a6",
+        "a": "paper-bdee6892e6db65fb99808fc5",
+        "b": "paper-47b9de0c117318e209a5bff8",
+        "state": {
+          "paper_a": {
+            "title": "Rigging the Lottery: Making All Tickets Winners",
+            "year": 2020,
+            "venue": "ICML",
+            "abstract": "Many applications require sparse neural networks due to space or inference time restrictions. There is a large body of work on training dense networks to yield sparse networks for inference, but this limits the size of the largest trainable sparse model to that of the largest trainable dense model. In this paper we introduce a method to train sparse neural networks with a fixed parameter count and a fixed computational cost throughout training, without sacrificing accuracy relative to existing dense-to-sparse training methods. Our method updates the topology of the sparse network during training by using parameter magnitudes and infrequent gradient calculations. We show that this approach requires fewer floating-point operations (FLOPs) to achieve a given level of accuracy compared to prior techniques. We demonstrate state-of-the-art sparse training results on a variety of networks and datasets, including ResNet-50, MobileNets on Imagenet-2012, and RNNs on WikiText-103. Finally, we provide some insights into why allowing the topology to change during the optimization can overcome local minima encountered when the topology remains static."
+          },
+          "paper_b": {
+            "title": "Exposing and Exploiting Fine-Grained Block Structures for Fast and Accurate Sparse Training",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Sparse training is a popular technique to reduce the overhead of training large models. Although previous work has shown promising results for nonstructured sparse models, it is still unclear whether a sparse model with structural constraints can be trained from scratch to high accuracy. In this work, we study the dynamic sparse training for a class of sparse models with shuffled block structures. Compared to nonstructured models, such fine-grained structured models are more hardware-friendly and can effectively accelerate the training process. We propose an algorithm that keeps adapting the sparse model while maintaining the active parameters in shuffled blocks. We conduct experiments on a variety of networks and datasets and obtain positive results. In particular, on ImageNet, we achieve dense accuracy for ResNet50 and ResNet18 at 0.5 sparsity. On CIFAR10/100, we show that dense accuracy can be recovered at 0.6 sparsity for various models. At higher sparsity, our algorithm can still match the accuracy of nonstructured sparse training in most cases, while reducing the training time by up to 5x due to the fine-grained block structures in the models."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-bdee6892e6db65fb99808fc5",
+            "url": "https://proceedings.mlr.press/v119/evci20a.html"
+          },
+          "b": {
+            "paper_id": "paper-47b9de0c117318e209a5bff8",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/fa69e968b7319fd42524febd41475fb3-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "6acd48a4c08203a113e429b3ae35f28f0eb9279c7fa27ed4c2814d866e9b8505"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-fd825c86836bdce565c936a6",
+        "task_sha256": "6acd48a4c08203a113e429b3ae35f28f0eb9279c7fa27ed4c2814d866e9b8505",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper keeps the drop-and-grow dynamic sparse training scheme described for RigL but grows weights in blocks without computing dense gradients.",
+          "inherited": "Dynamic sparse training that drops small weights and grows new ones at a fixed parameter count.",
+          "changed": "New weights are added in shuffled blocks chosen from layer inputs and output gradients instead of the full gradient.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper we introduce a method to train sparse neural networks with a"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "An issue with RigL is that it needs to compute the full gradient every few iterations, which may not be affordable for large mod"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this work, we study the dynamic sparse training for a class of sparse models with shuffled block structures."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Rigging the lottery: Making all tickets winners"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-bdee6892e6db65fb99808fc5",
+              "paper_title": "Rigging the Lottery: Making All Tickets Winners",
+              "origin_url": "https://proceedings.mlr.press/v119/evci20a.html",
+              "url": "https://proceedings.mlr.press/v119/evci20a/evci20a.pdf",
+              "document_sha256": "581fbe9da9772d2668f0038e84ac8bcca4045bb35bfc14646b4cbed20a11eab5",
+              "retrieved_at": "2026-11-29T08:55:04.722086+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper we introduce a method to train sparse neural networks with a",
+              "text_sha256": "71db76c8f3bc421cd883142aa51cbdd5762a59321d34bcb3e26d8b6eaea3e29f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-47b9de0c117318e209a5bff8",
+              "paper_title": "Exposing and Exploiting Fine-Grained Block Structures for Fast and Accurate Sparse Training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/fa69e968b7319fd42524febd41475fb3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/fa69e968b7319fd42524febd41475fb3-Paper-Conference.pdf",
+              "document_sha256": "aadef15a1d59b1b6c8abc552e0152249d787652ac008dd57cb790a2877152a6e",
+              "retrieved_at": "2026-11-29T08:55:04.829629+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "An issue with RigL is that it needs to compute the full gradient every few iterations, which may not be affordable for large mod",
+              "text_sha256": "d1948c3971283ac358e63a066d2de2b1826afd56d0f0c719a53b1b5a13e86a1d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-47b9de0c117318e209a5bff8",
+              "paper_title": "Exposing and Exploiting Fine-Grained Block Structures for Fast and Accurate Sparse Training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/fa69e968b7319fd42524febd41475fb3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/fa69e968b7319fd42524febd41475fb3-Paper-Conference.pdf",
+              "document_sha256": "aadef15a1d59b1b6c8abc552e0152249d787652ac008dd57cb790a2877152a6e",
+              "retrieved_at": "2026-11-29T08:55:04.829629+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this work, we study the dynamic sparse training for a class of sparse models with shuffled block structures.",
+              "text_sha256": "4687ac568047fc806f1a46d6adbad92ae0d185020f266a835677dda3da06b000",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-47b9de0c117318e209a5bff8",
+              "paper_title": "Exposing and Exploiting Fine-Grained Block Structures for Fast and Accurate Sparse Training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/fa69e968b7319fd42524febd41475fb3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/fa69e968b7319fd42524febd41475fb3-Paper-Conference.pdf",
+              "document_sha256": "aadef15a1d59b1b6c8abc552e0152249d787652ac008dd57cb790a2877152a6e",
+              "retrieved_at": "2026-11-29T08:55:04.829629+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Rigging the lottery: Making all tickets winners",
+              "text_sha256": "5793df5ca7a68af25a9fc9170c6acc1b46a24ddb994e30df1287175597350b04",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "2498bdd74a5a2d5e4580951d24b2c4696591db7834343b86f49aad6a9d90094b"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "651779c7a8fa590e320981f7f5821c022208b732a6a3aecd0c91e3d52ab0a3c7",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T09:02:34.011543+00:00"
+  }
+}
