@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Vision-Language Foundation Models and Multimodal Reasoning",
+    "area": "Multimodal Understanding & Reasoning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-29bc85a60c5b349e1389ba19",
+        "a": "paper-a29003426865cc118bd54bfb",
+        "b": "paper-a5c182b84436056eed85be09",
+        "state": {
+          "paper_a": {
+            "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "While large-scale unsupervised language models (LMs) learn broad world knowledge and some reasoning skills, achieving precise control of their behavior is difficult due to the completely unsupervised nature of their training. Existing methods for gaining such steerability collect human labels of the relative quality of model generations and fine-tune the unsupervised LM to align with these preferences, often with reinforcement learning from human feedback (RLHF). However, RLHF is a complex and often unstable procedure, first fitting a reward model that reflects the human preferences, and then fine-tuning the large unsupervised LM using reinforcement learning to maximize this estimated reward without drifting too far from the original model. In this paper, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training, essentially solving a classification problem on the human preference data. The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for fitting a reward model, sampling from the LM during fine-tuning, or performing significant hyperparameter tuning. Our experiments show that DPO can fine-tune LMs to align with human preferences as well as or better than existing methods. Notably, fine-tuning with DPO exceeds RLHF's ability to control sentiment of generations and improves response quality in summarization and single-turn dialogue while being substantially simpler to implement and train."
+          },
+          "paper_b": {
+            "title": "Automated Multi-level Preference for MLLMs",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Current multimodal Large Language Models (MLLMs) suffer from ''hallucination'', occasionally generating responses that are not grounded in the input images. To tackle this challenge, one promising path is to utilize reinforcement learning from human feedback (RLHF), which steers MLLMs towards learning superior responses while avoiding inferior ones. We rethink the common practice of using binary preferences ( i.e. , superior, inferior), and find that adopting multi-level preferences ( e.g. , superior, medium, inferior) is better for two benefits: 1) It narrows the gap between adjacent levels, thereby encouraging MLLMs to discern subtle differences. 2) It further integrates cross-level comparisons (beyond adjacent-level comparisons), thus providing a broader range of comparisons with hallucination examples. To verify our viewpoint, we present the Automated Multi-level Preference ( AMP ) framework for MLLMs. To facilitate this framework, we first develop an automated dataset generation pipeline that provides high-quality multi-level preference datasets without any human annotators. Furthermore, we design the Multi-level Direct Preference Optimization (MDPO) algorithm to robustly conduct complex multi-level preference learning. Additionally, we propose a new hallucination benchmark, MRHal-Bench. Extensive experiments across public hallucination and general benchmarks, as well as our MRHal-Bench, demonstrate the effectiveness of our proposed method. Code is available at https://github.com/takomc/amp."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a29003426865cc118bd54bfb",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-a5c182b84436056eed85be09",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/2e3073cb65608aa887bb945c382e687f-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Vision-Language Foundation Models and Multimodal Reasoning"
+        },
+        "sha256": "662cd14908222b278e200a5e20bb5eda3b03adc702edf3cd6b1e46e0cabc6255"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-29bc85a60c5b349e1389ba19",
+        "task_sha256": "662cd14908222b278e200a5e20bb5eda3b03adc702edf3cd6b1e46e0cabc6255",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper derives its MDPO algorithm from DPO so that preference optimization can handle multiple preference levels.",
+          "inherited": "Optimizing the policy directly on preferences without a separate reward model.",
+          "changed": "Extends DPO to multi-level preferences for multimodal LLMs, trained on automatically generated preference data.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we introduce the Multi-level Direct Preference Optimization (MDPO) algorithm, a derivative of the traditional Direct Preference Optimization (DPO) algorithm [17]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we present the Automated Multi-level Preference (AMP) framework for MLLMs"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Direct preference optimization: Your language model is secretly a reward model"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a29003426865cc118bd54bfb",
+              "paper_title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
+              "document_sha256": "894386aafb8581f85644773b303dd7cd96377cafe5c23e1b6b442ac6f5884e7c",
+              "retrieved_at": "2026-11-29T09:06:48.654779+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training",
+              "text_sha256": "af84102816d1366c2173726339e722c27d9215951847929ce45c1b553f89dea7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a5c182b84436056eed85be09",
+              "paper_title": "Automated Multi-level Preference for MLLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/2e3073cb65608aa887bb945c382e687f-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/2e3073cb65608aa887bb945c382e687f-Paper-Conference.pdf",
+              "document_sha256": "196d1a83b20f28bd965c0655354b1477523b6dae46dbc48bb7af93bd76d69b43",
+              "retrieved_at": "2026-11-29T09:06:48.772278+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "we introduce the Multi-level Direct Preference Optimization (MDPO) algorithm, a derivative of the traditional Direct Preference Optimization (DPO) algorithm [17]",
+              "text_sha256": "971cbad0dfa3fa2ed43cfacf0e4aec0666158afe7ef4a1d0c7e6c50a6883687e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a5c182b84436056eed85be09",
+              "paper_title": "Automated Multi-level Preference for MLLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/2e3073cb65608aa887bb945c382e687f-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/2e3073cb65608aa887bb945c382e687f-Paper-Conference.pdf",
+              "document_sha256": "196d1a83b20f28bd965c0655354b1477523b6dae46dbc48bb7af93bd76d69b43",
+              "retrieved_at": "2026-11-29T09:06:48.772278+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we present the Automated Multi-level Preference (AMP) framework for MLLMs",
+              "text_sha256": "b8e9eaf4da6b118ec5b1bb3b3e001281351df8acf3dae4b979b1926c518f22ed",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a5c182b84436056eed85be09",
+              "paper_title": "Automated Multi-level Preference for MLLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/2e3073cb65608aa887bb945c382e687f-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/2e3073cb65608aa887bb945c382e687f-Paper-Conference.pdf",
+              "document_sha256": "196d1a83b20f28bd965c0655354b1477523b6dae46dbc48bb7af93bd76d69b43",
+              "retrieved_at": "2026-11-29T09:06:48.772278+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Direct preference optimization: Your language model is secretly a reward model",
+              "text_sha256": "abd3ed48d7c91bce903d69a5b386c66740efe15830310fb235b8470338437672",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "630287b160af69a39e9811e4210c5f69440e3e369e5320ffdd47f6ce69a9a826"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "e563d01eba8ff227b6f49225f42b7a6096dc85680466811372939f7ba5a7a95a",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:19.758059+00:00"
+  }
+}

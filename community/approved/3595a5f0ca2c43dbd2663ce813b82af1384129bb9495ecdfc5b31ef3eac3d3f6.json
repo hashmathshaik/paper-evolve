@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Safety and Adversarial Risks in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-0a62fbd223baf2f80bd7551d",
+        "a": "paper-a29003426865cc118bd54bfb",
+        "b": "paper-14fcc0d3005cc0568654f65d",
+        "state": {
+          "paper_a": {
+            "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "While large-scale unsupervised language models (LMs) learn broad world knowledge and some reasoning skills, achieving precise control of their behavior is difficult due to the completely unsupervised nature of their training. Existing methods for gaining such steerability collect human labels of the relative quality of model generations and fine-tune the unsupervised LM to align with these preferences, often with reinforcement learning from human feedback (RLHF). However, RLHF is a complex and often unstable procedure, first fitting a reward model that reflects the human preferences, and then fine-tuning the large unsupervised LM using reinforcement learning to maximize this estimated reward without drifting too far from the original model. In this paper, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training, essentially solving a classification problem on the human preference data. The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for fitting a reward model, sampling from the LM during fine-tuning, or performing significant hyperparameter tuning. Our experiments show that DPO can fine-tune LMs to align with human preferences as well as or better than existing methods. Notably, fine-tuning with DPO exceeds RLHF's ability to control sentiment of generations and improves response quality in summarization and single-turn dialogue while being substantially simpler to implement and train."
+          },
+          "paper_b": {
+            "title": "STAIR: Improving Safety Alignment with Introspective Reasoning",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Ensuring the safety and harmlessness of Large Language Models (LLMs) has become equally critical as their performance in applications. However, existing safety alignment methods typically suffer from safety-performance trade-offs and susceptibility to jailbreak attacks, primarily due to their reliance on direct refusals for malicious queries. In this paper, we propose STAIR , a novel framework that integrates S afe T y A lignment with I trospective R easoning. We enable LLMs to identify safety risks through step-by-step analysis by self-improving chain-of-thought (CoT) reasoning with safety awareness. STAIR first equips the model with a structured reasoning capability and then advances safety alignment via iterative preference optimization on step-level reasoning data generated using our newly proposed Safety-Informed Monte Carlo Tree Search (SI-MCTS). Specifically, we design a theoretically grounded reward for outcome evaluation to seek balance between helpfulness and safety. We further train a process reward model on this data to guide test-time searches for improved responses. Extensive experiments show that STAIR effectively mitigates harmful outputs while better preserving helpfulness, compared to instinctive alignment strategies. With test-time scaling, STAIR achieves a safety performance comparable to Claude-3.5 against popular jailbreak attacks. We have open-sourced our code, datasets and models at https://github.com/thu-ml/STAIR."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a29003426865cc118bd54bfb",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-14fcc0d3005cc0568654f65d",
+            "url": "https://proceedings.mlr.press/v267/zhang25cx.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Safety and Adversarial Risks in Large Language Models"
+        },
+        "sha256": "eed92734d45240838854c089cad470bca514db5662531557100bf3c9a01eb1bf"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-0a62fbd223baf2f80bd7551d",
+        "task_sha256": "eed92734d45240838854c089cad470bca514db5662531557100bf3c9a01eb1bf",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "STAIR applies DPO at the step level to step-wise preference pairs as part of its safety-alignment framework.",
+          "inherited": "The DPO objective for learning from preference pairs.",
+          "changed": "Applies DPO per reasoning step for safety alignment.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "this constrained reward maximization problem can be optimized exactly with a single stage of policy training"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We then perform step-level Direct Preference Optimization (DPO) (Rafailov et al., 2023) on it."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose STAIR, a novel framework that integrates SafeTy Alignment with Itrospective Reasoning"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Direct preference optimization: Your language model is secretly a reward model"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a29003426865cc118bd54bfb",
+              "paper_title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
+              "document_sha256": "894386aafb8581f85644773b303dd7cd96377cafe5c23e1b6b442ac6f5884e7c",
+              "retrieved_at": "2026-11-29T09:32:31.787990+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "this constrained reward maximization problem can be optimized exactly with a single stage of policy training",
+              "text_sha256": "f743a93880bfd76d97bd26cf6120a1ebd71804236dea3298db18b8054a0e0a86",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-14fcc0d3005cc0568654f65d",
+              "paper_title": "STAIR: Improving Safety Alignment with Introspective Reasoning",
+              "origin_url": "https://proceedings.mlr.press/v267/zhang25cx.html",
+              "url": "https://proceedings.mlr.press/v267/zhang25cx/zhang25cx.pdf",
+              "document_sha256": "67c147f34f50a507ca78136d0a0293c46bc07ae9f329df57421bc5ec38e7ad7e",
+              "retrieved_at": "2026-11-29T09:32:32.003077+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "We then perform step-level Direct Preference Optimization (DPO) (Rafailov et al., 2023) on it.",
+              "text_sha256": "bfc38b98e6a09d466eac61208d05c74cbace1d08915ca3f3479dc7cbac946e7b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-14fcc0d3005cc0568654f65d",
+              "paper_title": "STAIR: Improving Safety Alignment with Introspective Reasoning",
+              "origin_url": "https://proceedings.mlr.press/v267/zhang25cx.html",
+              "url": "https://proceedings.mlr.press/v267/zhang25cx/zhang25cx.pdf",
+              "document_sha256": "67c147f34f50a507ca78136d0a0293c46bc07ae9f329df57421bc5ec38e7ad7e",
+              "retrieved_at": "2026-11-29T09:32:32.003077+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose STAIR, a novel framework that integrates SafeTy Alignment with Itrospective Reasoning",
+              "text_sha256": "0512f51e323e912c3e18b91931749ed08b20343377479c6a3a2cb239e4c2dc14",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-14fcc0d3005cc0568654f65d",
+              "paper_title": "STAIR: Improving Safety Alignment with Introspective Reasoning",
+              "origin_url": "https://proceedings.mlr.press/v267/zhang25cx.html",
+              "url": "https://proceedings.mlr.press/v267/zhang25cx/zhang25cx.pdf",
+              "document_sha256": "67c147f34f50a507ca78136d0a0293c46bc07ae9f329df57421bc5ec38e7ad7e",
+              "retrieved_at": "2026-11-29T09:32:32.003077+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Direct preference optimization: Your language model is secretly a reward model",
+              "text_sha256": "abd3ed48d7c91bce903d69a5b386c66740efe15830310fb235b8470338437672",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "6dad6b859f1a841a188caa292d375388ae55941ff3bcb5404337a36c8ba07cc1"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "3595a5f0ca2c43dbd2663ce813b82af1384129bb9495ecdfc5b31ef3eac3d3f6",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:10.302754+00:00"
+  }
+}

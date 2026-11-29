@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-9d6003da5d5dda72b8fdf98c",
+        "a": "paper-176eba9b1d20904daf0e12f3",
+        "b": "paper-631439db08d1c1a0970d84da",
+        "state": {
+          "paper_a": {
+            "title": "Efficient Streaming Language Models with Attention Sinks",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Deploying Large Language Models (LLMs) in streaming applications such as multi-round dialogue, where long interactions are expected, is urgently needed but poses two major challenges. Firstly, during the decoding stage, caching previous tokens' Key and Value states (KV) consumes extensive memory. Secondly, popular LLMs cannot generalize to longer texts than the training sequence length. Window attention, where only the most recent KVs are cached, is a natural approach -- but we show that it fails when the text length surpasses the cache size. We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention. In this paper, we first demonstrate that the emergence of attention sink is due to the strong attention scores towards initial tokens as a\"sink\"even if they are not semantically important. Based on the above analysis, we introduce StreamingLLM, an efficient framework that enables LLMs trained with a finite length attention window to generalize to infinite sequence lengths without any fine-tuning. We show that StreamingLLM can enable Llama-2, MPT, Falcon, and Pythia to perform stable and efficient language modeling with up to 4 million tokens and more. In addition, we discover that adding a placeholder token as a dedicated attention sink during pre-training can further improve streaming deployment. In streaming settings, StreamingLLM outperforms the sliding window recomputation baseline by up to 22.2x speedup. Code and datasets are provided at https://github.com/mit-han-lab/streaming-llm."
+          },
+          "paper_b": {
+            "title": "Re-ttention: Ultra Sparse Visual Generation via Attention Statistical Reshape",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Diffusion Transformers (DiT) have become the de-facto model for generating high-quality visual content like videos and images. A huge bottleneck is the attention mechanism where complexity scales quadratically with resolution and video length. One logical way to lessen this burden is sparse attention, where only a subset of tokens or patches are included in the calculation. However, existing techniques fail to preserve visual quality at extremely high sparsity levels and might even incur non-negligible compute overheads. To address this concern, we propose Re-ttention, which implements very high sparse attention for visual generation models by leveraging the temporal redundancy of Diffusion Models to overcome the probabilistic normalization shift within the attention mechanism. Specifically, Re-ttention reshapes attention scores based on the prior softmax distribution history in order to preserve the visual quality of the full quadratic attention at very high sparsity levels. Experimental results on T2V/T2I models such as CogVideoX and the PixArt DiTs demonstrate that Re-ttention requires as few as 3.1% of the tokens during inference, outperforming contemporary methods like FastDiTAttn, Sparse VideoGen and MInference."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-176eba9b1d20904daf0e12f3",
+            "url": "https://openreview.net/forum?id=NG7sS51zVF"
+          },
+          "b": {
+            "paper_id": "paper-631439db08d1c1a0970d84da",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/54191f424e9013fc1d7b923f6e45dff4-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "09766aa879979b36a79a9a278d5d0df38df4b68156522c12f23287e6e09a272a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-9d6003da5d5dda72b8fdf98c",
+        "task_sha256": "09766aa879979b36a79a9a278d5d0df38df4b68156522c12f23287e6e09a272a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper builds its sparse attention method on the softmax statistics shift under high sparsity that it attributes to StreamingLLM.",
+          "inherited": "The observation that removing tokens from attention shifts the softmax statistics.",
+          "changed": "Reshaping attention scores in diffusion models for very sparse visual generation.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "high sparsification can cause significant shifts in the softmax calculation statistics [43]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "to overcome the probabilistic normalization shift within the attention mechanism"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Efficient streaming language models with attention sinks"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-176eba9b1d20904daf0e12f3",
+              "paper_title": "Efficient Streaming Language Models with Attention Sinks",
+              "origin_url": "https://openreview.net/forum?id=NG7sS51zVF",
+              "url": "https://arxiv.org/pdf/2309.17453",
+              "document_sha256": "e8a7de67c7c57642648362651b4cf64fd852467e18865a298916a36098314819",
+              "retrieved_at": "2026-11-29T09:05:19.444172+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention.",
+              "text_sha256": "44c05b15ed0f95346f225e800b5653d7c90c8f1972121e5a0a5e85fa78280de9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-631439db08d1c1a0970d84da",
+              "paper_title": "Re-ttention: Ultra Sparse Visual Generation via Attention Statistical Reshape",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/54191f424e9013fc1d7b923f6e45dff4-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/54191f424e9013fc1d7b923f6e45dff4-Paper-Conference.pdf",
+              "document_sha256": "89c6b5de7341035c1af707031ea6030fd33be42cb485095ae7acb62f8fa46341",
+              "retrieved_at": "2026-11-29T09:05:19.603242+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "high sparsification can cause significant shifts in the softmax calculation statistics [43]",
+              "text_sha256": "2bad9eb752070d2cc0f8c6c44000d1afc1d0c5acf255ff81eee4d58740c6663b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-631439db08d1c1a0970d84da",
+              "paper_title": "Re-ttention: Ultra Sparse Visual Generation via Attention Statistical Reshape",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/54191f424e9013fc1d7b923f6e45dff4-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/54191f424e9013fc1d7b923f6e45dff4-Paper-Conference.pdf",
+              "document_sha256": "89c6b5de7341035c1af707031ea6030fd33be42cb485095ae7acb62f8fa46341",
+              "retrieved_at": "2026-11-29T09:05:19.603242+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "to overcome the probabilistic normalization shift within the attention mechanism",
+              "text_sha256": "7ee2d2da4bd844d9f551a976c0904e7ef5b3cc8df2a43ac4b5c613f127f540bb",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-631439db08d1c1a0970d84da",
+              "paper_title": "Re-ttention: Ultra Sparse Visual Generation via Attention Statistical Reshape",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/54191f424e9013fc1d7b923f6e45dff4-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/54191f424e9013fc1d7b923f6e45dff4-Paper-Conference.pdf",
+              "document_sha256": "89c6b5de7341035c1af707031ea6030fd33be42cb485095ae7acb62f8fa46341",
+              "retrieved_at": "2026-11-29T09:05:19.603242+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Efficient streaming language models with attention sinks",
+              "text_sha256": "2cc88f13e96aa879b2f27203f9804a91f68414fe2576878e2ae3a3464b035fff",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "4e088998b081d3a81ee6c3d88e81796f233ec228c1f1276024f570acfb436c54"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "2935b2dbd424c6f13d4b616ccfd2895b9363832e70fed8557f695f4c570c87d3",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:56.296216+00:00"
+  }
+}

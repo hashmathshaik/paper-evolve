@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a9b0b57200166e0e996b7211",
+        "a": "paper-45a1d54cd2eaa3db650a9a04",
+        "b": "paper-035cd2351a23601bd2a39fee",
+        "state": {
+          "paper_a": {
+            "title": "AC-GC: Lossy Activation Compression with Guaranteed Convergence",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Parallel hardware devices (e.g., graphics processor units) have limited high-bandwidth memory capacity.This negatively impacts the training of deep neural networks (DNNs) by increasing runtime and/or decreasing accuracy when reducing model and/or batch size to fit this capacity. Lossy compression is a promising approach to tackling memory capacity constraints, but prior approaches rely on hyperparameter search to achieve a suitable trade-off between convergence and compression, negating runtime benefits. In this paper we build upon recent developments on Stochastic Gradient Descent convergence to prove an upper bound on the expected loss increase when training with compressed activation storage. We then express activation compression error in terms of this bound, allowing the compression rate to adapt to training conditions automatically. The advantage of our approach, called AC-GC, over existing lossy compression frameworks is that, given a preset allowable increase in loss, significant compression without significant increase in error can be achieved with a single training run. When combined with error-bounded methods, AC-GC achieves 15.1x compression with an average accuracy change of 0.1% on text and image datasets. AC-GC functions on any model composed of the layers analyzed and, by avoiding compression rate search, reduces overall training time by 4.6x over SuccessiveHalving."
+          },
+          "paper_b": {
+            "title": "GACT: Activation Compressed Training for Generic Network Architectures",
+            "year": 2022,
+            "venue": "ICML",
+            "abstract": "Training large neural network (NN) models requires extensive memory resources, and Activation Compression Training (ACT) is a promising approach to reduce training memory footprint. This paper presents GACT, an ACT framework to support a broad range of machine learning tasks for generic NN architectures with limited domain knowledge. By analyzing a linearized version of ACT’s approximate gradient, we prove the convergence of GACT without prior knowledge on operator type or model architecture. To make training stable, we propose an algorithm that decides the compression ratio for each tensor by estimating its impact on the gradient at run time. We implement GACT as a PyTorch library that readily applies to any NN architecture. GACT reduces the activation memory for convolutional NNs, transformers, and graph NNs by up to 8.1x, enabling training with a 4.2x to 24.7x larger batch size, with negligible accuracy loss."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-45a1d54cd2eaa3db650a9a04",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/e655c7716a4b3ea67f48c6322fc42ed6-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-035cd2351a23601bd2a39fee",
+            "url": "https://proceedings.mlr.press/v162/liu22v.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "8d221c161557426be64eb6bcf5690fa8f901042f138dae0f7e43cc1ba4c4be44"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a9b0b57200166e0e996b7211",
+        "task_sha256": "8d221c161557426be64eb6bcf5690fa8f901042f138dae0f7e43cc1ba4c4be44",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "GACT proves convergence of activation-compressed training without knowing the operator type, where AC-GC derived bounds for each operator type separately.",
+          "inherited": "A convergence guarantee for training with compressed saved activations.",
+          "changed": "The guarantee no longer needs operator type or model architecture to be known.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we build upon recent developments on Stochastic Gradient Descent convergence to prove an upper bound on the expected loss increase when training with compressed activation storage"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "AC-GC (Evans & Aamodt, 2021) derives convergence error bound for different types of operators separately"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we prove the convergence of GACT without prior knowledge on operator type or model architecture"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "AC-GC: Lossy activation compression with guaranteed convergence"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-45a1d54cd2eaa3db650a9a04",
+              "paper_title": "AC-GC: Lossy Activation Compression with Guaranteed Convergence",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/e655c7716a4b3ea67f48c6322fc42ed6-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/e655c7716a4b3ea67f48c6322fc42ed6-Paper.pdf",
+              "document_sha256": "3fc77b3b3e97619ae36e33c8a11037f30fd62e40579226a0d0e96274489559ad",
+              "retrieved_at": "2026-11-29T09:33:09.910411+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we build upon recent developments on Stochastic Gradient Descent convergence to prove an upper bound on the expected loss increase when training with compressed activation storage",
+              "text_sha256": "a63731a6cbf4bcd515e5d184df86910400c7847ad10e2d556065025d4f7004cb",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-035cd2351a23601bd2a39fee",
+              "paper_title": "GACT: Activation Compressed Training for Generic Network Architectures",
+              "origin_url": "https://proceedings.mlr.press/v162/liu22v.html",
+              "url": "https://proceedings.mlr.press/v162/liu22v/liu22v.pdf",
+              "document_sha256": "12bfa84b45fdfaa50b351fc851fc54f3fc790f8e3145de11e2c90839680a7547",
+              "retrieved_at": "2026-11-29T09:33:10.109517+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "AC-GC (Evans & Aamodt, 2021) derives convergence error bound for different types of operators separately",
+              "text_sha256": "19e71809bb18533594548b01927f538ee8d5ecdeee8e1213fece56eb44e24c3d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-035cd2351a23601bd2a39fee",
+              "paper_title": "GACT: Activation Compressed Training for Generic Network Architectures",
+              "origin_url": "https://proceedings.mlr.press/v162/liu22v.html",
+              "url": "https://proceedings.mlr.press/v162/liu22v/liu22v.pdf",
+              "document_sha256": "12bfa84b45fdfaa50b351fc851fc54f3fc790f8e3145de11e2c90839680a7547",
+              "retrieved_at": "2026-11-29T09:33:10.109517+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we prove the convergence of GACT without prior knowledge on operator type or model architecture",
+              "text_sha256": "6c6fb0d9f8527621f9a90d3dd66bb0ef8ecca741c146c94bfdc8b8986d977843",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-035cd2351a23601bd2a39fee",
+              "paper_title": "GACT: Activation Compressed Training for Generic Network Architectures",
+              "origin_url": "https://proceedings.mlr.press/v162/liu22v.html",
+              "url": "https://proceedings.mlr.press/v162/liu22v/liu22v.pdf",
+              "document_sha256": "12bfa84b45fdfaa50b351fc851fc54f3fc790f8e3145de11e2c90839680a7547",
+              "retrieved_at": "2026-11-29T09:33:10.109517+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "AC-GC: Lossy activation compression with guaranteed convergence",
+              "text_sha256": "3c7195b12b25e3601cee1d77ce06faefcf1918dcf14260f27c6023a3addeff4e",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "dd25b65ce55974a844554ac4debe938749b028592633bfe2f26f1093c38c2d81"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "4d6eb486c71f41ddd27d81caa5eda3995a05361f9e9823fa71cb4c75345725b9",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:59.356023+00:00"
+  }
+}

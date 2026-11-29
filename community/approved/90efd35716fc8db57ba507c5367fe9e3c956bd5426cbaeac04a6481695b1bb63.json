@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-b74374739aefaf37815669b0",
+        "a": "paper-e73e87844a140d3a72e97066",
+        "b": "paper-e88b98f468f6089806351fd5",
+        "state": {
+          "paper_a": {
+            "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+            "year": 2020,
+            "venue": "ICML",
+            "abstract": "Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input’s length, they are prohibitively slow for very long sequences. To address this limitation, we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from $\\bigO{N^2}$ to $\\bigO{N}$, where $N$ is the sequence length. We show that this formulation permits an iterative implementation that dramatically accelerates autoregressive transformers and reveals their relationship to recurrent neural networks. Our \\emph{Linear Transformers} achieve similar performance to vanilla Transformers and they are up to 4000x faster on autoregressive prediction of very long sequences."
+          },
+          "paper_b": {
+            "title": "Various Lengths, Constant Speed: Efficient Language Modeling with Lightning Attention",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "We present Lightning Attention, the first linear attention implementation that maintains a constant training speed for various sequence lengths under fixed memory consumption. Due to the issue with cumulative summation operations (cumsum), previous linear attention implementations cannot achieve their theoretical advantage in a casual setting. However, this issue can be effectively solved by utilizing different attention calculation strategies to compute the different parts of attention. Specifically, we split the attention calculation into intra-blocks and inter-blocks and use conventional attention computation for intra-blocks and linear attention kernel tricks for inter-blocks. This eliminates the need for cumsum in the linear attention calculation. Furthermore, a tiling technique is adopted through both forward and backward procedures to take full advantage of the GPU hardware. To enhance accuracy while preserving efficacy, we introduce TransNormerLLM (TNL), a new architecture that is tailored to our lightning attention. We conduct rigorous testing on standard and self-collected datasets with varying model sizes and sequence lengths. TNL is notably more efficient than other language models. In addition, benchmark results indicate that TNL performs on par with state-of-the-art LLMs utilizing conventional transformer structures. The source code is released at github.com/OpenNLPLab/TransnormerLLM."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-e73e87844a140d3a72e97066",
+            "url": "https://proceedings.mlr.press/v119/katharopoulos20a.html"
+          },
+          "b": {
+            "paper_id": "paper-e88b98f468f6089806351fd5",
+            "url": "https://proceedings.mlr.press/v235/qin24c.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "f6404e9e3fc9d771ad8a010476d02f000a8b432f6102096bbcb5cdaf254bc484"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-b74374739aefaf37815669b0",
+        "task_sha256": "f6404e9e3fc9d771ad8a010476d02f000a8b432f6102096bbcb5cdaf254bc484",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper implements linear attention with a constant training speed and writes its backward pass following the earlier paper.",
+          "inherited": "Linear attention and its backward pass formulation.",
+          "changed": "A tiled, IO-aware implementation that keeps training speed constant across sequence lengths.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We show that this formulation permits an iterative implementation that dramatically accelerates autoregressive transformers and reveals their relationship to recurrent neural networks."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "For the backward propagation, according to (Katharopoulos et al., 2020), we can rewrite the process as"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We present Lightning Attention, the first linear attention implementation that maintains a constant training speed for various sequence lengths under fixed memory consumption."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Transformers are rnns: Fast autoregressive transformers with linear attention"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-e73e87844a140d3a72e97066",
+              "paper_title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+              "origin_url": "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+              "url": "https://proceedings.mlr.press/v119/katharopoulos20a/katharopoulos20a.pdf",
+              "document_sha256": "cd92e31e6a9371031660c03ae0dc2d47bb7d39014f7de73fdc3c021c3abd7e1c",
+              "retrieved_at": "2026-11-29T09:15:39.739275+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We show that this formulation permits an iterative implementation that dramatically accelerates autoregressive transformers and reveals their relationship to recurrent neural networks.",
+              "text_sha256": "ec396e84f36fffba72ac7a6e819ffe72b568b08d1261669b8c231c3242a809ce",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e88b98f468f6089806351fd5",
+              "paper_title": "Various Lengths, Constant Speed: Efficient Language Modeling with Lightning Attention",
+              "origin_url": "https://proceedings.mlr.press/v235/qin24c.html",
+              "url": "https://proceedings.mlr.press/v235/qin24c/qin24c.pdf",
+              "document_sha256": "5745f522ce1e75460fbb9007a270ccbdff2e614a41c32c623ba1128603421640",
+              "retrieved_at": "2026-11-29T09:15:39.934821+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "For the backward propagation, according to (Katharopoulos et al., 2020), we can rewrite the process as",
+              "text_sha256": "17d574a1d754dc86d218e59ad533092f0aec78b641ba25c111c69002fc8a1258",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e88b98f468f6089806351fd5",
+              "paper_title": "Various Lengths, Constant Speed: Efficient Language Modeling with Lightning Attention",
+              "origin_url": "https://proceedings.mlr.press/v235/qin24c.html",
+              "url": "https://proceedings.mlr.press/v235/qin24c/qin24c.pdf",
+              "document_sha256": "5745f522ce1e75460fbb9007a270ccbdff2e614a41c32c623ba1128603421640",
+              "retrieved_at": "2026-11-29T09:15:39.934821+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We present Lightning Attention, the first linear attention implementation that maintains a constant training speed for various sequence lengths under fixed memory consumption.",
+              "text_sha256": "d484332375570994ae8922cfa374a1ff7f8b66f7949ecc38df0005cecac8750d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e88b98f468f6089806351fd5",
+              "paper_title": "Various Lengths, Constant Speed: Efficient Language Modeling with Lightning Attention",
+              "origin_url": "https://proceedings.mlr.press/v235/qin24c.html",
+              "url": "https://proceedings.mlr.press/v235/qin24c/qin24c.pdf",
+              "document_sha256": "5745f522ce1e75460fbb9007a270ccbdff2e614a41c32c623ba1128603421640",
+              "retrieved_at": "2026-11-29T09:15:39.934821+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Transformers are rnns: Fast autoregressive transformers with linear attention",
+              "text_sha256": "cb078eed72307a2dd1845f0a332998a2f6a996936317d91e33646b8bb806f7ee",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "3db3eff3b3af4dd3cecec011c5a204d81af0544205b93365463f8f2a5771054e"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "90efd35716fc8db57ba507c5367fe9e3c956bd5426cbaeac04a6481695b1bb63",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:34:03.345650+00:00"
+  }
+}

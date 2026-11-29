@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-835ceb28c80126a8c09ff2fe",
+        "a": "paper-23c83541af9655fc4fbdadd9",
+        "b": "paper-24a6d9bfb355d80828fd5c8e",
+        "state": {
+          "paper_a": {
+            "title": "Root Mean Square Layer Normalization",
+            "year": 2019,
+            "venue": "NeurIPS",
+            "abstract": "Layer normalization (LayerNorm) has been successfully applied to various deep neural networks to help stabilize training and boost model convergence because of its capability in handling re-centering and re-scaling of both inputs and weight matrix. However, the computational overhead introduced by LayerNorm makes these improvements expensive and significantly slows the underlying network, e.g. RNN in particular. In this paper, we hypothesize that re-centering invariance in LayerNorm is dispensable and propose root mean square layer normalization, or RMSNorm. RMSNorm regularizes the summed inputs to a neuron in one layer according to root mean square (RMS), giving the model re-scaling invariance property and implicit learning rate adaptation ability. RMSNorm is computationally simpler and thus more efficient than LayerNorm. We also present partial RMSNorm, or pRMSNorm where the RMS is estimated from p% of the summed inputs without breaking the above properties. Extensive experiments on several tasks using diverse network architectures show that RMSNorm achieves comparable performance against LayerNorm but reduces the running time by 7%~64% on different models. Source code is available at https://github.com/bzhangGo/rmsnorm."
+          },
+          "paper_b": {
+            "title": "Pre-RMSNorm and Pre-CRMSNorm Transformers: Equivalent and Efficient Pre-LN Transformers",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Transformers have achieved great success in machine learning applications.Normalization techniques, such as Layer Normalization (LayerNorm, LN) and Root Mean Square Normalization (RMSNorm), play a critical role in accelerating and stabilizing the training of Transformers.While LayerNorm recenters and rescales input vectors, RMSNorm only rescales the vectors by their RMS value.Despite being more computationally efficient, RMSNorm may compromise the representation ability of Transformers.There is currently no consensus regarding the preferred normalization technique, as some models employ LayerNorm while others utilize RMSNorm, especially in recent large language models.It is challenging to convert Transformers with one normalization to the other type.While there is an ongoing disagreement between the two normalization types,we propose a solution to unify two mainstream Transformer architectures, Pre-LN and Pre-RMSNorm Transformers.By removing the inherent redundant mean information in the main branch of Pre-LN Transformers, we can reduce LayerNorm to RMSNorm, achieving higher efficiency.We further propose the Compressed RMSNorm (CRMSNorm) and Pre-CRMSNorm Transformer based on a lossless compression of the zero-mean vectors.We formally establish the equivalence of Pre-LN, Pre-RMSNorm, and Pre-CRMSNorm Transformer variants in both training and inference.It implies that Pre-LN Transformers can be substituted with Pre-(C)RMSNorm counterparts at almost no cost, offering the same arithmetic functionality along with free efficiency improvement.Experiments demonstrate that we can reduce the training and inference time of Pre-LN Transformers by 1% - 10%."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-23c83541af9655fc4fbdadd9",
+            "url": "https://papers.nips.cc/paper_files/paper/2019/hash/1e8a19426224ca89e83cef47f1e7f53b-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-24a6d9bfb355d80828fd5c8e",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/8f1bacee31caf990a4f08d84f0ccb322-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "00cb9c64de9e494f12685b015c8cd54200662a10e29443d39b8c9d43ba7de77c"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-835ceb28c80126a8c09ff2fe",
+        "task_sha256": "00cb9c64de9e494f12685b015c8cd54200662a10e29443d39b8c9d43ba7de77c",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper shows that Pre-LN Transformers can have LayerNorm reduced to RMSNorm by removing redundant mean information.",
+          "inherited": "RMSNorm, which rescales activations by their root mean square without re-centering.",
+          "changed": "Proves an equivalence between Pre-LN and Pre-RMSNorm Transformers and uses it for efficiency.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we hypothesize that re-centering invariance in LayerNorm is dispensable and propose root mean square layer normalization, or RMSNorm."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Root Mean Square Normalization (RMSNorm) [44] is another technique used for normalizing the activations."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "By removing the inherent redundant mean information in the main branch of Pre-LN Transformers, we can reduce LayerNorm to RMSNorm, achieving higher efficiency."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Root mean square layer normalization"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-23c83541af9655fc4fbdadd9",
+              "paper_title": "Root Mean Square Layer Normalization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2019/hash/1e8a19426224ca89e83cef47f1e7f53b-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2019/file/1e8a19426224ca89e83cef47f1e7f53b-Paper.pdf",
+              "document_sha256": "0b28ad89e4f838dd853ab9514d65245a90beff36aab46d2cd7f38fed40b38e0f",
+              "retrieved_at": "2026-11-29T08:55:33.928856+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we hypothesize that re-centering invariance in LayerNorm is dispensable and propose root mean square layer normalization, or RMSNorm.",
+              "text_sha256": "2d024323858c955de7409ff2e84720b6764c070043b2eafd7d6f33acd3137468",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-24a6d9bfb355d80828fd5c8e",
+              "paper_title": "Pre-RMSNorm and Pre-CRMSNorm Transformers: Equivalent and Efficient Pre-LN Transformers",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/8f1bacee31caf990a4f08d84f0ccb322-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/8f1bacee31caf990a4f08d84f0ccb322-Paper-Conference.pdf",
+              "document_sha256": "aebfae9c48530d8fd05df347e14c229d1cb2045ec9f3361f0eb27df09f1f1a94",
+              "retrieved_at": "2026-11-29T08:55:34.037551+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "Root Mean Square Normalization (RMSNorm) [44] is another technique used for normalizing the activations.",
+              "text_sha256": "17900df43984a1bc3ac119cdfa2c8156bb395f1d78a0e00a6a2da6e3e79ebc73",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-24a6d9bfb355d80828fd5c8e",
+              "paper_title": "Pre-RMSNorm and Pre-CRMSNorm Transformers: Equivalent and Efficient Pre-LN Transformers",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/8f1bacee31caf990a4f08d84f0ccb322-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/8f1bacee31caf990a4f08d84f0ccb322-Paper-Conference.pdf",
+              "document_sha256": "aebfae9c48530d8fd05df347e14c229d1cb2045ec9f3361f0eb27df09f1f1a94",
+              "retrieved_at": "2026-11-29T08:55:34.037551+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "By removing the inherent redundant mean information in the main branch of Pre-LN Transformers, we can reduce LayerNorm to RMSNorm, achieving higher efficiency.",
+              "text_sha256": "14ea39386c99f2c4fc98ee1488a2c831f2bea1fb80a27ecc7e87c6237afb3ee2",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-24a6d9bfb355d80828fd5c8e",
+              "paper_title": "Pre-RMSNorm and Pre-CRMSNorm Transformers: Equivalent and Efficient Pre-LN Transformers",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/8f1bacee31caf990a4f08d84f0ccb322-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/8f1bacee31caf990a4f08d84f0ccb322-Paper-Conference.pdf",
+              "document_sha256": "aebfae9c48530d8fd05df347e14c229d1cb2045ec9f3361f0eb27df09f1f1a94",
+              "retrieved_at": "2026-11-29T08:55:34.037551+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "Root mean square layer normalization",
+              "text_sha256": "7df5571a97f6528c0de37123a6a3fbe3d530fc88aa093e0d6213bee382cd329b",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "953ffb50cce18aabd8af87e2501385aaa984d74c967146c91b2571f3afb94c88"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "2d9024ad1bf3fe638341589a02f76ad5fdc0073aeb8c072fc83047985879d070",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:48.348186+00:00"
+  }
+}

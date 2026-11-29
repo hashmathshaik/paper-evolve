@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-309ee946c9f45e18172a6d15",
+        "a": "paper-8eb6e2b171ddf5b79e300ca3",
+        "b": "paper-1a8cbff1c669b726691af7a1",
+        "state": {
+          "paper_a": {
+            "title": "Just Train Twice: Improving Group Robustness without Training Group Information",
+            "year": 2021,
+            "venue": "ICML",
+            "abstract": "Standard training via empirical risk minimization (ERM) can produce models that achieve low error on average but high error on minority groups, especially in the presence of spurious correlations between the input and label. Prior approaches to this problem, like group distributionally robust optimization (group DRO), generally require group annotations for every training point. On the other hand, approaches that do not use group annotations generally do not improve minority performance. For example, we find that joint DRO, which dynamically upweights examples with high training loss, tends to optimize for examples that are irrelevant to the specific groups we seek to do well on. In this paper, we propose a simple two-stage approach, JTT, that achieves comparable performance to group DRO while only requiring group annotations on a significantly smaller validation set. JTT first attempts to identify informative training examples, which are often minority examples, by training an initial ERM classifier and selecting the examples with high training loss. Then, it trains a final classifier by upsampling the selected examples. Crucially, unlike joint DRO, JTT does not iteratively upsample examples that have high loss under the final classifier. On four image classification and natural language processing tasks with spurious correlations, we show that JTT closes 85% of the gap in accuracy on the worst group between ERM and group DRO."
+          },
+          "paper_b": {
+            "title": "Towards Last-layer Retraining for Group Robustness with Fewer Annotations",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Empirical risk minimization (ERM) of neural networks is prone to over-reliance on spurious correlations and poor generalization on minority groups. The recent deep feature reweighting (DFR) technique achieves state-of-the-art group robustness via simple last-layer retraining, but it requires held-out group and class annotations to construct a group-balanced reweighting dataset. In this work, we examine this impractical requirement and find that last-layer retraining can be surprisingly effective with no group annotations (other than for model selection) and only a handful of class annotations. We first show that last-layer retraining can greatly improve worst-group accuracy even when the reweighting dataset has only a small proportion of worst-group data. This implies a \"free lunch\" where holding out a subset of training data to retrain the last layer can substantially outperform ERM on the entire dataset with no additional data, annotations, or computation for training. To further improve group robustness, we introduce a lightweight method called selective last-layer finetuning (SELF), which constructs the reweighting dataset using misclassifications or disagreements. Our experiments present the first evidence that model disagreement upsamples worst-group data, enabling SELF to nearly match DFR on four well-established benchmarks across vision and language tasks with no group annotations and less than 3% of the held-out class annotations."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-8eb6e2b171ddf5b79e300ca3",
+            "url": "https://proceedings.mlr.press/v139/liu21f.html"
+          },
+          "b": {
+            "paper_id": "paper-1a8cbff1c669b726691af7a1",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/265bee74aee86df77e8e36d25e786ab5-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "99503b8470d49ae8471c31008503fdc017356d8f89bd3c7fd57dde7c72730cd2"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-309ee946c9f45e18172a6d15",
+        "task_sha256": "99503b8470d49ae8471c31008503fdc017356d8f89bd3c7fd57dde7c72730cd2",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper studies last-layer retraining without group annotations and shows that the assumption JTT makes about worst-group accuracy does not hold on CivilComments.",
+          "inherited": "Using early-stopped-model misclassifications as a signal for worst-group data.",
+          "changed": "Last-layer retraining with few annotations, and evidence against JTT's assumption.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "that minimizes the loss over a reweighted dataset (second stage) where we upweight training examples that are misclassified at the end of a few steps of standard training"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Contrary to the assumptions made by JTT [41] and other early-stop misclassification methods, the worst-group accuracy decreases with training on CivilComments."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "find that last-layer retraining can be surprisingly effective with no group annotations (other than for model selection) and only a handful of class annotations"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Just train twice: Improving group robustness without training group information"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-8eb6e2b171ddf5b79e300ca3",
+              "paper_title": "Just Train Twice: Improving Group Robustness without Training Group Information",
+              "origin_url": "https://proceedings.mlr.press/v139/liu21f.html",
+              "url": "https://proceedings.mlr.press/v139/liu21f/liu21f.pdf",
+              "document_sha256": "a78c0e39e0d1167b6f7e95aa95bb41701b40490a1b20b78a7f34a3f07f34cf1a",
+              "retrieved_at": "2026-11-29T08:58:43.459302+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "that minimizes the loss over a reweighted dataset (second stage) where we upweight training examples that are misclassified at the end of a few steps of standard training",
+              "text_sha256": "81aed2e6f6d8758cb742204e8c4ac1e0ad9a5dd5a2fea630ffc7bc5aa8ab9c96",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1a8cbff1c669b726691af7a1",
+              "paper_title": "Towards Last-layer Retraining for Group Robustness with Fewer Annotations",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/265bee74aee86df77e8e36d25e786ab5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/265bee74aee86df77e8e36d25e786ab5-Paper-Conference.pdf",
+              "document_sha256": "120ceac0774b9853dfb7c43bc1cc63f2764ed204442f512fb982f8baacf1b83e",
+              "retrieved_at": "2026-11-29T08:58:43.582556+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 21,
+              "text": "Contrary to the assumptions made by JTT [41] and other early-stop misclassification methods, the worst-group accuracy decreases with training on CivilComments.",
+              "text_sha256": "2dbffbfc684e2344fcea3f235720b1282e06f93a5b16e43d2f2bf2072dfde8e7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1a8cbff1c669b726691af7a1",
+              "paper_title": "Towards Last-layer Retraining for Group Robustness with Fewer Annotations",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/265bee74aee86df77e8e36d25e786ab5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/265bee74aee86df77e8e36d25e786ab5-Paper-Conference.pdf",
+              "document_sha256": "120ceac0774b9853dfb7c43bc1cc63f2764ed204442f512fb982f8baacf1b83e",
+              "retrieved_at": "2026-11-29T08:58:43.582556+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "find that last-layer retraining can be surprisingly effective with no group annotations (other than for model selection) and only a handful of class annotations",
+              "text_sha256": "d1a8e4a770279c9c51ffd7e6ce41421a242fd560d2338623e73c1ccb4779c74f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1a8cbff1c669b726691af7a1",
+              "paper_title": "Towards Last-layer Retraining for Group Robustness with Fewer Annotations",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/265bee74aee86df77e8e36d25e786ab5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/265bee74aee86df77e8e36d25e786ab5-Paper-Conference.pdf",
+              "document_sha256": "120ceac0774b9853dfb7c43bc1cc63f2764ed204442f512fb982f8baacf1b83e",
+              "retrieved_at": "2026-11-29T08:58:43.582556+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 14,
+              "text": "Just train twice: Improving group robustness without training group information",
+              "text_sha256": "d9cfbfe3127d022699cfe53759381bc5869e0c218ce879a2da8abe4a25f9b34f",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "1b5a3645603776abe4c52b44c61332800d6658219782818b120ef583bc3595c8"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "39719b79709ad252fe7e8074bd69c1e1beec305da37000c2f8cd4fde666f9056",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:22.237974+00:00"
+  }
+}

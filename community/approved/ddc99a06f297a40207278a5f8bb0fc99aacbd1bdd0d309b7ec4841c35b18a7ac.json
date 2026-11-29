@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6b40ee9819989f402d4a2ed2",
+        "a": "paper-983294d1a546ff9a1da5d916",
+        "b": "paper-144571017ecf97efdad85772",
+        "state": {
+          "paper_a": {
+            "title": "Rethinking the Value of Network Pruning",
+            "year": 2019,
+            "venue": "ICLR",
+            "abstract": "Network pruning is widely used for reducing the heavy inference cost of deep models in low-resource settings. A typical pruning algorithm is a three-stage pipeline, i.e., training (a large model), pruning and fine-tuning. During pruning, according to a certain criterion, redundant weights are pruned and important weights are kept to best preserve the accuracy. In this work, we make several surprising observations which contradict common beliefs. For all state-of-the-art structured pruning algorithms we examined, fine-tuning a pruned model only gives comparable or worse performance than training that model with randomly initialized weights. For pruning algorithms which assume a predefined target network architecture, one can get rid of the full pipeline and directly train the target network from scratch. Our observations are consistent for multiple network architectures, datasets, and tasks, which imply that: 1) training a large, over-parameterized model is often not necessary to obtain an efficient final model, 2) learned \"important\" weights of the large model are typically not useful for the small pruned model, 3) the pruned architecture itself, rather than a set of inherited \"important\" weights, is more crucial to the efficiency in the final model, which suggests that in some cases pruning can be useful as an architecture search paradigm. Our results suggest the need for more careful baseline evaluations in future research on structured pruning methods. We also compare with the \"Lottery Ticket Hypothesis\" (Frankle & Carbin 2019), and find that with optimal learning rate, the \"winning ticket\" initialization as used in Frankle & Carbin (2019) does not bring improvement over random initialization."
+          },
+          "paper_b": {
+            "title": "Good Subnetworks Provably Exist: Pruning via Greedy Forward Selection",
+            "year": 2020,
+            "venue": "ICML",
+            "abstract": "Recent empirical works show that large deep neural networks are often highly redundant and one can find much smaller subnetworks without a significant drop of accuracy. However, most existing methods of network pruning are empirical and heuristic, leaving it open whether good subnetworks provably exist, how to find them efficiently, and if network pruning can be provably better than direct training using gradient descent. We answer these problems positively by proposing a simple greedy selection approach for finding good subnetworks, which starts from an empty network and greedily adds important neurons from the large network. This differs from the existing methods based on backward elimination, which remove redundant neurons from the large network. Theoretically, applying the greedy selection strategy on sufficiently large {pre-trained} networks guarantees to find small subnetworks with lower loss than networks directly trained with gradient descent. Our results also apply to pruning randomly weighted networks. Practically, we improve prior arts of network pruning on learning compact neural architectures on ImageNet, including ResNet, MobilenetV2/V3, and ProxylessNet. Our theory and empirical results on MobileNet suggest that we should fine-tune the pruned subnetworks to leverage the information from the large model, instead of re-training from new random initialization as suggested in \\citet{liu2018rethinking}."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-983294d1a546ff9a1da5d916",
+            "url": "https://openreview.net/forum?id=rJlnB3C5Ym"
+          },
+          "b": {
+            "paper_id": "paper-144571017ecf97efdad85772",
+            "url": "https://proceedings.mlr.press/v119/ye20b.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "d2bb86a4fbeba823ee76f5ce8777fd44bd3d629e67d7f65295c7504ad64a127f"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6b40ee9819989f402d4a2ed2",
+        "task_sha256": "d2bb86a4fbeba823ee76f5ce8777fd44bd3d629e67d7f65295c7504ad64a127f",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper argues, contrary to Liu et al., that pruned subnetworks should be fine-tuned from the large model rather than re-trained from random initialization.",
+          "inherited": "The question of whether pruned subnetworks should be fine-tuned or re-trained from scratch.",
+          "changed": "A greedy selection approach for finding subnetworks, with fine-tuning favoured over re-training.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "For all state-of-the-art structured pruning algorithms we examined, fine-tuning a pruned model only gives comparable or worse performance than training"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we should fine-tune the pruned subnetworks to leverage the information from the large model, instead of re-training from new random initialization as suggested in Liu et al. (2019b)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We answer these problems positively by proposing a simple greedy selection approach for finding good subnetworks"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Rethinking the value of network pruning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-983294d1a546ff9a1da5d916",
+              "paper_title": "Rethinking the Value of Network Pruning",
+              "origin_url": "https://openreview.net/forum?id=rJlnB3C5Ym",
+              "url": "https://arxiv.org/pdf/1810.05270",
+              "document_sha256": "aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+              "retrieved_at": "2026-11-29T09:36:55.687900+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "For all state-of-the-art structured pruning algorithms we examined, fine-tuning a pruned model only gives comparable or worse performance than training",
+              "text_sha256": "93f2c62b74342f7554e91857fce15258e5923cd02c9af3c23d2a43306f41118f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-144571017ecf97efdad85772",
+              "paper_title": "Good Subnetworks Provably Exist: Pruning via Greedy Forward Selection",
+              "origin_url": "https://proceedings.mlr.press/v119/ye20b.html",
+              "url": "https://proceedings.mlr.press/v119/ye20b/ye20b.pdf",
+              "document_sha256": "35c4be1ef307c9c3901692a6bcff9e5f6289f2bb0237b7eeba13132bc1026a9b",
+              "retrieved_at": "2026-11-29T09:36:55.867928+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "we should fine-tune the pruned subnetworks to leverage the information from the large model, instead of re-training from new random initialization as suggested in Liu et al. (2019b).",
+              "text_sha256": "0bc784e558b45518db57d03e26d0b9b7246ce797c0f6fc1b87f90fbcc5258b90",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-144571017ecf97efdad85772",
+              "paper_title": "Good Subnetworks Provably Exist: Pruning via Greedy Forward Selection",
+              "origin_url": "https://proceedings.mlr.press/v119/ye20b.html",
+              "url": "https://proceedings.mlr.press/v119/ye20b/ye20b.pdf",
+              "document_sha256": "35c4be1ef307c9c3901692a6bcff9e5f6289f2bb0237b7eeba13132bc1026a9b",
+              "retrieved_at": "2026-11-29T09:36:55.867928+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We answer these problems positively by proposing a simple greedy selection approach for finding good subnetworks",
+              "text_sha256": "0ce5323b4e2486659c791539b1d1730b51644b3c44d6c5cae5a2587b7a3df24a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-144571017ecf97efdad85772",
+              "paper_title": "Good Subnetworks Provably Exist: Pruning via Greedy Forward Selection",
+              "origin_url": "https://proceedings.mlr.press/v119/ye20b.html",
+              "url": "https://proceedings.mlr.press/v119/ye20b/ye20b.pdf",
+              "document_sha256": "35c4be1ef307c9c3901692a6bcff9e5f6289f2bb0237b7eeba13132bc1026a9b",
+              "retrieved_at": "2026-11-29T09:36:55.867928+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Rethinking the value of network pruning",
+              "text_sha256": "3277328cd21d962923601f5f40d43d9863381f1ba55776cd4dfa2a38f81f6799",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e892670e5ca1102201fa0b1738a63859b79f0d263a748d8bbb223546b6287212"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "ddc99a06f297a40207278a5f8bb0fc99aacbd1bdd0d309b7ec4841c35b18a7ac",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:40.928414+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-5eca86726d462df410ac2527",
+        "a": "paper-940969a85be2f6576512c9c5",
+        "b": "paper-1d8a3d55a7b888720f681c7c",
+        "state": {
+          "paper_a": {
+            "title": "Accelerated Sparse Neural Training: A Provable and Efficient Method to Find N:M Transposable Masks",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Unstructured pruning reduces the memory footprint in deep neural networks (DNNs). Recently, researchers proposed different types of structural pruning intending to reduce also the computation complexity. In this work, we first suggest a new measure called mask-diversity which correlates with the expected accuracy of the different types of structural pruning. We focus on the recently suggested N:M fine-grained block sparsity mask, in which for each block of M weights, we have at least N zeros. While N:M fine-grained block sparsity allows acceleration in actual modern hardware, it can be used only to accelerate the inference phase. In order to allow for similar accelerations in the training phase, we suggest a novel transposable fine-grained sparsity mask, where the same mask can be used for both forward and backward passes. Our transposable mask guarantees that both the weight matrix and its transpose follow the same sparsity pattern; thus, the matrix multiplication required for passing the error backward can also be accelerated. We formulate the problem of finding the optimal transposable-mask as a minimum-cost flow problem. Additionally, to speed up the minimum-cost flow computation, we also introduce a fast linear-time approximation that can be used when the masks dynamically change during training. Our experiments suggest a 2x speed-up in the matrix multiplications with no accuracy degradation over vision and language models. Finally, to solve the problem of switching between different structure constraints, we suggest a method to convert a pre-trained model with unstructured sparsity to an N:M fine-grained block sparsity model with little to no training. A reference implementation can be found at https://github.com/papers-submission/structured transposable masks."
+          },
+          "paper_b": {
+            "title": "Bi-directional Masks for Efficient N:M Sparse Training",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "We focus on addressing the dense backward propagation issue for training efficiency of N:M fine-grained sparsity that preserves at most N out of M consecutive weights and achieves practical speedups supported by the N:M sparse tensor core. Therefore, we present a novel method of Bi-directional Masks (Bi-Mask) with its two central innovations in: 1) Separate sparse masks in the two directions of forward and backward propagation to obtain training acceleration. It disentangles the forward and backward weight sparsity and overcomes the very dense gradient computation. 2) An efficient weight row permutation method to maintain performance. It picks up the permutation candidate with the most eligible N:M weight blocks in the backward to minimize the gradient gap between traditional unidirectional masks and our bi-directional masks. Compared with existing uni-directional scenario that applies a transposable mask and enables backward acceleration, our Bi-Mask is experimentally demonstrated to be more superior in performance. Also, our Bi-Mask performs on par with or even better than methods that fail to achieve backward acceleration. Project of this paper is available at https://github.com/zyxxmu/Bi-Mask."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-940969a85be2f6576512c9c5",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/b0490b85e92b64dbb5db76bf8fca6a82-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-1d8a3d55a7b888720f681c7c",
+            "url": "https://proceedings.mlr.press/v202/zhang23ae.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "686f8fc824f762872e3157577d99c63ebf2a9fd50aadbd77c721776a6b4760b9"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-5eca86726d462df410ac2527",
+        "task_sha256": "686f8fc824f762872e3157577d99c63ebf2a9fd50aadbd77c721776a6b4760b9",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper revisits the N:M transposable mask for sparse training and replaces it with separate forward and backward masks.",
+          "inherited": "N:M sparse masks that also accelerate the backward pass.",
+          "changed": "Two direction-specific masks instead of one transposable mask.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we first suggest a new measure called mask-diversity which correlates with the expected accuracy of the different types of structural pruning."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "To mitigate this, (Hubara et al., 2021) proposed N:M transposable mask"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Separate sparse masks in the two directions of forward and backward propagation to obtain training acceleration"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Accelerated sparse neural training: A provable and efficient method to find n: m transposable"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-940969a85be2f6576512c9c5",
+              "paper_title": "Accelerated Sparse Neural Training: A Provable and Efficient Method to Find N:M Transposable Masks",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/b0490b85e92b64dbb5db76bf8fca6a82-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/b0490b85e92b64dbb5db76bf8fca6a82-Paper.pdf",
+              "document_sha256": "c9581ce67e50f521d80a29702668a9408b3862c72aaa16fad51591b76631a4a8",
+              "retrieved_at": "2026-11-29T09:10:21.247647+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we first suggest a new measure called mask-diversity which correlates with the expected accuracy of the different types of structural pruning.",
+              "text_sha256": "99c9dbd8deba15fb43dc5a05f3330764e1c09447275c0c075fb5385f661f34b9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1d8a3d55a7b888720f681c7c",
+              "paper_title": "Bi-directional Masks for Efficient N:M Sparse Training",
+              "origin_url": "https://proceedings.mlr.press/v202/zhang23ae.html",
+              "url": "https://proceedings.mlr.press/v202/zhang23ae/zhang23ae.pdf",
+              "document_sha256": "61f4ee90ebbaded9890f6d3ef2ce2817ba8a8afd0fe8061b12fc141a23a3416d",
+              "retrieved_at": "2026-11-29T09:10:21.351659+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "To mitigate this, (Hubara et al., 2021) proposed N:M transposable mask",
+              "text_sha256": "5f60e7ebe894d55bfc3ed56a01cafa7c7ef395b063b4ae72384e6aea47e3129f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1d8a3d55a7b888720f681c7c",
+              "paper_title": "Bi-directional Masks for Efficient N:M Sparse Training",
+              "origin_url": "https://proceedings.mlr.press/v202/zhang23ae.html",
+              "url": "https://proceedings.mlr.press/v202/zhang23ae/zhang23ae.pdf",
+              "document_sha256": "61f4ee90ebbaded9890f6d3ef2ce2817ba8a8afd0fe8061b12fc141a23a3416d",
+              "retrieved_at": "2026-11-29T09:10:21.351659+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Separate sparse masks in the two directions of forward and backward propagation to obtain training acceleration",
+              "text_sha256": "6209d5a2f24458a61067e5ec49bc8e277dbdd4aeb29288632344238d0ce8abe9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1d8a3d55a7b888720f681c7c",
+              "paper_title": "Bi-directional Masks for Efficient N:M Sparse Training",
+              "origin_url": "https://proceedings.mlr.press/v202/zhang23ae.html",
+              "url": "https://proceedings.mlr.press/v202/zhang23ae/zhang23ae.pdf",
+              "document_sha256": "61f4ee90ebbaded9890f6d3ef2ce2817ba8a8afd0fe8061b12fc141a23a3416d",
+              "retrieved_at": "2026-11-29T09:10:21.351659+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "Accelerated sparse neural training: A provable and efficient method to find n: m transposable",
+              "text_sha256": "57170d83bc72a5338444fb298a90a3b47d2f8faae49b714e4cde1b609eaf2c8a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "af2b668630c95ce0a8e667ce46fdddb3a2db2b1c7c59e9b21cf36be3fbfcc394"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "0a67e34ca6afa3058ceb0ecd8a9d0a64098483470b61488bb21f439c7e7162d7",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:36.668435+00:00"
+  }
+}

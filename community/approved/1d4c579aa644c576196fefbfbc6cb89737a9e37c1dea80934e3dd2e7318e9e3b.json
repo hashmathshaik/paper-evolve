@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-0d54e98f6a4f5732f985d0c0",
+        "a": "paper-9918d2324072ca3f280a8de2",
+        "b": "paper-53e240d1db4bdaaa7e9db66e",
+        "state": {
+          "paper_a": {
+            "title": "Flora: Low-Rank Adapters Are Secretly Gradient Compressors",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Despite large neural networks demonstrating remarkable abilities to complete different tasks, they require excessive memory usage to store the optimization states for training. To alleviate this, the low-rank adaptation (LoRA) is proposed to reduce the optimization states by training fewer parameters. However, LoRA restricts overall weight update matrices to be low-rank, limiting the model performance. In this work, we investigate the dynamics of LoRA and identify that it can be approximated by a random projection. Based on this observation, we propose Flora, which is able to achieve high-rank updates by resampling the projection matrices while enjoying the sublinear space complexity of optimization states. We conduct experiments across different tasks and model architectures to verify the effectiveness of our approach."
+          },
+          "paper_b": {
+            "title": "On the Duality between Gradient Transformations and Adapters",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "We study memory-efficient optimization of neural networks (in particular language models) with linear gradient transformations , where the gradients are linearly mapped to a lower dimensional space than the full parameter space, thus saving memory required for gradient accumulation and optimizer state persistence. The model parameters are updated by first performing an optimization step in the lower dimensional space and then going back into the original parameter space via the linear map’s transpose. We show that optimizing the model in this transformed space is equivalent to reparameterizing the original model through a linear adapter that additively modifies the model parameters, and then only optimizing the adapter’s parameters. When the transformation is Kronecker-factored, this establishes an equivalence between GaLore and one-sided LoRA. We show that this duality between gradient transformations and adapter-based reparameterizations unifies existing approaches to memory-efficient training and suggests new techniques for improving training efficiency and memory use."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-9918d2324072ca3f280a8de2",
+            "url": "https://proceedings.mlr.press/v235/hao24a.html"
+          },
+          "b": {
+            "paper_id": "paper-53e240d1db4bdaaa7e9db66e",
+            "url": "https://proceedings.mlr.press/v267/hennigen25a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "04d64a61a3d5382774b975dd0c6a91edc97d9e866cde3f9606efe5654891fa77"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-0d54e98f6a4f5732f985d0c0",
+        "task_sha256": "04d64a61a3d5382774b975dd0c6a91edc97d9e866cde3f9606efe5654891fa77",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper generalizes the earlier finding that one-sided LoRA acts as gradient compression with random matrices to arbitrary linear gradient transformations.",
+          "inherited": "Viewing a LoRA adapter trained with one side frozen as gradient compression with random matrices.",
+          "changed": "An equivalence proof for arbitrary linear transformations of the gradient.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we investigate the dynamics of LoRA and identify that it can be approximated by a random projection."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "training a LoRA adapter with one side frozen can be seen as a form of gradient compression where the gradient matrices are sketched to a lower dimensional space with random matrices (Hao et al., 2024)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this work, we show that the connection between GaLore and LoRA is more general by proving that training a neural network by applying an arbitrary linear transformation to the gradient vector is equivalent"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "FLORA: Low-rank adapters are secretly gradient compressors"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-9918d2324072ca3f280a8de2",
+              "paper_title": "Flora: Low-Rank Adapters Are Secretly Gradient Compressors",
+              "origin_url": "https://proceedings.mlr.press/v235/hao24a.html",
+              "url": "https://proceedings.mlr.press/v235/hao24a/hao24a.pdf",
+              "document_sha256": "44485a6e5aa0db534641717d3b4e9537c536c5e116f82f1589817e8a366f7948",
+              "retrieved_at": "2026-11-29T09:22:52.694203+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we investigate the dynamics of LoRA and identify that it can be approximated by a random projection.",
+              "text_sha256": "b2734aabe48ef068d98cd520965b38feaa1a878d8649773d556b310c4492cec8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-53e240d1db4bdaaa7e9db66e",
+              "paper_title": "On the Duality between Gradient Transformations and Adapters",
+              "origin_url": "https://proceedings.mlr.press/v267/hennigen25a.html",
+              "url": "https://proceedings.mlr.press/v267/hennigen25a/hennigen25a.pdf",
+              "document_sha256": "e9833bab33ddba1c99e1545994e1876efedc1d186299588bd4aa05cfa86fb423",
+              "retrieved_at": "2026-11-29T09:22:52.868249+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "training a LoRA adapter with one side frozen can be seen as a form of gradient compression where the gradient matrices are sketched to a lower dimensional space with random matrices (Hao et al., 2024)",
+              "text_sha256": "b2907262e14389150e4fe38537fbd73941abc5db311abf4d6e9ec0989b4d8927",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-53e240d1db4bdaaa7e9db66e",
+              "paper_title": "On the Duality between Gradient Transformations and Adapters",
+              "origin_url": "https://proceedings.mlr.press/v267/hennigen25a.html",
+              "url": "https://proceedings.mlr.press/v267/hennigen25a/hennigen25a.pdf",
+              "document_sha256": "e9833bab33ddba1c99e1545994e1876efedc1d186299588bd4aa05cfa86fb423",
+              "retrieved_at": "2026-11-29T09:22:52.868249+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this work, we show that the connection between GaLore and LoRA is more general by proving that training a neural network by applying an arbitrary linear transformation to the gradient vector is equivalent",
+              "text_sha256": "5956ad3785206b32a3fc4281fdb5684f4abb848bdf03046571d69de87e46acea",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-53e240d1db4bdaaa7e9db66e",
+              "paper_title": "On the Duality between Gradient Transformations and Adapters",
+              "origin_url": "https://proceedings.mlr.press/v267/hennigen25a.html",
+              "url": "https://proceedings.mlr.press/v267/hennigen25a/hennigen25a.pdf",
+              "document_sha256": "e9833bab33ddba1c99e1545994e1876efedc1d186299588bd4aa05cfa86fb423",
+              "retrieved_at": "2026-11-29T09:22:52.868249+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "FLORA: Low-rank adapters are secretly gradient compressors",
+              "text_sha256": "4ec116e3434760b3e02fda4eabf0b3b453bfb1261e25ffe7001858045fd52e8f",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "3b92eba4713eefa2c917f7fb674fda3d86e172b65c62e796bf0009a02a2cade0"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "1d4c579aa644c576196fefbfbc6cb89737a9e37c1dea80934e3dd2e7318e9e3b",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:11.209405+00:00"
+  }
+}

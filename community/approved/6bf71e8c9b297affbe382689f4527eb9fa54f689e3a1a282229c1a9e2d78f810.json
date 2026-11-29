@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Graph Neural Networks & Molecular AI",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d7877bab7e976066a3db195f",
+        "a": "paper-286a895453bdf95de605c534",
+        "b": "paper-f141ce1ae3f66a053e5d391d",
+        "state": {
+          "paper_a": {
+            "title": "HyenaDNA: Long-Range Genomic Sequence Modeling at Single Nucleotide Resolution",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Genomic (DNA) sequences encode an enormous amount of information for gene regulation and protein synthesis. Similar to natural language models, researchers have proposed foundation models in genomics to learn generalizable features from unlabeled genome data that can then be fine-tuned for downstream tasks such as identifying regulatory elements. Due to the quadratic scaling of attention, previous Transformer-based genomic models have used 512 to 4k tokens as context (<0.001% of the human genome), significantly limiting the modeling of long-range interactions in DNA. In addition, these methods rely on tokenizers or fixed k-mers to aggregate meaningful DNA units, losing single nucleotide resolution (i.e. DNA \"characters\") where subtle genetic variations can completely alter protein function via single nucleotide polymorphisms (SNPs). Recently, Hyena, a large language model based on implicit convolutions was shown to match attention in quality while allowing longer context lengths and lower time complexity. Leveraging Hyena’s new long-range capabilities, we present HyenaDNA, a genomic foundation model pretrained on the human reference genome with context lengths of up to 1 million tokens at the single nucleotide-level – an up to 500x increase over previous dense attention-based models. HyenaDNA scales sub-quadratically in sequence length (training up to 160x faster than Transformer), uses single nucleotide tokens, and has full global context at each layer. We explore what longer context enables - including the first use of in-context learning in genomics for simple adaptation to novel tasks without updating pretrained model weights. On fine-tuned benchmarks from the Nucleotide Transformer, HyenaDNA reaches state-of-the-art (SotA) on 12 of 18 datasets using a model with orders of magnitude less parameters and pretraining data.1 On the GenomicBenchmarks, HyenaDNA surpasses SotA on 7 of 8 datasets on average by +10 accuracy points. Code at https://github.com/HazyResearch/hyena-dna."
+          },
+          "paper_b": {
+            "title": "JanusDNA: A Powerful Bi-directional Hybrid DNA Foundation Model",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Large language models (LLMs) have revolutionized natural language processing and are increasingly applied to other sequential data types, including genetic sequences. However, adapting LLMs to genetics presents significant challenges. Capturing complex genomic interactions requires modeling long-range global dependencies within DNA sequences, where interactions often span over 10,000 base pairs, even within a single gene. This poses substantial computational demands under conventional model architectures and training paradigms. Additionally, traditional LLM training approaches are suboptimal for DNA sequences: autoregressive training, while efficient for training, only supports unidirectional sequence understanding. However, DNA is inherently bidirectional. For instance, bidirectional promoters regulate gene expression in both directions and govern approximately 11% of human gene expression. Masked language models (MLMs) enable bidirectional understanding. However, they are inefficient since only masked tokens contribute to loss calculations at each training step. To address these limitations, we introduce JanusDNA, the first bidirectional DNA foundation model built upon a novel pretraining paradigm, integrating the optimization efficiency of autoregressive modeling with the bidirectional comprehension capability of masked modeling. JanusDNA's architecture leverages a Mamba-Attention Mixture-of-Experts (MoE) design, combining the global, high-resolution context awareness of attention mechanisms with the efficient sequential representation learning capabilities of Mamba. The MoE layers further enhance the model's capacity through sparse parameter scaling, while maintaining manageable computational costs. Notably, JanusDNA can process up to 1 million base pairs at single-nucleotide resolution on a single 80GB GPU using its hybrid architecture. Extensive experiments and ablation studies demonstrate that JanusDNA achieves new state-of-the-art performance on three genomic representation benchmarks. Remarkably, JanusDNA surpasses models with 250x more activated parameters, underscoring its efficiency and effectiveness. Code available at https://anonymous.4open.science/r/JanusDNA/."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-286a895453bdf95de605c534",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/86ab6927ee4ae9bde4247793c46797c7-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-f141ce1ae3f66a053e5d391d",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/638fdcfbbe10b2040b0b2b0dbfb2b2c0-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "169572af6a81d472df50c04cb0ee67bf5214908465877c44ad7e425176fbf224"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d7877bab7e976066a3db195f",
+        "task_sha256": "169572af6a81d472df50c04cb0ee67bf5214908465877c44ad7e425176fbf224",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "JanusDNA targets the unidirectional design that the later paper names as a limitation of HyenaDNA.",
+          "inherited": "A long-context DNA foundation model.",
+          "changed": "The model is bidirectional, built on a new pretraining paradigm.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we present HyenaDNA, a genomic foundation model pretrained on the human reference genome with context lengths of up to 1 million tokens at the single nucleotide-level"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "HyenaDNA [15] utilizing the Hyena operator [41] to process sequences up to 1 million base pairs (bps). Despite this capability, its unidirectional design limits the model"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we introduce JanusDNA, the first bidirectional DNA foundation model built upon a novel pretraining paradigm"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Hyenadna: Long-range genomic sequence modeling at single nucleotide resolution"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-286a895453bdf95de605c534",
+              "paper_title": "HyenaDNA: Long-Range Genomic Sequence Modeling at Single Nucleotide Resolution",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/86ab6927ee4ae9bde4247793c46797c7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/86ab6927ee4ae9bde4247793c46797c7-Paper-Conference.pdf",
+              "document_sha256": "fac195f286fdc18e043fd38d3563e4daccfc1c30e90105949ea45c79e6c6bf50",
+              "retrieved_at": "2026-11-29T09:00:24.124667+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we present HyenaDNA, a genomic foundation model pretrained on the human reference genome with context lengths of up to 1 million tokens at the single nucleotide-level",
+              "text_sha256": "8d67620f35d018b0742041f0cb14d81406d46a8dfdf530ca18f38f6732394c31",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f141ce1ae3f66a053e5d391d",
+              "paper_title": "JanusDNA: A Powerful Bi-directional Hybrid DNA Foundation Model",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/638fdcfbbe10b2040b0b2b0dbfb2b2c0-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/638fdcfbbe10b2040b0b2b0dbfb2b2c0-Paper-Conference.pdf",
+              "document_sha256": "d6b2364aa646fd247551f0e9f1af18035521cc667d791acb26bd36a1f033a8e2",
+              "retrieved_at": "2026-11-29T09:00:24.298663+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 21,
+              "text": "HyenaDNA [15] utilizing the Hyena operator [41] to process sequences up to 1 million base pairs (bps). Despite this capability, its unidirectional design limits the model",
+              "text_sha256": "388e9bcca7e6fcd116b7a46c9a4e52b1e3070b73f5fb578aeb7da0733c84fb48",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f141ce1ae3f66a053e5d391d",
+              "paper_title": "JanusDNA: A Powerful Bi-directional Hybrid DNA Foundation Model",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/638fdcfbbe10b2040b0b2b0dbfb2b2c0-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/638fdcfbbe10b2040b0b2b0dbfb2b2c0-Paper-Conference.pdf",
+              "document_sha256": "d6b2364aa646fd247551f0e9f1af18035521cc667d791acb26bd36a1f033a8e2",
+              "retrieved_at": "2026-11-29T09:00:24.298663+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we introduce JanusDNA, the first bidirectional DNA foundation model built upon a novel pretraining paradigm",
+              "text_sha256": "e1f5b8f20727f1f4867be210ca9bc236203e049d07b2c8aee06e0ad2c49780b2",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f141ce1ae3f66a053e5d391d",
+              "paper_title": "JanusDNA: A Powerful Bi-directional Hybrid DNA Foundation Model",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/638fdcfbbe10b2040b0b2b0dbfb2b2c0-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/638fdcfbbe10b2040b0b2b0dbfb2b2c0-Paper-Conference.pdf",
+              "document_sha256": "d6b2364aa646fd247551f0e9f1af18035521cc667d791acb26bd36a1f033a8e2",
+              "retrieved_at": "2026-11-29T09:00:24.298663+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Hyenadna: Long-range genomic sequence modeling at single nucleotide resolution",
+              "text_sha256": "3e56bb87b62f50259da2de0d7a3da7e84eca51ef4ed6828475a0ba90c5924680",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "31989598607eaaafba4c670511625ae2c1a803e34f8cf6166353f02b16a74819"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "6bf71e8c9b297affbe382689f4527eb9fa54f689e3a1a282229c1a9e2d78f810",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:34:13.843798+00:00"
+  }
+}

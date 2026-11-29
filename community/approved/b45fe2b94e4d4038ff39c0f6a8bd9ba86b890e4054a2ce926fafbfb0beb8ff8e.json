@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Learning to Optimize Combinatorial Problems",
+    "area": "Online Learning and Bandits",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6a3f9cfdf7e17a9eff5a643b",
+        "a": "paper-38cdeccf59ebdba1095f23d5",
+        "b": "paper-7df64dc059695de89e2f2235",
+        "state": {
+          "paper_a": {
+            "title": "Efficient Active Search for Combinatorial Optimization Problems",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "Recently numerous machine learning based methods for combinatorial optimization problems have been proposed that learn to construct solutions in a sequential decision process via reinforcement learning. While these methods can be easily combined with search strategies like sampling and beam search, it is not straightforward to integrate them into a high-level search procedure offering strong search guidance. Bello et al. (2016) propose active search, which adjusts the weights of a (trained) model with respect to a single instance at test time using reinforcement learning. While active search is simple to implement, it is not competitive with state-of-the-art methods because adjusting all model weights for each test instance is very time and memory intensive. Instead of updating all model weights, we propose and evaluate three efficient active search strategies that only update a subset of parameters during the search. The proposed methods offer a simple way to significantly improve the search performance of a given model and outperform state-of-the-art machine learning based methods on combinatorial problems, even surpassing the well-known heuristic solver LKH3 on the capacitated vehicle routing problem. Finally, we show that (efficient) active search enables learned models to effectively solve instances that are much larger than those seen during training."
+          },
+          "paper_b": {
+            "title": "Combinatorial Optimization with Policy Adaptation using Latent Space Search",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Combinatorial Optimization underpins many real-world applications and yet, designing performant algorithms to solve these complex, typically NP-hard, problems remains a significant research challenge. Reinforcement Learning (RL) provides a versatile framework for designing heuristics across a broad spectrum of problem domains. However, despite notable progress, RL has not yet supplanted industrial solvers as the go-to solution. Current approaches emphasize pre-training heuristics that construct solutions, but often rely on search procedures with limited variance, such as stochastically sampling numerous solutions from a single policy, or employing computationally expensive fine-tuning of the policy on individual problem instances. Building on the intuition that performant search at inference time should be anticipated during pre-training, we propose COMPASS, a novel RL approach that parameterizes a distribution of diverse and specialized policies conditioned on a continuous latent space. We evaluate COMPASS across three canonical problems - Travelling Salesman, Capacitated Vehicle Routing, and Job-Shop Scheduling - and demonstrate that our search strategy (i) outperforms state-of-the-art approaches in 9 out of 11 standard benchmarking tasks and (ii) generalizes better, surpassing all other approaches on a set of 18 procedurally transformed instance distributions."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-38cdeccf59ebdba1095f23d5",
+            "url": "https://openreview.net/forum?id=nO5caZwFwYu"
+          },
+          "b": {
+            "paper_id": "paper-7df64dc059695de89e2f2235",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/18d3a2f3068d6c669dcae19ceca1bc24-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Learning to Optimize Combinatorial Problems"
+        },
+        "sha256": "b5b42203aa647195c5bfa56c335716af541c1232b1ed6b8cce5971db8f7b9c6c"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6a3f9cfdf7e17a9eff5a643b",
+        "task_sha256": "b5b42203aa647195c5bfa56c335716af541c1232b1ed6b8cce5971db8f7b9c6c",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper says EAS, which fine-tunes a subset of model parameters at inference time, yields solutions biased toward the pre-trained policy that can get stuck in local optima, and proposes a latent-conditioned policy distribution instead.",
+          "inherited": "The goal of adapting a pre-trained policy to each problem instance at inference time.",
+          "changed": "A distribution of diverse specialized policies over a continuous latent space replaces per-instance fine-tuning.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Instead of updating all model weights, we propose and evaluate three efficient active search strategies that only update a subset of parameters during the search."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "EAS (Hottung et al., 2022) adds on POMO by fine-tuning a subset of the model parameters at inference time using gradient descent. However, the new solutions are biased toward the underlying pre-trained policy and can easily be stuck in local optima."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose COMPASS, a novel RL approach that parameterizes a distribution of diverse and specialized policies conditioned on a continuous latent space"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Efficient active search for combinatorial optimization problems"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-38cdeccf59ebdba1095f23d5",
+              "paper_title": "Efficient Active Search for Combinatorial Optimization Problems",
+              "origin_url": "https://openreview.net/forum?id=nO5caZwFwYu",
+              "url": "https://arxiv.org/pdf/2106.05126",
+              "document_sha256": "1a01e26691f55cda646b72c8f8004a6f736c754e0a7bf9c08d65c290229a01bd",
+              "retrieved_at": "2026-11-29T22:17:21.237201+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Instead of updating all model weights, we propose and evaluate three efficient active search strategies that only update a subset of parameters during the search.",
+              "text_sha256": "85055b07b8c6aa966f0c7566dbb9c71de8e6446af617a5d98db6686ac5a2d29a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7df64dc059695de89e2f2235",
+              "paper_title": "Combinatorial Optimization with Policy Adaptation using Latent Space Search",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/18d3a2f3068d6c669dcae19ceca1bc24-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/18d3a2f3068d6c669dcae19ceca1bc24-Paper-Conference.pdf",
+              "document_sha256": "c668f514df7a825c31f9cca99635d610b82d65f3a363dfa6aae9fb8e7260f4fa",
+              "retrieved_at": "2026-11-29T22:17:21.367252+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "EAS (Hottung et al., 2022) adds on POMO by fine-tuning a subset of the model parameters at inference time using gradient descent. However, the new solutions are biased toward the underlying pre-trained policy and can easily be stuck in local optima.",
+              "text_sha256": "d748ab6a4a214226848651b335594d95b59fa630e4cbc8693f3ccdc2f6ca7e4b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7df64dc059695de89e2f2235",
+              "paper_title": "Combinatorial Optimization with Policy Adaptation using Latent Space Search",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/18d3a2f3068d6c669dcae19ceca1bc24-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/18d3a2f3068d6c669dcae19ceca1bc24-Paper-Conference.pdf",
+              "document_sha256": "c668f514df7a825c31f9cca99635d610b82d65f3a363dfa6aae9fb8e7260f4fa",
+              "retrieved_at": "2026-11-29T22:17:21.367252+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose COMPASS, a novel RL approach that parameterizes a distribution of diverse and specialized policies conditioned on a continuous latent space",
+              "text_sha256": "9b00d3dbe5267f2df9e34f3a0d4dcb7678bb3123a32f62bd83c390ac1f142ff9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7df64dc059695de89e2f2235",
+              "paper_title": "Combinatorial Optimization with Policy Adaptation using Latent Space Search",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/18d3a2f3068d6c669dcae19ceca1bc24-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/18d3a2f3068d6c669dcae19ceca1bc24-Paper-Conference.pdf",
+              "document_sha256": "c668f514df7a825c31f9cca99635d610b82d65f3a363dfa6aae9fb8e7260f4fa",
+              "retrieved_at": "2026-11-29T22:17:21.367252+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Efficient active search for combinatorial optimization problems",
+              "text_sha256": "020bda8a2b36a22a56814f29c236d3e730f1685115622d0c24e7a98b4f0871f6",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e7504cccc63f02690409a8212ea5aec88a6574e2f4073777424dee81e5bed380"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b45fe2b94e4d4038ff39c0f6a8bd9ba86b890e4054a2ce926fafbfb0beb8ff8e",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:40.610898+00:00"
+  }
+}

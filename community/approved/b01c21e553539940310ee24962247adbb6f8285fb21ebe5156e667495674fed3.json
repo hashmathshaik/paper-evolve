@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-b39b774a46fd2e97de60bbe7",
+        "a": "paper-ef5aa038ef3a86ce799aec5b",
+        "b": "paper-27aa1cec5122f61d9e5902b5",
+        "state": {
+          "paper_a": {
+            "title": "Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "Fine-tuning large pre-trained language models on downstream tasks has become an important paradigm in NLP. However, common practice fine-tunes all of the parameters in a pre-trained model, which becomes prohibitive when a large number of downstream tasks are present. Therefore, many fine-tuning methods are proposed to learn incremental updates of pre-trained weights in a parameter efficient way, e.g., low-rank increments. These methods often evenly distribute the budget of incremental updates across all pre-trained weight matrices, and overlook the varying importance of different weight parameters. As a consequence, the fine-tuning performance is suboptimal. To bridge this gap, we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score. In particular, AdaLoRA parameterizes the incremental updates in the form of singular value decomposition. Such a novel approach allows us to effectively prune the singular values of unimportant updates, which is essentially to reduce their parameter budget but circumvent intensive exact SVD computations. We conduct extensive experiments with several pre-trained models on natural language processing, question answering, and natural language generation to validate the effectiveness of AdaLoRA. Results demonstrate that AdaLoRA manifests notable improvement over baselines, especially in the low budget settings. Our code is publicly available at https://github.com/QingruZhang/AdaLoRA ."
+          },
+          "paper_b": {
+            "title": "GoRA: Gradient-driven Adaptive Low Rank Adaptation",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Low-Rank Adaptation (LoRA) is a crucial method for efficiently fine-tuning large language models (LLMs), with its effectiveness influenced by two key factors: rank selection and weight initialization. While numerous LoRA variants have been proposed to improve performance by addressing one of these aspects, they often compromise usability or computational efficiency. In this paper, we analyze and identify the core limitations of existing approaches and propose a novel framework— GoRA ( G radient-driven Adaptive L o w R ank A daptation)—that simultaneously adapts both the rank and initialization strategy within a unified framework. GoRA leverages gradient information during training to dynamically assign optimal ranks and initialize low-rank adapter weights in an adaptive manner. To our knowledge, GoRA is the first method that not only addresses the limitations of prior approaches—which often focus on either rank selection or initialization in isolation—but also unifies both aspects within a single framework, enabling more effective and efficient adaptation. Extensive experiments across various architectures and modalities show that GoRA consistently outperforms existing LoRA-based methods while preserving the efficiency of vanilla LoRA. For example, when fine-tuning Llama3.1-8B-Base for mathematical reasoning, GoRA achieves a 5.13-point improvement over standard LoRA and even outperforms full fine-tuning by 2.05 points under high-rank settings. Code is available at: https://github.com/hhnqqq/MyTransformers."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ef5aa038ef3a86ce799aec5b",
+            "url": "https://openreview.net/forum?id=lq62uWRJjiY"
+          },
+          "b": {
+            "paper_id": "paper-27aa1cec5122f61d9e5902b5",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/a5e4907a40c0dcb8433a35c714ba9d79-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "a08811aed7bf313c24452cdfc51c7132d4a7e3546bfc3245324beba00fe5c4a8"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-b39b774a46fd2e97de60bbe7",
+        "task_sha256": "a08811aed7bf313c24452cdfc51c7132d4a7e3546bfc3245324beba00fe5c4a8",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper keeps the goal of importance-based adaptive LoRA ranks but avoids the larger parameter space that AdaLoRA masking needs.",
+          "inherited": "Assigning LoRA ranks to weight matrices adaptively according to their importance.",
+          "changed": "A new framework motivated by the limits of adjusting ranks by importance and masking during training.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "For example, AdaLoRA [14] adaptively adjusts ranks by quantifying the importance of each rank during training and masking less significant ones, as illustrated in Figure 1(b). However, this masking mechanism necessitates a larger parameter space"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we analyze and identify the core limitations of existing approaches and propose a novel framework"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Adaptive budget allocation for parameter-efficient fine-tuning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ef5aa038ef3a86ce799aec5b",
+              "paper_title": "Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+              "origin_url": "https://openreview.net/forum?id=lq62uWRJjiY",
+              "url": "https://arxiv.org/pdf/2303.10512",
+              "document_sha256": "7afe399a4d0c5cf37c956b0a8afb2294c2d2b289608162b4e49bddecc3b311ef",
+              "retrieved_at": "2026-11-29T08:54:53.174900+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score.",
+              "text_sha256": "91c482b78cee29d077ab2f84f295f167d0da4f998a15fa5c5582077c08cb28b7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-27aa1cec5122f61d9e5902b5",
+              "paper_title": "GoRA: Gradient-driven Adaptive Low Rank Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/a5e4907a40c0dcb8433a35c714ba9d79-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/a5e4907a40c0dcb8433a35c714ba9d79-Paper-Conference.pdf",
+              "document_sha256": "2d13c457556eb503f53ca2bfcb2de9a17670c63ebb6ee22a35a5754577dc20e1",
+              "retrieved_at": "2026-11-29T08:54:53.327039+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "For example, AdaLoRA [14] adaptively adjusts ranks by quantifying the importance of each rank during training and masking less significant ones, as illustrated in Figure 1(b). However, this masking mechanism necessitates a larger parameter space",
+              "text_sha256": "c9ce09a1f40f0ea5f43d65b5eb3f50c12cfa9d1e9795b9da00473e38ab0e1146",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-27aa1cec5122f61d9e5902b5",
+              "paper_title": "GoRA: Gradient-driven Adaptive Low Rank Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/a5e4907a40c0dcb8433a35c714ba9d79-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/a5e4907a40c0dcb8433a35c714ba9d79-Paper-Conference.pdf",
+              "document_sha256": "2d13c457556eb503f53ca2bfcb2de9a17670c63ebb6ee22a35a5754577dc20e1",
+              "retrieved_at": "2026-11-29T08:54:53.327039+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we analyze and identify the core limitations of existing approaches and propose a novel framework",
+              "text_sha256": "74b6de730f16903a3ef895061094502a8ab0121c1644cb29cc7713ff64a0e022",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-27aa1cec5122f61d9e5902b5",
+              "paper_title": "GoRA: Gradient-driven Adaptive Low Rank Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/a5e4907a40c0dcb8433a35c714ba9d79-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/a5e4907a40c0dcb8433a35c714ba9d79-Paper-Conference.pdf",
+              "document_sha256": "2d13c457556eb503f53ca2bfcb2de9a17670c63ebb6ee22a35a5754577dc20e1",
+              "retrieved_at": "2026-11-29T08:54:53.327039+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Adaptive budget allocation for parameter-efficient fine-tuning",
+              "text_sha256": "7a649e25fe2388099308c292c0ccea516025e1d02710a86bebc903e77f94594d",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "8b4bd9f8ff7bbd57b33a40135d26e758b0476df88ca4f9c7b7fdb93086a6ae3e"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b01c21e553539940310ee24962247adbb6f8285fb21ebe5156e667495674fed3",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:34:02.141847+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a1a7c031ebb5be019b415416",
+        "a": "paper-c02c0562e9b2db97d8422b5c",
+        "b": "paper-ec1bc1aa662908147e1e6cec",
+        "state": {
+          "paper_a": {
+            "title": "Universal Morphology Control via Contextual Modulation",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Learning a universal policy across different robot morphologies can significantly improve learning efficiency and generalization in continuous control. However, it poses a challenging multi-task reinforcement learning problem, as the optimal policy may be quite different across robots and critically depend on the morphology. Existing methods utilize graph neural networks or transformers to handle heterogeneous state and action spaces across different morphologies, but pay little attention to the dependency of a robot’s control policy on its morphology context. In this paper, we propose a hierarchical architecture to better model this dependency via contextual modulation, which includes two key submodules: (1) Instead of enforcing hard parameter sharing across robots, we use hypernetworks to generate morphology-dependent control parameters; (2) We propose a fixed attention mechanism that solely depends on the morphology to modulate the interactions between different limbs in a robot. Experimental results show that our method not only improves learning performance on a diverse set of training robots, but also generalizes better to unseen morphologies in a zero-shot fashion. The code is publicly available at https://github.com/MasterXiong/ModuMorph."
+          },
+          "paper_b": {
+            "title": "Distilling Morphology-Conditioned Hypernetworks for Efficient Universal Morphology Control",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Learning a universal policy across different robot morphologies can significantly improve learning efficiency and enable zero-shot generalization to unseen morphologies. However, learning a highly performant universal policy requires sophisticated architectures like transformers (TF) that have larger memory and computational cost than simpler multi-layer perceptrons (MLP). To achieve both good performance like TF and high efficiency like MLP at inference time, we propose HyperDistill, which consists of: (1) A morphology-conditioned hypernetwork (HN) that generates robot-wise MLP policies, and (2) A policy distillation approach that is essential for successful training. We show that on UNIMAL, a benchmark with hundreds of diverse morphologies, HyperDistill performs as well as a universal TF teacher policy on both training and unseen test robots, but reduces model size by 6-14 times, and computational cost by 67-160 times in different environments. Our analysis attributes the efficiency advantage of HyperDistill at inference time to knowledge decoupling, i.e., the ability to decouple inter-task and intra-task knowledge, a general principle that could also be applied to improve inference efficiency in other domains. The code is publicly available at https://github.com/MasterXiong/Universal-Morphology-Control."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-c02c0562e9b2db97d8422b5c",
+            "url": "https://proceedings.mlr.press/v202/xiong23a.html"
+          },
+          "b": {
+            "paper_id": "paper-ec1bc1aa662908147e1e6cec",
+            "url": "https://proceedings.mlr.press/v235/xiong24c.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "0ed92caf2ddf7e6a4e81d9097f1459d69f39b02e8f82a28b9b60d18942849a53"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a1a7c031ebb5be019b415416",
+        "task_sha256": "0ed92caf2ddf7e6a4e81d9097f1459d69f39b02e8f82a28b9b60d18942849a53",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper distills the earlier paper's ModuMorph transformer policy, used as the teacher, into MLP policies generated by a morphology-conditioned hypernetwork.",
+          "inherited": "ModuMorph as the universal transformer teacher policy on UNIMAL.",
+          "changed": "A hypernetwork generates a compact MLP controller per robot, trained by policy distillation, to cut inference cost.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we propose a hierarchical architecture to better model this dependency via contextual modulation"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We adopt ModuMorph (Xiong et al., 2023) as the TF teacher, as it achieves SOTA performance on the UNIMAL benchmark."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "A morphology-conditioned hypernetwork (HN) that generates robot-wise MLP policies, and (2) A policy distillation approach that is essential for successful training of the HN."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Universal morphology control via contextual modulation"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-c02c0562e9b2db97d8422b5c",
+              "paper_title": "Universal Morphology Control via Contextual Modulation",
+              "origin_url": "https://proceedings.mlr.press/v202/xiong23a.html",
+              "url": "https://proceedings.mlr.press/v202/xiong23a/xiong23a.pdf",
+              "document_sha256": "46517c79b2d76d9e1aa247cc3cfe9474cc493f9e61fd7d92d3dced1157c0fa73",
+              "retrieved_at": "2026-11-29T09:32:12.845043+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we propose a hierarchical architecture to better model this dependency via contextual modulation",
+              "text_sha256": "5a9629677fddc32a7460a11a7087f226682b45cabcb59153130d40c24df9f189",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ec1bc1aa662908147e1e6cec",
+              "paper_title": "Distilling Morphology-Conditioned Hypernetworks for Efficient Universal Morphology Control",
+              "origin_url": "https://proceedings.mlr.press/v235/xiong24c.html",
+              "url": "https://proceedings.mlr.press/v235/xiong24c/xiong24c.pdf",
+              "document_sha256": "9d66768aae0bf8db4ac936503f1ea5520ce5ad7ee20c43538cd7a51073f55785",
+              "retrieved_at": "2026-11-29T09:32:12.998390+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "We adopt ModuMorph (Xiong et al., 2023) as the TF teacher, as it achieves SOTA performance on the UNIMAL benchmark.",
+              "text_sha256": "b56948726fc109f4d48f61655055e4f735505196a5b53aaf4a41dfc555a33718",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ec1bc1aa662908147e1e6cec",
+              "paper_title": "Distilling Morphology-Conditioned Hypernetworks for Efficient Universal Morphology Control",
+              "origin_url": "https://proceedings.mlr.press/v235/xiong24c.html",
+              "url": "https://proceedings.mlr.press/v235/xiong24c/xiong24c.pdf",
+              "document_sha256": "9d66768aae0bf8db4ac936503f1ea5520ce5ad7ee20c43538cd7a51073f55785",
+              "retrieved_at": "2026-11-29T09:32:12.998390+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "A morphology-conditioned hypernetwork (HN) that generates robot-wise MLP policies, and (2) A policy distillation approach that is essential for successful training of the HN.",
+              "text_sha256": "d5cb3c3ad7295e449a951f783dfd486d22ff49e80f9fafc1d09df78d7fd1fb81",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ec1bc1aa662908147e1e6cec",
+              "paper_title": "Distilling Morphology-Conditioned Hypernetworks for Efficient Universal Morphology Control",
+              "origin_url": "https://proceedings.mlr.press/v235/xiong24c.html",
+              "url": "https://proceedings.mlr.press/v235/xiong24c/xiong24c.pdf",
+              "document_sha256": "9d66768aae0bf8db4ac936503f1ea5520ce5ad7ee20c43538cd7a51073f55785",
+              "retrieved_at": "2026-11-29T09:32:12.998390+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Universal morphology control via contextual modulation",
+              "text_sha256": "8b17827e59900319af9879d6ee2531e25ca66690082b74a0f142e47bc6814668",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "84379bca578eb1f33821aeae432860873b4459dbe6a9a6cccfed9fad18d70d3a"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "aa1dd2a076bb9ec170d054d97c58e32e9bc78b77c902f41893c30ee303f45bc7",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:57.357604+00:00"
+  }
+}

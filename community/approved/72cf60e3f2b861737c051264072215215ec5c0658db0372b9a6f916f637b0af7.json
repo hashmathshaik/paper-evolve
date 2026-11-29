@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Safety and Adversarial Risks in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-4d1934ab39c267c16dcd7f8e",
+        "a": "paper-45668b2a662c1a500fdcf4cb",
+        "b": "paper-672de293365ac3c000acf1d5",
+        "state": {
+          "paper_a": {
+            "title": "Towards Robustness Against Natural Language Word Substitutions",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "Robustness against word substitutions has a well-defined and widely acceptable form, i.e., using semantically similar words as substitutions, and thus it is considered as a fundamental stepping-stone towards broader robustness in natural language processing. Previous defense methods capture word substitutions in vector space by using either $l_2$-ball or hyper-rectangle, which results in perturbation sets that are not inclusive enough or unnecessarily large, and thus impedes mimicry of worst cases for robust training. In this paper, we introduce a novel \\textit{Adversarial Sparse Convex Combination} (ASCC) method. We model the word substitution attack space as a convex hull and leverages a regularization term to enforce perturbation towards an actual substitution, thus aligning our modeling better with the discrete textual space. Based on the ASCC method, we further propose ASCC-defense, which leverages ASCC to generate worst-case perturbations and incorporates adversarial training towards robustness. Experiments show that ASCC-defense outperforms the current state-of-the-arts in terms of robustness on two prevailing NLP tasks, \\emph{i.e.}, sentiment analysis and natural language inference, concerning several attacks across multiple model architectures. Besides, we also envision a new class of defense towards robustness in NLP, where our robustly trained word vectors can be plugged into a normally trained model and enforce its robustness without applying any other defense techniques."
+          },
+          "paper_b": {
+            "title": "Constrained Optimization with Dynamic Bound-scaling for Effective NLP Backdoor Defense",
+            "year": 2022,
+            "venue": "ICML",
+            "abstract": "Modern language models are vulnerable to backdoor attacks. An injected malicious token sequence (i.e., a trigger) can cause the compromised model to misbehave, raising security concerns. Trigger inversion is a widely-used technique for scanning backdoors in vision models. It can- not be directly applied to NLP models due to their discrete nature. In this paper, we develop a novel optimization method for NLP backdoor inversion. We leverage a dynamically reducing temperature coefficient in the softmax function to provide changing loss landscapes to the optimizer such that the process gradually focuses on the ground truth trigger, which is denoted as a one-hot value in a convex hull. Our method also features a temperature rollback mechanism to step away from local optimals, exploiting the observation that local optimals can be easily determined in NLP trigger inversion (while not in general optimization). We evaluate the technique on over 1600 models (with roughly half of them having injected backdoors) on 3 prevailing NLP tasks, with 4 different backdoor attacks and 7 architectures. Our results show that the technique is able to effectively and efficiently detect and remove backdoors, outperforming 5 baseline methods. The code is available at https: //github.com/PurduePAML/DBS."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-45668b2a662c1a500fdcf4cb",
+            "url": "https://openreview.net/forum?id=ks5nebunVn_"
+          },
+          "b": {
+            "paper_id": "paper-672de293365ac3c000acf1d5",
+            "url": "https://proceedings.mlr.press/v162/shen22e.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Safety and Adversarial Risks in Large Language Models"
+        },
+        "sha256": "0b218cd9067574de2c80e4d0708e91b70bc1d9843fbe8161cd31103f28b32861"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-4d1934ab39c267c16dcd7f8e",
+        "task_sha256": "0b218cd9067574de2c80e4d0708e91b70bc1d9843fbe8161cd31103f28b32861",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper adapts ASCC’s convex-hull relaxation from word substitutions to backdoor trigger inversion over the full token dictionary.",
+          "inherited": "Optimizing a continuous convex combination of discrete token choices.",
+          "changed": "It uses a full-dictionary convex hull and a decreasing softmax temperature for backdoor inversion.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we introduce a novel Adversarial Sparse Convex Combination (ASCC) method."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In the NLP adversarial example generation technique ASCC (Dong et al., 2021), for each token in the input, they have a small substitute token list, and then define a convex hull over such list. The optimization hence looks for a value in the convex hull (a linear combination of the substitute tokens) that can induced misclassification. The substitute list is small for each token (in the scale of 10). In contrast, we consider all possible tokens (more than 30000) in our convex hull as the trigger can be any token and all tokens share the same convex hull."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we develop a novel optimization method for NLP backdoor inversion. We leverage a dynamically reducing temperature coefficient in the softmax function to provide changing loss landscapes to the optimizer"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Towards robustness against natural language word substitutions"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-45668b2a662c1a500fdcf4cb",
+              "paper_title": "Towards Robustness Against Natural Language Word Substitutions",
+              "origin_url": "https://openreview.net/forum?id=ks5nebunVn_",
+              "url": "https://arxiv.org/pdf/2107.13541",
+              "document_sha256": "ff7ca74afe037581b7323009bf7186e3bca736ee0884d4555335b9af8691e9dc",
+              "retrieved_at": "2026-11-29T09:44:27.161582+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we introduce a novel Adversarial Sparse Convex Combination (ASCC) method.",
+              "text_sha256": "33bb564cccbd7563acfa689caa41f34dec1da820b5c28f28044b142810272ef6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-672de293365ac3c000acf1d5",
+              "paper_title": "Constrained Optimization with Dynamic Bound-scaling for Effective NLP Backdoor Defense",
+              "origin_url": "https://proceedings.mlr.press/v162/shen22e.html",
+              "url": "https://proceedings.mlr.press/v162/shen22e/shen22e.pdf",
+              "document_sha256": "3f6b75c58d8e7ebe02693d5cf178f1c8bdad44d442b06e52ca7fb0c54434e871",
+              "retrieved_at": "2026-11-29T09:44:27.262723+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "In the NLP adversarial example generation technique ASCC (Dong et al., 2021), for each token in the input, they have a small substitute token list, and then define a convex hull over such list. The optimization hence looks for a value in the convex hull (a linear combination of the substitute tokens) that can induced misclassification. The substitute list is small for each token (in the scale of 10). In contrast, we consider all possible tokens (more than 30000) in our convex hull as the trigger can be any token and all tokens share the same convex hull.",
+              "text_sha256": "209f4724f147e83ee3cdf0dfec3b827d2a143f2b01d0cfebced6e0d10e008fea",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-672de293365ac3c000acf1d5",
+              "paper_title": "Constrained Optimization with Dynamic Bound-scaling for Effective NLP Backdoor Defense",
+              "origin_url": "https://proceedings.mlr.press/v162/shen22e.html",
+              "url": "https://proceedings.mlr.press/v162/shen22e/shen22e.pdf",
+              "document_sha256": "3f6b75c58d8e7ebe02693d5cf178f1c8bdad44d442b06e52ca7fb0c54434e871",
+              "retrieved_at": "2026-11-29T09:44:27.262723+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we develop a novel optimization method for NLP backdoor inversion. We leverage a dynamically reducing temperature coefficient in the softmax function to provide changing loss landscapes to the optimizer",
+              "text_sha256": "f9d4702f94c509398660ad4584508c2fb8eda2b234187b8e5ef661551fff212c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-672de293365ac3c000acf1d5",
+              "paper_title": "Constrained Optimization with Dynamic Bound-scaling for Effective NLP Backdoor Defense",
+              "origin_url": "https://proceedings.mlr.press/v162/shen22e.html",
+              "url": "https://proceedings.mlr.press/v162/shen22e/shen22e.pdf",
+              "document_sha256": "3f6b75c58d8e7ebe02693d5cf178f1c8bdad44d442b06e52ca7fb0c54434e871",
+              "retrieved_at": "2026-11-29T09:44:27.262723+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Towards robustness against natural language word substitutions",
+              "text_sha256": "963293cd326056999905c6d5c2540119d592a71af03b9265bc24bb618d96648e",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b418f83fd6957c0b39c6894c6f68c9dbd83ec461a0832e4505702233eafcccc1"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "72cf60e3f2b861737c051264072215215ec5c0658db0372b9a6f916f637b0af7",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:30.703635+00:00"
+  }
+}

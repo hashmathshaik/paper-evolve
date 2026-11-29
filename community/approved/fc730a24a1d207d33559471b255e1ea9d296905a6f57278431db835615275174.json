@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-195a544312c1523f589cf53a",
+        "a": "paper-82b49369847ea33ce81d6b6e",
+        "b": "paper-f6f1b85af294a5b6dce7a367",
+        "state": {
+          "paper_a": {
+            "title": "LST: Ladder Side-Tuning for Parameter and Memory Efficient Transfer Learning",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Fine-tuning large pre-trained models on downstream tasks has been adopted in a variety of domains recently. However, it is costly to update the entire parameter set of large pre-trained models. Although recently proposed parameter-efficient transfer learning (PETL) techniques allow updating a small subset of parameters (e.g. only using 2% of parameters) inside a pre-trained backbone network for a new task, they only reduce the training memory requirement by up to 30%. This is because the gradient computation for the trainable parameters still requires back-propagation through the large pre-trained backbone model. To address this, we propose Ladder Side-Tuning (LST), a new PETL technique that can reduce training memory requirements by more substantial amounts. Unlike existing parameter-efficient methods that insert additional parameters inside backbone networks, we train a ladder side network, a small and separate network that takes intermediate activations as input via shortcut connections (ladders) from backbone networks and makes predictions. LST has significantly lower memory requirements than previous methods, because it does not require back-propagation through the backbone network, but instead only through the side network and ladder connections. We evaluate our method with various models (T5 and CLIP-T5) on both natural language processing (GLUE) and vision-and-language (VQA, GQA, NLVR2, MSCOCO) tasks. LST saves 69% of the memory costs to fine-tune the whole network, while other methods only save 26% of that in similar parameter usages (hence, 2.7x more memory savings). Moreover, LST achieves higher accuracy than Adapter and LoRA in a low-memory regime. To further show the advantage of this better memory efficiency, we also apply LST to larger T5 models (T5-large, T5-3B), attaining better GLUE performance than full fine-tuning and other PETL methods. The trend also holds in the experiments on vision-and-language tasks, where LST achieves similar accuracy to other PETL methods when training a similar number of parameters while also having 2.7x more memory savings. Our code is available at: https://github.com/ylsung/Ladder-Side-Tuning."
+          },
+          "paper_b": {
+            "title": "Make Pre-trained Model Reversible: From Parameter to Memory Efficient Fine-Tuning",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Parameter-efficient fine-tuning (PEFT) of pre-trained language models (PLMs) has emerged as a highly successful approach, with training only a small number of parameters without sacrificing performance and becoming the de-facto learning paradigm with the increasing size of PLMs. However, existing PEFT methods are not memory-efficient, because they still require caching most of the intermediate activations for the gradient calculation, akin to fine-tuning. One effective way to reduce the activation memory is to apply a reversible model, so the intermediate activations are not necessary to be cached and can be recomputed. Nevertheless, modifying a PLM to its reversible variant is not straightforward, since the reversible model has a distinct architecture from the currently released PLMs. In this paper, we first investigate what is a key factor for the success of existing PEFT methods, and realize that it's essential to preserve the PLM's starting point when initializing a PEFT method. With this finding, we propose memory-efficient fine-tuning (MEFT) that inserts adapters into a PLM, preserving the PLM's starting point and making it reversible without additional pre-training. We evaluate MEFT on the GLUE benchmark and five question-answering tasks with various backbones, BERT, RoBERTa, BART and OPT. MEFT significantly reduces the activation memory up to 84% of full fine-tuning with a negligible amount of trainable parameters. Moreover, MEFT achieves the same score on GLUE and a comparable score on the question-answering tasks as full fine-tuning. A similar finding is also observed for the image classification task."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-82b49369847ea33ce81d6b6e",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/54801e196796134a2b0ae5e8adef502f-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-f6f1b85af294a5b6dce7a367",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/3151e460c41ba67dc55412861184ef35-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "8fc9336f866a57a7b3bd2a79cf7001bd759f72bc5ce94531bd767afd011d9d75"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-195a544312c1523f589cf53a",
+        "task_sha256": "8fc9336f866a57a7b3bd2a79cf7001bd759f72bc5ce94531bd767afd011d9d75",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper reports that LST needs knowledge distillation to initialise its side layers and is unstable, and proposes a reversible fine-tuning method with less activation memory.",
+          "inherited": "Memory-efficient fine-tuning that avoids caching backbone activations.",
+          "changed": "Making the pre-trained model reversible while preserving its starting point.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose Ladder Side-Tuning (LST), a new PETL technique that can reduce training memory requirements by more substantial amounts."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "LST requires knowledge distillation to initialize the added layers and is not stable [21]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose memory-efficient fine-tuning (MEFT)"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "LST: ladder side-tuning for parameter and memory efficient transfer learning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-82b49369847ea33ce81d6b6e",
+              "paper_title": "LST: Ladder Side-Tuning for Parameter and Memory Efficient Transfer Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/54801e196796134a2b0ae5e8adef502f-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/54801e196796134a2b0ae5e8adef502f-Paper-Conference.pdf",
+              "document_sha256": "682eb1ca1158c3c13e17e27b0b48b0f7ae48119aa809704c9a08bd8dc431aef5",
+              "retrieved_at": "2026-11-29T09:06:49.610324+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose Ladder Side-Tuning (LST), a new PETL technique that can reduce training memory requirements by more substantial amounts.",
+              "text_sha256": "868247c3590663b3dfa930623b74bf7b59421de8c6237387f272f95b712a044c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f6f1b85af294a5b6dce7a367",
+              "paper_title": "Make Pre-trained Model Reversible: From Parameter to Memory Efficient Fine-Tuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/3151e460c41ba67dc55412861184ef35-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/3151e460c41ba67dc55412861184ef35-Paper-Conference.pdf",
+              "document_sha256": "ab0f2ee929ba2feea467e227e6098ccaddd074e6afb47aa2631bd4f29a67ad62",
+              "retrieved_at": "2026-11-29T09:06:49.728946+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 9,
+              "text": "LST requires knowledge distillation to initialize the added layers and is not stable [21]",
+              "text_sha256": "24be6a63150fed50cf08d4d615c2b2fd9563b2130c9a35e40b1b68bc9b8b7567",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f6f1b85af294a5b6dce7a367",
+              "paper_title": "Make Pre-trained Model Reversible: From Parameter to Memory Efficient Fine-Tuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/3151e460c41ba67dc55412861184ef35-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/3151e460c41ba67dc55412861184ef35-Paper-Conference.pdf",
+              "document_sha256": "ab0f2ee929ba2feea467e227e6098ccaddd074e6afb47aa2631bd4f29a67ad62",
+              "retrieved_at": "2026-11-29T09:06:49.728946+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose memory-efficient fine-tuning (MEFT)",
+              "text_sha256": "3c38e3fb10c194f980d34b5f2f7139902a2fcdd98e6d9700fb6e2dc88052f6a4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f6f1b85af294a5b6dce7a367",
+              "paper_title": "Make Pre-trained Model Reversible: From Parameter to Memory Efficient Fine-Tuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/3151e460c41ba67dc55412861184ef35-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/3151e460c41ba67dc55412861184ef35-Paper-Conference.pdf",
+              "document_sha256": "ab0f2ee929ba2feea467e227e6098ccaddd074e6afb47aa2631bd4f29a67ad62",
+              "retrieved_at": "2026-11-29T09:06:49.728946+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "LST: ladder side-tuning for parameter and memory efficient transfer learning",
+              "text_sha256": "65e1cb74edabbbd5d9f653aff373c72df5cc9fefc16796ec2ab64239332c0703",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "f0bcc51469415d00d83155ecbc5af3645e47c0ce5c09111ef962f8af0ee09c27"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "fc730a24a1d207d33559471b255e1ea9d296905a6f57278431db835615275174",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:14.380673+00:00"
+  }
+}

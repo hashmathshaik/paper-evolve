@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Optimizing Language Model Training Through Instruction and Data Selection",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-289e0621c91698f91904599a",
+        "a": "paper-cce5963fedb7c57a324cc754",
+        "b": "paper-1d93c978bd1dc24098c4fd04",
+        "state": {
+          "paper_a": {
+            "title": "Prioritized Training on Points that are Learnable, Worth Learning, and not yet Learnt",
+            "year": 2022,
+            "venue": "ICML",
+            "abstract": "Training on web-scale data can take months. But much computation and time is wasted on redundant and noisy points that are already learnt or not learnable. To accelerate training, we introduce Reducible Holdout Loss Selection (RHO-LOSS), a simple but principled technique which selects approximately those points for training that most reduce the model’s generalization loss. As a result, RHO-LOSS mitigates the weaknesses of existing data selection methods: techniques from the optimization literature typically select \"hard\" (e.g. high loss) points, but such points are often noisy (not learnable) or less task-relevant. Conversely, curriculum learning prioritizes \"easy\" points, but such points need not be trained on once learned. In contrast, RHO-LOSS selects points that are learnable, worth learning, and not yet learnt. RHO-LOSS trains in far fewer steps than prior art, improves accuracy, and speeds up training on a wide range of datasets, hyperparameters, and architectures (MLPs, CNNs, and BERT). On the large web-scraped image dataset Clothing-1M, RHO-LOSS trains in 18x fewer steps and reaches 2% higher final accuracy than uniform data shuffling."
+          },
+          "paper_b": {
+            "title": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "The mixture proportions of pretraining data domains (e.g., Wikipedia, books, web text) greatly affect language model (LM) performance. In this paper, we propose Domain Reweighting with Minimax Optimization (DoReMi), which first trains a small proxy model using group distributionally robust optimization (Group DRO) over domains to produce domain weights (mixture proportions) without knowledge of downstream tasks. We then resample a dataset with these domain weights and train a larger, full-sized model. In our experiments, we use DoReMi on a 280M-parameter proxy model to set the domain weights for training an 8B-parameter model (30x larger) more efficiently. On The Pile, DoReMi improves perplexity across all domains, even when it downweights a domain. DoReMi improves average few-shot downstream accuracy by 6.5% points over a baseline model trained using The Pile's default domain weights and reaches the baseline accuracy with 2.6x fewer training steps. On the GLaM dataset, DoReMi, which has no knowledge of downstream tasks, even matches the performance of using domain weights tuned on downstream tasks."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-cce5963fedb7c57a324cc754",
+            "url": "https://proceedings.mlr.press/v162/mindermann22a.html"
+          },
+          "b": {
+            "paper_id": "paper-1d93c978bd1dc24098c4fd04",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/dcba6be91359358c2355cd920da3fcbd-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Optimizing Language Model Training Through Instruction and Data Selection"
+        },
+        "sha256": "6b0b8b97cb55ce6ad6582e4d0de92e9cfcac66b085e35b01c9a42a3f57374294"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-289e0621c91698f91904599a",
+        "task_sha256": "6b0b8b97cb55ce6ad6582e4d0de92e9cfcac66b085e35b01c9a42a3f57374294",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper follows the earlier paper in using excess loss relative to a reference model, but uses it to reweight domains rather than select examples.",
+          "inherited": "The excess loss: the loss gap between the model being trained and a pretrained reference model.",
+          "changed": "It uses the excess loss in Group DRO over domains to produce data mixture weights instead of sub-selecting minibatch examples.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we introduce Reducible Holdout Loss Selection (RHOLOSS), a simple but principled technique which selects approximately those points for training that most reduce the"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "minimizing the worst-case excess loss over domains, following Oren et al. [35]; Mindermann et al. [30]."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose Domain Reweighting with Minimax Optimization (DoReMi), which first trains a small proxy model using group distributionally robust optimization (Group DRO) over domains"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Prioritized training on points that are learnable, worth learning, and not yet learnt"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-cce5963fedb7c57a324cc754",
+              "paper_title": "Prioritized Training on Points that are Learnable, Worth Learning, and not yet Learnt",
+              "origin_url": "https://proceedings.mlr.press/v162/mindermann22a.html",
+              "url": "https://proceedings.mlr.press/v162/mindermann22a/mindermann22a.pdf",
+              "document_sha256": "c8fa73e9256cb70ade58d23b498b4164d601514850add790e1f63a1b3e46cbbe",
+              "retrieved_at": "2026-11-29T09:00:39.111731+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we introduce Reducible Holdout Loss Selection (RHOLOSS), a simple but principled technique which selects approximately those points for training that most reduce the",
+              "text_sha256": "c5dceef1c3a4c8007f2761c62f5c0212ed3fadb7faf0dc0ad632e674ffdaf9d7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1d93c978bd1dc24098c4fd04",
+              "paper_title": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/dcba6be91359358c2355cd920da3fcbd-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/dcba6be91359358c2355cd920da3fcbd-Paper-Conference.pdf",
+              "document_sha256": "6bf62c211048c07b786a2d9146e6ffaf38ef8af744eebdbe5281cdaf827227b4",
+              "retrieved_at": "2026-11-29T09:00:39.233933+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "minimizing the worst-case excess loss over domains, following Oren et al. [35]; Mindermann et al. [30].",
+              "text_sha256": "634da356d457920acd428375e308f79f0a1b08787118a3bdb5930d0d67a71b88",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1d93c978bd1dc24098c4fd04",
+              "paper_title": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/dcba6be91359358c2355cd920da3fcbd-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/dcba6be91359358c2355cd920da3fcbd-Paper-Conference.pdf",
+              "document_sha256": "6bf62c211048c07b786a2d9146e6ffaf38ef8af744eebdbe5281cdaf827227b4",
+              "retrieved_at": "2026-11-29T09:00:39.233933+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose Domain Reweighting with Minimax Optimization (DoReMi), which first trains a small proxy model using group distributionally robust optimization (Group DRO) over domains",
+              "text_sha256": "9ff39b1f1ed415229fc085a9b0d96ef48cee024267151428b80e49d1a2646959",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1d93c978bd1dc24098c4fd04",
+              "paper_title": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/dcba6be91359358c2355cd920da3fcbd-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/dcba6be91359358c2355cd920da3fcbd-Paper-Conference.pdf",
+              "document_sha256": "6bf62c211048c07b786a2d9146e6ffaf38ef8af744eebdbe5281cdaf827227b4",
+              "retrieved_at": "2026-11-29T09:00:39.233933+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "Prioritized training on points that are learnable, worth learning, and not yet learnt",
+              "text_sha256": "d97f8a5792eaa090993f377273646df25b204f2e24da75f24bd02f76cf2d54ab",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "a4f9651fe26fef6af1f9d4da4e9b8feb5ff356d46f84a5197a295ccabcb2ca4d"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "aa48e2b951886132f0259c09ee229348ee0538169394fc12ad6c9fb6ee7803df",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:19.243505+00:00"
+  }
+}

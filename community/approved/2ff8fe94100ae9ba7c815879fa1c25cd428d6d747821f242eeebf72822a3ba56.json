@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-105e1a9787ebbd2b18f2462d",
+        "a": "paper-75e50c01530aa0fdfc3c4b76",
+        "b": "paper-9317bfe4fd3a97d3e6217178",
+        "state": {
+          "paper_a": {
+            "title": "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time",
+            "year": 2022,
+            "venue": "ICML",
+            "abstract": "The conventional recipe for maximizing model accuracy is to (1) train multiple models with various hyperparameters and (2) pick the individual model which performs best on a held-out validation set, discarding the remainder. In this paper, we revisit the second step of this procedure in the context of fine-tuning large pre-trained models, where fine-tuned models often appear to lie in a single low error basin. We show that averaging the weights of multiple models fine-tuned with different hyperparameter configurations often improves accuracy and robustness. Unlike a conventional ensemble, we may average many models without incurring any additional inference or memory costs—we call the results “model soups.” When fine-tuning large pre-trained models such as CLIP, ALIGN, and a ViT-G pre-trained on JFT, our soup recipe provides significant improvements over the best model in a hyperparameter sweep on ImageNet. The resulting ViT-G model, which attains 90.94% top-1 accuracy on ImageNet, achieved a new state of the art. Furthermore, we show that the model soup approach extends to multiple image classification and natural language processing tasks, improves out-of-distribution performance, and improves zero-shot performance on new downstream tasks. Finally, we analytically relate the performance similarity of weight-averaging and logit-ensembling to flatness of the loss and confidence of the predictions, and validate this relation empirically. Code is available at https://github.com/mlfoundations/model-soups."
+          },
+          "paper_b": {
+            "title": "Instant Soup: Cheap Pruning Ensembles in A Single Pass Can Draw Lottery Tickets from Large Models",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Large pre-trained transformers have been receiving explosive attention in the past few years, due to their acculturation for numerous downstream applications via fine-tuning, but their exponentially increasing parameter counts are becoming a primary hurdle to even just fine-tune them without industry-standard hardware. Recently, Lottery Ticket Hypothesis (LTH) and its variants, have been exploited to prune these large pre-trained models generating subnetworks which can achieve similar performance as their dense counterparts, but LTH pragmatism is enormously inhibited by repetitive full training and pruning routine of iterative magnitude pruning (IMP) which worsens with increasing model size. Motivated by the recent observations of model soups, which suggest that fine-tuned weights of multiple models can be merged to a better minima, we propose Instant Soup Pruning (ISP) to generate lottery ticket quality subnetworks, using a fraction of the original IMP cost by replacing the expensive intermediate pruning stages of IMP with computationally efficient weak mask generation and aggregation routine. More specifically, during the mask generation stage, ISP takes a small handful of iterations using varying training protocols and data subsets to generate many weak and noisy subnetworks, and superpose them to average out the noise creating a high-quality denoised subnetwork. Our extensive experiments and ablation on two popular large-scale pre-trained models: $\\texttt{CLIP} (unexplored in pruning till date)$ and $\\texttt{BERT}$ across multiple benchmark vision $\\texttt{\\{MNIST, SVHN, Cars, GTSRB, CIFAR-10, CIFAR-100\\}}$ and language datasets $\\texttt{\\{MNLI, QNLI, QQP, SST, ...\\}}$ validate the effectiveness of ISP compared to several state-of-the-art pruning methods. Additionally, we show that ISP can be easily modified with minimal overhead to produce benefits comparable to model soups, without the prerequisite to generate multiple candidates fine-tuned models. Codes are available at: https://github.com/VITA-Group/instant_soup."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-75e50c01530aa0fdfc3c4b76",
+            "url": "https://proceedings.mlr.press/v162/wortsman22a.html"
+          },
+          "b": {
+            "paper_id": "paper-9317bfe4fd3a97d3e6217178",
+            "url": "https://proceedings.mlr.press/v202/jaiswal23b.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "374afc69efec7a549dcb5b48fff38c33b6b5d15ff58f11f4848539f487cba766"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-105e1a9787ebbd2b18f2462d",
+        "task_sha256": "374afc69efec7a549dcb5b48fff38c33b6b5d15ff58f11f4848539f487cba766",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "Instant Soup Pruning adapts the model-soup averaging idea to superposing noisy subnetworks during pruning.",
+          "inherited": "Combining multiple model candidates to obtain a better result.",
+          "changed": "It superposes weak subnetworks generated from a small training subset for cheaper pruning.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We show that averaging the weights of multiple models finetuned with different hyperparameter configurations often improves accuracy and robustness."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "(Wortsman et al., 2022a) proposed to average fine-tuned models across independent runs with hyperparameter diversity, modifying all the weights of the"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose Instant Soup Pruning (ISP), a model soupinspired perspective dedicated to generating lottery ticket quality subnetworks, using a fraction of the original IMP cost. More specifically, ISP uses a miniature random subset of training data to generate many weak and noisy subnetworks, and superpose them to average out the noise creating a high-quality denoised subnetwork."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-75e50c01530aa0fdfc3c4b76",
+              "paper_title": "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time",
+              "origin_url": "https://proceedings.mlr.press/v162/wortsman22a.html",
+              "url": "https://proceedings.mlr.press/v162/wortsman22a/wortsman22a.pdf",
+              "document_sha256": "5f7e770b7bfea7463a2909694b1692804fc57d79ccbc54e7dac92855844bfb9c",
+              "retrieved_at": "2026-11-29T09:39:57.664805+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We show that averaging the weights of multiple models finetuned with different hyperparameter configurations often improves accuracy and robustness.",
+              "text_sha256": "ea59e340311d3e58c3c64ffdbeb3565528137fff166dfee45bf5260e2deab4e9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9317bfe4fd3a97d3e6217178",
+              "paper_title": "Instant Soup: Cheap Pruning Ensembles in A Single Pass Can Draw Lottery Tickets from Large Models",
+              "origin_url": "https://proceedings.mlr.press/v202/jaiswal23b.html",
+              "url": "https://proceedings.mlr.press/v202/jaiswal23b/jaiswal23b.pdf",
+              "document_sha256": "aafca732869c5d4ca42cf7135000c7c5705ac00359cfe80acf4058c9faf42331",
+              "retrieved_at": "2026-11-29T09:39:57.905711+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 8,
+              "text": "(Wortsman et al., 2022a) proposed to average fine-tuned models across independent runs with hyperparameter diversity, modifying all the weights of the",
+              "text_sha256": "ba36153b7f594864d5bef75480c4b0384b3c1eb9eaa758150c0a5d4aed6356bb",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9317bfe4fd3a97d3e6217178",
+              "paper_title": "Instant Soup: Cheap Pruning Ensembles in A Single Pass Can Draw Lottery Tickets from Large Models",
+              "origin_url": "https://proceedings.mlr.press/v202/jaiswal23b.html",
+              "url": "https://proceedings.mlr.press/v202/jaiswal23b/jaiswal23b.pdf",
+              "document_sha256": "aafca732869c5d4ca42cf7135000c7c5705ac00359cfe80acf4058c9faf42331",
+              "retrieved_at": "2026-11-29T09:39:57.905711+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "We propose Instant Soup Pruning (ISP), a model soupinspired perspective dedicated to generating lottery ticket quality subnetworks, using a fraction of the original IMP cost. More specifically, ISP uses a miniature random subset of training data to generate many weak and noisy subnetworks, and superpose them to average out the noise creating a high-quality denoised subnetwork.",
+              "text_sha256": "186eb5aee78f0fe7018f74e80f239b2ef9534b4435858539fc4fce0e7ac44228",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9317bfe4fd3a97d3e6217178",
+              "paper_title": "Instant Soup: Cheap Pruning Ensembles in A Single Pass Can Draw Lottery Tickets from Large Models",
+              "origin_url": "https://proceedings.mlr.press/v202/jaiswal23b.html",
+              "url": "https://proceedings.mlr.press/v202/jaiswal23b/jaiswal23b.pdf",
+              "document_sha256": "aafca732869c5d4ca42cf7135000c7c5705ac00359cfe80acf4058c9faf42331",
+              "retrieved_at": "2026-11-29T09:39:57.905711+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference",
+              "text_sha256": "e1797177ca909096d3d07131c6efca0ec122ff6e95d271dc9c27018e0850261d",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "46449030a00afc0520dd19caf34c868fb7f471f1e6ba3e3fb8ff305c149e2f5f"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "2ff8fe94100ae9ba7c815879fa1c25cd428d6d747821f242eeebf72822a3ba56",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:12.040266+00:00"
+  }
+}

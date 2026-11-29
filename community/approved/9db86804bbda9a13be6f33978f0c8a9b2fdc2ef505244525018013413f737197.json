@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reinforcement Learning Methods and Policies",
+    "area": "Reinforcement Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d5cd29b234b8174e24472939",
+        "a": "paper-b0c3c3ffcaa4e94a552785e3",
+        "b": "paper-6051f661f327954deee254c7",
+        "state": {
+          "paper_a": {
+            "title": "Is Pessimism Provably Efficient for Offline RL?",
+            "year": 2021,
+            "venue": "ICML",
+            "abstract": "We study offline reinforcement learning (RL), which aims to learn an optimal policy based on a dataset collected a priori. Due to the lack of further interactions with the environment, offline RL suffers from the insufficient coverage of the dataset, which eludes most existing theoretical analysis. In this paper, we propose a pessimistic variant of the value iteration algorithm (PEVI), which incorporates an uncertainty quantifier as the penalty function. Such a penalty function simply flips the sign of the bonus function for promoting exploration in online RL, which makes it easily implementable and compatible with general function approximators. Without assuming the sufficient coverage of the dataset, we establish a data-dependent upper bound on the suboptimality of PEVI for general Markov decision processes (MDPs). When specialized to linear MDPs, it matches the information-theoretic lower bound up to multiplicative factors of the dimension and horizon. In other words, pessimism is not only provably efficient but also minimax optimal. In particular, given the dataset, the learned policy serves as the “best effort” among all policies, as no other policies can do better. Our theoretical analysis identifies the critical role of pessimism in eliminating a notion of spurious correlation, which emerges from the “irrelevant” trajectories that are less covered by the dataset and not informative for the optimal policy."
+          },
+          "paper_b": {
+            "title": "Corruption-Robust Offline Reinforcement Learning with General Function Approximation",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "We investigate the problem of corruption robustness in offline reinforcement learning (RL) with general function approximation, where an adversary can corrupt each sample in the offline dataset, and the corruption level $\\zeta\\geq0$ quantifies the cumulative corruption amount over $n$ episodes and $H$ steps. Our goal is to find a policy that is robust to such corruption and minimizes the suboptimality gap with respect to the optimal policy for the uncorrupted Markov decision processes (MDPs). Drawing inspiration from the uncertainty-weighting technique from the robust online RL setting \\citep{he2022nearly,ye2022corruptionrobust}, we design a new uncertainty weight iteration procedure to efficiently compute on batched samples and propose a corruption-robust algorithm for offline RL. Notably, under the assumption of single policy coverage and the knowledge of $\\zeta$, our proposed algorithm achieves a suboptimality bound that is worsened by an additive factor of $\\mathcal O(\\zeta \\cdot (\\text CC(\\lambda,\\hat{\\mathcal F},\\mathcal Z_n^H))^{1/2} (C(\\hat{\\mathcal F},\\mu))^{-1/2} n^{-1})$ due to the corruption. Here $\\text CC(\\lambda,\\hat{\\mathcal F},\\mathcal Z_n^H)$ is the coverage coefficient that depends on the regularization parameter $\\lambda$, the confidence set $\\hat{\\mathcal F}$, and the dataset $\\mathcal Z_n^H$, and $C(\\hat{\\mathcal F},\\mu)$ is a coefficient that depends on $\\hat{\\mathcal F}$ and the underlying data distribution $\\mu$. When specialized to linear MDPs, the corruption-dependent error term reduces to $\\mathcal O(\\zeta d n^{-1})$ with $d$ being the dimension of the feature map, which matches the existing lower bound for corrupted linear MDPs. This suggests that our analysis is tight in terms of the corruption-dependent term."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-b0c3c3ffcaa4e94a552785e3",
+            "url": "https://proceedings.mlr.press/v139/jin21e.html"
+          },
+          "b": {
+            "paper_id": "paper-6051f661f327954deee254c7",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/71b52a5b3fe2e9303433a174b60e160d-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reinforcement Learning Methods and Policies"
+        },
+        "sha256": "963e497289732fe52cc7ec88d6086d1779cb9246c4f9565338578e66c1e7b8e3"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d5cd29b234b8174e24472939",
+        "task_sha256": "963e497289732fe52cc7ec88d6086d1779cb9246c4f9565338578e66c1e7b8e3",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper builds a corruption-robust offline RL algorithm by combining uncertainty weighting with pessimistic value iteration.",
+          "inherited": "Pessimistic value iteration with an uncertainty penalty for offline RL.",
+          "changed": "It adds uncertainty weights so the method tolerates adversarially corrupted samples.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we propose a pessimistic variant of the value iteration algorithm (PEVI), which incorporates an uncertainty quantifier as the penalty function."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we integrate the uncertainty weight iteration algorithm with the pessimistic value iteration (PEVI) algorithm [24], and propose a CorruptionRobust PEVI (CR-PEVI) in Algorithm 2."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We investigate the problem of corruption robustness in offline reinforcement learning (RL) with general function approximation, where an adversary can corrupt each sample in the offline dataset"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Is pessimism provably efficient for offline rl"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-b0c3c3ffcaa4e94a552785e3",
+              "paper_title": "Is Pessimism Provably Efficient for Offline RL?",
+              "origin_url": "https://proceedings.mlr.press/v139/jin21e.html",
+              "url": "https://proceedings.mlr.press/v139/jin21e/jin21e.pdf",
+              "document_sha256": "205d77d0e47a753161a45637e7629b0fc62bc1dc8d53edf8083300a8cd9bc9b2",
+              "retrieved_at": "2026-11-29T08:59:36.438411+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we propose a pessimistic variant of the value iteration algorithm (PEVI), which incorporates an uncertainty quantifier as the penalty function.",
+              "text_sha256": "e6dfdb8bf08cd885e99ab4080cceda5250067a87962bf0f997db27afe2402c82",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6051f661f327954deee254c7",
+              "paper_title": "Corruption-Robust Offline Reinforcement Learning with General Function Approximation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/71b52a5b3fe2e9303433a174b60e160d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/71b52a5b3fe2e9303433a174b60e160d-Paper-Conference.pdf",
+              "document_sha256": "df3c060f2c7ef10dbc5579bfbc852aca1253541c6fe54739d2913de6bef084ed",
+              "retrieved_at": "2026-11-29T08:59:36.570030+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 6,
+              "text": "we integrate the uncertainty weight iteration algorithm with the pessimistic value iteration (PEVI) algorithm [24], and propose a CorruptionRobust PEVI (CR-PEVI) in Algorithm 2.",
+              "text_sha256": "c9f242f828d18d10def9dc4bfe07eb499bdeefe1f17b50df253228a914d75d14",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6051f661f327954deee254c7",
+              "paper_title": "Corruption-Robust Offline Reinforcement Learning with General Function Approximation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/71b52a5b3fe2e9303433a174b60e160d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/71b52a5b3fe2e9303433a174b60e160d-Paper-Conference.pdf",
+              "document_sha256": "df3c060f2c7ef10dbc5579bfbc852aca1253541c6fe54739d2913de6bef084ed",
+              "retrieved_at": "2026-11-29T08:59:36.570030+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We investigate the problem of corruption robustness in offline reinforcement learning (RL) with general function approximation, where an adversary can corrupt each sample in the offline dataset",
+              "text_sha256": "23dad699e0769c766543d233817698832de101f51562ed747ed2dc5353f4ce47",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6051f661f327954deee254c7",
+              "paper_title": "Corruption-Robust Offline Reinforcement Learning with General Function Approximation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/71b52a5b3fe2e9303433a174b60e160d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/71b52a5b3fe2e9303433a174b60e160d-Paper-Conference.pdf",
+              "document_sha256": "df3c060f2c7ef10dbc5579bfbc852aca1253541c6fe54739d2913de6bef084ed",
+              "retrieved_at": "2026-11-29T08:59:36.570030+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Is pessimism provably efficient for offline rl",
+              "text_sha256": "8b8cd58dcbbbe37616d680d1fd472006de6780baf0f145f8043de72498439a14",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "926fdf414dde11b466d593f5d1d655cef7206afc29ba85b697097a89e2456428"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "9db86804bbda9a13be6f33978f0c8a9b2fdc2ef505244525018013413f737197",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:34:13.263581+00:00"
+  }
+}

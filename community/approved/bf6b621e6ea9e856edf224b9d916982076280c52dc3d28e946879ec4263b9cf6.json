@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e97813c8777a726985930eba",
+        "a": "paper-956142a610f445ff563c7e6b",
+        "b": "paper-ac90e56f016f933cfd82bd76",
+        "state": {
+          "paper_a": {
+            "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Transformers are slow and memory-hungry on long sequences, since the time and memory complexity of self-attention are quadratic in sequence length. Approximate attention methods have attempted to address this problem by trading off model quality to reduce the compute complexity, but often do not achieve wall-clock speedup. We argue that a missing principle is making attention algorithms IO-aware---accounting for reads and writes between levels of GPU memory. We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM. We analyze the IO complexity of FlashAttention, showing that it requires fewer HBM accesses than standard attention, and is optimal for a range of SRAM sizes. We also extend FlashAttention, yielding an approximate attention algorithm that is faster than any existing approximate attention method. FlashAttention, 3x speedup on GPT-2 (seq. length 1K), and 2.4x speedup on long-range arena (seq. length 1K-4K). FlashAttention, yielding higher quality models (0.7 better perplexity on GPT-2 and 6.4 points of lift on long-document classification) and entirely new capabilities: the first Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy) and Path-256 (seq. length 64K, 63.1% accuracy)."
+          },
+          "paper_b": {
+            "title": "I/O Complexity of Attention, or How Optimal is FlashAttention?",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Attention is at the heart of the popular Transformer architecture, yet suffers from quadratic time and memory complexity. In a recent significant development, FlashAttention shows that the I/O complexity of attention is the true bottleneck in scaling Transformers. Given two levels of memory hierarchy, a fast cache (e.g. GPU on-chip SRAM) where computation happens and a slow memory (e.g. GPU high-bandwidth memory) where the data resides, the I/O complexity measures the number of accesses to the slow memory. FlashAttention is an I/O-aware algorithm for self-attention that requires $\\frac{N^2d^2}{M}$ I/O operations where $N$ is the dimension of the attention matrix, $d$ is the head-dimension and $M$ is the size of cache. Naturally, to further reduce the computational costs of Attention, the authors ask the question: is FlashAttention’s I/O complexity optimal for every value of $M$? We resolve the above question in its full generality by showing an I/O complexity lower bound that matches the upper bound provided by FlashAttention for any values of $M \\geq d^2$ within any constant factors. Moreover, our lower bounds do not rely on using combinatorial matrix multiplication for computing the attention matrix: even if one uses fast matrix multiplication, the above I/O complexity bounds cannot be improved. Further, we give a better algorithm with lower I/O complexity for $M < d^2$, and show that it is optimal for combinatorial algorithms. We do so by introducing a new communication complexity protocol for matrix compression, and connecting communication complexity to I/O complexity. We believe this connection could be of independent interest and will find more applications in proving I/O complexity lower bounds in future."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-956142a610f445ff563c7e6b",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-ac90e56f016f933cfd82bd76",
+            "url": "https://proceedings.mlr.press/v235/saha24a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "a3f2c0e108c4b513133741320b2855c492edb5da6a3b1fba8e5c12f49f7e2c3e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e97813c8777a726985930eba",
+        "task_sha256": "a3f2c0e108c4b513133741320b2855c492edb5da6a3b1fba8e5c12f49f7e2c3e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper proves I/O lower bounds for attention and shows that the I/O complexity result of FlashAttention is optimal for large cache sizes.",
+          "inherited": "The IO-aware exact attention algorithm and its I/O complexity bound.",
+          "changed": "Matching lower bounds on attention I/O complexity, including a small-cache bound tied to matrix multiplication.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we show that the following result of (Dao et al., 2022) is optimal in terms of I/O complexity"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "the I/O complexity of self-attention is at least as high as the I/O complexity of computing matrix multiplication"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Flashattention: Fast and memory-efficient exact attention with io-awareness"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-956142a610f445ff563c7e6b",
+              "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/67d57c32e20fd0a7a302cb81d36e40d5-Paper-Conference.pdf",
+              "document_sha256": "315f252a8c791dd051ae84b531e4549465279c2a7264606a9cfe1f3495d9dfc8",
+              "retrieved_at": "2026-11-29T09:08:29.154016+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM",
+              "text_sha256": "c4e3081323f09edf8708051f99df95dce3e9e6e2843922e42ebdd2e4b844a573",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ac90e56f016f933cfd82bd76",
+              "paper_title": "I/O Complexity of Attention, or How Optimal is FlashAttention?",
+              "origin_url": "https://proceedings.mlr.press/v235/saha24a.html",
+              "url": "https://proceedings.mlr.press/v235/saha24a/saha24a.pdf",
+              "document_sha256": "141e17808e01ef3a07353ebbd2dfefcd62d3ae645a3508d6a73718ce80c14143",
+              "retrieved_at": "2026-11-29T09:08:29.279959+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "we show that the following result of (Dao et al., 2022) is optimal in terms of I/O complexity",
+              "text_sha256": "f44c743d6b8c45659d6c49690637ed0ada4f61adc35ed431e580401aaedca2fc",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ac90e56f016f933cfd82bd76",
+              "paper_title": "I/O Complexity of Attention, or How Optimal is FlashAttention?",
+              "origin_url": "https://proceedings.mlr.press/v235/saha24a.html",
+              "url": "https://proceedings.mlr.press/v235/saha24a/saha24a.pdf",
+              "document_sha256": "141e17808e01ef3a07353ebbd2dfefcd62d3ae645a3508d6a73718ce80c14143",
+              "retrieved_at": "2026-11-29T09:08:29.279959+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "the I/O complexity of self-attention is at least as high as the I/O complexity of computing matrix multiplication",
+              "text_sha256": "f656dafd2dd83e9d3e5e22e892f94876be5fa9b6384098e83ba30393c31b791f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ac90e56f016f933cfd82bd76",
+              "paper_title": "I/O Complexity of Attention, or How Optimal is FlashAttention?",
+              "origin_url": "https://proceedings.mlr.press/v235/saha24a.html",
+              "url": "https://proceedings.mlr.press/v235/saha24a/saha24a.pdf",
+              "document_sha256": "141e17808e01ef3a07353ebbd2dfefcd62d3ae645a3508d6a73718ce80c14143",
+              "retrieved_at": "2026-11-29T09:08:29.279959+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "Flashattention: Fast and memory-efficient exact attention with io-awareness",
+              "text_sha256": "3e21a972bdbaf5f6a2836c10d800bb326cb9145b9bc14a92c28c90089b659c1c",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "5b442cade684d15c50d73d21c9e338a3460597d1540acb240a06d848f4af2654"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "bf6b621e6ea9e856edf224b9d916982076280c52dc3d28e946879ec4263b9cf6",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:34:20.752394+00:00"
+  }
+}

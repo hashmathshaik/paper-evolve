@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-dd082f0e49a8694e46d036cb",
+        "a": "paper-72d77d580e07aca293be7716",
+        "b": "paper-ea3f898dd2f3df5d6f3a1f04",
+        "state": {
+          "paper_a": {
+            "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance. QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters~(LoRA). Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU. QLoRA introduces a number of innovations to save memory without sacrificing performance: (a) 4-bit NormalFloat (NF4), a new data type that is information-theoretically optimal for normally distributed weights (b) Double Quantization to reduce the average memory footprint by quantizing the quantization constants, and (c) Paged Optimziers to manage memory spikes. We use QLoRA to finetune more than 1,000 models, providing a detailed analysis of instruction following and chatbot performance across 8 instruction datasets, multiple model types (LLaMA, T5), and model scales that would be infeasible to run with regular finetuning (e.g. 33B and 65B parameter models). Our results show that QLoRA finetuning on a small, high-quality dataset leads to state-of-the-art results, even when using smaller models than the previous SoTA. We provide a detailed analysis of chatbot performance based on both human and GPT-4 evaluations, showing that GPT-4 evaluations are a cheap and reasonable alternative to human evaluation. Furthermore, we find that current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots. A lemon-picked analysis demonstrates where Guanaco fails compared to ChatGPT. We release all of our models and code, including CUDA kernels for 4-bit training."
+          },
+          "paper_b": {
+            "title": "IntLoRA: Integral Low-rank Adaptation of Quantized Diffusion Models",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Fine-tuning pre-trained diffusion models under limited budgets has gained great success. In particular, the recent advances that directly fine-tune the quantized weights using Low-rank Adaptation (LoRA) further reduces training costs. Despite these progress, we point out that existing adaptation recipes are not inference-efficient. Specifically, additional post-training quantization (PTQ) on tuned weights is needed during deployment, which results in noticeable performance drop when the bit-width is low. Based on this observation, we introduce IntLoRA, which adapts quantized diffusion models with integer-type low-rank parameters, to include inference efficiency during tuning. Specifically, IntLoRA enables pre-trained weights to remain quantized during training, facilitating fine-tuning on consumer-level GPUs. During inference, IntLoRA weights can be seamlessly merged into pre-trained weights to directly obtain quantized downstream weights without PTQ. Extensive experiments show our IntLoRA achieves significant speedup on both training and inference without losing performance."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-72d77d580e07aca293be7716",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-ea3f898dd2f3df5d6f3a1f04",
+            "url": "https://proceedings.mlr.press/v267/guo25f.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "b1f3213767db9315a5fffb27e50a370f0f4b99889d63390a6030303cb842fce4"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-dd082f0e49a8694e46d036cb",
+        "task_sha256": "b1f3213767db9315a5fffb27e50a370f0f4b99889d63390a6030303cb842fce4",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper addresses QLoRA's limitation that weights must be converted back to FP16 to merge with LoRA, by adapting quantized diffusion models with integer-type low-rank parameters.",
+          "inherited": "Fine-tuning low-rank adapters on top of quantized pretrained weights.",
+          "changed": "Integer-type low-rank parameters for quantized diffusion models, so inference efficiency is included during tuning.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "QLoRA (Dettmers et al., 2024) proposes to quantize the LLMs before fine-tuning the LLMs with LoRA. Despite the reduced GPU usage during training due to the import of only the quantized model, QLoRA does not maintain quantized at inference since the quantized weights need to be converted to FP16 again so as to be merged with the LoRA weights"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we introduce IntLoRA, which adapts quantized diffusion models with integer-type low-rank parameters, to include inference efficiency during tuning"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "QLoRA: Efficient finetuning of quantized llms"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-72d77d580e07aca293be7716",
+              "paper_title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/1feb87871436031bdc0f2beaa62a049b-Paper-Conference.pdf",
+              "document_sha256": "d60251227e6a42d3662bb3b9a93d86464dbff07755c1ae08014edda4608516cf",
+              "retrieved_at": "2026-11-29T09:29:12.621889+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance",
+              "text_sha256": "490c518c03690dd9d0cac1943e84dc73cd36bdcf7e7c49a98905c86b8d3f26f8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ea3f898dd2f3df5d6f3a1f04",
+              "paper_title": "IntLoRA: Integral Low-rank Adaptation of Quantized Diffusion Models",
+              "origin_url": "https://proceedings.mlr.press/v267/guo25f.html",
+              "url": "https://proceedings.mlr.press/v267/guo25f/guo25f.pdf",
+              "document_sha256": "81c04c0d7e6f8388ab926a555cdfb0f741300124c7c60cf0b6fc109c74fe9a56",
+              "retrieved_at": "2026-11-29T09:29:12.798628+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "QLoRA (Dettmers et al., 2024) proposes to quantize the LLMs before fine-tuning the LLMs with LoRA. Despite the reduced GPU usage during training due to the import of only the quantized model, QLoRA does not maintain quantized at inference since the quantized weights need to be converted to FP16 again so as to be merged with the LoRA weights",
+              "text_sha256": "152dfd149e4234f546b2b8beaba7f052e9c15304aea2f491625cfae2911af7b9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ea3f898dd2f3df5d6f3a1f04",
+              "paper_title": "IntLoRA: Integral Low-rank Adaptation of Quantized Diffusion Models",
+              "origin_url": "https://proceedings.mlr.press/v267/guo25f.html",
+              "url": "https://proceedings.mlr.press/v267/guo25f/guo25f.pdf",
+              "document_sha256": "81c04c0d7e6f8388ab926a555cdfb0f741300124c7c60cf0b6fc109c74fe9a56",
+              "retrieved_at": "2026-11-29T09:29:12.798628+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we introduce IntLoRA, which adapts quantized diffusion models with integer-type low-rank parameters, to include inference efficiency during tuning",
+              "text_sha256": "38e9589524651822913aeaebbd00f9a3def1b9d067fad4f3fd6cc14a454e0f83",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ea3f898dd2f3df5d6f3a1f04",
+              "paper_title": "IntLoRA: Integral Low-rank Adaptation of Quantized Diffusion Models",
+              "origin_url": "https://proceedings.mlr.press/v267/guo25f.html",
+              "url": "https://proceedings.mlr.press/v267/guo25f/guo25f.pdf",
+              "document_sha256": "81c04c0d7e6f8388ab926a555cdfb0f741300124c7c60cf0b6fc109c74fe9a56",
+              "retrieved_at": "2026-11-29T09:29:12.798628+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "QLoRA: Efficient finetuning of quantized llms",
+              "text_sha256": "553ff69bbc1ab0d5c4a5dab5d85a7ad1c1ea8992259125a6197efce1ab85a1b0",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "25ce64aa3f763ae1251dfc794f089186a34d254930ec1479609f174aa7a2d93a"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "aa229cb57b490e89b02d959acdb7b0b3abd90885089d8ba438a4e5f52574e1d6",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:34:15.540433+00:00"
+  }
+}

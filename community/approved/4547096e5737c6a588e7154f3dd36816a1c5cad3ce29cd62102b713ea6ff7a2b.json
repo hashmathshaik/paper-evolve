@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "3D Scene Reconstruction and Representation with Neural Methods",
+    "area": "3D Generation & Reconstruction",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-38500d485bbe6c77ba5c0741",
+        "a": "paper-65e4b925081f0627981ae06b",
+        "b": "paper-7a20ebf99e8e69f1ec0a1e8b",
+        "state": {
+          "paper_a": {
+            "title": "Volume Rendering of Neural Implicit Surfaces",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Neural volume rendering became increasingly popular recently due to its success in synthesizing novel views of a scene from a sparse set of input images. So far, the geometry learned by neural volume rendering techniques was modeled using a generic density function. Furthermore, the geometry itself was extracted using an arbitrary level set of the density function leading to a noisy, often low fidelity reconstruction.The goal of this paper is to improve geometry representation and reconstruction in neural volume rendering. We achieve that by modeling the volume density as a function of the geometry. This is in contrast to previous work modeling the geometry as a function of the volume density. In more detail, we define the volume density function as Laplace's cumulative distribution function (CDF) applied to a signed distance function (SDF) representation. This simple density representation has three benefits: (i) it provides a useful inductive bias to the geometry learned in the neural volume rendering process; (ii) it facilitates a bound on the opacity approximation error, leading to an accurate sampling of the viewing ray. Accurate sampling is important to provide a precise coupling of geometry and radiance; and (iii) it allows efficient unsupervised disentanglement of shape and appearance in volume rendering.Applying this new density representation to challenging scene multiview datasets produced high quality geometry reconstructions, outperforming relevant baselines. Furthermore, switching shape and appearance between scenes is possible due to the disentanglement of the two."
+          },
+          "paper_b": {
+            "title": "Meta 3D AssetGen: Text-to-Mesh Generation with High-Quality Geometry, Texture, and PBR Materials",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "We present Meta 3D AssetGen (AssetGen), a significant advancement in text-to-3D generation which produces faithful, high-quality meshes with texture and material control. Compared to works that bake shading in the 3D object’s appearance, AssetGen outputs physically-based rendering (PBR) materials, supporting realistic relighting. AssetGen generates first several views of the object with separate shaded and albedo appearance channels, and then reconstructs colours, metalness and roughness in 3D, using a deferred shading loss for efficient supervision. It also uses a sign-distance function to represent 3D shape more reliably and introduces acorresponding loss for direct shape supervision. This is implemented using fused kernels for high memory efficiency. After mesh extraction, a texture refinement transformer operating in UV space significantly improves sharpness and details. AssetGen achieves 17% improvement in Chamfer Distance and 40% in LPIPS over the best concurrent work for few-view reconstruction, and a human preference of 72% over the best industry competitors of comparable speed, including those that support PBR. Project page with generated assets: https://assetgen.github.io"
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-65e4b925081f0627981ae06b",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/25e2a30f44898b9f3e978b1786dcd85c-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-7a20ebf99e8e69f1ec0a1e8b",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/123cfe7d8b7702ac97aaf4468fc05fa5-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "3D Scene Reconstruction and Representation with Neural Methods"
+        },
+        "sha256": "636d7f3af10b5413a3dfbf57b6548cdaff6dc4553c5c25219a68fe6555f8e415"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-38500d485bbe6c77ba5c0741",
+        "task_sha256": "636d7f3af10b5413a3dfbf57b6548cdaff6dc4553c5c25219a68fe6555f8e415",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "AssetGen renders its SDF representation with the VolSDF density formula inside its reconstruction kernel.",
+          "inherited": "Converting signed distance values to volume density for rendering.",
+          "changed": "The VolSDF renderer is fused into a GPU kernel within a text- or image-to-mesh generator.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose VolSDF to devise a different model for the density in neural volume rendering"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we extend the Lightplane rendering GPU kernel with a VolSDF [108] renderer using Eq. (2)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We present Meta 3D AssetGen, a novel text- or image-conditioned generator of 3D meshes with physically-based rendering materials"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Volume rendering of neural implicit surfaces"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-65e4b925081f0627981ae06b",
+              "paper_title": "Volume Rendering of Neural Implicit Surfaces",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/25e2a30f44898b9f3e978b1786dcd85c-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/25e2a30f44898b9f3e978b1786dcd85c-Paper.pdf",
+              "document_sha256": "e99abab2b67f84237db1bfe9762de3e30ba45fe527edf5533208cd9b727485e3",
+              "retrieved_at": "2026-11-29T09:03:26.484301+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose VolSDF to devise a different model for the density in neural volume rendering",
+              "text_sha256": "d0770e3fd1e85095c40c8c3710966fff6382658b0994340fe331728674d6f883",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7a20ebf99e8e69f1ec0a1e8b",
+              "paper_title": "Meta 3D AssetGen: Text-to-Mesh Generation with High-Quality Geometry, Texture, and PBR Materials",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/123cfe7d8b7702ac97aaf4468fc05fa5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/123cfe7d8b7702ac97aaf4468fc05fa5-Paper-Conference.pdf",
+              "document_sha256": "e033b0e5e2fb576d3ea0a653d9525905418f93b7917286a9f9e6859bd6e43cb1",
+              "retrieved_at": "2026-11-29T09:03:26.645429+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "we extend the Lightplane rendering GPU kernel with a VolSDF [108] renderer using Eq. (2)",
+              "text_sha256": "bfd30cd3abfb1dbb7ff17cbf00a85add0a8bab18be5dbb48f4418246be95ce7a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7a20ebf99e8e69f1ec0a1e8b",
+              "paper_title": "Meta 3D AssetGen: Text-to-Mesh Generation with High-Quality Geometry, Texture, and PBR Materials",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/123cfe7d8b7702ac97aaf4468fc05fa5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/123cfe7d8b7702ac97aaf4468fc05fa5-Paper-Conference.pdf",
+              "document_sha256": "e033b0e5e2fb576d3ea0a653d9525905418f93b7917286a9f9e6859bd6e43cb1",
+              "retrieved_at": "2026-11-29T09:03:26.645429+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We present Meta 3D AssetGen, a novel text- or image-conditioned generator of 3D meshes with physically-based rendering materials",
+              "text_sha256": "26e7919f84c3341d4daab49071885f55f500c07cf89707f4588b898727b34c85",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7a20ebf99e8e69f1ec0a1e8b",
+              "paper_title": "Meta 3D AssetGen: Text-to-Mesh Generation with High-Quality Geometry, Texture, and PBR Materials",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/123cfe7d8b7702ac97aaf4468fc05fa5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/123cfe7d8b7702ac97aaf4468fc05fa5-Paper-Conference.pdf",
+              "document_sha256": "e033b0e5e2fb576d3ea0a653d9525905418f93b7917286a9f9e6859bd6e43cb1",
+              "retrieved_at": "2026-11-29T09:03:26.645429+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 17,
+              "text": "Volume rendering of neural implicit surfaces",
+              "text_sha256": "8facc14422279146b29496f7490b28f11be250e703dccbfe4a8e3e8be07ade1a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "09c729b54fcc415467075061f40a3aa1f5a2a7e739f87c0bbefdf854b1ddcba5"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "4547096e5737c6a588e7154f3dd36816a1c5cad3ce29cd62102b713ea6ff7a2b",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:24.253874+00:00"
+  }
+}

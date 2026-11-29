@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-2eef14aa7d3971a8f33f3947",
+        "a": "paper-52d81d62ba9ec7ce93720fb6",
+        "b": "paper-6e963f00a6c9c8a8cb04fdd0",
+        "state": {
+          "paper_a": {
+            "title": "QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "We introduce QuaRot, a new Quantization scheme based on Rotations, which is able to quantize LLMs end-to-end, including all weights, activations, and KV cache in 4 bits. QuaRot rotates LLMs in a way that removes outliers from the hidden state without changing the output, making quantization easier. This computational invariance is applied to the hidden state (residual) of the LLM, as well as to the activations of the feed-forward components, aspects of the attention mechanism, and to the KV cache. The result is a quantized model where all matrix multiplications are performed in 4 bits, without any channels identified for retention in higher precision. Our 4-bit quantized LLAMA2-70B model has losses of at most 0.47 WikiText-2 perplexity and retains 99% of the zero-shot performance. We also show that QuaRot can provide lossless 6 and 8 bit LLAMA-2 models without any calibration data using round-to-nearest quantization. Code is available at github.com/spcl/QuaRot."
+          },
+          "paper_b": {
+            "title": "ResQ: Mixed-Precision Quantization of Large Language Models with Low-Rank Residuals",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Post-training quantization (PTQ) of large language models (LLMs) holds the promise in reducing the prohibitive computational cost at inference time. Quantization of all weight, activation and key-value (KV) cache tensors to 4-bit without significantly degrading generalizability is challenging, due to the high quantization error caused by extreme outliers in activations. To tackle this problem, we propose ResQ, a PTQ method that pushes further the state-of-the-art. By means of principal component analysis (PCA), it identifies a low-rank subspace (in practice 1/8 of the hidden dimension) in which activation variances are highest, and keep the coefficients within this subspace in high precision, e.g. 8-bit, while quantizing the rest to 4-bit. Within each subspace, invariant random rotation is applied to further suppress outliers. We show that this is a provably optimal mixed precision quantization scheme that minimizes error. With the Llama and Qwen2.5 families of models, we demonstrate that ResQ outperforms recent uniform and mixed precision PTQ methods on a variety of benchmarks, achieving up to 33% lower perplexity on Wikitext than the next best method SpinQuant, and upto 3X speedup over 16-bit baseline. Anonymous code repository available at https://anonymous.4open.science/r/project-resq-2142."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-52d81d62ba9ec7ce93720fb6",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/b5b939436789f76f08b9d0da5e81af7c-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-6e963f00a6c9c8a8cb04fdd0",
+            "url": "https://proceedings.mlr.press/v267/saxena25b.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "094308d3ddeb454a41155eab7b38a313a0375428a23b0361685415c8366ef61b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-2eef14aa7d3971a8f33f3947",
+        "task_sha256": "094308d3ddeb454a41155eab7b38a313a0375428a23b0361685415c8366ef61b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper uses random orthogonal rotations, following QuaRot, inside its mixed-precision quantization method.",
+          "inherited": "Random rotations to reduce outliers before quantization.",
+          "changed": "A PCA-identified low-rank subspace is kept at higher precision, with rotations applied within each group.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce QuaRot, a new Quantization scheme based on Rotations, which is able to quantize LLMs end-to-end, including all weights, activations, and KV cache in 4 bits."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Inspired by prior work (Ashkboos et al., 2024c; Chee et al., 2023), we make Rl , Rh random orthogonal matrices because random rotation reduces outliers"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "By means of principal component analysis (PCA), it identifies a low-rank subspace"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "QuaRot: Outlier-free 4-bit inference in rotated llms"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-52d81d62ba9ec7ce93720fb6",
+              "paper_title": "QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/b5b939436789f76f08b9d0da5e81af7c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/b5b939436789f76f08b9d0da5e81af7c-Paper-Conference.pdf",
+              "document_sha256": "18383749475f04c71bb5d563148c791c1f2a5db60efb28a888538ff97b44b2ef",
+              "retrieved_at": "2026-11-29T09:13:54.078111+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We introduce QuaRot, a new Quantization scheme based on Rotations, which is able to quantize LLMs end-to-end, including all weights, activations, and KV cache in 4 bits.",
+              "text_sha256": "554147446639f113cfb48c23edf32fc2af0ccca4bccbbae4629bb67105dbbc02",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6e963f00a6c9c8a8cb04fdd0",
+              "paper_title": "ResQ: Mixed-Precision Quantization of Large Language Models with Low-Rank Residuals",
+              "origin_url": "https://proceedings.mlr.press/v267/saxena25b.html",
+              "url": "https://proceedings.mlr.press/v267/saxena25b/saxena25b.pdf",
+              "document_sha256": "1fcda27afc3b871d9442463f66bc958db9677ec010eb46f5b2254e1975125fba",
+              "retrieved_at": "2026-11-29T09:13:54.248152+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "Inspired by prior work (Ashkboos et al., 2024c; Chee et al., 2023), we make Rl , Rh random orthogonal matrices because random rotation reduces outliers",
+              "text_sha256": "3f9e113caeeabc1381944d671d156ae506e8f7bd60b1018f2868cb79f1c90493",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6e963f00a6c9c8a8cb04fdd0",
+              "paper_title": "ResQ: Mixed-Precision Quantization of Large Language Models with Low-Rank Residuals",
+              "origin_url": "https://proceedings.mlr.press/v267/saxena25b.html",
+              "url": "https://proceedings.mlr.press/v267/saxena25b/saxena25b.pdf",
+              "document_sha256": "1fcda27afc3b871d9442463f66bc958db9677ec010eb46f5b2254e1975125fba",
+              "retrieved_at": "2026-11-29T09:13:54.248152+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "By means of principal component analysis (PCA), it identifies a low-rank subspace",
+              "text_sha256": "1cb7f569bcb80e107c3096083446a6ddecfa37237840a65cc43a5410c973dfb9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6e963f00a6c9c8a8cb04fdd0",
+              "paper_title": "ResQ: Mixed-Precision Quantization of Large Language Models with Low-Rank Residuals",
+              "origin_url": "https://proceedings.mlr.press/v267/saxena25b.html",
+              "url": "https://proceedings.mlr.press/v267/saxena25b/saxena25b.pdf",
+              "document_sha256": "1fcda27afc3b871d9442463f66bc958db9677ec010eb46f5b2254e1975125fba",
+              "retrieved_at": "2026-11-29T09:13:54.248152+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "QuaRot: Outlier-free 4-bit inference in rotated llms",
+              "text_sha256": "8562e8b519a9f21c3421b1434fc55334e221e132a0130f6d03d4f3b6858f4125",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "3528740b04c02a5b9405487d0e38ff700ed4fcf09e8dc80e9a5be50ccaa17d28"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "469618478dca4df354a4d0edad694d64225417c8f70febaee9437523ac0ff7f1",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:21.534033+00:00"
+  }
+}

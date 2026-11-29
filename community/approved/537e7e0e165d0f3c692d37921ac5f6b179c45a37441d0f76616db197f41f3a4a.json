@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1cae35080bc88b717aa3b9e2",
+        "a": "paper-68a63b6241cc38590c48127b",
+        "b": "paper-f1a58a15460414fc8fc55421",
+        "state": {
+          "paper_a": {
+            "title": "Fast Attention Requires Bounded Entries",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "In modern machine learning, inner product attention computation is a fundamental task for training large language models such as Transformer, GPT-1, BERT, GPT-2, GPT-3 and ChatGPT. Formally, in this problem, one is given as input three matrices $Q, K, V \\in [-B,B]^{n \\times d}$, and the goal is to construct the matrix $\\mathrm{Att}(Q,K,V) := \\mathrm{diag}(A {\\bf 1}_n)^{-1} A V \\in \\mathbb{R}^{n \\times d}$, where $A = \\exp(QK^\\top/d)$ is the `attention matrix', and $\\exp$ is applied entry-wise. Straightforward methods for this problem explicitly compute the $n \\times n$ attention matrix $A$, and hence require time $\\Omega(n^2)$ even when $d = n^{o(1)}$ is small. In this paper, we investigate whether faster algorithms are possible by \\emph{implicitly} making use of the matrix $A$. We present two results, showing that there is a sharp transition at $B = \\Theta(\\sqrt{\\log n})$.$\\bullet$ If $d = O(\\log n)$ and $B = o(\\sqrt{\\log n})$, there is an $n^{1+o(1)}$ time algorithm to approximate $\\mathrm{Att}(Q,K,V)$ up to $1/\\mathrm{poly}(n)$ additive error.$\\bullet$ If $d = O(\\log n)$ and $B = \\Theta (\\sqrt{\\log n})$, assuming the Strong Exponential Time Hypothesis from fine-grained complexity theory, it is impossible to approximate $\\mathrm{Att}(Q,K,V)$ up to $1/\\mathrm{poly}(n)$ additive error in truly subquadratic time $n^{2 - \\Omega(1)}$.This gives a theoretical explanation for the phenomenon observed in practice that attention computation is much more efficient when the input matrices have smaller entries."
+          },
+          "paper_b": {
+            "title": "Algorithm and Hardness for Dynamic Attention Maintenance in Large Language Models",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "The attention scheme is one of the key components over all the LLMs, such as BERT, GPT-1, Transformers, GPT-2, 3, 3.5 and 4. Inspired by previous theoretical study of static version of the attention multiplication problem [Zandieh, Han, Daliri, and Karbasi ICML 2023, Alman and Song NeurIPS 2023], we formally define a dynamic version of attention matrix multiplication problem. In each iteration we update one entry in key matrix $K \\in \\mathbb{R}^{n \\times d}$ or value matrix $V \\in \\mathbb{R}^{n \\times d}$. In the query stage, we receive $(i,j) \\in [n] \\times [d]$ as input, and want to answer $(D^{-1} A V)_{i,j}$, where $A:=\\exp(QK^\\top) \\in \\mathbb{R}^{n \\times n}$ is a square matrix and $D := \\mathrm{diag}(A {\\bf 1}_n) \\in \\mathbb{R}^{n \\times n}$ is a diagonal matrix and ${\\bf 1}_n$ denotes a length-$n$ vector that all the entries are ones. We provide two results: an algorithm and a conditional lower bound. Inspired by the lazy update idea from [Demetrescu and Italiano FOCS 2000, Sankowski FOCS 2004, Cohen, Lee and Song STOC 2019, Brand SODA 2020], we provide a data-structure that uses $O(n^{\\omega(1,1,\\tau)-\\tau})$ amortized update time, and $O(n^{1+\\tau})$ worst-case query time, where $n^{\\omega(1,1,\\tau)}$ denotes $\\mathrm(n,n,n^\\tau)$ with matrix multiplication exponent $\\omega$ and $\\tau$ denotes a constant in $(0,1]$. We also show that unless the hinted matrix vector multiplication conjecture [Brand, Nanongkai and Saranurak FOCS 2019] is false, there is no algorithm that can use both $O(n^{\\omega(1,1,\\tau) - \\tau- \\Omega(1)})$ amortized update time, and $O(n^{1+\\tau-\\Omega(1)})$ worst query time."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-68a63b6241cc38590c48127b",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/c72861451d6fa9dfa64831102b9bb71a-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-f1a58a15460414fc8fc55421",
+            "url": "https://proceedings.mlr.press/v235/van-den-brand24a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "7acd3daa78192a7d53a861aa466d6e5707f98fedecbf47003265aa4c94ecc782"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1cae35080bc88b717aa3b9e2",
+        "task_sha256": "7acd3daa78192a7d53a861aa466d6e5707f98fedecbf47003265aa4c94ecc782",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper studies a dynamic version of the static attention computation problem defined in the earlier paper.",
+          "inherited": "The formal definition of the attention computation problem.",
+          "changed": "Entries of K or V can be updated over time, and the exact rather than approximate version is studied.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we investigate whether faster algorithms are possible by implicitly making use of the matrix"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "To distinguish their standard model with the dynamic version studied in this paper, we call the problem defined in (Zandieh et al., 2023; Alman & Song, 2023)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this work, we study the dynamic version of the attention computation problem."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fast attention requires bounded entries"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-68a63b6241cc38590c48127b",
+              "paper_title": "Fast Attention Requires Bounded Entries",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/c72861451d6fa9dfa64831102b9bb71a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/c72861451d6fa9dfa64831102b9bb71a-Paper-Conference.pdf",
+              "document_sha256": "423de394380f2b668e067ffc651065a1dec2540bce28776bc0a4f657c2830e5d",
+              "retrieved_at": "2026-11-29T09:32:35.039724+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we investigate whether faster algorithms are possible by implicitly making use of the matrix",
+              "text_sha256": "bb7b860e8ed7b36319e09bba317570f0cbae30f43ed585580fd4371ee089f70b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f1a58a15460414fc8fc55421",
+              "paper_title": "Algorithm and Hardness for Dynamic Attention Maintenance in Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v235/van-den-brand24a.html",
+              "url": "https://proceedings.mlr.press/v235/van-den-brand24a/van-den-brand24a.pdf",
+              "document_sha256": "cadc0f0bcbc84191aae956ee4434ca016171ff41c456454fb9081defdfd7b717",
+              "retrieved_at": "2026-11-29T09:32:35.231369+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "To distinguish their standard model with the dynamic version studied in this paper, we call the problem defined in (Zandieh et al., 2023; Alman & Song, 2023)",
+              "text_sha256": "73ad054d450d16c351e07da1d4953819039a9387dd394e5b0a6b98dfe5f588dd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f1a58a15460414fc8fc55421",
+              "paper_title": "Algorithm and Hardness for Dynamic Attention Maintenance in Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v235/van-den-brand24a.html",
+              "url": "https://proceedings.mlr.press/v235/van-den-brand24a/van-den-brand24a.pdf",
+              "document_sha256": "cadc0f0bcbc84191aae956ee4434ca016171ff41c456454fb9081defdfd7b717",
+              "retrieved_at": "2026-11-29T09:32:35.231369+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "In this work, we study the dynamic version of the attention computation problem.",
+              "text_sha256": "f35eb0fbe508cc9b345b585ec22470e14cc21652e0690495483f167f47eba4b0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f1a58a15460414fc8fc55421",
+              "paper_title": "Algorithm and Hardness for Dynamic Attention Maintenance in Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v235/van-den-brand24a.html",
+              "url": "https://proceedings.mlr.press/v235/van-den-brand24a/van-den-brand24a.pdf",
+              "document_sha256": "cadc0f0bcbc84191aae956ee4434ca016171ff41c456454fb9081defdfd7b717",
+              "retrieved_at": "2026-11-29T09:32:35.231369+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Fast attention requires bounded entries",
+              "text_sha256": "5027f8bb248e0c6b3681bee72434da6aee9885aac27e05cbff76180da1ed44d7",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "6798899c45abf120fd27233027c97e0180700b1655890e440fc0c5ec8834da08"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "537e7e0e165d0f3c692d37921ac5f6b179c45a37441d0f76616db197f41f3a4a",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T22:33:15.471664+00:00"
+  }
+}
