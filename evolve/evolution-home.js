@@ -1,6 +1,6 @@
-import { escapeHTML as esc, readableText } from './text-format.js?v=f518fc12dba0';
-import { venueName } from './paper-data.js?v=f518fc12dba0';
-import { renderMath } from './math.js?v=f518fc12dba0';
+import { escapeHTML as esc, readableText } from './text-format.js?v=cbfeddca69cf';
+import { venueName } from './paper-data.js?v=cbfeddca69cf';
+import { renderMath } from './math.js?v=cbfeddca69cf';
 
 export function createEvolutionHome({ container, onPaper, onSearch, onBrowse }) {
   let saved = null,

@@ -1,6 +1,6 @@
-import { paragraphsHTML, readableText } from './text-format.js?v=f518fc12dba0';
-import { renderMath } from './math.js?v=f518fc12dba0';
-import { paperRecord, readPaper, venueName } from './paper-data.js?v=f518fc12dba0';
+import { paragraphsHTML, readableText } from './text-format.js?v=cbfeddca69cf';
+import { renderMath } from './math.js?v=cbfeddca69cf';
+import { paperRecord, readPaper, venueName } from './paper-data.js?v=cbfeddca69cf';
 const esc = value =>
   String(value ?? '').replace(
     /[&<>"']/g,

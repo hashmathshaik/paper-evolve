@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-74ae94161bd99482bb2a6fb3",
+        "a": "paper-5ec1956abe5b8e8967014472",
+        "b": "paper-25cf2e8e013af7e3168d5a68",
+        "state": {
+          "paper_a": {
+            "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+            "year": 2019,
+            "venue": "ICLR",
+            "abstract": "Neural network pruning techniques can reduce the parameter counts of trained networks by over 90%, decreasing storage requirements and improving computational performance of inference without compromising accuracy. However, contemporary experience is that the sparse architectures produced by pruning are difficult to train from the start, which would similarly improve training performance. We find that a standard pruning technique naturally uncovers subnetworks whose initializations made them capable of training effectively. Based on these results, we articulate the \"lottery ticket hypothesis:\" dense, randomly-initialized, feed-forward networks contain subnetworks (\"winning tickets\") that - when trained in isolation - reach test accuracy comparable to the original network in a similar number of iterations. The winning tickets we find have won the initialization lottery: their connections have initial weights that make training particularly effective. We present an algorithm to identify winning tickets and a series of experiments that support the lottery ticket hypothesis and the importance of these fortuitous initializations. We consistently find winning tickets that are less than 10-20% of the size of several fully-connected and convolutional feed-forward architectures for MNIST and CIFAR10. Above this size, the winning tickets that we find learn faster than the original network and reach higher test accuracy."
+          },
+          "paper_b": {
+            "title": "The Elastic Lottery Ticket Hypothesis",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Lottery Ticket Hypothesis (LTH) raises keen attention to identifying sparse trainable subnetworks, or winning tickets, which can be trained in isolation to achieve similar or even better performance compared to the full models. Despite many efforts being made, the most effective method to identify such winning tickets is still Iterative Magnitude-based Pruning (IMP), which is computationally expensive and has to be run thoroughly for every different network. A natural question that comes in is: can we “transform” the winning ticket found in one network to another with a different architecture, yielding a winning ticket for the latter at the beginning, without re-doing the expensive IMP? Answering this question is not only practically relevant for efficient “once-for-all” winning ticket ﬁnding, but also theoretically appealing for uncovering inherently scalable sparse patterns in networks. We conduct extensive experiments on CIFAR-10 and ImageNet, and propose a variety of strategies to tweak the winning tickets found from different networks of the same model family (e.g., ResNets). Based on these results, we articulate the Elastic Lottery Ticket Hypothesis (E-LTH): by mindfully replicating (or dropping) and re-ordering layers for one network, its corresponding winning ticket could be stretched (or squeezed) into a subnetwork for another deeper (or shallower) network from the same family, whose performance is nearly the same competitive as the latter’s winning ticket directly found by IMP. We have also extensively compared E-LTH with pruning-at-initialization and dynamic sparse training methods, as well as discussed the generalizability of E-LTH to different model families, layer types, and across datasets. Code is available at https://github.com/VITA-Group/ElasticLTH."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-5ec1956abe5b8e8967014472",
+            "url": "https://openreview.net/forum?id=rJl-b3RcF7"
+          },
+          "b": {
+            "paper_id": "paper-25cf2e8e013af7e3168d5a68",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/dfccdb8b1cc7e4dab6d33db0fef12b88-Abstract.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "38c6ebb4503628d4c34405e352b6ac0e52ac6273485c2836ca85d0da023fce65"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-74ae94161bd99482bb2a6fb3",
+        "task_sha256": "38c6ebb4503628d4c34405e352b6ac0e52ac6273485c2836ca85d0da023fce65",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper transfers winning tickets between networks of different depths in the same family by stretching or squeezing them.",
+          "inherited": "Dense networks contain sparse subnetworks that train in isolation to comparable accuracy from their original initialization.",
+          "changed": "Winning tickets reused across architectures of different depth.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We find that a standard pruning technique naturally uncovers subnetworks whose initializations made them capable of training effectively."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Lottery Ticket Hypothesis (LTH) [13] suggests the existence of sparse subnetworks"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we articulate the Elastic Lottery Ticket Hypothesis (E-LTH): by mindfully replicating (or dropping) and re-ordering layers for one network"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "The lottery ticket hypothesis: Finding sparse"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-5ec1956abe5b8e8967014472",
+              "paper_title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+              "origin_url": "https://openreview.net/forum?id=rJl-b3RcF7",
+              "url": "https://arxiv.org/pdf/1803.03635",
+              "document_sha256": "e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "retrieved_at": "2026-11-28T23:54:54.009414+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We find that a standard pruning technique naturally uncovers subnetworks whose initializations made them capable of training effectively.",
+              "text_sha256": "7840061c29ade934920bd4e8d4c338ad326853d92932fec6bb763682526e741a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-25cf2e8e013af7e3168d5a68",
+              "paper_title": "The Elastic Lottery Ticket Hypothesis",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/dfccdb8b1cc7e4dab6d33db0fef12b88-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/dfccdb8b1cc7e4dab6d33db0fef12b88-Paper.pdf",
+              "document_sha256": "8bdc110ebde991a6ab8b47e5385a62f43b9423336c57b64e0e03e1125c117de0",
+              "retrieved_at": "2026-11-28T23:54:54.800593+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Lottery Ticket Hypothesis (LTH) [13] suggests the existence of sparse subnetworks",
+              "text_sha256": "7f78e04623cd0ef78516c51dbac07d367089e02d12715eb30000548d754cd79b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-25cf2e8e013af7e3168d5a68",
+              "paper_title": "The Elastic Lottery Ticket Hypothesis",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/dfccdb8b1cc7e4dab6d33db0fef12b88-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/dfccdb8b1cc7e4dab6d33db0fef12b88-Paper.pdf",
+              "document_sha256": "8bdc110ebde991a6ab8b47e5385a62f43b9423336c57b64e0e03e1125c117de0",
+              "retrieved_at": "2026-11-28T23:54:54.800593+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we articulate the Elastic Lottery Ticket Hypothesis (E-LTH): by mindfully replicating (or dropping) and re-ordering layers for one network",
+              "text_sha256": "c0ab34ea6332544ad15d755c03bcf995609d10b9191c4e2a27063db847c146d0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-25cf2e8e013af7e3168d5a68",
+              "paper_title": "The Elastic Lottery Ticket Hypothesis",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/dfccdb8b1cc7e4dab6d33db0fef12b88-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/dfccdb8b1cc7e4dab6d33db0fef12b88-Paper.pdf",
+              "document_sha256": "8bdc110ebde991a6ab8b47e5385a62f43b9423336c57b64e0e03e1125c117de0",
+              "retrieved_at": "2026-11-28T23:54:54.800593+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 48,
+              "text": "The lottery ticket hypothesis: Finding sparse",
+              "text_sha256": "8039bc22e4199489a4857309f1f2b29d1f7c267baf839d9779477fbdc1888d79",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "cf0ed1e2d2c3c1b43472d7050442d887b254331b726e7b1efd1f87fbf62d2b60"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "85acd535f627d732318be7c4aa4d577262c2755fa2529c961559e941631c472c",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T00:15:54.485342+00:00"
+  }
+}

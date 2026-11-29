@@ -1,15 +1,15 @@
-import { createLatestTask } from './ui-task.js?v=f518fc12dba0';
-import { readableText } from './text-format.js?v=f518fc12dba0';
-import { renderMath } from './math.js?v=f518fc12dba0';
-import { createViewport } from './viewport.js?v=f518fc12dba0';
-import { routeConnections, wireMovableCards } from './graph-layout.js?v=f518fc12dba0';
-import { createEvolutionHome } from './evolution-home.js?v=f518fc12dba0';
-import { evolutionHash, parseRoute, paperURL } from './evolution-route.js?v=f518fc12dba0';
-import { buildNeighbourhood } from './neighbourhood.js?v=f518fc12dba0';
-import { createDiscoverySearch } from './discovery-search.js?v=f518fc12dba0';
-import { createPaperReader } from './paper-reader.js?v=f518fc12dba0';
-import { CARD, STAGE } from './graph-layout.js?v=f518fc12dba0';
-import { createWorkspace } from './workspace.js?v=f518fc12dba0';
+import { createLatestTask } from './ui-task.js?v=cbfeddca69cf';
+import { readableText } from './text-format.js?v=cbfeddca69cf';
+import { renderMath } from './math.js?v=cbfeddca69cf';
+import { createViewport } from './viewport.js?v=cbfeddca69cf';
+import { routeConnections, wireMovableCards } from './graph-layout.js?v=cbfeddca69cf';
+import { createEvolutionHome } from './evolution-home.js?v=cbfeddca69cf';
+import { evolutionHash, parseRoute, paperURL } from './evolution-route.js?v=cbfeddca69cf';
+import { buildNeighbourhood } from './neighbourhood.js?v=cbfeddca69cf';
+import { createDiscoverySearch } from './discovery-search.js?v=cbfeddca69cf';
+import { createPaperReader } from './paper-reader.js?v=cbfeddca69cf';
+import { CARD, STAGE } from './graph-layout.js?v=cbfeddca69cf';
+import { createWorkspace } from './workspace.js?v=cbfeddca69cf';
 const workspace = createWorkspace();
 function engage() {
   document.body.classList.add('engaged');
@@ -173,7 +173,7 @@ function render() {
   if (evolutionLanding) {
     $('evolution-title').textContent = 'Explore research evolution';
     $('counts').textContent = homeSummary
-      ? `${homeSummary.papers.toLocaleString()} papers · ${homeSummary.edges.toLocaleString()} research connections`
+      ? `${homeSummary.papers.toLocaleString()} papers · ${homeSummary.edges.toLocaleString()} research connections and growing`
       : 'Find a paper or choose a starting point below';
     for (const selector of ['.toolbar', '.evolution-filters', '.workspace-footer', '.collection'])
       document.querySelector(selector).hidden = true;
@@ -186,7 +186,7 @@ function render() {
           homeSummary = summary;
           if (evolutionLanding)
             $('counts').textContent =
-              `${summary.papers.toLocaleString()} papers · ${summary.edges.toLocaleString()} research connections`;
+              `${summary.papers.toLocaleString()} papers · ${summary.edges.toLocaleString()} research connections and growing`;
         }
       });
     }
@@ -487,7 +487,7 @@ function switchView(v, { writeHistory = true, cancelTask = true } = {}) {
   }
 }
 document.querySelectorAll('[data-view]').forEach(button => (button.onclick = () => switchView(button.dataset.view)));
-import { createLibrary } from './library.js?v=f518fc12dba0';
+import { createLibrary } from './library.js?v=cbfeddca69cf';
 const openLibrary = createLibrary({
   openEvolution,
   selectPaper(record) {

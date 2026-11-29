@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Video Generation with Diffusion and Motion Modeling",
+    "area": "3D Generation & Reconstruction",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-2b2aed7af9448ba80f4bb4d2",
+        "a": "paper-29f1e6810d170eda50bf952f",
+        "b": "paper-d5a266e4ed31fd7ee31808fa",
+        "state": {
+          "paper_a": {
+            "title": "Flow Matching for Generative Modeling",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "We introduce a new paradigm for generative modeling built on Continuous Normalizing Flows (CNFs), allowing us to train CNFs at unprecedented scale. Specifically, we present the notion of Flow Matching (FM), a simulation-free approach for training CNFs based on regressing vector fields of fixed conditional probability paths. Flow Matching is compatible with a general family of Gaussian probability paths for transforming between noise and data samples -- which subsumes existing diffusion paths as specific instances. Interestingly, we find that employing FM with diffusion paths results in a more robust and stable alternative for training diffusion models. Furthermore, Flow Matching opens the door to training CNFs with other, non-diffusion probability paths. An instance of particular interest is using Optimal Transport (OT) displacement interpolation to define the conditional probability paths. These paths are more efficient than diffusion paths, provide faster training and sampling, and result in better generalization. Training CNFs using Flow Matching on ImageNet leads to consistently better performance than alternative diffusion-based methods in terms of both likelihood and sample quality, and allows fast and reliable sample generation using off-the-shelf numerical ODE solvers."
+          },
+          "paper_b": {
+            "title": "MeanCache: From Instantaneous to Average Velocity for Accelerating Flow Matching Inference",
+            "year": 2026,
+            "venue": "ICLR",
+            "abstract": "We present MeanCache, a training-free caching framework for efficient Flow Matching inference. Existing caching methods reduce redundant computation but typically rely on instantaneous velocity information (e.g., feature caching), which often leads to severe trajectory deviations and error accumulation under high acceleration ratios. MeanCache introduces an average-velocity perspective: by leveraging cached Jacobian--vector products (JVP) to construct interval average velocities from instantaneous velocities, it effectively mitigates local error accumulation. To further improve cache timing and JVP reuse stability, we develop a trajectory-stability scheduling strategy as a practical tool, employing a Peak-Suppressed Shortest Path under budget constraints to determine the schedule. Experiments on FLUX.1, Qwen-Image, and HunyuanVideo demonstrate that MeanCache achieves 4.12X and 4.56X and 3.59X acceleration, respectively, while consistently outperforming state-of-the-art caching baselines in generation quality. We believe this simple yet effective approach provides a new perspective for Flow Matching inference and will inspire further exploration of stability-driven acceleration in commercial-scale generative models."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-29f1e6810d170eda50bf952f",
+            "url": "https://openreview.net/forum?id=PqvMRDCJT9t"
+          },
+          "b": {
+            "paper_id": "paper-d5a266e4ed31fd7ee31808fa",
+            "url": "https://openreview.net/forum?id=GMCyL7Xs9R"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Video Generation with Diffusion and Motion Modeling"
+        },
+        "sha256": "f759f3a82c9ddb8099bd983db4577e4f126615084ab5f835f03899a0c248b95f"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-2b2aed7af9448ba80f4bb4d2",
+        "task_sha256": "f759f3a82c9ddb8099bd983db4577e4f126615084ab5f835f03899a0c248b95f",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper speeds up sampling from trained flow matching models by caching average rather than instantaneous velocities.",
+          "inherited": "Training a continuous normalizing flow by regressing a vector field along fixed probability paths, without simulation.",
+          "changed": "A training-free cache based on average velocity that cuts inference cost of flow matching models.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we present the notion of Flow Matching (FM), a simulation-free approach for training CNFs based on"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Flow Matching (Lipman et al., 2023; Albergo & Vanden-Eijnden, 2022) has recently demonstrated remarkable progress"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We present MeanCache, a training-free caching framework for efficient Flow Matching inference."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Flow matching for generative modeling"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-29f1e6810d170eda50bf952f",
+              "paper_title": "Flow Matching for Generative Modeling",
+              "origin_url": "https://openreview.net/forum?id=PqvMRDCJT9t",
+              "url": "https://arxiv.org/pdf/2210.02747",
+              "document_sha256": "5eeb39ba516396924aba4787452f9d0abdee88467a4d0c264d9f66cad0c5ee14",
+              "retrieved_at": "2026-11-28T23:48:14.943786+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we present the notion of Flow Matching (FM), a simulation-free approach for training CNFs based on",
+              "text_sha256": "75aec1e7f4def4198b713f79f75877bef5451a0a00f8241b6b485d596fdbc981",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d5a266e4ed31fd7ee31808fa",
+              "paper_title": "MeanCache: From Instantaneous to Average Velocity for Accelerating Flow Matching Inference",
+              "origin_url": "https://openreview.net/forum?id=GMCyL7Xs9R",
+              "url": "https://arxiv.org/pdf/2601.19961",
+              "document_sha256": "9374fd35d11e6d37a37b1bdac89515e7da5907cb22c63ad1949b0e672b73cfbe",
+              "retrieved_at": "2026-11-28T23:48:18.031342+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Flow Matching (Lipman et al., 2023; Albergo & Vanden-Eijnden, 2022) has recently demonstrated remarkable progress",
+              "text_sha256": "40fd15fdf144e4c79b392a7e388b011bc2c3c55a953af77ee9f56357e241d8d7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d5a266e4ed31fd7ee31808fa",
+              "paper_title": "MeanCache: From Instantaneous to Average Velocity for Accelerating Flow Matching Inference",
+              "origin_url": "https://openreview.net/forum?id=GMCyL7Xs9R",
+              "url": "https://arxiv.org/pdf/2601.19961",
+              "document_sha256": "9374fd35d11e6d37a37b1bdac89515e7da5907cb22c63ad1949b0e672b73cfbe",
+              "retrieved_at": "2026-11-28T23:48:18.031342+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We present MeanCache, a training-free caching framework for efficient Flow Matching inference.",
+              "text_sha256": "96824f698fa229aeed943fc5968093e1f12334f8edb642a1d5bbe17c14e3dc6b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d5a266e4ed31fd7ee31808fa",
+              "paper_title": "MeanCache: From Instantaneous to Average Velocity for Accelerating Flow Matching Inference",
+              "origin_url": "https://openreview.net/forum?id=GMCyL7Xs9R",
+              "url": "https://arxiv.org/pdf/2601.19961",
+              "document_sha256": "9374fd35d11e6d37a37b1bdac89515e7da5907cb22c63ad1949b0e672b73cfbe",
+              "retrieved_at": "2026-11-28T23:48:18.031342+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Flow matching for generative modeling",
+              "text_sha256": "585df3e54d81954e181ad694b83b5d6d82b16b2ec0e00eccd3917ad360c8a1bc",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d9ce5945e76cc3b4741d32bfc0acfba80c09cf620e7d8a8e3ba8e85aa863a611"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "92eeac6f41a52df204824cc548bcabfb45d4881fdce190155dfbef82560b3a10",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T00:15:34.876018+00:00"
+  }
+}

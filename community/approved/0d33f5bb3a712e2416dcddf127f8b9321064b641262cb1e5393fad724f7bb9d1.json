@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-42b08bb64046e56af6b42f1d",
+        "a": "paper-29f1e6810d170eda50bf952f",
+        "b": "paper-a62b026734c3ee2e075e56fb",
+        "state": {
+          "paper_a": {
+            "title": "Flow Matching for Generative Modeling",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "We introduce a new paradigm for generative modeling built on Continuous Normalizing Flows (CNFs), allowing us to train CNFs at unprecedented scale. Specifically, we present the notion of Flow Matching (FM), a simulation-free approach for training CNFs based on regressing vector fields of fixed conditional probability paths. Flow Matching is compatible with a general family of Gaussian probability paths for transforming between noise and data samples -- which subsumes existing diffusion paths as specific instances. Interestingly, we find that employing FM with diffusion paths results in a more robust and stable alternative for training diffusion models. Furthermore, Flow Matching opens the door to training CNFs with other, non-diffusion probability paths. An instance of particular interest is using Optimal Transport (OT) displacement interpolation to define the conditional probability paths. These paths are more efficient than diffusion paths, provide faster training and sampling, and result in better generalization. Training CNFs using Flow Matching on ImageNet leads to consistently better performance than alternative diffusion-based methods in terms of both likelihood and sample quality, and allows fast and reliable sample generation using off-the-shelf numerical ODE solvers."
+          },
+          "paper_b": {
+            "title": "Flow Matching with Semidiscrete Couplings",
+            "year": 2026,
+            "venue": "ICLR",
+            "abstract": "Flow models parameterized as time-dependent velocity fields can generate data from noise by integrating an ODE. These models are often trained using flow matching, i.e. by sampling random pairs of noise and target points $(\\mathbf{x}_0,\\mathbf{x}_1)$ and ensuring that the velocity field is aligned, on average, with $\\mathbf{x}_1-\\mathbf{x}_0$ when evaluated along a segment linking $\\mathbf{x}_0$ to $\\mathbf{x}_1$. While these pairs are sampled independently by default, they can also be selected more carefully by matching batches of $n$ noise to $n$ target points using an optimal transport (OT) solver. Although promising in theory, the OT flow matching (OT-FM) approach is not widely used in practice. Zhang et al. (2025) pointed out recently that OT-FM truly starts paying off when the batch size $n$ grows significantly, which only a multi-GPU implementation of the Sinkhorn algorithm can handle. Unfortunately, the costs of running Sinkhorn can quickly balloon, requiring $O(n^2/\\varepsilon^2)$ operations for every $n$ pairs used to fit the velocity field, where $\\varepsilon$ is a regularization parameter that should be typically small to yield better results. To fulfill the theoretical promises of OT-FM, we propose to move away from batch-OT and rely instead on a semidiscrete formulation that leverages the fact that the target dataset distribution is usually of finite size $N$. The SD-OT problem is solved by estimating a dual potential vector using SGD; using that vector, freshly sampled noise vectors at train time can then be matched with data points at the cost of a maximum inner product search (MIPS). Semidiscrete FM (SD-FM) removes the quadratic dependency on $n/\\varepsilon$ that bottlenecks OT-FM. SD-FM beats both FM and OT-FM on all training metrics and inference budget constraints, across multiple datasets, on unconditional/conditional generation, or when using mean-flow models."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-29f1e6810d170eda50bf952f",
+            "url": "https://openreview.net/forum?id=PqvMRDCJT9t"
+          },
+          "b": {
+            "paper_id": "paper-a62b026734c3ee2e075e56fb",
+            "url": "https://openreview.net/forum?id=4EGjzT6w80"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "9c0421dcc90a93ccd4231b7870fc07b1ae1d72a4fca33d3c30318af3ffa15ec3"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-42b08bb64046e56af6b42f1d",
+        "task_sha256": "9c0421dcc90a93ccd4231b7870fc07b1ae1d72a4fca33d3c30318af3ffa15ec3",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper pairs noise and data in flow matching with semidiscrete optimal transport.",
+          "inherited": "Training a continuous normalizing flow by regressing a vector field along fixed probability paths, without simulation.",
+          "changed": "A dual potential over the dataset replaces batch optimal transport couplings.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we present the notion of Flow Matching (FM), a simulation-free approach for training CNFs based on"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "can be efficiently trained using flow matching (FM) (Lipman et al., 2023; Peluchetti, 2022; Albergo et al., 2023)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose to move away from batch-OT and rely instead on a semidiscrete formulation"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Flow matching for generative modeling"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-29f1e6810d170eda50bf952f",
+              "paper_title": "Flow Matching for Generative Modeling",
+              "origin_url": "https://openreview.net/forum?id=PqvMRDCJT9t",
+              "url": "https://arxiv.org/pdf/2210.02747",
+              "document_sha256": "5eeb39ba516396924aba4787452f9d0abdee88467a4d0c264d9f66cad0c5ee14",
+              "retrieved_at": "2026-11-28T23:46:36.591757+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we present the notion of Flow Matching (FM), a simulation-free approach for training CNFs based on",
+              "text_sha256": "75aec1e7f4def4198b713f79f75877bef5451a0a00f8241b6b485d596fdbc981",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a62b026734c3ee2e075e56fb",
+              "paper_title": "Flow Matching with Semidiscrete Couplings",
+              "origin_url": "https://openreview.net/forum?id=4EGjzT6w80",
+              "url": "https://arxiv.org/pdf/2509.25519",
+              "document_sha256": "cc39aa7e226a53ed0a1e738093dec0a249ae17a5a0eeaa7c201edb741de7d505",
+              "retrieved_at": "2026-11-28T23:46:40.193333+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "can be efficiently trained using flow matching (FM) (Lipman et al., 2023; Peluchetti, 2022; Albergo et al., 2023)",
+              "text_sha256": "a029dff7e56b6cf70faedb00bc2ef7fda610fe17139be2127bd42bfd7fa1450d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a62b026734c3ee2e075e56fb",
+              "paper_title": "Flow Matching with Semidiscrete Couplings",
+              "origin_url": "https://openreview.net/forum?id=4EGjzT6w80",
+              "url": "https://arxiv.org/pdf/2509.25519",
+              "document_sha256": "cc39aa7e226a53ed0a1e738093dec0a249ae17a5a0eeaa7c201edb741de7d505",
+              "retrieved_at": "2026-11-28T23:46:40.193333+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose to move away from batch-OT and rely instead on a semidiscrete formulation",
+              "text_sha256": "156531444c16394bd6cfae4745867118bec7e095b09ccb16839b3e0a5298078d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a62b026734c3ee2e075e56fb",
+              "paper_title": "Flow Matching with Semidiscrete Couplings",
+              "origin_url": "https://openreview.net/forum?id=4EGjzT6w80",
+              "url": "https://arxiv.org/pdf/2509.25519",
+              "document_sha256": "cc39aa7e226a53ed0a1e738093dec0a249ae17a5a0eeaa7c201edb741de7d505",
+              "retrieved_at": "2026-11-28T23:46:40.193333+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Flow matching for generative modeling",
+              "text_sha256": "585df3e54d81954e181ad694b83b5d6d82b16b2ec0e00eccd3917ad360c8a1bc",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "0d8d44d4be5b6e5536d16607fada21435cc011f8c0c90e157079be8ecb8dedb5"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "0d33f5bb3a712e2416dcddf127f8b9321064b641262cb1e5393fad724f7bb9d1",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-29T00:15:41.484901+00:00"
+  }
+}

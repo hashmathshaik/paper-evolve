@@ -1,6 +1,6 @@
-import { readableText } from './text-format.js?v=f518fc12dba0';
-import { repositoryInfo } from './contribution-repository.js?v=f518fc12dba0';
-import { loadCorpus, venueName } from './paper-data.js?v=f518fc12dba0';
+import { readableText } from './text-format.js?v=cbfeddca69cf';
+import { repositoryInfo } from './contribution-repository.js?v=cbfeddca69cf';
+import { loadCorpus, venueName } from './paper-data.js?v=cbfeddca69cf';
 const $ = id => document.getElementById(id),
   fmt = n => Number(n).toLocaleString();
 let catalog = null,
