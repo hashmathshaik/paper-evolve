@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-f52f2afc4b28a522662cb6a7",
+        "a": "paper-d2433dc85e9bd3b067a9e0eb",
+        "b": "paper-56eeac0c85b688f9aad4226f",
+        "state": {
+          "paper_a": {
+            "title": "Sparse Training via Boosting Pruning Plasticity with Neuroregeneration",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Works on lottery ticket hypothesis (LTH) and single-shot network pruning (SNIP) have raised a lot of attention currently on post-training pruning (iterative magnitude pruning), and before-training pruning (pruning at initialization). The former method suffers from an extremely large computation cost and the latter usually struggles with insufficient performance. In comparison, during-training pruning, a class of pruning methods that simultaneously enjoys the training/inference efficiency and the comparable performance, temporarily, has been less explored. To better understand during-training pruning, we quantitatively study the effect of pruning throughout training from the perspective of pruning plasticity (the ability of the pruned networks to recover the original performance). Pruning plasticity can help explain several other empirical observations about neural network pruning in literature. We further find that pruning plasticity can be substantially improved by injecting a brain-inspired mechanism called neuroregeneration, i.e., to regenerate the same number of connections as pruned. We design a novel gradual magnitude pruning (GMP) method, named gradual pruning with zero-cost neuroregeneration (GraNet), that advances state of the art. Perhaps most impressively, its sparse-to-sparse version for the first time boosts the sparse-to-sparse training performance over various dense-to-sparse methods with ResNet-50 on ImageNet without extending the training time. We release all codes in https://github.com/Shiweiliuiiiiiii/GraNet."
+          },
+          "paper_b": {
+            "title": "Get More at Once: Alternating Sparse Training with Gradient Correction",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Recently, a new trend of exploring training sparsity has emerged, which remove parameters during training, leading to both training and inference efficiency improvement. This line of works primarily aims to obtain a single sparse model under a pre-defined large sparsity ratio. It leads to a static/fixed sparse inference model that is not capable of adjusting or re-configuring its computation complexity (i.e., inference structure, latency) after training for real-world varying and dynamic hardware resource availability. To enable such run-time or post-training network morphing, the concept of dynamic inference' or training-once-for-all' has been proposed to train a single network consisting of multiple sub-nets once, but each sub-net could perform the same inference function with different computing complexity. However, the traditional dynamic inference training method requires a joint training scheme with multi-objective optimization, which suffers from very large training overhead. In this work, for the first time, we propose a novel alternating sparse training (AST) scheme to train multiple sparse sub-nets for dynamic inference without extra training cost compared to the case of training a single sparse model from scratch. Furthermore, to mitigate the interference of weight update among sub-nets, we propose gradient correction within the inner-group iterations to reduce their weight update interference. We validate the proposed AST on multiple datasets against state-of-the-art sparse training method, which shows that AST achieves similar or better accuracy, but only needs to train once to get multiple sparse sub-nets with different sparsity ratios. More importantly, compared with the traditional joint training based dynamic inference training methodology, the large training overhead is completely eliminated without affecting the accuracy of each sub-net."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d2433dc85e9bd3b067a9e0eb",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/5227b6aaf294f5f027273aebf16015f2-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-56eeac0c85b688f9aad4226f",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/c7207c38b6e809a83d0688936a91c3b5-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "c062a3b85ceb8ebbc082abf9c116a8c4786a063e4bed32f1f2cfeb71cb26ab45"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-f52f2afc4b28a522662cb6a7",
+        "task_sha256": "c062a3b85ceb8ebbc082abf9c116a8c4786a063e4bed32f1f2cfeb71cb26ab45",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper uses GraNet's prune-and-regrow scheme as the backbone for training several sparse sub-nets alternately.",
+          "inherited": "The prune-and-regrow sparse training scheme of GraNet.",
+          "changed": "Multiple sparse sub-nets are trained alternately for dynamic inference at the cost of training one sparse model.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we study the ability of the pruned models to recover the original performance after a short continued training with the current learning rate, which we call pruning plasticity"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we adopt the prune-and-regrow scheme from GraNet [14] as the backbone technique."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose a novel alternating sparse training (AST) scheme to train multiple sparse sub-nets for dynamic inference without extra training cost compared to the case of training a single sparse model from scratch."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Sparse training via boosting pruning plasticity with neuroregeneration"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d2433dc85e9bd3b067a9e0eb",
+              "paper_title": "Sparse Training via Boosting Pruning Plasticity with Neuroregeneration",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/5227b6aaf294f5f027273aebf16015f2-Abstract.html",
+              "url": "https://arxiv.org/pdf/2106.10404",
+              "document_sha256": "feca214a89f7c0e31b6ad7b1caaae0835fad6c975a87ce7b5112ed9dc956a56c",
+              "retrieved_at": "2026-11-29T23:59:47.672666+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "we study the ability of the pruned models to recover the original performance after a short continued training with the current learning rate, which we call pruning plasticity",
+              "text_sha256": "64e10a1903bf12250205f8f11c5c25631aef5a6e93abc214ba792fd040f8da6f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-56eeac0c85b688f9aad4226f",
+              "paper_title": "Get More at Once: Alternating Sparse Training with Gradient Correction",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/c7207c38b6e809a83d0688936a91c3b5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/c7207c38b6e809a83d0688936a91c3b5-Paper-Conference.pdf",
+              "document_sha256": "db75124a08d12ef8e27a46851c0122bd161b1eabd56447cf386a03337f813d4c",
+              "retrieved_at": "2026-11-29T23:59:47.767260+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "we adopt the prune-and-regrow scheme from GraNet [14] as the backbone technique.",
+              "text_sha256": "5663fd65492b2c45b81e4247245517e75c11015c1abe3a4347e82043d7fdb67f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-56eeac0c85b688f9aad4226f",
+              "paper_title": "Get More at Once: Alternating Sparse Training with Gradient Correction",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/c7207c38b6e809a83d0688936a91c3b5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/c7207c38b6e809a83d0688936a91c3b5-Paper-Conference.pdf",
+              "document_sha256": "db75124a08d12ef8e27a46851c0122bd161b1eabd56447cf386a03337f813d4c",
+              "retrieved_at": "2026-11-29T23:59:47.767260+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose a novel alternating sparse training (AST) scheme to train multiple sparse sub-nets for dynamic inference without extra training cost compared to the case of training a single sparse model from scratch.",
+              "text_sha256": "bb9ac76aef363c3c51159dff647dee65343b5b36d5b0be3cf090aa8ee6f30139",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-56eeac0c85b688f9aad4226f",
+              "paper_title": "Get More at Once: Alternating Sparse Training with Gradient Correction",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/c7207c38b6e809a83d0688936a91c3b5-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/c7207c38b6e809a83d0688936a91c3b5-Paper-Conference.pdf",
+              "document_sha256": "db75124a08d12ef8e27a46851c0122bd161b1eabd56447cf386a03337f813d4c",
+              "retrieved_at": "2026-11-29T23:59:47.767260+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Sparse training via boosting pruning plasticity with neuroregeneration",
+              "text_sha256": "7455b0d6620f17c2b8a5d8c13f2e6c5402d55d01ceb34445079d8910d550b66a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "17f6bdc31a01b826068cd7dc735053b473642f90523dfad36ff9e36bd5e0cd4f"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "19ec950e98b72b994afa93afb41776484538faada51f77d79819cc28f29a4d27",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T00:18:26.721446+00:00"
+  }
+}

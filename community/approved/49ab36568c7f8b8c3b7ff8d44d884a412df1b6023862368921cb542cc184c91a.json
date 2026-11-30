@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-8818c6f347964c7b5ee289cc",
+        "a": "paper-176eba9b1d20904daf0e12f3",
+        "b": "paper-f27a4972d6e73f95b8cea1a1",
+        "state": {
+          "paper_a": {
+            "title": "Efficient Streaming Language Models with Attention Sinks",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Deploying Large Language Models (LLMs) in streaming applications such as multi-round dialogue, where long interactions are expected, is urgently needed but poses two major challenges. Firstly, during the decoding stage, caching previous tokens' Key and Value states (KV) consumes extensive memory. Secondly, popular LLMs cannot generalize to longer texts than the training sequence length. Window attention, where only the most recent KVs are cached, is a natural approach -- but we show that it fails when the text length surpasses the cache size. We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention. In this paper, we first demonstrate that the emergence of attention sink is due to the strong attention scores towards initial tokens as a\"sink\"even if they are not semantically important. Based on the above analysis, we introduce StreamingLLM, an efficient framework that enables LLMs trained with a finite length attention window to generalize to infinite sequence lengths without any fine-tuning. We show that StreamingLLM can enable Llama-2, MPT, Falcon, and Pythia to perform stable and efficient language modeling with up to 4 million tokens and more. In addition, we discover that adding a placeholder token as a dedicated attention sink during pre-training can further improve streaming deployment. In streaming settings, StreamingLLM outperforms the sliding window recomputation baseline by up to 22.2x speedup. Code and datasets are provided at https://github.com/mit-han-lab/streaming-llm."
+          },
+          "paper_b": {
+            "title": "When Attention Sink Emerges in Language Models: An Empirical View",
+            "year": 2025,
+            "venue": "ICLR",
+            "abstract": "Language Models (LMs) assign significant attention to the first token, even if it is not semantically important, which is known as attention sink. This phenomenon has been widely adopted in applications such as streaming/long context generation, KV cache optimization, inference acceleration, model quantization, and others. Despite its widespread use, a deep understanding of attention sink in LMs is still lacking. In this work, we first demonstrate that attention sinks exist universally in LMs with various inputs, even in small models. Furthermore, attention sink is observed to emerge during the LM pre-training, motivating us to investigate how optimization, data distribution, loss function, and model architecture in LM pre-training influence its emergence. We highlight that attention sink emerges after effective optimization on sufficient training data. The sink position is highly correlated with the loss function and data distribution. Most importantly, we find that attention sink acts more like key biases, storing extra attention scores, which could be non-informative and not contribute to the value computation. We also observe that this phenomenon (at least partially) stems from tokens' inner dependence on attention scores as a result of softmax normalization. After relaxing such dependence by replacing softmax attention with other attention operations, such as sigmoid attention without normalization, attention sinks do not emerge in LMs up to 1B parameters. The code is available at https://github.com/sail-sg/Attention-Sink."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-176eba9b1d20904daf0e12f3",
+            "url": "https://openreview.net/forum?id=NG7sS51zVF"
+          },
+          "b": {
+            "paper_id": "paper-f27a4972d6e73f95b8cea1a1",
+            "url": "https://openreview.net/forum?id=78Nn4QJTEN"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "dbbaf3683a8062af3fd759c0b114fd78276190e323b20bce4d8d6297a4cf9737"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-8818c6f347964c7b5ee289cc",
+        "task_sha256": "dbbaf3683a8062af3fd759c0b114fd78276190e323b20bce4d8d6297a4cf9737",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper studies empirically the attention sink that Xiao et al. observed on initial tokens in language models.",
+          "inherited": "The attention sink phenomenon, where keeping the KV of initial tokens largely recovers the performance of window attention.",
+          "changed": "It reports that the attention sink emerges during language model pre-training.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Xiao et al. (2023b) showed that Large Language models (LLMs) allocate significant attention to the initial tokens"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "attention sink is observed to emerge during the LM pre-training"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Efficient streaming language models with attention sinks"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-176eba9b1d20904daf0e12f3",
+              "paper_title": "Efficient Streaming Language Models with Attention Sinks",
+              "origin_url": "https://openreview.net/forum?id=NG7sS51zVF",
+              "url": "https://arxiv.org/pdf/2309.17453",
+              "document_sha256": "e8a7de67c7c57642648362651b4cf64fd852467e18865a298916a36098314819",
+              "retrieved_at": "2026-11-29T22:36:13.725990+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention.",
+              "text_sha256": "44c05b15ed0f95346f225e800b5653d7c90c8f1972121e5a0a5e85fa78280de9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f27a4972d6e73f95b8cea1a1",
+              "paper_title": "When Attention Sink Emerges in Language Models: An Empirical View",
+              "origin_url": "https://openreview.net/forum?id=78Nn4QJTEN",
+              "url": "https://arxiv.org/pdf/2410.10781",
+              "document_sha256": "0203931c6974090b950e4d4a1c918d7a1c2488c9a078f3e84a873b965d1710bb",
+              "retrieved_at": "2026-11-29T22:36:14.773863+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Xiao et al. (2023b) showed that Large Language models (LLMs) allocate significant attention to the initial tokens",
+              "text_sha256": "49d91e80c0447051fa5a98846b5358ec7496a583b95f6a16f4249132493920cf",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f27a4972d6e73f95b8cea1a1",
+              "paper_title": "When Attention Sink Emerges in Language Models: An Empirical View",
+              "origin_url": "https://openreview.net/forum?id=78Nn4QJTEN",
+              "url": "https://arxiv.org/pdf/2410.10781",
+              "document_sha256": "0203931c6974090b950e4d4a1c918d7a1c2488c9a078f3e84a873b965d1710bb",
+              "retrieved_at": "2026-11-29T22:36:14.773863+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "attention sink is observed to emerge during the LM pre-training",
+              "text_sha256": "7de748c9307514c19564a9793e66ef9e3df78a2b738217b88f5a31943a46c962",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f27a4972d6e73f95b8cea1a1",
+              "paper_title": "When Attention Sink Emerges in Language Models: An Empirical View",
+              "origin_url": "https://openreview.net/forum?id=78Nn4QJTEN",
+              "url": "https://arxiv.org/pdf/2410.10781",
+              "document_sha256": "0203931c6974090b950e4d4a1c918d7a1c2488c9a078f3e84a873b965d1710bb",
+              "retrieved_at": "2026-11-29T22:36:14.773863+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 14,
+              "text": "Efficient streaming language models with attention sinks",
+              "text_sha256": "2cc88f13e96aa879b2f27203f9804a91f68414fe2576878e2ae3a3464b035fff",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "925d2a0464f19cb792cc1eb3a74ccf6f68c16926723c80ea11467deaa2e1c7f6"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "49ab36568c7f8b8c3b7ff8d44d884a412df1b6023862368921cb542cc184c91a",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T00:18:14.077260+00:00"
+  }
+}

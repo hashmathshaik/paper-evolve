@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1794f2ecdb68447a5a9004b4",
+        "a": "paper-c9cda935e273e8501efe23c5",
+        "b": "paper-f4b335f6b33eabb3e829e3f7",
+        "state": {
+          "paper_a": {
+            "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "Since the introduction of the transformer model by Vaswani et al. (2017), a fundamental question has yet to be answered: how does a model achieve extrapolation at inference time for sequences that are longer than it saw during training? We first show that extrapolation can be enabled by simply changing the position representation method, though we find that current methods do not allow for efficient extrapolation. We therefore introduce a simpler and more efficient position method, Attention with Linear Biases (ALiBi). ALiBi does not add positional embeddings to word embeddings; instead, it biases query-key attention scores with a penalty that is proportional to their distance. We show that this method trains a 1.3 billion parameter model on input sequences of length 1024 that extrapolates to input sequences of length 2048, achieving the same perplexity as a sinusoidal position embedding model trained on inputs of length 2048 but training 11% faster and using 11% less memory. ALiBi's inductive bias towards recency also leads it to outperform multiple strong position methods on the WikiText-103 benchmark."
+          },
+          "paper_b": {
+            "title": "Context-aware Biases for Length Extrapolation",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Transformers often struggle to generalize to longer sequences than those seen during training - a limitation known as length extrapolation. Most existing Relative Positional Encoding (RPE) methods attempt to address this by introducing either fixed linear biases or globally learned biases, which lack the capacity to adapt to different input contexts. In this work, we propose an additive RPE, Context-Aware Biases for Length Extrapolation (CABLE), a method that learns token-specific, context-aware biases for each attention head in transformers. By dynamically adjusting positional biases based on the input sequence, CABLE overcomes the rigidity of fixed RPEs. When evaluated on sequences longer than originally trained with, GPT-2 Medium (334M parameters) with CABLE achieves lower perplexity than counterparts using other widely adopted positional encoding methods. Additionally, by applying CABLE to the BERT base model we improved performance in long-context retrieval tasks. Our method significantly enhances the extrapolation performance of existing RPE methods tested on the FineWeb-Edu-10B and WikiText-103 datasets. Our code is available at: https://github.com/AlgonetLabs/Cable."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-c9cda935e273e8501efe23c5",
+            "url": "https://openreview.net/forum?id=R8sQPpGCv0"
+          },
+          "b": {
+            "paper_id": "paper-f4b335f6b33eabb3e829e3f7",
+            "url": "https://aclanthology.org/2025.emnlp-main.1545/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "941a39adb68175ab04bda60d55b893b1cc5fc895b3302adecd1b6e42d7e5b5b1"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1794f2ecdb68447a5a9004b4",
+        "task_sha256": "941a39adb68175ab04bda60d55b893b1cc5fc895b3302adecd1b6e42d7e5b5b1",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper builds on ALiBi's linear attention bias with an additive relative position method that dynamically learns biases for tokens on each attention head.",
+          "inherited": "Adding linear biases to attention scores to encode token positions.",
+          "changed": "The biases are learned per token and head rather than given by a fixed linear form.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We therefore introduce a simpler and more efficient position method, Attention with Linear Biases (ALiBi)."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "ALiBi (Press et al., 2021) introduces a linear bias to attention scores"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this work, based on ALiBi, we propose an additive RPE method which dynamically learns biases for tokens on each head of attention mechanism in transformers"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Train short, test long: Attention with linear biases enables input"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-c9cda935e273e8501efe23c5",
+              "paper_title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+              "origin_url": "https://openreview.net/forum?id=R8sQPpGCv0",
+              "url": "https://arxiv.org/pdf/2108.12409",
+              "document_sha256": "26223f5ecbc5983d0cb183c5fd61d09c814247a57b855b2b15717009664db70a",
+              "retrieved_at": "2026-11-29T22:28:58.228061+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We therefore introduce a simpler and more efficient position method, Attention with Linear Biases (ALiBi).",
+              "text_sha256": "5bfef4dc36086e1a365792bd0ac87901d35dbc51460ffaaad6ee59ddfee7579a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f4b335f6b33eabb3e829e3f7",
+              "paper_title": "Context-aware Biases for Length Extrapolation",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1545/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1545.pdf",
+              "document_sha256": "ed91ce16c3a3c27c8641a583a389fb617c5d9a5431e2f33ce25da7c178815625",
+              "retrieved_at": "2026-11-29T22:28:58.705481+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "ALiBi (Press et al., 2021) introduces a linear bias to attention scores",
+              "text_sha256": "f187311e6b23735adfa08b329dcecc1da897fd68c4b0dc562735458e9286f959",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f4b335f6b33eabb3e829e3f7",
+              "paper_title": "Context-aware Biases for Length Extrapolation",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1545/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1545.pdf",
+              "document_sha256": "ed91ce16c3a3c27c8641a583a389fb617c5d9a5431e2f33ce25da7c178815625",
+              "retrieved_at": "2026-11-29T22:28:58.705481+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "In this work, based on ALiBi, we propose an additive RPE method which dynamically learns biases for tokens on each head of attention mechanism in transformers",
+              "text_sha256": "7b041b6271a4135eb8195e0b6e919348f1dd6eb0f5930c4a0aee2e28768c703c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f4b335f6b33eabb3e829e3f7",
+              "paper_title": "Context-aware Biases for Length Extrapolation",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1545/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1545.pdf",
+              "document_sha256": "ed91ce16c3a3c27c8641a583a389fb617c5d9a5431e2f33ce25da7c178815625",
+              "retrieved_at": "2026-11-29T22:28:58.705481+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Train short, test long: Attention with linear biases enables input",
+              "text_sha256": "8b7447301425ffe69c1726fe4ce39cf71d94685e21d45e42f0f6bf58ef89763b",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d7a777d481070a8f96304d89775dd8088d28cbdca8b92f7bcb975b96b3d51d32"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "e4f49d80f79397a5434d950407821a60f810f93a106b04ab24365dbd6af18ded",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T00:18:01.086212+00:00"
+  }
+}
