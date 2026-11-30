@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reasoning and Reward in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-919ed0548a161f74d94c4c3d",
+        "a": "paper-a29003426865cc118bd54bfb",
+        "b": "paper-fad55df2f0c3e41b141d431d",
+        "state": {
+          "paper_a": {
+            "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "While large-scale unsupervised language models (LMs) learn broad world knowledge and some reasoning skills, achieving precise control of their behavior is difficult due to the completely unsupervised nature of their training. Existing methods for gaining such steerability collect human labels of the relative quality of model generations and fine-tune the unsupervised LM to align with these preferences, often with reinforcement learning from human feedback (RLHF). However, RLHF is a complex and often unstable procedure, first fitting a reward model that reflects the human preferences, and then fine-tuning the large unsupervised LM using reinforcement learning to maximize this estimated reward without drifting too far from the original model. In this paper, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training, essentially solving a classification problem on the human preference data. The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for fitting a reward model, sampling from the LM during fine-tuning, or performing significant hyperparameter tuning. Our experiments show that DPO can fine-tune LMs to align with human preferences as well as or better than existing methods. Notably, fine-tuning with DPO exceeds RLHF's ability to control sentiment of generations and improves response quality in summarization and single-turn dialogue while being substantially simpler to implement and train."
+          },
+          "paper_b": {
+            "title": "Noise Contrastive Alignment of Language Models with Explicit Rewards",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "User intentions are typically formalized as evaluation rewards to be maximized when fine-tuning language models (LMs). Existing alignment methods, such as Direct Preference Optimization (DPO), are mainly tailored for pairwise preference data where rewards are implicitly defined rather than explicitly given. In this paper, we introduce a general framework for LM alignment, leveraging Noise Contrastive Estimation (NCE) to bridge the gap in handling reward datasets explicitly annotated with scalar evaluations. Our framework comprises two parallel algorithms, NCA and InfoNCA, both enabling the direct extraction of an LM policy from reward data as well as preference data. Notably, we show that the DPO loss is a special case of our proposed InfoNCA objective under pairwise preference settings, thereby integrating and extending current alignment theories. By comparing NCA and InfoNCA, we demonstrate that the well-observed decreasing-likelihood trend of DPO/InfoNCA is caused by their focus on adjusting relative likelihood across different responses.In contrast, NCA optimizes the absolute likelihood for each response, thereby effectively preventing the chosen likelihood from decreasing. We evaluate our methods in both reward and preference settings with Mistral-8$\\times$7B and 7B models. Experiments suggest that InfoNCA/NCA surpasses various preference baselines when reward datasets are available. We also find NCA significantly outperforms DPO in complex reasoning tasks like math and coding."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a29003426865cc118bd54bfb",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-fad55df2f0c3e41b141d431d",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/d5a58d198afa370a3dff0e1ca4fe1802-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reasoning and Reward in Large Language Models"
+        },
+        "sha256": "0bf2d7bf8ade62d60453eee2f6c61e420b84ed87b717b9a03f7ac539b5d22051"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-919ed0548a161f74d94c4c3d",
+        "task_sha256": "0bf2d7bf8ade62d60453eee2f6c61e420b84ed87b717b9a03f7ac539b5d22051",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper proposes an alignment objective, InfoNCA, that contains the DPO loss as a special case for pairwise preference data.",
+          "inherited": "Direct policy training on preference data with the DPO loss.",
+          "changed": "A noise-contrastive objective whose pairwise case reduces to the DPO loss.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "One effective approach for aligning LMs with preference data is Direct Preference Optimization (DPO, [33])"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we show that the DPO loss is a special case of our proposed InfoNCA objective under pairwise preference settings"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Direct preference optimization: Your language model is secretly a reward model"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a29003426865cc118bd54bfb",
+              "paper_title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
+              "document_sha256": "894386aafb8581f85644773b303dd7cd96377cafe5c23e1b6b442ac6f5884e7c",
+              "retrieved_at": "2026-11-30T03:11:43.342041+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training",
+              "text_sha256": "9a545e05ae9efa410bc2576f20462dd3027a58def5c57f5c73c28d2114ead3bb",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-fad55df2f0c3e41b141d431d",
+              "paper_title": "Noise Contrastive Alignment of Language Models with Explicit Rewards",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/d5a58d198afa370a3dff0e1ca4fe1802-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/d5a58d198afa370a3dff0e1ca4fe1802-Paper-Conference.pdf",
+              "document_sha256": "2f8dde6ca56a756e64ee79c0ca4a309cc3395efb6315c46fa4da5263796d1244",
+              "retrieved_at": "2026-11-30T03:11:43.585818+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "One effective approach for aligning LMs with preference data is Direct Preference Optimization (DPO, [33])",
+              "text_sha256": "919e116300b9f67f925944db4aaa6ce6cdcef7e2c33b1c74aec0ce33516b0419",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-fad55df2f0c3e41b141d431d",
+              "paper_title": "Noise Contrastive Alignment of Language Models with Explicit Rewards",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/d5a58d198afa370a3dff0e1ca4fe1802-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/d5a58d198afa370a3dff0e1ca4fe1802-Paper-Conference.pdf",
+              "document_sha256": "2f8dde6ca56a756e64ee79c0ca4a309cc3395efb6315c46fa4da5263796d1244",
+              "retrieved_at": "2026-11-30T03:11:43.585818+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we show that the DPO loss is a special case of our proposed InfoNCA objective under pairwise preference settings",
+              "text_sha256": "5564ae3288a491edd36dd542fdfdca206ccd18fc683dd9600827363491a8ea72",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-fad55df2f0c3e41b141d431d",
+              "paper_title": "Noise Contrastive Alignment of Language Models with Explicit Rewards",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/d5a58d198afa370a3dff0e1ca4fe1802-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/d5a58d198afa370a3dff0e1ca4fe1802-Paper-Conference.pdf",
+              "document_sha256": "2f8dde6ca56a756e64ee79c0ca4a309cc3395efb6315c46fa4da5263796d1244",
+              "retrieved_at": "2026-11-30T03:11:43.585818+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 26,
+              "text": "Direct preference optimization: Your language model is secretly a reward model",
+              "text_sha256": "abd3ed48d7c91bce903d69a5b386c66740efe15830310fb235b8470338437672",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b380221415c2adcf066be117aeae025eca9008d89d575ff54efa4f83b6eccd8c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "8e16544182b947ccd7bb1e0c44a68d293da79fea70d62175f4c92eb4dbb07be6",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:37:25.842503+00:00"
+  }
+}

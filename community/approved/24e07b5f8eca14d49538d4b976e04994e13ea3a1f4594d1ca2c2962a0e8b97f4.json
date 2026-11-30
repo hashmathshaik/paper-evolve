@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1835f943d8e41380b04f78c0",
+        "a": "paper-cd038afa9a179c0edfc41918",
+        "b": "paper-59eb4fdadad5344e0f6d5de5",
+        "state": {
+          "paper_a": {
+            "title": "CO2: Efficient Distributed Training with Full Communication-Computation Overlap",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "The fundamental success of large language models hinges upon the efficacious implementation of large-scale distributed training techniques. Nevertheless, building a vast, high-performance cluster featuring high-speed communication interconnectivity is prohibitively costly, and accessible only to prominent entities. In this work, we aim to lower this barrier and democratize large-scale training with limited bandwidth clusters. We propose a new approach called CO2 that introduces local-updating and asynchronous communication to the distributed data-parallel training, thereby facilitating the full overlap of COmunication with COmputation. CO2 is able to attain a high scalability even on extensive multi-node clusters constrained by very limited communication bandwidth. We further propose the staleness gap penalty and outer momentum clipping techniques together with CO2 to bolster its convergence and training stability. Besides, CO2 exhibits seamless integration with well-established ZeRO-series optimizers which mitigate memory consumption of model states with large model training. We also provide a mathematical proof of convergence, accompanied by the establishment of a stringent upper bound. Furthermore, we validate our findings through an extensive set of practical experiments encompassing a wide range of tasks in the fields of computer vision and natural language processing. These experiments serve to demonstrate the capabilities of CO2 in terms of convergence, generalization, and scalability when deployed across configurations comprising up to 128 A100 GPUs. The outcomes emphasize the outstanding capacity of CO2 to hugely improve scalability, no matter on clusters with 800Gbps RDMA or 80Gbps TCP/IP inter-node connections."
+          },
+          "paper_b": {
+            "title": "ACCO: Accumulate While You Communicate for Communication-Overlapped Sharded LLM Training",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Training LLMs relies on distributed implementations using multiple GPUs to compute gradients in parallel with sharded optimizers. However, synchronizing gradients in data parallel setups introduces communication overhead that grows with the number of workers, limiting parallelization efficiency. Local optimization algorithms reduce communications but incur high memory costs as they prevent optimizer state sharding, hindering scalability. To address this, we propose $\\textbf{AC}$cumulate while $\\textbf{CO}$mmunicate ($\\texttt{ACCO}$), a memory-efficient optimization algorithm for distributed LLM training. By synchronizing delayed gradients while computing new ones, $\\texttt{ACCO}$ reduces GPU idle time and supports heterogeneous hardware. To mitigate the convergence issues caused by delayed updates, we introduce a novel technique ensuring training dynamics align with standard distributed optimization. Compared to ZeRO-1, our approach is significantly faster and scales effectively across heterogeneous hardware."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-cd038afa9a179c0edfc41918",
+            "url": "https://openreview.net/forum?id=ZO5cn4IfaN"
+          },
+          "b": {
+            "paper_id": "paper-59eb4fdadad5344e0f6d5de5",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/6454dcd80b5373daaa97e53ce32c78a1-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "af390de2b959d0a60c93aa1d62479be5c66136bf772e296c46ef9f89caf63cc1"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1835f943d8e41380b04f78c0",
+        "task_sha256": "af390de2b959d0a60c93aa1d62479be5c66136bf772e296c46ef9f89caf63cc1",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper points out that CO2 needs memory overhead equal to four model copies and proposes ACCO as a memory-efficient algorithm for distributed LLM training.",
+          "inherited": "Overlapping communication with computation in distributed training.",
+          "changed": "ACCO synchronizes delayed gradients while computing new ones.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose a new approach called CO2 that introduces localupdating and asynchronous communication to the distributed data-parallel training, thereby facilitating the full overlap of COmunication with COmputation."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "the stateof-the-art CO2 method [69] requires memory overhead equivalent to four model copies"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose ACcumulate while COmmunicate (ACCO), a memory-efficient optimization algorithm for distributed LLM training. By synchronizing delayed gradients while computing new ones, ACCO reduces GPU idle time"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "CO2: Efficient distributed training with full communication-computation overlap"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-cd038afa9a179c0edfc41918",
+              "paper_title": "CO2: Efficient Distributed Training with Full Communication-Computation Overlap",
+              "origin_url": "https://openreview.net/forum?id=ZO5cn4IfaN",
+              "url": "https://arxiv.org/pdf/2401.16265",
+              "document_sha256": "4fbbbeff85daf0f8ec4c68c4687775e3bbb784af34bb27abb085ce2ddc34b919",
+              "retrieved_at": "2026-11-30T02:04:03.007884+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose a new approach called CO2 that introduces localupdating and asynchronous communication to the distributed data-parallel training, thereby facilitating the full overlap of COmunication with COmputation.",
+              "text_sha256": "81ad33028a4b410760e34ed04e24e32d57f790cf5bf07206f30d4cb82ce4e225",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-59eb4fdadad5344e0f6d5de5",
+              "paper_title": "ACCO: Accumulate While You Communicate for Communication-Overlapped Sharded LLM Training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/6454dcd80b5373daaa97e53ce32c78a1-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/6454dcd80b5373daaa97e53ce32c78a1-Paper-Conference.pdf",
+              "document_sha256": "d75daa55848d4bbbfd6e0e6217719509a93953ad3e551be07f2330ce78425659",
+              "retrieved_at": "2026-11-30T02:04:03.279747+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "the stateof-the-art CO2 method [69] requires memory overhead equivalent to four model copies",
+              "text_sha256": "14cf5d8864478a0cf863596defb793f7bd077a11900ffe5b12e5be9eadde736a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-59eb4fdadad5344e0f6d5de5",
+              "paper_title": "ACCO: Accumulate While You Communicate for Communication-Overlapped Sharded LLM Training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/6454dcd80b5373daaa97e53ce32c78a1-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/6454dcd80b5373daaa97e53ce32c78a1-Paper-Conference.pdf",
+              "document_sha256": "d75daa55848d4bbbfd6e0e6217719509a93953ad3e551be07f2330ce78425659",
+              "retrieved_at": "2026-11-30T02:04:03.279747+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose ACcumulate while COmmunicate (ACCO), a memory-efficient optimization algorithm for distributed LLM training. By synchronizing delayed gradients while computing new ones, ACCO reduces GPU idle time",
+              "text_sha256": "160cfb72673d0ae7ad6e6df00679f196cdce0393b13390997b5fb2ab83e18df4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-59eb4fdadad5344e0f6d5de5",
+              "paper_title": "ACCO: Accumulate While You Communicate for Communication-Overlapped Sharded LLM Training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/6454dcd80b5373daaa97e53ce32c78a1-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/6454dcd80b5373daaa97e53ce32c78a1-Paper-Conference.pdf",
+              "document_sha256": "d75daa55848d4bbbfd6e0e6217719509a93953ad3e551be07f2330ce78425659",
+              "retrieved_at": "2026-11-30T02:04:03.279747+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 14,
+              "text": "CO2: Efficient distributed training with full communication-computation overlap",
+              "text_sha256": "162e83a4002ee1e219f376231ba604f701bf0de5587e32924282a4cf21568965",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b20aacb7bb13cda5be57f434aa2e8e63f6148c760d63ef4983f0a36fa1dcb91f"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "24e07b5f8eca14d49538d4b976e04994e13ea3a1f4594d1ca2c2962a0e8b97f4",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:36:48.933925+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-96344d4f04ed3c37b6f8f47c",
+        "a": "paper-7859376c6e238634f8f86271",
+        "b": "paper-057618a9a95483c30a76e021",
+        "state": {
+          "paper_a": {
+            "title": "ShiftAddViT: Mixture of Multiplication Primitives Towards Efficient Vision Transformer",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Vision Transformers (ViTs) have shown impressive performance and have become a unified backbone for multiple vision tasks. However, both the attention mechanism and multi-layer perceptrons (MLPs) in ViTs are not sufficiently efficient due to dense multiplications, leading to costly training and inference. To this end, we propose to reparameterize pre-trained ViTs with a mixture of multiplication primitives, e.g., bitwise shifts and additions, towards a new type of multiplication-reduced model, dubbed $\\textbf{ShiftAddViT}$, which aims to achieve end-to-end inference speedups on GPUs without requiring training from scratch. Specifically, all $\\texttt{MatMuls}$ among queries, keys, and values are reparameterized using additive kernels, after mapping queries and keys to binary codes in Hamming space. The remaining MLPs or linear layers are then reparameterized with shift kernels. We utilize TVM to implement and optimize those customized kernels for practical hardware deployment on GPUs. We find that such a reparameterization on (quadratic or linear) attention maintains model accuracy, while inevitably leading to accuracy drops when being applied to MLPs. To marry the best of both worlds, we further propose a new mixture of experts (MoE) framework to reparameterize MLPs by taking multiplication or its primitives as experts, e.g., multiplication and shift, and designing a new latency-aware load-balancing loss. Such a loss helps to train a generic router for assigning a dynamic amount of input tokens to different experts according to their latency. In principle, the faster the experts run, the more input tokens they are assigned. Extensive experiments on various 2D/3D Transformer-based vision tasks consistently validate the effectiveness of our proposed ShiftAddViT, achieving up to $\\textbf{5.18$\\times$}$ latency reductions on GPUs and $\\textbf{42.9}$% energy savings, while maintaining a comparable accuracy as original or efficient ViTs. Codes and models are available at https://github.com/GATECH-EIC/ShiftAddViT."
+          },
+          "paper_b": {
+            "title": "ShiftAddLLM: Accelerating Pretrained LLMs via Post-Training Multiplication-Less Reparameterization",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Large language models (LLMs) have shown impressive performance on language tasks but face challenges when deployed on resource-constrained devices due to their extensive parameters and reliance on dense multiplications, resulting in high memory demands and latency bottlenecks. Shift-and-add reparameterization offers a promising solution by replacing costly multiplications with hardware-friendly primitives in both the attention and multi-layer perceptron (MLP) layers of an LLM. However, current reparameterization techniques require training from scratch or full parameter fine-tuning to restore accuracy, which is resource-intensive for LLMs. To address this, we propose accelerating pretrained LLMs through post-training shift-and-add reparameterization, creating efficient multiplication-free models, dubbed ShiftAddLLM. Specifically, we quantize each weight matrix into binary matrices paired with group-wise scaling factors. The associated multiplications are reparameterized into (1) shifts between activations and scaling factors and (2) queries and adds according to the binary matrices. To reduce accuracy loss, we present a multi-objective optimization method to minimize both weight and output activation reparameterization errors. Additionally, based on varying sensitivity across layers to reparameterization, we develop an automated bit allocation strategy to further reduce memory usage and latency. Experiments on five LLM families and eight tasks consistently validate the effectiveness of ShiftAddLLM, achieving average perplexity reductions of 5.6 and 22.7 points at comparable or lower latency compared to the most competitive quantized LLMs at 3- and 2-bit precision, respectively, and more than 80% memory and energy reductions over the original LLMs. Codes and models are available at https://github.com/GATECH-EIC/ShiftAddLLM."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-7859376c6e238634f8f86271",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/69c49f75ca31620f1f0d38093d9f3d9b-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-057618a9a95483c30a76e021",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/2c30a37c75f062e0bf79297c73db8c6c-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "c3e7ac89f9d4cafdbea503174a251ad118c1827d3e99438e948476c132bea62c"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-96344d4f04ed3c37b6f8f47c",
+        "task_sha256": "c3e7ac89f9d4cafdbea503174a251ad118c1827d3e99438e948476c132bea62c",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper carries shift-and-add reparameterization of pretrained models from vision transformers to large language models and removes the fine-tuning the earlier method needs.",
+          "inherited": "Reparameterizing a pretrained model with bitwise shifts and additions to cut multiplications.",
+          "changed": "The reparameterization is applied to LLMs post-training, without additional training or fine-tuning.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose to reparameterize pre-trained ViTs with a mixture of multiplication primitives, e.g., bitwise shifts and additions"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "ShiftAddViT [72], which demands extensive parameter fine-tuning, ShiftAddLLM applies the shift-and-add concept to pre-trained LLMs without additional training or fine-tuning"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose accelerating pretrained LLMs through post-training shift-and-add reparameterization, creating efficient multiplication-free models"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "ShiftAddViT: Mixture of multiplication primitives towards efficient vision transformer"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-7859376c6e238634f8f86271",
+              "paper_title": "ShiftAddViT: Mixture of Multiplication Primitives Towards Efficient Vision Transformer",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/69c49f75ca31620f1f0d38093d9f3d9b-Abstract-Conference.html",
+              "url": "https://arxiv.org/pdf/2306.06446",
+              "document_sha256": "3250057f5f82b79143adb5a09a0143b2c6c6a513d1df07d8e05fdad2b53cda9a",
+              "retrieved_at": "2026-11-30T02:38:32.719739+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose to reparameterize pre-trained ViTs with a mixture of multiplication primitives, e.g., bitwise shifts and additions",
+              "text_sha256": "f7348008e13e4391a6ce98d98278bc2501e415e79fd209dfd50a8683d9017f9f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-057618a9a95483c30a76e021",
+              "paper_title": "ShiftAddLLM: Accelerating Pretrained LLMs via Post-Training Multiplication-Less Reparameterization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/2c30a37c75f062e0bf79297c73db8c6c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/2c30a37c75f062e0bf79297c73db8c6c-Paper-Conference.pdf",
+              "document_sha256": "ed4b8f72615b7b748414eb8c0aee55455d1a9f83d0d180e8e339d1befc310768",
+              "retrieved_at": "2026-11-30T02:38:32.943779+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "ShiftAddViT [72], which demands extensive parameter fine-tuning, ShiftAddLLM applies the shift-and-add concept to pre-trained LLMs without additional training or fine-tuning",
+              "text_sha256": "dce8d4123f981b63ad698ddf18799f2a7167785b5da3a16728f50704526fb11c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-057618a9a95483c30a76e021",
+              "paper_title": "ShiftAddLLM: Accelerating Pretrained LLMs via Post-Training Multiplication-Less Reparameterization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/2c30a37c75f062e0bf79297c73db8c6c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/2c30a37c75f062e0bf79297c73db8c6c-Paper-Conference.pdf",
+              "document_sha256": "ed4b8f72615b7b748414eb8c0aee55455d1a9f83d0d180e8e339d1befc310768",
+              "retrieved_at": "2026-11-30T02:38:32.943779+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose accelerating pretrained LLMs through post-training shift-and-add reparameterization, creating efficient multiplication-free models",
+              "text_sha256": "b3930c02656175536adf0ef91787002509966727d74eae392234e585547273bf",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-057618a9a95483c30a76e021",
+              "paper_title": "ShiftAddLLM: Accelerating Pretrained LLMs via Post-Training Multiplication-Less Reparameterization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/2c30a37c75f062e0bf79297c73db8c6c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/2c30a37c75f062e0bf79297c73db8c6c-Paper-Conference.pdf",
+              "document_sha256": "ed4b8f72615b7b748414eb8c0aee55455d1a9f83d0d180e8e339d1befc310768",
+              "retrieved_at": "2026-11-30T02:38:32.943779+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 14,
+              "text": "ShiftAddViT: Mixture of multiplication primitives towards efficient vision transformer",
+              "text_sha256": "c5091942a11fa1508334729bd6aa63f08d4788ea67996a36d734c436757bed0a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "2de2ee7f3b1d843afd795aed39e9daf141f5b9c685d9105bdd2846c7ab3c7959"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b6c7b48ea69579dd407bcde4a70d9ece3ec47b3f280702d4a28168298a1dd315",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:37:27.335251+00:00"
+  }
+}

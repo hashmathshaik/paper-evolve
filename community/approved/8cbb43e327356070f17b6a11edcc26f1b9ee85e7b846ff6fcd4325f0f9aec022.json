@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Optimizing Language Model Training Through Instruction and Data Selection",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1da213eafbf5b7d1a65a4aab",
+        "a": "paper-08cec1ceb9affb5279303835",
+        "b": "paper-7767ef1a0371a904a6bf9311",
+        "state": {
+          "paper_a": {
+            "title": "TRAK: Attributing Model Behavior at Scale",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "The goal of data attribution is to trace model predictions back to training data. Despite a long line of work towards this goal, existing approaches to data attribution tend to force users to choose between computational tractability and efficacy. That is, computationally tractable methods can struggle with accurately attributing model predictions in non-convex settings (e.g., in the context of deep neural networks), while methods that are effective in such regimes require training thousands of models, which makes them impractical for large models or datasets. In this work, we introduce TRAK (Tracing with the Randomly-projected After Kernel), a data attribution method that is both effective and computationally tractable for large-scale, differentiable models. In particular, by leveraging only a handful of trained models, TRAK can match the performance of attribution methods that require training thousands of models. We demonstrate the utility of TRAK across various modalities and scales: image classifiers trained on ImageNet, vision-language models (CLIP), and language models (BERT and mT5). We provide code for using TRAK (and reproducing our work) at https://github.com/MadryLab/trak ."
+          },
+          "paper_b": {
+            "title": "LESS: Selecting Influential Data for Targeted Instruction Tuning",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Instruction tuning has unlocked powerful capabilities in large language models (LLMs), using combined datasets to develop general-purpose chatbots. However, real-world applications often require a specialized suite of skills (e.g., reasoning). The challenge lies in identifying the most relevant data from these extensive datasets to effectively develop specific capabilities, a setting we frame as targeted instruction tuning . We propose LESS, an optimizer-aware and practically efficient algorithm to estimate data influences and perform L ow-rank gradi E nt S imilarity S earch for instruction data selection. Crucially, LESS adapts existing influence formulations to work with the Adam optimizer and variable-length instruction data. LESS first constructs a highly reusable and transferable gradient datastore with low-dimensional gradient features and then selects examples based on their similarity to few-shot examples embodying a specific capability. Experiments show that training on a LESS-selected 5% of the data can often outperform training on the full dataset across diverse downstream tasks. Furthermore, the selected data is highly transferable: smaller models can be leveraged to select useful data for larger models and models from different families. Our qualitative analysis shows that our method goes beyond surface form cues to identify data that exemplifies the necessary reasoning skills for the intended downstream application. To facilitate future work, we release code and data at princeton-nlp/LESS."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-08cec1ceb9affb5279303835",
+            "url": "https://proceedings.mlr.press/v202/park23c.html"
+          },
+          "b": {
+            "paper_id": "paper-7767ef1a0371a904a6bf9311",
+            "url": "https://proceedings.mlr.press/v235/xia24c.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Optimizing Language Model Training Through Instruction and Data Selection"
+        },
+        "sha256": "38f561d4388a1470083ff1b1d8cd496e7e0f70288ff6b014c611b649b88bba36"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1da213eafbf5b7d1a65a4aab",
+        "task_sha256": "38f561d4388a1470083ff1b1d8cd496e7e0f70288ff6b014c611b649b88bba36",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper uses the earlier paper's memory-efficient random projection implementation in its data influence estimation for instruction data selection.",
+          "inherited": "The memory-efficient online implementation of random projections.",
+          "changed": "An optimizer-aware influence estimate used to select instruction tuning data.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we introduce TRAK (Tracing with the Randomly-projected After Kernel), a data attribution method that is both effective and computationally tractable for large-scale, differentiable models"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We use the memory-efficient online implementation of random projections from Park et al. (2023) to compute and apply"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose LESS, an optimizer-aware and practically efficient algorithm to estimate data influences and perform Low-rank gradiEnt Similarity Search for instruction data selection."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Trak: Attributing model behavior at scale"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-08cec1ceb9affb5279303835",
+              "paper_title": "TRAK: Attributing Model Behavior at Scale",
+              "origin_url": "https://proceedings.mlr.press/v202/park23c.html",
+              "url": "https://proceedings.mlr.press/v202/park23c/park23c.pdf",
+              "document_sha256": "9a3aa5c2b83511ddac253b2368daf808590e9c8714089a51be5cf4bfe069b96e",
+              "retrieved_at": "2026-11-30T01:56:29.455373+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we introduce TRAK (Tracing with the Randomly-projected After Kernel), a data attribution method that is both effective and computationally tractable for large-scale, differentiable models",
+              "text_sha256": "b6e90d360ca916c5ce148b2774aace2a1fb6a5e6a3bfd08bf573e251ec9c9d32",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7767ef1a0371a904a6bf9311",
+              "paper_title": "LESS: Selecting Influential Data for Targeted Instruction Tuning",
+              "origin_url": "https://proceedings.mlr.press/v235/xia24c.html",
+              "url": "https://proceedings.mlr.press/v235/xia24c/xia24c.pdf",
+              "document_sha256": "50576484289729e541e472e713ffc81943e0929436f49a5e975a5af03f57b32b",
+              "retrieved_at": "2026-11-30T01:56:29.662351+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "We use the memory-efficient online implementation of random projections from Park et al. (2023) to compute and apply",
+              "text_sha256": "2337ef5605bf0a0fe88b9fc830f1b54b14bdd5e3b9866a42fb5d9058656259c5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7767ef1a0371a904a6bf9311",
+              "paper_title": "LESS: Selecting Influential Data for Targeted Instruction Tuning",
+              "origin_url": "https://proceedings.mlr.press/v235/xia24c.html",
+              "url": "https://proceedings.mlr.press/v235/xia24c/xia24c.pdf",
+              "document_sha256": "50576484289729e541e472e713ffc81943e0929436f49a5e975a5af03f57b32b",
+              "retrieved_at": "2026-11-30T01:56:29.662351+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We propose LESS, an optimizer-aware and practically efficient algorithm to estimate data influences and perform Low-rank gradiEnt Similarity Search for instruction data selection.",
+              "text_sha256": "52e4f9af8ac7eb3374aae4e46cf1412821db54acf446c5a5c2d750e2370c7764",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7767ef1a0371a904a6bf9311",
+              "paper_title": "LESS: Selecting Influential Data for Targeted Instruction Tuning",
+              "origin_url": "https://proceedings.mlr.press/v235/xia24c.html",
+              "url": "https://proceedings.mlr.press/v235/xia24c/xia24c.pdf",
+              "document_sha256": "50576484289729e541e472e713ffc81943e0929436f49a5e975a5af03f57b32b",
+              "retrieved_at": "2026-11-30T01:56:29.662351+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Trak: Attributing model behavior at scale",
+              "text_sha256": "29b0499e9afaed8e8bb2afcc3ae5ba9ee8ec4a1c930efb2f478d60e0681f1f84",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b5bca4be55a8748a8020e65bcd476b33cca79d9a7584551f07ceb8483e4ebed8"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "8cbb43e327356070f17b6a11edcc26f1b9ee85e7b846ff6fcd4325f0f9aec022",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:36:50.540153+00:00"
+  }
+}

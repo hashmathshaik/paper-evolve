@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Graph Neural Networks & Molecular AI",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d86f4150c2107921408ddf7d",
+        "a": "paper-286a895453bdf95de605c534",
+        "b": "paper-e3c7b8ab5761f89fe8bf7dbc",
+        "state": {
+          "paper_a": {
+            "title": "HyenaDNA: Long-Range Genomic Sequence Modeling at Single Nucleotide Resolution",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Genomic (DNA) sequences encode an enormous amount of information for gene regulation and protein synthesis. Similar to natural language models, researchers have proposed foundation models in genomics to learn generalizable features from unlabeled genome data that can then be fine-tuned for downstream tasks such as identifying regulatory elements. Due to the quadratic scaling of attention, previous Transformer-based genomic models have used 512 to 4k tokens as context (<0.001% of the human genome), significantly limiting the modeling of long-range interactions in DNA. In addition, these methods rely on tokenizers or fixed k-mers to aggregate meaningful DNA units, losing single nucleotide resolution (i.e. DNA \"characters\") where subtle genetic variations can completely alter protein function via single nucleotide polymorphisms (SNPs). Recently, Hyena, a large language model based on implicit convolutions was shown to match attention in quality while allowing longer context lengths and lower time complexity. Leveraging Hyena’s new long-range capabilities, we present HyenaDNA, a genomic foundation model pretrained on the human reference genome with context lengths of up to 1 million tokens at the single nucleotide-level – an up to 500x increase over previous dense attention-based models. HyenaDNA scales sub-quadratically in sequence length (training up to 160x faster than Transformer), uses single nucleotide tokens, and has full global context at each layer. We explore what longer context enables - including the first use of in-context learning in genomics for simple adaptation to novel tasks without updating pretrained model weights. On fine-tuned benchmarks from the Nucleotide Transformer, HyenaDNA reaches state-of-the-art (SotA) on 12 of 18 datasets using a model with orders of magnitude less parameters and pretraining data.1 On the GenomicBenchmarks, HyenaDNA surpasses SotA on 7 of 8 datasets on average by +10 accuracy points. Code at https://github.com/HazyResearch/hyena-dna."
+          },
+          "paper_b": {
+            "title": "Caduceus: Bi-Directional Equivariant Long-Range DNA Sequence Modeling",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Large-scale sequence modeling has sparked rapid advances that now extend into biology and genomics. However, modeling genomic sequences introduces challenges such as the need to model long-range token interactions, the effects of upstream and downstream regions of the genome, and the reverse complementarity (RC) of DNA. Here, we propose an architecture motivated by these challenges that builds off the long-range Mamba block, and extends it to a BiMamba component that supports bi-directionality, and to a MambaDNA block that additionally supports RC equivariance. We use MambaDNA as the basis of Caduceus, the first family of RC equivariant bi-directional long-range DNA language models, and we introduce pre-training and fine-tuning strategies that yield Caduceus DNA foundation models. Caduceus outperforms previous long-range models on downstream benchmarks; on a challenging long-range variant effect prediction task, Caduceus exceeds the performance of 10x larger models that do not leverage bi-directionality or equivariance. Code to reproduce our experiments is available here: https://github.com/kuleshov-group/caduceus."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-286a895453bdf95de605c534",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/86ab6927ee4ae9bde4247793c46797c7-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-e3c7b8ab5761f89fe8bf7dbc",
+            "url": "https://proceedings.mlr.press/v235/schiff24a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "25efc78de7ee6069e2dbc8272b19c07ba14dd2200093140791de9b57df13383b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d86f4150c2107921408ddf7d",
+        "task_sha256": "25efc78de7ee6069e2dbc8272b19c07ba14dd2200093140791de9b57df13383b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "Caduceus names HyenaDNA as its most related prior DNA language model and targets two limitations it states for it: being unidirectional and not robust to reverse-complement inputs.",
+          "inherited": "Long-range DNA language modeling with an SSM-derived sequence operator.",
+          "changed": "A bi-directional Mamba-based architecture in place of a unidirectional Hyena model.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we present HyenaDNA, a genomic foundation model pretrained on the human reference genome with context lengths of up to 1 million tokens at the single nucleotide-level"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Most related to our work is the HyenaDNA model (Nguyen et al., 2023), which uses the Hyena operator (Poli et al., 2023), derived from the SSM literature, as the building block for a DNA LM. HyenaDNA is able to scale to long-range sequences (up to 1 million bps), but is unidirectional and not inherently robust to RC inputs."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Here, we propose an architecture motivated by these challenges that builds off the long-range Mamba block, and extends it to a BiMamba component that supports bi-directionality"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Hyenadna: Long-range genomic sequence modeling at single nucleotide resolution"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-286a895453bdf95de605c534",
+              "paper_title": "HyenaDNA: Long-Range Genomic Sequence Modeling at Single Nucleotide Resolution",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/86ab6927ee4ae9bde4247793c46797c7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/86ab6927ee4ae9bde4247793c46797c7-Paper-Conference.pdf",
+              "document_sha256": "fac195f286fdc18e043fd38d3563e4daccfc1c30e90105949ea45c79e6c6bf50",
+              "retrieved_at": "2026-11-30T01:49:12.321727+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we present HyenaDNA, a genomic foundation model pretrained on the human reference genome with context lengths of up to 1 million tokens at the single nucleotide-level",
+              "text_sha256": "8d67620f35d018b0742041f0cb14d81406d46a8dfdf530ca18f38f6732394c31",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e3c7b8ab5761f89fe8bf7dbc",
+              "paper_title": "Caduceus: Bi-Directional Equivariant Long-Range DNA Sequence Modeling",
+              "origin_url": "https://proceedings.mlr.press/v235/schiff24a.html",
+              "url": "https://proceedings.mlr.press/v235/schiff24a/schiff24a.pdf",
+              "document_sha256": "c7db2624294f877f7addb18b45563a535879b0c9185a266f27bfffc755b56501",
+              "retrieved_at": "2026-11-30T01:49:12.455390+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 8,
+              "text": "Most related to our work is the HyenaDNA model (Nguyen et al., 2023), which uses the Hyena operator (Poli et al., 2023), derived from the SSM literature, as the building block for a DNA LM. HyenaDNA is able to scale to long-range sequences (up to 1 million bps), but is unidirectional and not inherently robust to RC inputs.",
+              "text_sha256": "ec8a399aa83df17c66b24879c6109602354a41a68a90000fe78c7296deaa4b4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e3c7b8ab5761f89fe8bf7dbc",
+              "paper_title": "Caduceus: Bi-Directional Equivariant Long-Range DNA Sequence Modeling",
+              "origin_url": "https://proceedings.mlr.press/v235/schiff24a.html",
+              "url": "https://proceedings.mlr.press/v235/schiff24a/schiff24a.pdf",
+              "document_sha256": "c7db2624294f877f7addb18b45563a535879b0c9185a266f27bfffc755b56501",
+              "retrieved_at": "2026-11-30T01:49:12.455390+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Here, we propose an architecture motivated by these challenges that builds off the long-range Mamba block, and extends it to a BiMamba component that supports bi-directionality",
+              "text_sha256": "2a9572357bb3745ea1683745c9adf6df6418dcf0b4cbd82ed92039b0c705ad4b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e3c7b8ab5761f89fe8bf7dbc",
+              "paper_title": "Caduceus: Bi-Directional Equivariant Long-Range DNA Sequence Modeling",
+              "origin_url": "https://proceedings.mlr.press/v235/schiff24a.html",
+              "url": "https://proceedings.mlr.press/v235/schiff24a/schiff24a.pdf",
+              "document_sha256": "c7db2624294f877f7addb18b45563a535879b0c9185a266f27bfffc755b56501",
+              "retrieved_at": "2026-11-30T01:49:12.455390+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Hyenadna: Long-range genomic sequence modeling at single nucleotide resolution",
+              "text_sha256": "3e56bb87b62f50259da2de0d7a3da7e84eca51ef4ed6828475a0ba90c5924680",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d554d7bc08f0c21d18a86051065cf0b8b0317975732ea721378d0a233dd66276"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "6dcc149c5311015b509231ab42cca81b062197bc39c4b10f4ad1a9eac11148d4",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:37:47.611635+00:00"
+  }
+}

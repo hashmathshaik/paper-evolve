@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6e2317d81783b2856133be2b",
+        "a": "paper-48e367e848a338620a699415",
+        "b": "paper-1d8a3d55a7b888720f681c7c",
+        "state": {
+          "paper_a": {
+            "title": "Learning N:M Fine-grained Structured Sparse Neural Networks From Scratch",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "Sparsity in Deep Neural Networks (DNNs) has been widely studied to compress and accelerate the models on resource-constrained environments. It can be generally categorized into unstructured fine-grained sparsity that zeroes out multiple individual weights distributed across the neural network, and structured coarse-grained sparsity which prunes blocks of sub-networks of a neural network. Fine-grained sparsity can achieve a high compression ratio but is not hardware friendly and hence receives limited speed gains. On the other hand, coarse-grained sparsity cannot simultaneously achieve both apparent acceleration on modern GPUs and decent performance. In this paper, we are the first to study training from scratch an N:M fine-grained structured sparse network, which can maintain the advantages of both unstructured fine-grained sparsity and structured coarse-grained sparsity simultaneously on specifically designed GPUs. Specifically, a 2 : 4 sparse network could achieve 2× speed-up without performance drop on Nvidia A100 GPUs. Furthermore, we propose a novel and effective ingredient, sparse-refined straight-through estimator (SR-STE), to alleviate the negative influence of the approximated gradients computed by vanilla STE during optimization. We also define a metric, Sparse Architecture Divergence (SAD), to measure the sparse network’s topology change during the training process. Finally, We justify SR-STE’s advantages with SAD and demonstrate the effectiveness of SR-STE by performing comprehensive experiments on various tasks. Anonymous code and model will be at available at https://github.com/anonymous-NM-sparsity/NM-sparsity."
+          },
+          "paper_b": {
+            "title": "Bi-directional Masks for Efficient N:M Sparse Training",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "We focus on addressing the dense backward propagation issue for training efficiency of N:M fine-grained sparsity that preserves at most N out of M consecutive weights and achieves practical speedups supported by the N:M sparse tensor core. Therefore, we present a novel method of Bi-directional Masks (Bi-Mask) with its two central innovations in: 1) Separate sparse masks in the two directions of forward and backward propagation to obtain training acceleration. It disentangles the forward and backward weight sparsity and overcomes the very dense gradient computation. 2) An efficient weight row permutation method to maintain performance. It picks up the permutation candidate with the most eligible N:M weight blocks in the backward to minimize the gradient gap between traditional unidirectional masks and our bi-directional masks. Compared with existing uni-directional scenario that applies a transposable mask and enables backward acceleration, our Bi-Mask is experimentally demonstrated to be more superior in performance. Also, our Bi-Mask performs on par with or even better than methods that fail to achieve backward acceleration. Project of this paper is available at https://github.com/zyxxmu/Bi-Mask."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-48e367e848a338620a699415",
+            "url": "https://openreview.net/forum?id=K9bw7vqp_s"
+          },
+          "b": {
+            "paper_id": "paper-1d8a3d55a7b888720f681c7c",
+            "url": "https://proceedings.mlr.press/v202/zhang23ae.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "fb9c713808b1c351f984a63a54f2b70cb0748e19938d233fbed89807fd7acb45"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6e2317d81783b2856133be2b",
+        "task_sha256": "fb9c713808b1c351f984a63a54f2b70cb0748e19938d233fbed89807fd7acb45",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper builds its N:M sparse training study on SR-STE and replaces its single N:M mask with separate masks for the forward and backward passes.",
+          "inherited": "Training N:M fine-grained structured sparse networks from scratch with SR-STE.",
+          "changed": "Separate sparse masks for forward and backward propagation (Bi-Mask) to obtain training acceleration.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we are the first to study training from scratch an N:M fine-grained structured sparse network"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We base our study on the popular SR-STE (Zhou et al., 2021) for N:M sparse training"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we present a novel method of Bidirectional Masks (Bi-Mask) with its two central innovations in: 1) Separate sparse masks in the two directions of forward and backward propagation to obtain training acceleration"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Learning n: M fine-grained structured sparse neural networks from scratch"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-48e367e848a338620a699415",
+              "paper_title": "Learning N:M Fine-grained Structured Sparse Neural Networks From Scratch",
+              "origin_url": "https://openreview.net/forum?id=K9bw7vqp_s",
+              "url": "https://arxiv.org/pdf/2102.04010",
+              "document_sha256": "2949c41712cb7d4e9469659a44e9c5bef76c749d5828edb3051d7bd8cc023176",
+              "retrieved_at": "2026-11-30T03:02:12.784999+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we are the first to study training from scratch an N:M fine-grained structured sparse network",
+              "text_sha256": "ed51caf7555c7869403bc04be2931d958bf70314e01efc2017f04e6bb76cca4a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1d8a3d55a7b888720f681c7c",
+              "paper_title": "Bi-directional Masks for Efficient N:M Sparse Training",
+              "origin_url": "https://proceedings.mlr.press/v202/zhang23ae.html",
+              "url": "https://proceedings.mlr.press/v202/zhang23ae/zhang23ae.pdf",
+              "document_sha256": "61f4ee90ebbaded9890f6d3ef2ce2817ba8a8afd0fe8061b12fc141a23a3416d",
+              "retrieved_at": "2026-11-30T03:02:13.003667+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "We base our study on the popular SR-STE (Zhou et al., 2021) for N:M sparse training",
+              "text_sha256": "26b57b2364599d543288b23072799a350f6f3023e3b27a1ffea5b1da397f7408",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1d8a3d55a7b888720f681c7c",
+              "paper_title": "Bi-directional Masks for Efficient N:M Sparse Training",
+              "origin_url": "https://proceedings.mlr.press/v202/zhang23ae.html",
+              "url": "https://proceedings.mlr.press/v202/zhang23ae/zhang23ae.pdf",
+              "document_sha256": "61f4ee90ebbaded9890f6d3ef2ce2817ba8a8afd0fe8061b12fc141a23a3416d",
+              "retrieved_at": "2026-11-30T03:02:13.003667+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we present a novel method of Bidirectional Masks (Bi-Mask) with its two central innovations in: 1) Separate sparse masks in the two directions of forward and backward propagation to obtain training acceleration",
+              "text_sha256": "6bc86a2e6e3c073ae4fe412dfd0dd896f4f3a1990b21577c1cd5b858e5b79ec3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1d8a3d55a7b888720f681c7c",
+              "paper_title": "Bi-directional Masks for Efficient N:M Sparse Training",
+              "origin_url": "https://proceedings.mlr.press/v202/zhang23ae.html",
+              "url": "https://proceedings.mlr.press/v202/zhang23ae/zhang23ae.pdf",
+              "document_sha256": "61f4ee90ebbaded9890f6d3ef2ce2817ba8a8afd0fe8061b12fc141a23a3416d",
+              "retrieved_at": "2026-11-30T03:02:13.003667+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Learning n: M fine-grained structured sparse neural networks from scratch",
+              "text_sha256": "659e91b3234bc0f14102af3ed5f58dd641b14083984cc9d7103d56d686c0e9b2",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "a7e08eba149dc97dcc83d99a2e28307bba820ecac26525d53afbdb65acba440e"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "8b6333b09c00b3f5d19df466fad44c424e5bcb1d686ed62935a42c3507cbcf92",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:37:16.116572+00:00"
+  }
+}

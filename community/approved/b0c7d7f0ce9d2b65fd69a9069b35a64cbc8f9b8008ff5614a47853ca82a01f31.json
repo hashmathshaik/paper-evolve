@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Adversarial Robustness in Neural Networks",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-ee25702d94f95d273466b27c",
+        "a": "paper-3dde6afe402c54b83cf1fd50",
+        "b": "paper-05f1fc1b61cb0f8e55a95f16",
+        "state": {
+          "paper_a": {
+            "title": "Provable Defenses against Adversarial Examples via the Convex Outer Adversarial Polytope",
+            "year": 2018,
+            "venue": "ICML",
+            "abstract": "We propose a method to learn deep ReLU-based classifiers that are provably robust against norm-bounded adversarial perturbations on the training data. For previously unseen examples, the approach is guaranteed to detect all adversarial examples, though it may flag some non-adversarial examples as well. The basic idea is to consider a convex outer approximation of the set of activations reachable through a norm-bounded perturbation, and we develop a robust optimization procedure that minimizes the worst case loss over this outer region (via a linear program). Crucially, we show that the dual problem to this linear program can be represented itself as a deep network similar to the backpropagation network, leading to very efficient optimization approaches that produce guaranteed bounds on the robust loss. The end result is that by executing a few more forward and backward passes through a slightly modified version of the original network (though possibly with much larger batch sizes), we can learn a classifier that is provably robust to any norm-bounded adversarial attack. We illustrate the approach on a number of tasks to train classifiers with robust adversarial guarantees (e.g. for MNIST, we produce a convolutional classifier that provably has less than 5.8% test error for any adversarial attack with bounded $\\ell_\\infty$ norm less than $\\epsilon = 0.1$)."
+          },
+          "paper_b": {
+            "title": "Zonotope Domains for Lagrangian Neural Network Verification",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Neural network verification aims to provide provable bounds for the output of a neural network for a given input range. Notable prior works in this domain have either generated bounds using abstract domains, which preserve some dependency between intermediate neurons in the network; or framed verification as an optimization problem and solved a relaxation using Lagrangian methods. A key drawback of the latter technique is that each neuron is treated independently, thereby ignoring important neuron interactions. We provide an approach that merges these two threads and uses zonotopes within a Lagrangian decomposition. Crucially, we can decompose the problem of verifying a deep neural network into the verification of many 2-layer neural networks. While each of these problems is provably hard, we provide efficient relaxation methods that are amenable to efficient dual ascent procedures. Our technique yields bounds that improve upon both linear programming and Lagrangian-based verification techniques in both time and bound tightness."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-3dde6afe402c54b83cf1fd50",
+            "url": "https://proceedings.mlr.press/v80/wong18a.html"
+          },
+          "b": {
+            "paper_id": "paper-05f1fc1b61cb0f8e55a95f16",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/37c5e5e5e44950fe20f9e6452d0373ec-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Adversarial Robustness in Neural Networks"
+        },
+        "sha256": "8556be375317a5f51a2134eadc5de310f5ed82eb00405b5d6666ee04975d4c4a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-ee25702d94f95d273466b27c",
+        "task_sha256": "8556be375317a5f51a2134eadc5de310f5ed82eb00405b5d6666ee04975d4c4a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper's ZonoDual verifier starts its dual ascent from the Kolter-Wong dual variables and reports tighter bounds than the dual technique it builds on.",
+          "inherited": "The Kolter-Wong dual bounds for ReLU networks.",
+          "changed": "Zonotope bounds combined with dual ascent for neural network verification.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose a method to learn deep ReLU-based classifiers that are provably robust against normbounded adversarial perturbations on the training data."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we initialize the dual variables to the KW dual variables from [20]"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "provides tighter bounds than both the prior primal and dual techniques upon which our approach is built"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Provable defenses against adversarial examples via the convex outer adversarial polytope"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-3dde6afe402c54b83cf1fd50",
+              "paper_title": "Provable Defenses against Adversarial Examples via the Convex Outer Adversarial Polytope",
+              "origin_url": "https://proceedings.mlr.press/v80/wong18a.html",
+              "url": "https://proceedings.mlr.press/v80/wong18a/wong18a.pdf",
+              "document_sha256": "ff71d9568c607f3b382b521c28cdbce0c00410189da70b70e89784def7c4f32b",
+              "retrieved_at": "2026-11-30T02:55:39.443073+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose a method to learn deep ReLU-based classifiers that are provably robust against normbounded adversarial perturbations on the training data.",
+              "text_sha256": "7efd843787b3c4d747591044ca57584e132b612ce208ca1399ac4c91206f43c7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-05f1fc1b61cb0f8e55a95f16",
+              "paper_title": "Zonotope Domains for Lagrangian Neural Network Verification",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/37c5e5e5e44950fe20f9e6452d0373ec-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/37c5e5e5e44950fe20f9e6452d0373ec-Paper-Conference.pdf",
+              "document_sha256": "f25776fd039584dcd533e61538c5472c994ee69ce1ed0a57e6fda16343c3e0be",
+              "retrieved_at": "2026-11-30T02:55:39.581190+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 6,
+              "text": "we initialize the dual variables to the KW dual variables from [20]",
+              "text_sha256": "bbdb263be6e79eeee3d769bf5d070bb33aeed9d9318c8efd311b4effe6f3a8eb",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-05f1fc1b61cb0f8e55a95f16",
+              "paper_title": "Zonotope Domains for Lagrangian Neural Network Verification",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/37c5e5e5e44950fe20f9e6452d0373ec-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/37c5e5e5e44950fe20f9e6452d0373ec-Paper-Conference.pdf",
+              "document_sha256": "f25776fd039584dcd533e61538c5472c994ee69ce1ed0a57e6fda16343c3e0be",
+              "retrieved_at": "2026-11-30T02:55:39.581190+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "provides tighter bounds than both the prior primal and dual techniques upon which our approach is built",
+              "text_sha256": "07301220a19cbf3ff05d4d06b615e168304d44b08049370a688b79f10621c644",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-05f1fc1b61cb0f8e55a95f16",
+              "paper_title": "Zonotope Domains for Lagrangian Neural Network Verification",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/37c5e5e5e44950fe20f9e6452d0373ec-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/37c5e5e5e44950fe20f9e6452d0373ec-Paper-Conference.pdf",
+              "document_sha256": "f25776fd039584dcd533e61538c5472c994ee69ce1ed0a57e6fda16343c3e0be",
+              "retrieved_at": "2026-11-30T02:55:39.581190+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Provable defenses against adversarial examples via the convex outer adversarial polytope",
+              "text_sha256": "e221de10a59f65df3965cd5e4e6bcc7323b281b62fc7742cca9dc5697031e9f1",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "7a2eb07724206832f6de6c97b14b17116072e2342d6d9fafefdc29188848bcd5"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b0c7d7f0ce9d2b65fd69a9069b35a64cbc8f9b8008ff5614a47853ca82a01f31",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:37:53.496612+00:00"
+  }
+}

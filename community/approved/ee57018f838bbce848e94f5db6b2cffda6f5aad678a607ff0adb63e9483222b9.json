@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Retrieval-Augmented Language Understanding and Generation",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-2b9983cb5b04990770b01f66",
+        "a": "paper-1ed0fd34b984c628597e26d6",
+        "b": "paper-a8f8f72d8c6fd0887725e792",
+        "state": {
+          "paper_a": {
+            "title": "Transformer Memory as a Differentiable Search Index",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "In this paper, we demonstrate that information retrieval can be accomplished with a single Transformer, in which all information about the corpus is encoded in the parameters of the model. To this end, we introduce the Differentiable Search Index (DSI), a new paradigm that learns a text-to-text model that maps string queries directly to relevant docids; in other words, a DSI model answers queries directly using only its parameters, dramatically simplifying the whole retrieval process. We study variations in how documents and their identifiers are represented, variations in training procedures, and the interplay between models and corpus sizes. Experiments demonstrate that given appropriate design choices, DSI significantly outperforms strong baselines such as dual encoder models. Moreover, DSI demonstrates strong generalization capabilities, outperforming a BM25 baseline in a zero-shot setup."
+          },
+          "paper_b": {
+            "title": "GLEN: Generative Retrieval via Lexical Index Learning",
+            "year": 2023,
+            "venue": "ACL Anthology",
+            "abstract": "Generative retrieval shed light on a new paradigm of document retrieval, aiming to directly generate the identifier of a relevant document for a query. While it takes advantage of bypassing the construction of auxiliary index structures, existing studies face two significant challenges: (i) the discrepancy between the knowledge of pre-trained language models and identifiers and (ii) the gap between training and inference that poses difficulty in learning to rank. To overcome these challenges, we propose a novel generative retrieval method, namely Generative retrieval via LExical iNdex learning (GLEN). For training, GLEN effectively exploits a dynamic lexical identifier using a two-phase index learning strategy, enabling it to learn meaningful lexical identifiers and relevance signals between queries and documents. For inference, GLEN utilizes collision-free inference, using identifier weights to rank documents without additional overhead. Experimental results prove that GLEN achieves state-of-the-art or competitive performance against existing generative retrieval methods on various benchmark datasets, e.g., NQ320k, MS MARCO, and BEIR. The code is available at https://github.com/skleee/GLEN."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-1ed0fd34b984c628597e26d6",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/892840a6123b5ec99ebaab8be1530fba-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-a8f8f72d8c6fd0887725e792",
+            "url": "https://aclanthology.org/2023.emnlp-main.477/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Retrieval-Augmented Language Understanding and Generation"
+        },
+        "sha256": "cb007b3db38229125fbb4fa1d99bb27fa2fb878a78e4ed29cf7f20ca1a48c8a6"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-2b9983cb5b04990770b01f66",
+        "task_sha256": "cb007b3db38229125fbb4fa1d99bb27fa2fb878a78e4ed29cf7f20ca1a48c8a6",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "GLEN addresses the possible semantic distortion of adding digits to colliding identifiers in DSI by ranking collisions using identifier logits.",
+          "inherited": "Using a text-to-text model to map queries directly to document identifiers.",
+          "changed": "It resolves identifier collisions at inference time using identifier logits.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To this end, we introduce the Differentiable Search Index (DSI), a new paradigm that learns a text-to-text model that maps string queries directly to relevant docids; in other words, a DSI model answers queries directly using only its parameters, dramatically simplifying the whole retrieval process."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Existing studies (Wang et al., 2022; Tay et al., 2022) have appended additional digits (e.g., X-X-0, X-X-1) to address this problem, but such manually defined identifiers may distort the subtle semantics of the identifier."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We introduce a novel solution, collision ranking using identifier logit, to resolve the collision issue at inference time."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Transformer memory as a differentiable search index"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-1ed0fd34b984c628597e26d6",
+              "paper_title": "Transformer Memory as a Differentiable Search Index",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/892840a6123b5ec99ebaab8be1530fba-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/892840a6123b5ec99ebaab8be1530fba-Paper-Conference.pdf",
+              "document_sha256": "77098e87d015f71f02ad0e0e35c85da48fc0eb5080f65b88d141ae66a8582408",
+              "retrieved_at": "2026-11-29T22:56:15.025926+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To this end, we introduce the Differentiable Search Index (DSI), a new paradigm that learns a text-to-text model that maps string queries directly to relevant docids; in other words, a DSI model answers queries directly using only its parameters, dramatically simplifying the whole retrieval process.",
+              "text_sha256": "f1567a3c29f994a591915ead3eb4a01aa36bfd0b127101c7d0381319e694bc00",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a8f8f72d8c6fd0887725e792",
+              "paper_title": "GLEN: Generative Retrieval via Lexical Index Learning",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.477/",
+              "url": "https://aclanthology.org/2023.emnlp-main.477.pdf",
+              "document_sha256": "e0ffc232dd677692af2e59606ed64cdf55d5d6e9ff86f66253b96c40aebbe329",
+              "retrieved_at": "2026-11-29T22:56:15.246220+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "Existing studies (Wang et al., 2022; Tay et al., 2022) have appended additional digits (e.g., X-X-0, X-X-1) to address this problem, but such manually defined identifiers may distort the subtle semantics of the identifier.",
+              "text_sha256": "d8930f1998f14df6a043aeb5bcf2d4f83617ddd77c5e6c7ba3b12f8dbfc4ba9f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a8f8f72d8c6fd0887725e792",
+              "paper_title": "GLEN: Generative Retrieval via Lexical Index Learning",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.477/",
+              "url": "https://aclanthology.org/2023.emnlp-main.477.pdf",
+              "document_sha256": "e0ffc232dd677692af2e59606ed64cdf55d5d6e9ff86f66253b96c40aebbe329",
+              "retrieved_at": "2026-11-29T22:56:15.246220+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 5,
+              "text": "We introduce a novel solution, collision ranking using identifier logit, to resolve the collision issue at inference time.",
+              "text_sha256": "acfde99cc59f57b5862503522f3d49622bb599046fb7a0677f8f6eb5342caeaf",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a8f8f72d8c6fd0887725e792",
+              "paper_title": "GLEN: Generative Retrieval via Lexical Index Learning",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.477/",
+              "url": "https://aclanthology.org/2023.emnlp-main.477.pdf",
+              "document_sha256": "e0ffc232dd677692af2e59606ed64cdf55d5d6e9ff86f66253b96c40aebbe329",
+              "retrieved_at": "2026-11-29T22:56:15.246220+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Transformer memory as a differentiable search index",
+              "text_sha256": "9ead6790f056dd5b95b4c8aef30cec7a833e3a6820d9b8ffa4c5066c3c198969",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e0bf38b26dd1cc5fada68cde4f671a463724e5e09eb20135431d7812feba8654"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "ee57018f838bbce848e94f5db6b2cffda6f5aad678a607ff0adb63e9483222b9",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:36:55.181149+00:00"
+  }
+}

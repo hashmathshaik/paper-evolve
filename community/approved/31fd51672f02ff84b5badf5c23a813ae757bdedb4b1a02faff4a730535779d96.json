@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Audio and Language Perception and Generation",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d309fede4b383b136b1dcd36",
+        "a": "paper-3b30719a92dd7c804825b13d",
+        "b": "paper-b739ded038be4a1769256a07",
+        "state": {
+          "paper_a": {
+            "title": "FastSpeech 2: Fast and High-Quality End-to-End Text to Speech",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "Non-autoregressive text to speech (TTS) models such as FastSpeech can synthesize speech significantly faster than previous autoregressive models with comparable quality. The training of FastSpeech model relies on an autoregressive teacher model for duration prediction (to provide more information as input) and knowledge distillation (to simplify the data distribution in output), which can ease the one-to-many mapping problem (i.e., multiple speech variations correspond to the same text) in TTS. However, FastSpeech has several disadvantages: 1) the teacher-student distillation pipeline is complicated and time-consuming, 2) the duration extracted from the teacher model is not accurate enough, and the target mel-spectrograms distilled from teacher model suffer from information loss due to data simplification, both of which limit the voice quality. In this paper, we propose FastSpeech 2, which addresses the issues in FastSpeech and better solves the one-to-many mapping problem in TTS by 1) directly training the model with ground-truth target instead of the simplified output from teacher, and 2) introducing more variation information of speech (e.g., pitch, energy and more accurate duration) as conditional inputs. Specifically, we extract duration, pitch and energy from speech waveform and directly take them as conditional inputs in training and use predicted values in inference. We further design FastSpeech 2s, which is the first attempt to directly generate speech waveform from text in parallel, enjoying the benefit of fully end-to-end inference. Experimental results show that 1) FastSpeech 2 achieves a 3x training speed-up over FastSpeech, and FastSpeech 2s enjoys even faster inference speed; 2) FastSpeech 2 and 2s outperform FastSpeech in voice quality, and FastSpeech 2 can even surpass autoregressive models. Audio samples are available at https://speechresearch.github.io/fastspeech2/."
+          },
+          "paper_b": {
+            "title": "DASpeech: Directed Acyclic Transformer for Fast and High-quality Speech-to-Speech Translation",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Direct speech-to-speech translation (S2ST) translates speech from one language into another using a single model. However, due to the presence of linguistic and acoustic diversity, the target speech follows a complex multimodal distribution, posing challenges to achieving both high-quality translations and fast decoding speeds for S2ST models. In this paper, we propose DASpeech, a non-autoregressive direct S2ST model which realizes both fast and high-quality S2ST. To better capture the complex distribution of the target speech, DASpeech adopts the two-pass architecture to decompose the generation process into two steps, where a linguistic decoder first generates the target text, and an acoustic decoder then generates the target speech based on the hidden states of the linguistic decoder. Specifically, we use the decoder of DA-Transformer as the linguistic decoder, and use FastSpeech 2 as the acoustic decoder. DA-Transformer models translations with a directed acyclic graph (DAG). To consider all potential paths in the DAG during training, we calculate the expected hidden states for each target token via dynamic programming, and feed them into the acoustic decoder to predict the target mel-spectrogram. During inference, we select the most probable path and take hidden states on that path as input to the acoustic decoder. Experiments on the CVSS Fr$\\rightarrow$En benchmark demonstrate that DASpeech can achieve comparable or even better performance than the state-of-the-art S2ST model Translatotron 2, while preserving up to 18.53$\\times$ speedup compared to the autoregressive baseline. Compared with the previous non-autoregressive S2ST model, DASpeech does not rely on knowledge distillation and iterative decoding, achieving significant improvements in both translation quality and decoding speed. Furthermore, DASpeech shows the ability to preserve the speaker's voice of the source speech during translation."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-3b30719a92dd7c804825b13d",
+            "url": "https://openreview.net/forum?id=piLPYqxtWuA"
+          },
+          "b": {
+            "paper_id": "paper-b739ded038be4a1769256a07",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/e5b1c0d4866f72393c522c8a00eed4eb-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Audio and Language Perception and Generation"
+        },
+        "sha256": "c355d5452c7d42678d8f74c85100636b43954a4af1a82a534113dfe2b563a483"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d309fede4b383b136b1dcd36",
+        "task_sha256": "c355d5452c7d42678d8f74c85100636b43954a4af1a82a534113dfe2b563a483",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "DASpeech adopts the FastSpeech 2 design for its acoustic decoder, which turns linguistic decoder states into target mel-spectrograms.",
+          "inherited": "The FastSpeech 2 decoder design for generating mel-spectrograms.",
+          "changed": "The decoder is used inside a non-autoregressive direct speech-to-speech translation model rather than for text to speech.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose FastSpeech 2, which addresses the issues in FastSpeech and better solves the one-to-many mapping problem in TTS"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The acoustic decoder adopts the design of FastSpeech 2 [12], which takes the hidden states of the linguistic decoder as input and generates the target mel-spectrogram."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose DASpeech, a non-autoregressive direct S2ST model which realizes both fast and high-quality S2ST"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fastspeech 2: Fast and high-quality end-to-end text to speech"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-3b30719a92dd7c804825b13d",
+              "paper_title": "FastSpeech 2: Fast and High-Quality End-to-End Text to Speech",
+              "origin_url": "https://openreview.net/forum?id=piLPYqxtWuA",
+              "url": "https://arxiv.org/pdf/2006.04558",
+              "document_sha256": "cc63cbd90dbc90107603cd064969f23a9b6b00b986c3bda3c27dc63613147e2a",
+              "retrieved_at": "2026-11-30T01:55:22.023490+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose FastSpeech 2, which addresses the issues in FastSpeech and better solves the one-to-many mapping problem in TTS",
+              "text_sha256": "a1ba5a069d280f120220f266cd80d70a8505d5de9f4c3c9cced024ee79589b04",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b739ded038be4a1769256a07",
+              "paper_title": "DASpeech: Directed Acyclic Transformer for Fast and High-quality Speech-to-Speech Translation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/e5b1c0d4866f72393c522c8a00eed4eb-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/e5b1c0d4866f72393c522c8a00eed4eb-Paper-Conference.pdf",
+              "document_sha256": "2a6e015cf17905f4ac36d9e47e65138cef1acfe8784d951ba49ef60dfacf7108",
+              "retrieved_at": "2026-11-30T01:55:22.205701+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "The acoustic decoder adopts the design of FastSpeech 2 [12], which takes the hidden states of the linguistic decoder as input and generates the target mel-spectrogram.",
+              "text_sha256": "a2f3b9596807a4bddbde272aefaabc28bb62d694ab83b82c2dc71f356ea38cd0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b739ded038be4a1769256a07",
+              "paper_title": "DASpeech: Directed Acyclic Transformer for Fast and High-quality Speech-to-Speech Translation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/e5b1c0d4866f72393c522c8a00eed4eb-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/e5b1c0d4866f72393c522c8a00eed4eb-Paper-Conference.pdf",
+              "document_sha256": "2a6e015cf17905f4ac36d9e47e65138cef1acfe8784d951ba49ef60dfacf7108",
+              "retrieved_at": "2026-11-30T01:55:22.205701+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose DASpeech, a non-autoregressive direct S2ST model which realizes both fast and high-quality S2ST",
+              "text_sha256": "2a4532a0fea81369d982b01dc5ebbc59a62b415fa8b7e1f7ac42a9130d8ef5fc",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b739ded038be4a1769256a07",
+              "paper_title": "DASpeech: Directed Acyclic Transformer for Fast and High-quality Speech-to-Speech Translation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/e5b1c0d4866f72393c522c8a00eed4eb-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/e5b1c0d4866f72393c522c8a00eed4eb-Paper-Conference.pdf",
+              "document_sha256": "2a6e015cf17905f4ac36d9e47e65138cef1acfe8784d951ba49ef60dfacf7108",
+              "retrieved_at": "2026-11-30T01:55:22.205701+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Fastspeech 2: Fast and high-quality end-to-end text to speech",
+              "text_sha256": "70ce54b43a51cb5fb13bbed8f8c13e03cdf654a019f367851873f1094a0f1619",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "0e54388d42dd0d403f7f4f4a47163dd56e28e2be48bc9c549ad889860c23ee15"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "31fd51672f02ff84b5badf5c23a813ae757bdedb4b1a02faff4a730535779d96",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:37:46.033552+00:00"
+  }
+}

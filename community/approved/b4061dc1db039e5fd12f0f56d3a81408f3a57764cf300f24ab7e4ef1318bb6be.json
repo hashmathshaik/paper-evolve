@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6b34e0a92d959d7c80f86868",
+        "a": "paper-8922c36dfb230bf92debb3de",
+        "b": "paper-aa9642ab9c2279c502be5ff5",
+        "state": {
+          "paper_a": {
+            "title": "Dynamic Sparse Training with Structured Sparsity",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Dynamic Sparse Training (DST) methods achieve state-of-the-art results in sparse neural network training, matching the generalization of dense models while enabling sparse training and inference. Although the resulting models are highly sparse and theoretically less computationally expensive, achieving speedups with unstructured sparsity on real-world hardware is challenging. In this work, we propose a sparse-to-sparse DST method, Structured RigL (SRigL), to learn a variant of fine-grained structured N:M sparsity by imposing a constant fan-in constraint. Using our empirical analysis of existing DST methods at high sparsity, we additionally employ a neuron ablation method which enables SRigL to achieve state-of-the-art sparse-to-sparse structured DST performance on a variety of Neural Network (NN) architectures. Using a 90% sparse linear layer, we demonstrate a real-world acceleration of 3.4x/2.5x on CPU for online inference and 1.7x/13.0x on GPU for inference with a batch size of 256 when compared to equivalent dense/unstructured (CSR) sparse layers, respectively."
+          },
+          "paper_b": {
+            "title": "Dynamic Sparse Training of Diagonally Sparse Networks",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Recent advances in Dynamic Sparse Training (DST) have pushed the frontier of sparse neural network training in structured and unstructured contexts, matching dense-model performance while drastically reducing parameter counts to facilitate model scaling. However, unstructured sparsity often fails to translate into practical speedups on modern hardware. To address this shortcoming, we propose DynaDiag, a novel structured sparse-to-sparse DST method that performs at par with unstructured sparsity. DynaDiag enforces a diagonal sparsity pattern throughout training and preserves sparse computation in forward and backward passes. We further leverage the diagonal structure to accelerate computation via a custom CUDA kernel, rendering the method hardware-friendly. Empirical evaluations on diverse neural architectures demonstrate that our method maintains accuracy on par with unstructured counterparts while benefiting from tangible computational gains. Notably, with 90% sparse linear layers in ViTs, we observe up to a 3.13x speedup in online inference without sacrificing model performance and a 1.59x speedup in training on a GPU compared to equivalent unstructured layers."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-8922c36dfb230bf92debb3de",
+            "url": "https://openreview.net/forum?id=kOBkxFRKTA"
+          },
+          "b": {
+            "paper_id": "paper-aa9642ab9c2279c502be5ff5",
+            "url": "https://proceedings.mlr.press/v267/tyagi25a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "1da33fb8f535824c01027d1e6f4fbfdd03396459bcc997c238e564c969ddaa36"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6b34e0a92d959d7c80f86868",
+        "task_sha256": "1da33fb8f535824c01027d1e6f4fbfdd03396459bcc997c238e564c969ddaa36",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper proposes a structured sparse-to-sparse DST method, motivated by the dense backpropagation used in SRigL that gives little training speedup.",
+          "inherited": "Dynamic sparse training with a structured sparsity pattern instead of unstructured sparsity.",
+          "changed": "A diagonal sparsity pattern that keeps computation sparse in both forward and backward passes.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose a sparse-to-sparse DST method, Structured RigL (SRigL), to learn a variant of fine-grained structured N:M sparsity by imposing a constant fan-in constraint"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "First, they often use dense backpropagation (Lasby et al., 2023), resulting in negligible training speedup."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "DynaDiag enforces a diagonal sparsity pattern throughout training and preserves sparse computation in forward and backward passes."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Dynamic sparse training with structured sparsity"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-8922c36dfb230bf92debb3de",
+              "paper_title": "Dynamic Sparse Training with Structured Sparsity",
+              "origin_url": "https://openreview.net/forum?id=kOBkxFRKTA",
+              "url": "https://arxiv.org/pdf/2305.02299",
+              "document_sha256": "61a19bc7492de9575bc1eeb3f4193d09dbfdec3050cc98d6b788af65876a8af2",
+              "retrieved_at": "2026-11-30T02:43:04.989748+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose a sparse-to-sparse DST method, Structured RigL (SRigL), to learn a variant of fine-grained structured N:M sparsity by imposing a constant fan-in constraint",
+              "text_sha256": "1ae181c84e952554ea34651ac7a27187ef74f77721533a9780e1a941048ef205",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-aa9642ab9c2279c502be5ff5",
+              "paper_title": "Dynamic Sparse Training of Diagonally Sparse Networks",
+              "origin_url": "https://proceedings.mlr.press/v267/tyagi25a.html",
+              "url": "https://proceedings.mlr.press/v267/tyagi25a/tyagi25a.pdf",
+              "document_sha256": "dfa65cbdd07b6e59a35371437c74fa5d0773211fd6515d62a5ed19052a482c56",
+              "retrieved_at": "2026-11-30T02:43:05.124893+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "First, they often use dense backpropagation (Lasby et al., 2023), resulting in negligible training speedup.",
+              "text_sha256": "8a41fb0d1ad09cc36731df31cf1118fa21d043dba879f0ea1cb4d812f59e2912",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-aa9642ab9c2279c502be5ff5",
+              "paper_title": "Dynamic Sparse Training of Diagonally Sparse Networks",
+              "origin_url": "https://proceedings.mlr.press/v267/tyagi25a.html",
+              "url": "https://proceedings.mlr.press/v267/tyagi25a/tyagi25a.pdf",
+              "document_sha256": "dfa65cbdd07b6e59a35371437c74fa5d0773211fd6515d62a5ed19052a482c56",
+              "retrieved_at": "2026-11-30T02:43:05.124893+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "DynaDiag enforces a diagonal sparsity pattern throughout training and preserves sparse computation in forward and backward passes.",
+              "text_sha256": "8583bd8458d5a6378b1fdc4b147dd26be0eab39fba2e2b5f7a3083721cf7a65d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-aa9642ab9c2279c502be5ff5",
+              "paper_title": "Dynamic Sparse Training of Diagonally Sparse Networks",
+              "origin_url": "https://proceedings.mlr.press/v267/tyagi25a.html",
+              "url": "https://proceedings.mlr.press/v267/tyagi25a/tyagi25a.pdf",
+              "document_sha256": "dfa65cbdd07b6e59a35371437c74fa5d0773211fd6515d62a5ed19052a482c56",
+              "retrieved_at": "2026-11-30T02:43:05.124893+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Dynamic sparse training with structured sparsity",
+              "text_sha256": "9b4e62f06664d47c7b85d962b5e59ede72a04569bfea6459237bf4182c6528fd",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "942a4334906975d3dd01eeedc05f323aeb9d30e8605da6f9f57402e3d23210a0"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b4061dc1db039e5fd12f0f56d3a81408f3a57764cf300f24ab7e4ef1318bb6be",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:37:14.759653+00:00"
+  }
+}

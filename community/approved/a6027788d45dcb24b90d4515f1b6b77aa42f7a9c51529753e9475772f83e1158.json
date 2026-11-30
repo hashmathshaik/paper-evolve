@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e1cfa766302bb037eceb2c88",
+        "a": "paper-a3cdbe4bcf252a1cd1f300fd",
+        "b": "paper-53e240d1db4bdaaa7e9db66e",
+        "state": {
+          "paper_a": {
+            "title": "ReLoRA: High-Rank Training Through Low-Rank Updates",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Despite the dominance and effectiveness of scaling, resulting in large networks with hundreds of billions of parameters, the necessity to train overparameterized models remains poorly understood, while training costs grow exponentially. In this paper, we explore parameter-efficient training techniques as an approach to training large neural networks. We introduce a novel method called ReLoRA, which utilizes low-rank updates to train high-rank networks. We apply ReLoRA to training transformer language models with up to 1.3B parameters and demonstrate comparable performance to regular neural network training. ReLoRA saves up to 5.5Gb of RAM per GPU and improves training speed by 9-40% depending on the model size and hardware setup. Our findings show the potential of parameter-efficient techniques for large-scale pre-training."
+          },
+          "paper_b": {
+            "title": "On the Duality between Gradient Transformations and Adapters",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "We study memory-efficient optimization of neural networks (in particular language models) with linear gradient transformations , where the gradients are linearly mapped to a lower dimensional space than the full parameter space, thus saving memory required for gradient accumulation and optimizer state persistence. The model parameters are updated by first performing an optimization step in the lower dimensional space and then going back into the original parameter space via the linear map’s transpose. We show that optimizing the model in this transformed space is equivalent to reparameterizing the original model through a linear adapter that additively modifies the model parameters, and then only optimizing the adapter’s parameters. When the transformation is Kronecker-factored, this establishes an equivalence between GaLore and one-sided LoRA. We show that this duality between gradient transformations and adapter-based reparameterizations unifies existing approaches to memory-efficient training and suggests new techniques for improving training efficiency and memory use."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a3cdbe4bcf252a1cd1f300fd",
+            "url": "https://openreview.net/forum?id=DLJznSp6X3"
+          },
+          "b": {
+            "paper_id": "paper-53e240d1db4bdaaa7e9db66e",
+            "url": "https://proceedings.mlr.press/v267/hennigen25a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "ae72e5b6f242b746dfc70f10ed9621eba8186fa9b71c6420f7f510fa54ce2847"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e1cfa766302bb037eceb2c88",
+        "task_sha256": "ae72e5b6f242b746dfc70f10ed9621eba8186fa9b71c6420f7f510fa54ce2847",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper shows that recomputing a linear gradient transformation during training, viewed as an adapter, effectively amounts to ReLoRA with one adapter side kept frozen.",
+          "inherited": "Merging learned low-rank adapter updates into the frozen weights and resetting them during training.",
+          "changed": "Memory-efficient training is framed through linear gradient transformations that are equivalent to adapters.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce a novel method called ReLoRA, which utilizes low-rank updates to train high-rank networks."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "recomputing the gradient transformation corresponds to merging the learned adapter into the frozen weights, updating the frozen part of the adapter, and resetting the learned part to zero. This effectively amounts to ReLoRA (Lialin et al., 2024), where one side of the adapter is kept frozen throughout training."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We study memory-efficient optimization of neural networks (in particular language models) with linear gradient transformations"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "ReLoRA: High-rank training through low-rank updates"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a3cdbe4bcf252a1cd1f300fd",
+              "paper_title": "ReLoRA: High-Rank Training Through Low-Rank Updates",
+              "origin_url": "https://openreview.net/forum?id=DLJznSp6X3",
+              "url": "https://arxiv.org/pdf/2307.05695",
+              "document_sha256": "456aa1b49414be59efeb39e23754b81eeb336f1a209fcd773119b565613e392b",
+              "retrieved_at": "2026-11-30T02:02:58.221004+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We introduce a novel method called ReLoRA, which utilizes low-rank updates to train high-rank networks.",
+              "text_sha256": "cb8042bb7f7b5f30073512574efc6a239ba3d7ae78f6ec238440fbec91557b05",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-53e240d1db4bdaaa7e9db66e",
+              "paper_title": "On the Duality between Gradient Transformations and Adapters",
+              "origin_url": "https://proceedings.mlr.press/v267/hennigen25a.html",
+              "url": "https://proceedings.mlr.press/v267/hennigen25a/hennigen25a.pdf",
+              "document_sha256": "e9833bab33ddba1c99e1545994e1876efedc1d186299588bd4aa05cfa86fb423",
+              "retrieved_at": "2026-11-30T02:02:58.465571+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "recomputing the gradient transformation corresponds to merging the learned adapter into the frozen weights, updating the frozen part of the adapter, and resetting the learned part to zero. This effectively amounts to ReLoRA (Lialin et al., 2024), where one side of the adapter is kept frozen throughout training.",
+              "text_sha256": "fcd3a2edac4f66bc674de5952e7d957ca14bdb1cc5bac883b00d57047cb35e77",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-53e240d1db4bdaaa7e9db66e",
+              "paper_title": "On the Duality between Gradient Transformations and Adapters",
+              "origin_url": "https://proceedings.mlr.press/v267/hennigen25a.html",
+              "url": "https://proceedings.mlr.press/v267/hennigen25a/hennigen25a.pdf",
+              "document_sha256": "e9833bab33ddba1c99e1545994e1876efedc1d186299588bd4aa05cfa86fb423",
+              "retrieved_at": "2026-11-30T02:02:58.465571+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We study memory-efficient optimization of neural networks (in particular language models) with linear gradient transformations",
+              "text_sha256": "8b584de654f7dabfa98d2799108dd75df5c258c0f10892f8fb34c546728bb6a7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-53e240d1db4bdaaa7e9db66e",
+              "paper_title": "On the Duality between Gradient Transformations and Adapters",
+              "origin_url": "https://proceedings.mlr.press/v267/hennigen25a.html",
+              "url": "https://proceedings.mlr.press/v267/hennigen25a/hennigen25a.pdf",
+              "document_sha256": "e9833bab33ddba1c99e1545994e1876efedc1d186299588bd4aa05cfa86fb423",
+              "retrieved_at": "2026-11-30T02:02:58.465571+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "ReLoRA: High-rank training through low-rank updates",
+              "text_sha256": "0e6316ed53378342e7580490e3ed28642fd74efa75d8590e46855ef1650811cc",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "06e0449133c5bb0554b9d86a5922f481670312fbf1e2d115572f1834e4935e0d"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "a6027788d45dcb24b90d4515f1b6b77aa42f7a9c51529753e9475772f83e1158",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:37:50.157087+00:00"
+  }
+}

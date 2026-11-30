@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-adb90bfb605436fb89e7d057",
+        "a": "paper-d864a20ea41dc4f563686d70",
+        "b": "paper-7070e67543d375b2eb5ba55c",
+        "state": {
+          "paper_a": {
+            "title": "PiSSA: Principal Singular Values and Singular Vectors Adaptation of Large Language Models",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "To parameter-efficiently fine-tune (PEFT) large language models (LLMs), the low-rank adaptation (LoRA) method approximates the model changes $\\Delta W \\in \\mathbb{R}^{m \\times n}$ through the product of two matrices $A \\in \\mathbb{R}^{m \\times r}$ and $B \\in \\mathbb{R}^{r \\times n}$, where $r \\ll \\min(m, n)$, $A$ is initialized with Gaussian noise, and $B$ with zeros. LoRA **freezes the original model $W$** and **updates the \"Noise \\& Zero\" adapter**, which may lead to slow convergence. To overcome this limitation, we introduce **P**r**i**ncipal **S**ingular values and **S**ingular vectors **A**daptation (PiSSA). PiSSA shares the same architecture as LoRA, but initializes the adaptor matrices $A$ and $B$ with the principal components of the original matrix $W$, and put the remaining components into a residual matrix $W^{res} \\in \\mathbb{R}^{m \\times n}$ which is frozen during fine-tuning.Compared to LoRA, PiSSA **updates the principal components** while **freezing the \"residual\" parts**, allowing faster convergence and enhanced performance. Comparative experiments of PiSSA and LoRA across 11 different models, ranging from 184M to 70B, encompassing 5 NLG and 8 NLU tasks, reveal that PiSSA consistently outperforms LoRA under identical experimental setups. On the GSM8K benchmark, Gemma-7B fine-tuned with PiSSA achieves an accuracy of 77.7\\%, surpassing LoRA's 74.53\\% by 3.25\\%. Due to the same architecture, PiSSA is also compatible with quantization to further reduce the memory requirement of fine-tuning. Compared to QLoRA, QPiSSA (PiSSA with 4-bit quantization) exhibits smaller quantization errors in the initial stages. Fine-tuning LLaMA-3-70B on GSM8K, QPiSSA attains an accuracy of 86.05\\%, exceeding the performances of QLoRA at 81.73\\%. Leveraging a fast SVD technique, PiSSA can be initialized in only a few seconds, presenting a negligible cost for transitioning from LoRA to PiSSA."
+          },
+          "paper_b": {
+            "title": "LowRA: Accurate and Efficient LoRA Fine-Tuning of LLMs under 2 Bits",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Fine-tuning large language models (LLMs) is increasingly costly as models scale to hundreds of billions of parameters, and even parameter-efficient fine-tuning (PEFT) methods like LoRA remain resource-intensive. We introduce LowRA, the first framework to enable LoRA fine-tuning below 2 bits per parameter with minimal performance loss. LowRA optimizes fine-grained quantization—mapping, threshold selection, and precision assignment—while leveraging efficient CUDA kernels for scalable deployment. Extensive evaluations across 4 LLMs and 4 datasets show that LowRA achieves a superior performance–precision trade-off above 2 bits and remains accurate down to 1.15 bits, reducing memory usage by up to 50%. Our results highlight the potential of ultra-low-bit LoRA fine-tuning for resource-constrained environments."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d864a20ea41dc4f563686d70",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/db36f4d603cc9e3a2a5e10b93e6428f2-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-7070e67543d375b2eb5ba55c",
+            "url": "https://proceedings.mlr.press/v267/zhou25ak.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "1657e0d97cee94e23bd843127660570ca5433cef9152e1fe5a488c749b475b15"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-adb90bfb605436fb89e7d057",
+        "task_sha256": "1657e0d97cee94e23bd843127660570ca5433cef9152e1fe5a488c749b475b15",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper tests PiSSA as an initializer for quantized LoRA and finds that it fails to reach reasonable task performance at lower bit ranges.",
+          "inherited": "Initializing LoRA adapters with the principal components of the pretrained weight matrix.",
+          "changed": "LowRA targets LoRA fine-tuning below 2 bits per parameter.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "PiSSA shares the same architecture as LoRA, but initializes the adaptor matrices A and B with the principal components of the original matrix W"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "As illustrated by the sample data points in Table 1, PiSSA fails to achieve reasonable task performance at lower bit ranges."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We introduce LowRA, the first framework to enable LoRA fine-tuning below 2 bits per parameter with minimal performance loss."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Pissa: Principal singular values and singular vectors adaptation of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d864a20ea41dc4f563686d70",
+              "paper_title": "PiSSA: Principal Singular Values and Singular Vectors Adaptation of Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/db36f4d603cc9e3a2a5e10b93e6428f2-Abstract-Conference.html",
+              "url": "https://arxiv.org/pdf/2404.02948",
+              "document_sha256": "472e7951326f498d1d85a5ec956fb248918d12e56dbdb74e721a851724ad1da4",
+              "retrieved_at": "2026-11-30T02:03:38.125453+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "PiSSA shares the same architecture as LoRA, but initializes the adaptor matrices A and B with the principal components of the original matrix W",
+              "text_sha256": "1419ff66c11b122aafcbe0a8cbf4a6e134f0c5847f838c537b62cf845df3f43e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7070e67543d375b2eb5ba55c",
+              "paper_title": "LowRA: Accurate and Efficient LoRA Fine-Tuning of LLMs under 2 Bits",
+              "origin_url": "https://proceedings.mlr.press/v267/zhou25ak.html",
+              "url": "https://proceedings.mlr.press/v267/zhou25ak/zhou25ak.pdf",
+              "document_sha256": "88b34dc110178e1627e3a1689961f8a34eb4798b1e0b0f4c982c09b1438e9c66",
+              "retrieved_at": "2026-11-30T02:03:38.301125+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "As illustrated by the sample data points in Table 1, PiSSA fails to achieve reasonable task performance at lower bit ranges.",
+              "text_sha256": "3bc148f2f4790535c2168f44a68c27e94783316c9c0b7b3e36407ed272bd310e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7070e67543d375b2eb5ba55c",
+              "paper_title": "LowRA: Accurate and Efficient LoRA Fine-Tuning of LLMs under 2 Bits",
+              "origin_url": "https://proceedings.mlr.press/v267/zhou25ak.html",
+              "url": "https://proceedings.mlr.press/v267/zhou25ak/zhou25ak.pdf",
+              "document_sha256": "88b34dc110178e1627e3a1689961f8a34eb4798b1e0b0f4c982c09b1438e9c66",
+              "retrieved_at": "2026-11-30T02:03:38.301125+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We introduce LowRA, the first framework to enable LoRA fine-tuning below 2 bits per parameter with minimal performance loss.",
+              "text_sha256": "8f2626cdd45ca95928e3c1c08314091ddcb6afc67b90e90e1543554c8f57293b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7070e67543d375b2eb5ba55c",
+              "paper_title": "LowRA: Accurate and Efficient LoRA Fine-Tuning of LLMs under 2 Bits",
+              "origin_url": "https://proceedings.mlr.press/v267/zhou25ak.html",
+              "url": "https://proceedings.mlr.press/v267/zhou25ak/zhou25ak.pdf",
+              "document_sha256": "88b34dc110178e1627e3a1689961f8a34eb4798b1e0b0f4c982c09b1438e9c66",
+              "retrieved_at": "2026-11-30T02:03:38.301125+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Pissa: Principal singular values and singular vectors adaptation of large language models",
+              "text_sha256": "67bac4b44e4e7a6e659df2a5a562ba45e941ab33fab61f783d6cb9a5de5a2e97",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b57b95b1e33c744219ff8aa29619b11ee6fe0061371e6f49aac19dcebf58abd5"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "832b915273ec942274f67813b5e4aca4c3a91032971b9c1098be6ee1773dc620",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:37:34.344599+00:00"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Causal Inference with Latent Variables and Observational Data",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-181ce243d9058e9455fe8180",
+        "a": "paper-5ef534b51c1d1aea8e054e6e",
+        "b": "paper-7b3db56f5097c51510641826",
+        "state": {
+          "paper_a": {
+            "title": "Mixture-of-Experts with Expert Choice Routing",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Sparsely-activated Mixture-of-experts (MoE) models allow the number of parameters to greatly increase while keeping the amount of computation for a given token or a given sample unchanged. However, a poor expert routing strategy (e.g. one resulting in load imbalance) can cause certain experts to be under-trained, leading to an expert being under or over-specialized. Prior work allocates a fixed number of experts to each token using a top-k function regardless of the relative importance of different tokens. To address this, we propose a heterogeneous mixture-of-experts employing an expert choice method. Instead of letting tokens select the top-k experts, we have experts selecting the top-k tokens. As a result, each token can be routed to a variable number of experts and each expert can have a fixed bucket size. We systematically study pre-training speedups using the same computational resources of the Switch Transformer top-1 and GShard top-2 gating of prior work and find that our method improves training convergence time by more than 2×. For the same computational cost, our method demonstrates higher performance in fine-tuning 11 selected tasks in the GLUE and SuperGLUE benchmarks. For a smaller activation cost, our method outperforms the T5 dense model in 7 out of the 11 tasks."
+          },
+          "paper_b": {
+            "title": "Fast, Differentiable and Sparse Top-k: a Convex Analysis Perspective",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "The top-$k$ operator returns a $k$-sparse vector, where the non-zero values correspond to the $k$ largest values of the input. Unfortunately, because it is a discontinuous function, it is difficult to incorporate in neural networks trained end-to-end with backpropagation. Recent works have considered differentiable relaxations, based either on regularization or perturbation techniques. However, to date, no approach is fully differentiable and sparse. In this paper, we propose new differentiable and sparse top-$k$ operators. We view the top-$k$ operator as a linear program over the permutahedron, the convex hull of permutations. We then introduce a $p$-norm regularization term to smooth out the operator, and show that its computation can be reduced to isotonic optimization. Our framework is significantly more general than the existing one and allows for example to express top-$k$ operators that select values in magnitude. On the algorithmic side, in addition to pool adjacent violator (PAV) algorithms, we propose a new GPU/TPU-friendly Dykstra algorithm to solve isotonic optimization problems. We successfully use our operators to prune weights in neural networks, to fine-tune vision transformers, and as a router in sparse mixture of experts."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-5ef534b51c1d1aea8e054e6e",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/2f00ecd787b432c1d36f3de9800728eb-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-7b3db56f5097c51510641826",
+            "url": "https://proceedings.mlr.press/v202/sander23a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Causal Inference with Latent Variables and Observational Data"
+        },
+        "sha256": "55b61b607ace422761c3c51e8fc3f74d21b284f12d704e676ce1d006369f3d8f"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-181ce243d9058e9455fe8180",
+        "task_sha256": "55b61b607ace422761c3c51e8fc3f74d21b284f12d704e676ce1d006369f3d8f",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper tests its differentiable sparse top-k operator inside the expert choice routing MoE framework, where each expert is assigned k tokens.",
+          "inherited": "The expert choice routing setup in which experts select their top-k tokens.",
+          "changed": "A new differentiable and sparse top-k operator used for the routing step.",
+          "evidence": [
+            {
+              "source": "a_passage_research_2",
+              "quote": "Instead of letting tokens select the top-k experts, we have experts selecting the top-k tokens."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "We focus on the MoE with expert choice routing framework (Zhou et al., 2022), where each expert is assigned to k tokens."
+            },
+            {
+              "source": "b_citation_research_5",
+              "quote": "In this paper, we propose new differentiable and sparse top-k operators."
+            },
+            {
+              "source": "b_citation_research_6",
+              "quote": "Mixtureof-experts with expert choice routing"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-5ef534b51c1d1aea8e054e6e",
+              "paper_title": "Mixture-of-Experts with Expert Choice Routing",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/2f00ecd787b432c1d36f3de9800728eb-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/2f00ecd787b432c1d36f3de9800728eb-Paper-Conference.pdf",
+              "document_sha256": "8d019f35e474ec0d23204597f0d52a46cf2f6a03825da9981e2d810a84c717d7",
+              "retrieved_at": "2026-11-30T02:13:07.606832+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Instead of letting tokens select the top-k experts, we have experts selecting the top-k tokens.",
+              "text_sha256": "cf2a53d67bb855552466570faad598cc21d690beab092f0b44c11fb965b87975",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7b3db56f5097c51510641826",
+              "paper_title": "Fast, Differentiable and Sparse Top-k: a Convex Analysis Perspective",
+              "origin_url": "https://proceedings.mlr.press/v202/sander23a.html",
+              "url": "https://proceedings.mlr.press/v202/sander23a/sander23a.pdf",
+              "document_sha256": "0d04d4b37103395fa7842227609ec43d8f470f41b4fe419e85ee06422268411b",
+              "retrieved_at": "2026-11-30T02:13:07.861927+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 9,
+              "text": "We focus on the MoE with expert choice routing framework (Zhou et al., 2022), where each expert is assigned to k tokens.",
+              "text_sha256": "6e44e4b630e5c8a13df015bfee35473ad0cd6f0947e1b126c9790668e25d2577",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7b3db56f5097c51510641826",
+              "paper_title": "Fast, Differentiable and Sparse Top-k: a Convex Analysis Perspective",
+              "origin_url": "https://proceedings.mlr.press/v202/sander23a.html",
+              "url": "https://proceedings.mlr.press/v202/sander23a/sander23a.pdf",
+              "document_sha256": "0d04d4b37103395fa7842227609ec43d8f470f41b4fe419e85ee06422268411b",
+              "retrieved_at": "2026-11-30T02:13:07.861927+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this paper, we propose new differentiable and sparse top-k operators.",
+              "text_sha256": "efedd82e241dfed16817ae81eefc60fa9a1e62bff034de2039912698b2950a3f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7b3db56f5097c51510641826",
+              "paper_title": "Fast, Differentiable and Sparse Top-k: a Convex Analysis Perspective",
+              "origin_url": "https://proceedings.mlr.press/v202/sander23a.html",
+              "url": "https://proceedings.mlr.press/v202/sander23a/sander23a.pdf",
+              "document_sha256": "0d04d4b37103395fa7842227609ec43d8f470f41b4fe419e85ee06422268411b",
+              "retrieved_at": "2026-11-30T02:13:07.861927+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Mixtureof-experts with expert choice routing",
+              "text_sha256": "2a1cab30a4ef9d5253369208a664e41eb4eee77eb007dba7b4313acddbdd22b8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5ef534b51c1d1aea8e054e6e",
+              "paper_title": "Mixture-of-Experts with Expert Choice Routing",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/2f00ecd787b432c1d36f3de9800728eb-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/2f00ecd787b432c1d36f3de9800728eb-Paper-Conference.pdf",
+              "document_sha256": "8d019f35e474ec0d23204597f0d52a46cf2f6a03825da9981e2d810a84c717d7",
+              "retrieved_at": "2026-11-30T02:13:07.606832+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_2",
+              "page": 1,
+              "text": "Instead of letting tokens select the top-k experts, we have experts selecting the top-k tokens.",
+              "text_sha256": "cf2a53d67bb855552466570faad598cc21d690beab092f0b44c11fb965b87975",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7b3db56f5097c51510641826",
+              "paper_title": "Fast, Differentiable and Sparse Top-k: a Convex Analysis Perspective",
+              "origin_url": "https://proceedings.mlr.press/v202/sander23a.html",
+              "url": "https://proceedings.mlr.press/v202/sander23a/sander23a.pdf",
+              "document_sha256": "0d04d4b37103395fa7842227609ec43d8f470f41b4fe419e85ee06422268411b",
+              "retrieved_at": "2026-11-30T02:13:07.861927+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_4",
+              "page": 9,
+              "text": "We focus on the MoE with expert choice routing framework (Zhou et al., 2022), where each expert is assigned to k tokens.",
+              "text_sha256": "6e44e4b630e5c8a13df015bfee35473ad0cd6f0947e1b126c9790668e25d2577",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7b3db56f5097c51510641826",
+              "paper_title": "Fast, Differentiable and Sparse Top-k: a Convex Analysis Perspective",
+              "origin_url": "https://proceedings.mlr.press/v202/sander23a.html",
+              "url": "https://proceedings.mlr.press/v202/sander23a/sander23a.pdf",
+              "document_sha256": "0d04d4b37103395fa7842227609ec43d8f470f41b4fe419e85ee06422268411b",
+              "retrieved_at": "2026-11-30T02:13:07.861927+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_5",
+              "page": 1,
+              "text": "In this paper, we propose new differentiable and sparse top-k operators.",
+              "text_sha256": "efedd82e241dfed16817ae81eefc60fa9a1e62bff034de2039912698b2950a3f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7b3db56f5097c51510641826",
+              "paper_title": "Fast, Differentiable and Sparse Top-k: a Convex Analysis Perspective",
+              "origin_url": "https://proceedings.mlr.press/v202/sander23a.html",
+              "url": "https://proceedings.mlr.press/v202/sander23a/sander23a.pdf",
+              "document_sha256": "0d04d4b37103395fa7842227609ec43d8f470f41b4fe419e85ee06422268411b",
+              "retrieved_at": "2026-11-30T02:13:07.861927+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_6",
+              "page": 12,
+              "text": "Mixtureof-experts with expert choice routing",
+              "text_sha256": "2a1cab30a4ef9d5253369208a664e41eb4eee77eb007dba7b4313acddbdd22b8",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "696bfae525f3f56f93ed6b47fd10215e2bb3b652cf533eee71bc0d8c1944a794"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "f7495b0a4be2abb6cc16f939fbc74c2b3d626a853cf9ada148b485d0c2b60499",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:36:48.846257+00:00"
+  }
+}

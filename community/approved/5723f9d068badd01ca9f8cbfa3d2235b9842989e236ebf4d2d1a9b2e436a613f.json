@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Privacy and Security in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a6d51b89624bbe38b6bd0dcb",
+        "a": "paper-f85a8a0674f0bcc88775a123",
+        "b": "paper-2c0325163ba88e058b8b4d82",
+        "state": {
+          "paper_a": {
+            "title": "Scalable Private Learning with PATE",
+            "year": 2018,
+            "venue": "ICLR",
+            "abstract": "The rapid adoption of machine learning has increased concerns about the privacy implications of machine learning models trained on sensitive data, such as medical records or other personal information. To address those concerns, one promising approach is Private Aggregation of Teacher Ensembles, or PATE, which transfers to a \"student\" model the knowledge of an ensemble of \"teacher\" models, with intuitive privacy provided by training teachers on disjoint data and strong privacy guaranteed by noisy aggregation of teachers' answers. However, PATE has so far been evaluated only on simple classification tasks like MNIST, leaving unclear its utility when applied to larger-scale learning tasks and real-world datasets. In this work, we show how PATE can scale to learning tasks with large numbers of output classes and uncurated, imbalanced training data with errors. For this, we introduce new noisy aggregation mechanisms for teacher ensembles that are more selective and add less noise, and prove their tighter differential-privacy guarantees. Our new mechanisms build on two insights: the chance of teacher consensus is increased by using more concentrated noise and, lacking consensus, no answer need be given to a student. The consensus answers used are more likely to be correct, offer better intuitive privacy, and incur lower-differential privacy cost. Our evaluation shows our mechanisms improve on the original PATE on all measures, and scale to larger tasks with both high utility and very strong privacy ($\\varepsilon$ < 1.0)."
+          },
+          "paper_b": {
+            "title": "Flocks of Stochastic Parrots: Differentially Private Prompt Learning for Large Language Models",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Large language models (LLMs) are excellent in-context learners. However, the sensitivity of data contained in prompts raises privacy concerns. Our work first shows that these concerns are valid: we instantiate a simple but highly effective membership inference attack against the data used to prompt LLMs. To address this vulnerability, one could forego prompting and resort to fine-tuning LLMs with known algorithms for private gradient descent. However, this comes at the expense of the practicality and efficiency offered by prompting. Therefore, we propose to privately learn to prompt. We first show that soft prompts can be obtained privately through gradient descent on downstream data. However, this is not the case for discrete prompts. Thus, we orchestrate a noisy vote among an ensemble of LLMs presented with different prompts, i.e., a flock of stochastic parrots. The vote privately transfers the flock's knowledge into a single public prompt. We show that LLMs prompted with our private algorithms closely match the non-private baselines. For example, using GPT3 as the base model, we achieve a downstream accuracy of 92.7% on the sst2 dataset with $(\\varepsilon=0.147, \\delta=10^{-6})$-differential privacy vs. 95.2% for the non-private baseline. Through our experiments, we also show that our prompt-based approach is easily deployed with existing commercial~APIs."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f85a8a0674f0bcc88775a123",
+            "url": "https://openreview.net/forum?id=rkZB1XbRZ"
+          },
+          "b": {
+            "paper_id": "paper-2c0325163ba88e058b8b4d82",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/f26119b4ffe38c24d97e4c49d334b99e-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Privacy and Security in Language Models"
+        },
+        "sha256": "e95a4d2fd1c34547e8d5c97ee9a8e588efd5164ad15d1c931a955de37b376501"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a6d51b89624bbe38b6bd0dcb",
+        "task_sha256": "e95a4d2fd1c34547e8d5c97ee9a8e588efd5164ad15d1c931a955de37b376501",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper carries PATE over to discrete prompts by building the teacher ensemble from LLMs given different prompts from the private data.",
+          "inherited": "Differentially private learning through noisy aggregation of a teacher ensemble's votes.",
+          "changed": "The teachers are LLMs given different discrete prompts.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we show how PATE can scale to learning tasks with large numbers of output classes and uncurated, imbalanced training data with errors."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "known as the private aggregation of teacher ensembles (PATE) [37]. We introduce PromptPATE, which creates an ensemble of LLMs with different discrete prompts"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Therefore, we propose to privately learn to prompt."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Scalable private learning with pate"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f85a8a0674f0bcc88775a123",
+              "paper_title": "Scalable Private Learning with PATE",
+              "origin_url": "https://openreview.net/forum?id=rkZB1XbRZ",
+              "url": "https://arxiv.org/pdf/1802.08908",
+              "document_sha256": "2df2664d26e1385f3fb1abed7730ee8bb1d7dd05ccbac3eec3fbe6bc83fb1d2f",
+              "retrieved_at": "2026-11-30T02:38:51.195634+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we show how PATE can scale to learning tasks with large numbers of output classes and uncurated, imbalanced training data with errors.",
+              "text_sha256": "5ea2dba1c991e24a80f81574b8f7c6bc1811aec3ea4a5548effdc51320cf3b2e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2c0325163ba88e058b8b4d82",
+              "paper_title": "Flocks of Stochastic Parrots: Differentially Private Prompt Learning for Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/f26119b4ffe38c24d97e4c49d334b99e-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/f26119b4ffe38c24d97e4c49d334b99e-Paper-Conference.pdf",
+              "document_sha256": "c0177085d257b8d073e8364220666d78eea0062404635bb7f97eb45477fbfd60",
+              "retrieved_at": "2026-11-30T02:38:51.360067+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "known as the private aggregation of teacher ensembles (PATE) [37]. We introduce PromptPATE, which creates an ensemble of LLMs with different discrete prompts",
+              "text_sha256": "1827c9bce2232708588d136a712f15162629d5f7dd36a4306097e97c759647fd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2c0325163ba88e058b8b4d82",
+              "paper_title": "Flocks of Stochastic Parrots: Differentially Private Prompt Learning for Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/f26119b4ffe38c24d97e4c49d334b99e-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/f26119b4ffe38c24d97e4c49d334b99e-Paper-Conference.pdf",
+              "document_sha256": "c0177085d257b8d073e8364220666d78eea0062404635bb7f97eb45477fbfd60",
+              "retrieved_at": "2026-11-30T02:38:51.360067+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Therefore, we propose to privately learn to prompt.",
+              "text_sha256": "599dae304324a80cfd0e07308e4462790a6a3c290b51e0b81a5d4169e0be0331",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2c0325163ba88e058b8b4d82",
+              "paper_title": "Flocks of Stochastic Parrots: Differentially Private Prompt Learning for Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/f26119b4ffe38c24d97e4c49d334b99e-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/f26119b4ffe38c24d97e4c49d334b99e-Paper-Conference.pdf",
+              "document_sha256": "c0177085d257b8d073e8364220666d78eea0062404635bb7f97eb45477fbfd60",
+              "retrieved_at": "2026-11-30T02:38:51.360067+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Scalable private learning with pate",
+              "text_sha256": "ca45f92310f8a944cb7341a4fb3504dd8b6bdb20720e8ee7da05e01551eaea01",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "29b321784b44c5f7b49798f75990dd43ba5537d284a63d4a8886b32c15576a24"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "5723f9d068badd01ca9f8cbfa3d2235b9842989e236ebf4d2d1a9b2e436a613f",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:37:32.211716+00:00"
+  }
+}

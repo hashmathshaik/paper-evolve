@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6319a110b0f0f204ae647879",
+        "a": "paper-5b5a7b74cf66c9c2e415f9f8",
+        "b": "paper-43041d1e3eb622ea35d7b6f2",
+        "state": {
+          "paper_a": {
+            "title": "Compressing Large Language Models by Joint Sparsification and Quantization",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "In this paper, we introduce a novel model compression technique named Joint Sparsification and Quantization (JSQ), explicitly tailored for large language models (LLMs). Traditional methods employ either sparsification or quantization individually to compress LLMs, leading to performance degradation at high compression ratios. In contrast, our JSQ approach integrates sparsification and quantization cohesively. As sparsification tend to preserve outliers that is harmful to quantization, we introduce a novel sparsity metric to serves as a bridge between the sparsification and quantization. Moreover, it is proven outliers in LLMs have significant impact but harmful to compression. Current solutions are highly coupled with quantization process, which is not helpful to sparsification. To this end, we also introduce a search-based activation editor to automatically eliminate relatively useless outliers. Comprehensive experiments across various datasets and architectures affirm the efficacy of our JSQ framework. Notably, our JSQ achieves 7.96$\\times$ computation reduction without crashing for the representative model LLaMA. This accomplishment stands in stark contrast to the limitations of most state-of-the-art LLM compression methods, which typically fail under such extreme compression ratios. Our code is released at https://github.com/uanu2002/JSQ."
+          },
+          "paper_b": {
+            "title": "SLiM: One-shot Quantization and Sparsity with Low-rank Approximation for LLM Weight Compression",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Conventional model compression techniques for LLMs address high memory consumption and slow inference challenges but typically require computationally expensive retraining to preserve accuracy. In contrast, one-shot compression methods eliminate retraining cost, but struggle to achieve accuracy comparable to dense models. This paper presents SLIM, a new one-shot compression framework that holistically integrates hardware-friendly quantization, sparsity, and low-rank approximation into a unified process. First, we formulate the quantization process using a probabilistic approach (SLIM-Quant) that enables us to apply uniform quantization. Then, we use an existing one-shot pruning method to apply semi-structured sparsity on top of the quantized weights. Finally, to compensate for the introduced aggregated quantization and sparsity error, we use a novel saliency function with unique invertible and additive features that enables us to mathematically compute the value of low-rank adapters. SLIM improves model accuracy by up to 5.66% (LLaMA-2-7B) for 2:4 sparsity with 4-bit weight quantization, outperforming prior methods. Models compressed with SLIM achieve up to 4.3$\\times$ and 3.8$\\times$ on Nvidia RTX3060 and A100 GPUs, respectively. Additionally, they achieve up to 0.23$\\times$ end-to-end memory reduction in comparison to their dense counterparts. We also propose an optional PEFT recipe that further improves accuracy by up to 1.66% (LLaMA-2-13B) compared to SLIM without fine-tuning."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-5b5a7b74cf66c9c2e415f9f8",
+            "url": "https://proceedings.mlr.press/v235/guo24g.html"
+          },
+          "b": {
+            "paper_id": "paper-43041d1e3eb622ea35d7b6f2",
+            "url": "https://proceedings.mlr.press/v267/mozaffari25a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "83718cb338235e7b430dbfcca3578fe0973ba1cbd6624a130b2e00e97b2a028b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6319a110b0f0f204ae647879",
+        "task_sha256": "83718cb338235e7b430dbfcca3578fe0973ba1cbd6624a130b2e00e97b2a028b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper argues that JSQ, which jointly prunes and quantizes weights, is effective at 8-bit but fails to recover dense-model accuracy at lower bit widths, motivating its own compression method.",
+          "inherited": "Compressing LLM weights by combining sparsification and quantization.",
+          "changed": "A convex reformulation of quantization combined with sparsity and low-rank approximation.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we introduce a novel model compression technique named Joint Sparsification and Quantization (JSQ), explicitly tailored for large language models (LLMs)."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Recent work (Guo et al., 2024) attempts to mitigate this issue by jointly pruning and quantizing weights. While effective at 8-bit precision, this work struggles to recover the accuracy of dense models under lower bit-width quantization."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Our approach reformulates the inherently non-convex quantization problem into a convex optimization problem"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Compressing large language models by joint sparsification and quantization"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-5b5a7b74cf66c9c2e415f9f8",
+              "paper_title": "Compressing Large Language Models by Joint Sparsification and Quantization",
+              "origin_url": "https://proceedings.mlr.press/v235/guo24g.html",
+              "url": "https://proceedings.mlr.press/v235/guo24g/guo24g.pdf",
+              "document_sha256": "939e8ac7a1814afd4c4e2841d50d296e0e33a9b5e3e5ab0e0917a8f1a7c9450e",
+              "retrieved_at": "2026-11-30T01:33:49.428477+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we introduce a novel model compression technique named Joint Sparsification and Quantization (JSQ), explicitly tailored for large language models (LLMs).",
+              "text_sha256": "325c459bd9763f881e36e3ead40b2a9dae1e8b59a739351a029ea4df7ac687b6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-43041d1e3eb622ea35d7b6f2",
+              "paper_title": "SLiM: One-shot Quantization and Sparsity with Low-rank Approximation for LLM Weight Compression",
+              "origin_url": "https://proceedings.mlr.press/v267/mozaffari25a.html",
+              "url": "https://proceedings.mlr.press/v267/mozaffari25a/mozaffari25a.pdf",
+              "document_sha256": "3f55814507a3ff6454903da5b810a1faff7c4cab92014324187733a7f85cae71",
+              "retrieved_at": "2026-11-30T01:33:49.589034+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Recent work (Guo et al., 2024) attempts to mitigate this issue by jointly pruning and quantizing weights. While effective at 8-bit precision, this work struggles to recover the accuracy of dense models under lower bit-width quantization.",
+              "text_sha256": "8e7da7173bc4e7c7f83ef6da98249f2f4917f3c58f31835028033d35259f221f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-43041d1e3eb622ea35d7b6f2",
+              "paper_title": "SLiM: One-shot Quantization and Sparsity with Low-rank Approximation for LLM Weight Compression",
+              "origin_url": "https://proceedings.mlr.press/v267/mozaffari25a.html",
+              "url": "https://proceedings.mlr.press/v267/mozaffari25a/mozaffari25a.pdf",
+              "document_sha256": "3f55814507a3ff6454903da5b810a1faff7c4cab92014324187733a7f85cae71",
+              "retrieved_at": "2026-11-30T01:33:49.589034+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "Our approach reformulates the inherently non-convex quantization problem into a convex optimization problem",
+              "text_sha256": "70ff57213121e0b64b7ee89b88140f9288cc9b0afaef184fad44f93877606d99",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-43041d1e3eb622ea35d7b6f2",
+              "paper_title": "SLiM: One-shot Quantization and Sparsity with Low-rank Approximation for LLM Weight Compression",
+              "origin_url": "https://proceedings.mlr.press/v267/mozaffari25a.html",
+              "url": "https://proceedings.mlr.press/v267/mozaffari25a/mozaffari25a.pdf",
+              "document_sha256": "3f55814507a3ff6454903da5b810a1faff7c4cab92014324187733a7f85cae71",
+              "retrieved_at": "2026-11-30T01:33:49.589034+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Compressing large language models by joint sparsification and quantization",
+              "text_sha256": "4bf1f08c56712c5e5de6dc3888ac0b6d751b09e6a794f0144e10952640b892ad",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e44ca275a486ab819a9bdb7b830359f2889cc516186976232a979ecb03e80676"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "ce08271ced7288ee3c5a3d28397f8cafe38f28e1fad87c04a2661b246cfc8f8d",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:37:12.426980+00:00"
+  }
+}

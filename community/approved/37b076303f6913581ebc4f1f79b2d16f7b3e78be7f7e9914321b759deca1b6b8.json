@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-072806ab54a72fc7274344c7",
+        "a": "paper-72d77d580e07aca293be7716",
+        "b": "paper-05050ed8f91fd1fdbc6ae7bf",
+        "state": {
+          "paper_a": {
+            "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance. QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters~(LoRA). Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU. QLoRA introduces a number of innovations to save memory without sacrificing performance: (a) 4-bit NormalFloat (NF4), a new data type that is information-theoretically optimal for normally distributed weights (b) Double Quantization to reduce the average memory footprint by quantizing the quantization constants, and (c) Paged Optimziers to manage memory spikes. We use QLoRA to finetune more than 1,000 models, providing a detailed analysis of instruction following and chatbot performance across 8 instruction datasets, multiple model types (LLaMA, T5), and model scales that would be infeasible to run with regular finetuning (e.g. 33B and 65B parameter models). Our results show that QLoRA finetuning on a small, high-quality dataset leads to state-of-the-art results, even when using smaller models than the previous SoTA. We provide a detailed analysis of chatbot performance based on both human and GPT-4 evaluations, showing that GPT-4 evaluations are a cheap and reasonable alternative to human evaluation. Furthermore, we find that current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots. A lemon-picked analysis demonstrates where Guanaco fails compared to ChatGPT. We release all of our models and code, including CUDA kernels for 4-bit training."
+          },
+          "paper_b": {
+            "title": "Learning from Students: Applying t-Distributions to Explore Accurate and Efficient Formats for LLMs",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "The increasing size of large language models (LLMs) traditionally requires low-precision integer formats to meet strict latency and power demands. Yet recently, alternative formats such as Normal Float (NF4) have increased model accuracy at the cost of increased chip area. In this work, we first conduct a large-scale analysis of LLM weights and activations across 30 networks and conclude that most distributions follow a Student’s t-distribution. We then derive a new theoretically optimal format, Student Float (SF4), that improves over NF4 across modern LLMs, for example increasing the average accuracy on LLaMA2-7B by 0.76% across tasks. Using this format as a high-accuracy reference, we then propose augmenting E2M1 with two variants of supernormal support for higher model accuracy. Finally, we explore the quality and efficiency frontier across 11 datatypes by evaluating their model accuracy and hardware complexity. We discover a Pareto curve composed of INT4, E2M1, and E2M1 with supernormal support, which offers a continuous tradeoff between model accuracy and chip area. For example, E2M1 with supernormal support increases the accuracy of Phi-2 by up to 2.19% with 1.22% area overhead, enabling more LLM-based applications to be run at four bits. The supporting code is hosted at https://github.com/cornell-zhang/llm-datatypes."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-72d77d580e07aca293be7716",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-05050ed8f91fd1fdbc6ae7bf",
+            "url": "https://proceedings.mlr.press/v235/dotzel24a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "ae0146d3acdfd04877ae9c3fbb3f591e767e309711a577b13aebba3c99198a89"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-072806ab54a72fc7274344c7",
+        "task_sha256": "ae0146d3acdfd04877ae9c3fbb3f591e767e309711a577b13aebba3c99198a89",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper derives the Student Float (SF4) format by adapting the earlier paper's derivation of the NF4 datatype.",
+          "inherited": "The NF4 construction, which equalizes the expected number of inputs mapped to each datatype value.",
+          "changed": "Derives the format for a Student's t-distribution instead of a normal one, giving SF4.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "This process is described in Algorithm 1, which was adapted from the derivation of the NF4 datatype (Dettmers et al., 2023)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We then derive a new theoretically optimal format, Student Float (SF4), that improves over NF4"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Qlora: Efficient finetuning of quantized llms"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-72d77d580e07aca293be7716",
+              "paper_title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/1feb87871436031bdc0f2beaa62a049b-Paper-Conference.pdf",
+              "document_sha256": "d60251227e6a42d3662bb3b9a93d86464dbff07755c1ae08014edda4608516cf",
+              "retrieved_at": "2026-11-30T02:05:27.926703+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance.",
+              "text_sha256": "2788ae5f9571e8366b0ded43bb385f1cff6e5d91ad0bd1c84ca8b559138b8a26",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-05050ed8f91fd1fdbc6ae7bf",
+              "paper_title": "Learning from Students: Applying t-Distributions to Explore Accurate and Efficient Formats for LLMs",
+              "origin_url": "https://proceedings.mlr.press/v235/dotzel24a.html",
+              "url": "https://proceedings.mlr.press/v235/dotzel24a/dotzel24a.pdf",
+              "document_sha256": "9c2267f3aa3103ab4610e6fb90af1f86f01dbd08bd8a6dd07fe49ecdbceea648",
+              "retrieved_at": "2026-11-30T02:05:28.121366+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "This process is described in Algorithm 1, which was adapted from the derivation of the NF4 datatype (Dettmers et al., 2023).",
+              "text_sha256": "3566c24b6f85828e4b44d002f9d180751d72afe98297e670a9ac1169f4b20b85",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-05050ed8f91fd1fdbc6ae7bf",
+              "paper_title": "Learning from Students: Applying t-Distributions to Explore Accurate and Efficient Formats for LLMs",
+              "origin_url": "https://proceedings.mlr.press/v235/dotzel24a.html",
+              "url": "https://proceedings.mlr.press/v235/dotzel24a/dotzel24a.pdf",
+              "document_sha256": "9c2267f3aa3103ab4610e6fb90af1f86f01dbd08bd8a6dd07fe49ecdbceea648",
+              "retrieved_at": "2026-11-30T02:05:28.121366+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We then derive a new theoretically optimal format, Student Float (SF4), that improves over NF4",
+              "text_sha256": "318e9dda7e1c9596beab6939d9d80e8c641f2456f14cbb770765a98c9a9fb130",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-05050ed8f91fd1fdbc6ae7bf",
+              "paper_title": "Learning from Students: Applying t-Distributions to Explore Accurate and Efficient Formats for LLMs",
+              "origin_url": "https://proceedings.mlr.press/v235/dotzel24a.html",
+              "url": "https://proceedings.mlr.press/v235/dotzel24a/dotzel24a.pdf",
+              "document_sha256": "9c2267f3aa3103ab4610e6fb90af1f86f01dbd08bd8a6dd07fe49ecdbceea648",
+              "retrieved_at": "2026-11-30T02:05:28.121366+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Qlora: Efficient finetuning of quantized llms",
+              "text_sha256": "7094722bfc56e65808d08b12db2829a0bcef5e3062abba7c0023e9fdcb7165b8",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "66d72024f7325f2e45a32f8f4982d2a70a22c09ffabd45235cb33cb29467b523"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "37b076303f6913581ebc4f1f79b2d16f7b3e78be7f7e9914321b759deca1b6b8",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:36:43.828128+00:00"
+  }
+}

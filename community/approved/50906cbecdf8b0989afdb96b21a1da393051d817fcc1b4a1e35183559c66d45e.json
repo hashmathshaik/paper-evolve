@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-fc69844dd9513c214a4d8b5d",
+        "a": "paper-f086c433a0125e767eaa91e3",
+        "b": "paper-96e607e454d82b9d66a50ba9",
+        "state": {
+          "paper_a": {
+            "title": "Scaling & Shifting Your Features: A New Baseline for Efficient Model Tuning",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Existing fine-tuning methods either tune all parameters of the pre-trained model (full fine-tuning), which is not efficient, or only tune the last linear layer (linear probing), which suffers a significant accuracy drop compared to the full fine-tuning. In this paper, we propose a new parameter-efficient fine-tuning method termed as SSF, representing that researchers only need to Scale and Shift the deep Features extracted by a pre-trained model to catch up with the performance of full fine-tuning. In this way, SSF also surprisingly outperforms other parameter-efficient fine-tuning approaches even with a smaller number of tunable parameters. Furthermore, different from some existing parameter-efficient fine-tuning methods (e.g., Adapter or VPT) that introduce the extra parameters and computational cost in the training and inference stages, SSF only adds learnable parameters during the training stage, and these additional parameters can be merged into the original pre-trained model weights via re-parameterization in the inference phase. With the proposed SSF, our model obtains 2.46% (90.72% vs. 88.54%) and 11.48% (73.10% vs. 65.57%) performance improvement on FGVC and VTAB-1k in terms of Top-1 accuracy compared to the full fine-tuning but only fine-tuning about 0.3M parameters. We also conduct amounts of experiments in various model families (CNNs, Transformers, and MLPs) and datasets. Results on 26 image classification datasets in total and 3 robustness & out-of-distribution datasets show the effectiveness of SSF. Code is available at https://github.com/dongzelian/SSF."
+          },
+          "paper_b": {
+            "title": "SAN: Hypothesizing Long-Term Synaptic Development and Neural Engram Mechanism in Scalable Model’s Parameter-Efficient Fine-Tuning",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Advances in Parameter-efficient Fine-tuning (PEFT) bridged the performance gap with Full Fine-Tuning (FFT) through sophisticated analysis of pre-trained parameter spaces. Starting from drawing insights from Neural Engrams (NE) in Biological Neural Networks (BNNs), we establish a connection between the low-rank property observed during PEFT’s parameter space shifting and neurobiological mechanisms. This observation leads to our proposed method, S ynapse and N euron ( SAN ), which decomposes and propagates the scaling component from anterior feature adjustment vectors towards posterior weight matrices. Our approach is theoretically grounded in Long-Term Potentiation/Depression (LTP/D) phenomena, which govern synapse development through neurotransmitter release modulation. Extensive experiments demonstrate its effectiveness: on vision tasks across VTAB, FGVC, and GIC (25 datasets) using ViT, Swin-T and ConvNeXt architectures, SAN outperforms FFT up to 8.7% and LoRA by 3.2% ; on language tasks using Commonsense Reasoning (8 datasets) with LLaMA models (all generations), surpassing ChatGPT up to 8.5% and LoRA by 4.7% ; on vision-language tasks using Visual Instruction Tuning (7 datasets) with LLaVA models, it exceeds FFT up to 2.4% and LoRA by 1.9% . Our code and W&B log will be released"
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f086c433a0125e767eaa91e3",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/00bb4e415ef117f2dee2fc3b778d806d-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-96e607e454d82b9d66a50ba9",
+            "url": "https://proceedings.mlr.press/v267/dai25e.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "f43d55f500efbd3850cf48e59a4e5b0dbb1efa7d2981faf092f675f57cc3ecf5"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-fc69844dd9513c214a4d8b5d",
+        "task_sha256": "f43d55f500efbd3850cf48e59a4e5b0dbb1efa7d2981faf092f675f57cc3ecf5",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper finds that SSF-style feature scaling struggles under a larger domain gap and proposes SAN to address this.",
+          "inherited": "Parameter-efficient fine-tuning by scaling the features of a pre-trained model.",
+          "changed": "SAN addresses the failure of one-dimensional scaling vectors when the domain gap is large.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose a new parameter-efficient fine-tuning method termed as SSF"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Recent works like Scale and Shift (SSF) (Lian et al., 2022) and Weight-Decomposed LoRA (DoRA) (Liu et al., 2024b) systematically analyzed PEFT"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "applying a simple feature scaling strategy in SSF for PEFT is feasible for certain tasks. However, with a more pronounced domain gap, these one-dimensional scaling vectors tend to stretch further and struggle to shift the original parameter space effectively"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Scaling & shifting your features: A new baseline for efficient model tuning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f086c433a0125e767eaa91e3",
+              "paper_title": "Scaling & Shifting Your Features: A New Baseline for Efficient Model Tuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/00bb4e415ef117f2dee2fc3b778d806d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/00bb4e415ef117f2dee2fc3b778d806d-Paper-Conference.pdf",
+              "document_sha256": "f9999d28ea94f013378c286d8f656936e7cad7995053a5d8bf78f13a2dee8f18",
+              "retrieved_at": "2026-11-30T02:28:08.764891+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose a new parameter-efficient fine-tuning method termed as SSF",
+              "text_sha256": "9454fafd2843b46646aeeca2d75ba8e785c94303ea173a0928b53cebff7112b9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-96e607e454d82b9d66a50ba9",
+              "paper_title": "SAN: Hypothesizing Long-Term Synaptic Development and Neural Engram Mechanism in Scalable Model’s Parameter-Efficient Fine-Tuning",
+              "origin_url": "https://proceedings.mlr.press/v267/dai25e.html",
+              "url": "https://proceedings.mlr.press/v267/dai25e/dai25e.pdf",
+              "document_sha256": "b1aea5dc27cb4c97d8151e4813abffb219747dcb6fb2a90a998830eb6fedd6d1",
+              "retrieved_at": "2026-11-30T02:28:09.005183+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Recent works like Scale and Shift (SSF) (Lian et al., 2022) and Weight-Decomposed LoRA (DoRA) (Liu et al., 2024b) systematically analyzed PEFT",
+              "text_sha256": "1f515010cda78d38b8d89aab06bb6485e00050208a787af0bf35a93da429e33f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-96e607e454d82b9d66a50ba9",
+              "paper_title": "SAN: Hypothesizing Long-Term Synaptic Development and Neural Engram Mechanism in Scalable Model’s Parameter-Efficient Fine-Tuning",
+              "origin_url": "https://proceedings.mlr.press/v267/dai25e.html",
+              "url": "https://proceedings.mlr.press/v267/dai25e/dai25e.pdf",
+              "document_sha256": "b1aea5dc27cb4c97d8151e4813abffb219747dcb6fb2a90a998830eb6fedd6d1",
+              "retrieved_at": "2026-11-30T02:28:09.005183+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "applying a simple feature scaling strategy in SSF for PEFT is feasible for certain tasks. However, with a more pronounced domain gap, these one-dimensional scaling vectors tend to stretch further and struggle to shift the original parameter space effectively",
+              "text_sha256": "beb2b7c081915442a2d1de82c49729a33aeb49b8fa5594a0256f8a7d36debcf3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-96e607e454d82b9d66a50ba9",
+              "paper_title": "SAN: Hypothesizing Long-Term Synaptic Development and Neural Engram Mechanism in Scalable Model’s Parameter-Efficient Fine-Tuning",
+              "origin_url": "https://proceedings.mlr.press/v267/dai25e.html",
+              "url": "https://proceedings.mlr.press/v267/dai25e/dai25e.pdf",
+              "document_sha256": "b1aea5dc27cb4c97d8151e4813abffb219747dcb6fb2a90a998830eb6fedd6d1",
+              "retrieved_at": "2026-11-30T02:28:09.005183+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Scaling & shifting your features: A new baseline for efficient model tuning",
+              "text_sha256": "b14890c331a6ecc3ecf1817699d24d661589e85d888fa503b24e9dbd8cad93b7",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "a9cbc6c2dd86edc3bfa37ba184cbe6d02f860dcfeb58276af8254a4206795983"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "50906cbecdf8b0989afdb96b21a1da393051d817fcc1b4a1e35183559c66d45e",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-11-30T03:37:57.276432+00:00"
+  }
+}
