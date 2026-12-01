@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-97df7f94829884e7d45ea7d7",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-62353472db3cc242d979994b",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Finding Low-Rank Matrix Weights in DNNs via Riemannian Optimization: RAdaGrad and RAdamW",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Finding low-rank matrix weights is a key technique for addressing the high memory usage and computational demands of large models. Most existing algorithms rely on the factorization of the low-rank matrix weights, which is non-unique and redundant. Their convergence is slow especially when the target low-rank matrices are ill-conditioned, because the convergence rate depends on the condition number of the Jacobian operator for the factorization and the Hessian of the loss function with respect to the weight matrix. To address this challenge, we adopt the Riemannian gradient descent (RGD) algorithm on the Riemannian manifold of fixed-rank matrices to update the entire low-rank weight matrix. This algorithm completely avoids the factorization, thereby eliminating the negative impact of the Jacobian condition number. Furthermore, by leveraging the geometric structure of the Riemannian manifold and selecting an appropriate metric, it mitigates the negative impact of the Hessian condition number. Ultimately, this results in our two plug-and-play optimizers: RAdaGrad and RAdamW, which are RGD with metrics adapted from AdaGrad and AdamW and restricted to the manifold. Our algorithms can be seamlessly integrated with various deep neural network architectures without any modifications. We evaluate the effectiveness of our algorithms through fine-tuning experiments on large language models and diffusion models. Experimental results consistently demonstrate that our algorithms provide superior performance compared to state-of-the-art methods. Additionally, our algorithm is not only effective for fine-tuning large models but is also applicable to deep neural network (DNN) compression."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-62353472db3cc242d979994b",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/5679173c400b332796426e443ab5ea0d-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "94ab8a56378bc77295da89280e0f7940e439285f2b1195c7b0f6f317d1049812"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-97df7f94829884e7d45ea7d7",
+        "task_sha256": "94ab8a56378bc77295da89280e0f7940e439285f2b1195c7b0f6f317d1049812",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper notes that LoRA's gradient descent converges at a rate tied to the Hessian condition number and instead updates the whole low-rank matrix with Riemannian gradient descent.",
+          "inherited": "Training low-rank weight matrices for fine-tuning, as in LoRA.",
+          "changed": "The low-rank matrix is updated directly on the fixed-rank manifold instead of through its factors.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The original LoRA algorithm [21] directly applies gradient descent to solve (1), and its convergence rate is influenced by the condition number of the Hessian"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we employ the Riemannian Gradient Descent (RGD) algorithm on the manifold of fixed-rank matrices to directly update the entire low-rank weight matrix W , rather than its low-rank factors P and Q."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Lora: Low-rank adaptation of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-30T23:16:42.694291+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-62353472db3cc242d979994b",
+              "paper_title": "Finding Low-Rank Matrix Weights in DNNs via Riemannian Optimization: RAdaGrad and RAdamW",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/5679173c400b332796426e443ab5ea0d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/5679173c400b332796426e443ab5ea0d-Paper-Conference.pdf",
+              "document_sha256": "2f1c45f23d14586de45505737a8ba13edf767405edd97377369be456d491baf5",
+              "retrieved_at": "2026-11-30T23:16:44.169220+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "The original LoRA algorithm [21] directly applies gradient descent to solve (1), and its convergence rate is influenced by the condition number of the Hessian",
+              "text_sha256": "a17383ffbad6a17a197e0168cdb5b0022b0231d2acf81283fb80f355226d5b1b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-62353472db3cc242d979994b",
+              "paper_title": "Finding Low-Rank Matrix Weights in DNNs via Riemannian Optimization: RAdaGrad and RAdamW",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/5679173c400b332796426e443ab5ea0d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/5679173c400b332796426e443ab5ea0d-Paper-Conference.pdf",
+              "document_sha256": "2f1c45f23d14586de45505737a8ba13edf767405edd97377369be456d491baf5",
+              "retrieved_at": "2026-11-30T23:16:44.169220+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "we employ the Riemannian Gradient Descent (RGD) algorithm on the manifold of fixed-rank matrices to directly update the entire low-rank weight matrix W , rather than its low-rank factors P and Q.",
+              "text_sha256": "1c4f8925dec382667ef585fe20d92d89f07c262838dc02304c9fbb690b768dae",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-62353472db3cc242d979994b",
+              "paper_title": "Finding Low-Rank Matrix Weights in DNNs via Riemannian Optimization: RAdaGrad and RAdamW",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/5679173c400b332796426e443ab5ea0d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/5679173c400b332796426e443ab5ea0d-Paper-Conference.pdf",
+              "document_sha256": "2f1c45f23d14586de45505737a8ba13edf767405edd97377369be456d491baf5",
+              "retrieved_at": "2026-11-30T23:16:44.169220+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Lora: Low-rank adaptation of large language models",
+              "text_sha256": "8f05045ec71983c849525b7dc745473ba395176316a0e6f8d3fbe4cf177ef8fe",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "f9df65bc4f890e78291637a864ccb53a529fd01d982fa1da75616461dfeac413"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "a9ac3e659ea8f65f2a5cb5ca52a00d7db0d1cda2d1ae35b1ad0ff6f9e8775ae6",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:55.861594+00:00"
+  }
+}

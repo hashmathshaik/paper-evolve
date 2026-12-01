@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-bb92439fc4baaab33492b84a",
+        "a": "paper-72d77d580e07aca293be7716",
+        "b": "paper-af73d353f8fa35a47dd3d058",
+        "state": {
+          "paper_a": {
+            "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance. QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters~(LoRA). Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU. QLoRA introduces a number of innovations to save memory without sacrificing performance: (a) 4-bit NormalFloat (NF4), a new data type that is information-theoretically optimal for normally distributed weights (b) Double Quantization to reduce the average memory footprint by quantizing the quantization constants, and (c) Paged Optimziers to manage memory spikes. We use QLoRA to finetune more than 1,000 models, providing a detailed analysis of instruction following and chatbot performance across 8 instruction datasets, multiple model types (LLaMA, T5), and model scales that would be infeasible to run with regular finetuning (e.g. 33B and 65B parameter models). Our results show that QLoRA finetuning on a small, high-quality dataset leads to state-of-the-art results, even when using smaller models than the previous SoTA. We provide a detailed analysis of chatbot performance based on both human and GPT-4 evaluations, showing that GPT-4 evaluations are a cheap and reasonable alternative to human evaluation. Furthermore, we find that current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots. A lemon-picked analysis demonstrates where Guanaco fails compared to ChatGPT. We release all of our models and code, including CUDA kernels for 4-bit training."
+          },
+          "paper_b": {
+            "title": "Orthogonal Finetuning Made Scalable",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Orthogonal finetuning (OFT) offers highly parameter-efficient adaptation while preventing catastrophic forgetting, but its high runtime and memory demands limit practical deployment. We identify the core computational bottleneck in OFT as its weight-centric implementation, which relies on costly matrix-matrix multiplications with cubic complexity. To overcome this, we propose OFTv2, an input-centric reformulation that instead uses matrix-vector multiplications (i.e., matrix-free computation), reducing the computational cost to quadratic. We further introduce the Cayley–Neumann parameterization, an efficient orthogonal parameterization that approximates the matrix inversion in the Cayley transform via a truncated Neumann series. These modifications allow OFTv2 to achieve up to 10x faster training and 3x lower GPU memory usage without compromising performance. In addition, we extend OFTv2 to support finetuning quantized foundation models and show that it outperforms the popular QLoRA in training stability, efficiency, and memory usage."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-72d77d580e07aca293be7716",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-af73d353f8fa35a47dd3d058",
+            "url": "https://aclanthology.org/2025.emnlp-main.1627/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "e5bd326051e55841d420d0b0c094a4db87ad142582b5789b74f173866d5bfc31"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-bb92439fc4baaab33492b84a",
+        "task_sha256": "e5bd326051e55841d420d0b0c094a4db87ad142582b5789b74f173866d5bfc31",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "QOFT follows the QLoRA design while replacing LoRA with OFTv2 for quantized foundation models.",
+          "inherited": "The QLoRA framework for adapting quantized pretrained models.",
+          "changed": "Replaces LoRA with OFTv2 in the quantized-model adaptation framework.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "QL O RA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters (LoRA)."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "To support this, we follow the general design of the QLoRA framework (Dettmers et al., 2023) but replace LoRA with OFTv2."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "To this end, we introduce QOFT, a natural extension of OFTv2 for quantized foundation models."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Qlora: Efficient finetuning of quantized llms"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-72d77d580e07aca293be7716",
+              "paper_title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/1feb87871436031bdc0f2beaa62a049b-Paper-Conference.pdf",
+              "document_sha256": "d60251227e6a42d3662bb3b9a93d86464dbff07755c1ae08014edda4608516cf",
+              "retrieved_at": "2026-11-30T23:00:44.229266+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "QL O RA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters (LoRA).",
+              "text_sha256": "73dba87d40968864b6aa17ce08b656011050f94221ec9d58fe5f6d5887ddbd76",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-af73d353f8fa35a47dd3d058",
+              "paper_title": "Orthogonal Finetuning Made Scalable",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1627/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1627.pdf",
+              "document_sha256": "637d68809d7b13702b60d09f4323ca9c7537cac807d348c7bbd20797199cca99",
+              "retrieved_at": "2026-11-30T23:00:44.888670+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "To support this, we follow the general design of the QLoRA framework (Dettmers et al., 2023) but replace LoRA with OFTv2.",
+              "text_sha256": "fde113517a516b364b3ef63cbdeeaeed3704250414c329e18401178d443cb9fd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-af73d353f8fa35a47dd3d058",
+              "paper_title": "Orthogonal Finetuning Made Scalable",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1627/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1627.pdf",
+              "document_sha256": "637d68809d7b13702b60d09f4323ca9c7537cac807d348c7bbd20797199cca99",
+              "retrieved_at": "2026-11-30T23:00:44.888670+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 4,
+              "text": "To this end, we introduce QOFT, a natural extension of OFTv2 for quantized foundation models.",
+              "text_sha256": "1ec05322e0079e2ed71f46e715e0047a3e0035283be0a0c076f636c5515afd4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-af73d353f8fa35a47dd3d058",
+              "paper_title": "Orthogonal Finetuning Made Scalable",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1627/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1627.pdf",
+              "document_sha256": "637d68809d7b13702b60d09f4323ca9c7537cac807d348c7bbd20797199cca99",
+              "retrieved_at": "2026-11-30T23:00:44.888670+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "Qlora: Efficient finetuning of quantized llms",
+              "text_sha256": "7094722bfc56e65808d08b12db2829a0bcef5e3062abba7c0023e9fdcb7165b8",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e24b2de7779eb0de81698620ebfc0626d48eb5add9c521a9e895c897eec68c49"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7166378c1fb8d97c9de38028fc47ee641d107ac97af67e00deee96670fbfb361",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:06.929348+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-59680ce54a8f9b319f576c54",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-51c059c1131421c2c8cc108f",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "LoRETTA: Low-Rank Economic Tensor-Train Adaptation for Ultra-Low-Parameter Fine-Tuning of Large Language Models",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "Various parameter-efficient fine-tuning (PEFT) techniques have been proposed to enable computationally efficient fine-tuning while maintaining model performance. However, existing PEFT methods are still limited by the growing number of trainable parameters with the rapid deployment of Large Language Models (LLMs). To address this challenge, we present LoRETTA, an ultra-parameter-efficient framework that significantly reduces trainable parameters through tensor-train decomposition. Specifically, we propose two methods, named LoRETTA_adp and LoRETTA_rep. The former employs tensorized adapters, offering a high-performance yet lightweight approach for the fine-tuning of LLMs. The latter emphasizes fine-tuning via weight reparameterization with a set of small tensor factors. LoRETTA achieves comparable or better performance than most widely used PEFT methods with up to 100\\times fewer parameters on the LLaMA-2-7B models. Furthermore, empirical results demonstrate that the proposed methods exhibit remarkable anti-overfitting capability, effectively improve training efficiency, and enjoy better multi-task learning performance. Plug-and-play loretta library built upon the Huggingface framework and PEFT library are provided."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-51c059c1131421c2c8cc108f",
+            "url": "https://aclanthology.org/2024.naacl-long.174/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "c3c304cd7500a71fc6efef51089a40ddc22fdecb9327db20a8f724f16c4ef62c"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-59680ce54a8f9b319f576c54",
+        "task_sha256": "c3c304cd7500a71fc6efef51089a40ddc22fdecb9327db20a8f724f16c4ef62c",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper reparameterizes weight updates as LoRA does but with tensor-train factors to cut trainable parameters further.",
+          "inherited": "Reparameterizing the weight update of a frozen model with a small set of trainable factors.",
+          "changed": "Tensor-train factors replace the two low-rank matrices.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The idea of the reparameterization also appeared in LoRA (Hu et al., 2021), which updates the weight with two low-rank matrices in a linear layer"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we present LoRETTA, an ultra-parameter-efficient framework that significantly reduces trainable parameters through tensor-train decomposition."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Lora: Low-rank adaptation of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-30T23:02:05.401699+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-51c059c1131421c2c8cc108f",
+              "paper_title": "LoRETTA: Low-Rank Economic Tensor-Train Adaptation for Ultra-Low-Parameter Fine-Tuning of Large Language Models",
+              "origin_url": "https://aclanthology.org/2024.naacl-long.174/",
+              "url": "https://aclanthology.org/2024.naacl-long.174.pdf",
+              "document_sha256": "b6ef38f1e1a5d7bc4f47a3614400fd8adeb96fecdc4cd596a13742c2757a2468",
+              "retrieved_at": "2026-11-30T23:02:05.741427+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "The idea of the reparameterization also appeared in LoRA (Hu et al., 2021), which updates the weight with two low-rank matrices in a linear layer",
+              "text_sha256": "dada83c2d975452439dfab202067fe9ed2906f696675093b1291d172c60cd771",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-51c059c1131421c2c8cc108f",
+              "paper_title": "LoRETTA: Low-Rank Economic Tensor-Train Adaptation for Ultra-Low-Parameter Fine-Tuning of Large Language Models",
+              "origin_url": "https://aclanthology.org/2024.naacl-long.174/",
+              "url": "https://aclanthology.org/2024.naacl-long.174.pdf",
+              "document_sha256": "b6ef38f1e1a5d7bc4f47a3614400fd8adeb96fecdc4cd596a13742c2757a2468",
+              "retrieved_at": "2026-11-30T23:02:05.741427+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we present LoRETTA, an ultra-parameter-efficient framework that significantly reduces trainable parameters through tensor-train decomposition.",
+              "text_sha256": "9dc72e79ead4ad23826bfc0d25e4badd0aa4dd199316011eb74780aea51520e4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-51c059c1131421c2c8cc108f",
+              "paper_title": "LoRETTA: Low-Rank Economic Tensor-Train Adaptation for Ultra-Low-Parameter Fine-Tuning of Large Language Models",
+              "origin_url": "https://aclanthology.org/2024.naacl-long.174/",
+              "url": "https://aclanthology.org/2024.naacl-long.174.pdf",
+              "document_sha256": "b6ef38f1e1a5d7bc4f47a3614400fd8adeb96fecdc4cd596a13742c2757a2468",
+              "retrieved_at": "2026-11-30T23:02:05.741427+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Lora: Low-rank adaptation of large language models",
+              "text_sha256": "8f05045ec71983c849525b7dc745473ba395176316a0e6f8d3fbe4cf177ef8fe",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "a0adc0d37939322d79d357d226d388930688d5a9911de481c73219e2f80e1440"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "81340cb775903097f3a4751bea95e9921d7cd25e93242142b583b7d20da0f72a",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:36.691972+00:00"
+  }
+}

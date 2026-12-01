@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e5d4c5dcfc530cce08aaf6ca",
+        "a": "paper-275b7d4ef5701d884f123cb2",
+        "b": "paper-a209e2a62c7c5117ef049598",
+        "state": {
+          "paper_a": {
+            "title": "Monarch: Expressive Structured Matrices for Efficient and Accurate Training",
+            "year": 2022,
+            "venue": "ICML",
+            "abstract": "Large neural networks excel in many domains, but they are expensive to train and fine-tune. A popular approach to reduce their compute or memory requirements is to replace dense weight matrices with structured ones (e.g., sparse, low-rank, Fourier transform). These methods have not seen widespread adoption (1) in end-to-end training due to unfavorable efficiency–quality tradeoffs, and (2) in dense-to-sparse fine-tuning due to lack of tractable algorithms to approximate a given dense weight matrix. To address these issues, we propose a class of matrices (Monarch) that is hardware-efficient (they are parameterized as products of two block-diagonal matrices for better hardware utilization) and expressive (they can represent many commonly used transforms). Surprisingly, the problem of approximating a dense weight matrix with a Monarch matrix, though nonconvex, has an analytical optimal solution. These properties of Monarch matrices unlock new ways to train and fine-tune sparse and dense models. We empirically validate that Monarch can achieve favorable accuracy-efficiency tradeoffs in several end-to-end sparse training applications: speeding up ViT and GPT-2 training on ImageNet classification and Wikitext-103 language modeling by 2x with comparable model quality, and reducing the error on PDE solving and MRI reconstruction tasks by 40%. In sparse-to-dense training, with a simple technique called \"reverse sparsification,\" Monarch matrices serve as a useful intermediate representation to speed up GPT-2 pretraining on OpenWebText by 2x without quality drop. The same technique brings 23% faster BERT pretraining than even the very optimized implementation from Nvidia that set the MLPerf 1.1 record. In dense-to-sparse fine-tuning, as a proof-of-concept, our Monarch approximation algorithm speeds up BERT fine-tuning on GLUE by 1.7x with comparable accuracy."
+          },
+          "paper_b": {
+            "title": "BLAST: Block-Level Adaptive Structured Matrices for Efficient Deep Neural Network Inference",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Large-scale foundation models have demonstrated exceptional performance in language and vision tasks. However, the numerous dense matrix-vector operations involved in these large networks pose significant computational challenges during inference. To address these challenges, we introduce the Block-Level Adaptive STructured (BLAST) matrix, designed to learn and leverage efficient structures prevalent in the weight matrices of linear layers within deep learning models. Compared to existing structured matrices, the BLAST matrix offers substantial flexibility, as it can represent various types of structures that are either learned from data or computed from pre-existing weight matrices. We demonstrate the efficiency of using the BLAST matrix for compressing both language and vision tasks, showing that (i) for medium-sized models such as ViT and GPT-2, training with BLAST weights boosts performance while reducing complexity by 70\\% and 40\\%, respectively; and (ii) for large foundation models such as Llama-7B and DiT-XL, the BLAST matrix achieves a 2x compression while exhibiting the lowest performance degradation among all tested structured matrices. Our code is available at https://github.com/changwoolee/BLAST."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-275b7d4ef5701d884f123cb2",
+            "url": "https://proceedings.mlr.press/v162/dao22a.html"
+          },
+          "b": {
+            "paper_id": "paper-a209e2a62c7c5117ef049598",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/1b2df10d5bc3ca563339c801fa2e14db-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "b2f28b5537fe20930ada5d48e6364e25d7d9e3bda97336078f600eaab7829a2d"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e5d4c5dcfc530cce08aaf6ca",
+        "task_sha256": "b2f28b5537fe20930ada5d48e6364e25d7d9e3bda97336078f600eaab7829a2d",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "BLAST proposes a block-structured matrix family that can express Monarch matrices as a special case.",
+          "inherited": "Structured weight matrices for efficient linear layers in deep networks, of which Monarch is one instance.",
+          "changed": "A broader block-level structure that also covers low-rank and block-diagonal matrices.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To address these issues, we propose a class of matrices (Monarch) that is hardwareefficient"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Various existing structured matrices such as Low-Rank, Monarch [14], and Block Diagonal matrices can be expressed using the BLAST matrix."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we introduce the Block-Level Adaptive STructured (BLAST) matrix, designed to learn and leverage efficient structures prevalent in the weight matrices of linear layers within deep learning models."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Monarch: Expressive structured matrices for efficient and accurate training"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-275b7d4ef5701d884f123cb2",
+              "paper_title": "Monarch: Expressive Structured Matrices for Efficient and Accurate Training",
+              "origin_url": "https://proceedings.mlr.press/v162/dao22a.html",
+              "url": "https://proceedings.mlr.press/v162/dao22a/dao22a.pdf",
+              "document_sha256": "3c1c88439bd88c1012afee462e91c9102235778c2e965812a8de83e8c5f4113c",
+              "retrieved_at": "2026-11-30T22:42:31.738252+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To address these issues, we propose a class of matrices (Monarch) that is hardwareefficient",
+              "text_sha256": "fa95d3fd8105ce2ae7c5f877cd6c3f6be7a7d295d469f9730d11c76e0ce2e1f4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a209e2a62c7c5117ef049598",
+              "paper_title": "BLAST: Block-Level Adaptive Structured Matrices for Efficient Deep Neural Network Inference",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/1b2df10d5bc3ca563339c801fa2e14db-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/1b2df10d5bc3ca563339c801fa2e14db-Paper-Conference.pdf",
+              "document_sha256": "cef97b82103efd81a9917c1d30e7b34baecb951781f84773260af5b61d2256c6",
+              "retrieved_at": "2026-11-30T22:42:32.888844+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "Various existing structured matrices such as Low-Rank, Monarch [14], and Block Diagonal matrices can be expressed using the BLAST matrix.",
+              "text_sha256": "a112d59a57987a680f948d16e3d07597216898fab0e4356817120173d993c4f0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a209e2a62c7c5117ef049598",
+              "paper_title": "BLAST: Block-Level Adaptive Structured Matrices for Efficient Deep Neural Network Inference",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/1b2df10d5bc3ca563339c801fa2e14db-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/1b2df10d5bc3ca563339c801fa2e14db-Paper-Conference.pdf",
+              "document_sha256": "cef97b82103efd81a9917c1d30e7b34baecb951781f84773260af5b61d2256c6",
+              "retrieved_at": "2026-11-30T22:42:32.888844+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we introduce the Block-Level Adaptive STructured (BLAST) matrix, designed to learn and leverage efficient structures prevalent in the weight matrices of linear layers within deep learning models.",
+              "text_sha256": "44c7604b01c8fdabe089bc6c4e5b6e680984e2fa1e514248e6d3e3feaccedf2b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a209e2a62c7c5117ef049598",
+              "paper_title": "BLAST: Block-Level Adaptive Structured Matrices for Efficient Deep Neural Network Inference",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/1b2df10d5bc3ca563339c801fa2e14db-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/1b2df10d5bc3ca563339c801fa2e14db-Paper-Conference.pdf",
+              "document_sha256": "cef97b82103efd81a9917c1d30e7b34baecb951781f84773260af5b61d2256c6",
+              "retrieved_at": "2026-11-30T22:42:32.888844+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Monarch: Expressive structured matrices for efficient and accurate training",
+              "text_sha256": "2dcb0329c29dfed040deb902333eb885f14ad31c9dd0d0eaf86e04f4a1886936",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "affa8a720ef10b00594b52ce57c9ca725e4433f15aae98a453c52c450793cb97"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "74a5dd9a41c1ab60fb43af32102a65d1cfd24c883d98d55ce87a53d4792ab681",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:22.025502+00:00"
+  }
+}

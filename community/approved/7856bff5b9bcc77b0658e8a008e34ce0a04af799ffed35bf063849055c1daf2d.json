@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-78b6b11d4aff4209f3d46d82",
+        "a": "paper-d864a20ea41dc4f563686d70",
+        "b": "paper-65c6e5466a306fc987f128fb",
+        "state": {
+          "paper_a": {
+            "title": "PiSSA: Principal Singular Values and Singular Vectors Adaptation of Large Language Models",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "To parameter-efficiently fine-tune (PEFT) large language models (LLMs), the low-rank adaptation (LoRA) method approximates the model changes $\\Delta W \\in \\mathbb{R}^{m \\times n}$ through the product of two matrices $A \\in \\mathbb{R}^{m \\times r}$ and $B \\in \\mathbb{R}^{r \\times n}$, where $r \\ll \\min(m, n)$, $A$ is initialized with Gaussian noise, and $B$ with zeros. LoRA **freezes the original model $W$** and **updates the \"Noise \\& Zero\" adapter**, which may lead to slow convergence. To overcome this limitation, we introduce **P**r**i**ncipal **S**ingular values and **S**ingular vectors **A**daptation (PiSSA). PiSSA shares the same architecture as LoRA, but initializes the adaptor matrices $A$ and $B$ with the principal components of the original matrix $W$, and put the remaining components into a residual matrix $W^{res} \\in \\mathbb{R}^{m \\times n}$ which is frozen during fine-tuning.Compared to LoRA, PiSSA **updates the principal components** while **freezing the \"residual\" parts**, allowing faster convergence and enhanced performance. Comparative experiments of PiSSA and LoRA across 11 different models, ranging from 184M to 70B, encompassing 5 NLG and 8 NLU tasks, reveal that PiSSA consistently outperforms LoRA under identical experimental setups. On the GSM8K benchmark, Gemma-7B fine-tuned with PiSSA achieves an accuracy of 77.7\\%, surpassing LoRA's 74.53\\% by 3.25\\%. Due to the same architecture, PiSSA is also compatible with quantization to further reduce the memory requirement of fine-tuning. Compared to QLoRA, QPiSSA (PiSSA with 4-bit quantization) exhibits smaller quantization errors in the initial stages. Fine-tuning LLaMA-3-70B on GSM8K, QPiSSA attains an accuracy of 86.05\\%, exceeding the performances of QLoRA at 81.73\\%. Leveraging a fast SVD technique, PiSSA can be initialized in only a few seconds, presenting a negligible cost for transitioning from LoRA to PiSSA."
+          },
+          "paper_b": {
+            "title": "AdaMSS: Adaptive Multi-Subspace Approach for Parameter-Efficient Fine-Tuning",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "In this paper, we propose AdaMSS, an adaptive multi-subspace approach for parameter-efficient fine-tuning of large models. Unlike traditional parameter-efficient fine-tuning methods that operate within a large single subspace of the network weights, AdaMSS leverages subspace segmentation to obtain multiple smaller subspaces and adaptively reduces the number of trainable parameters during training, ultimately updating only those associated with a small subset of subspaces most relevant to the target downstream task. By using the lowest-rank representation, AdaMSS achieves more compact expressiveness and finer tuning of the model parameters. Theoretical analyses demonstrate that AdaMSS has better generalization guarantee than LoRA, PiSSA, and other single-subspace low-rank-based methods. Extensive experiments across image classification, natural language understanding, and natural language generation tasks show that AdaMSS achieves comparable performance to full fine-tuning and outperforms other parameter-efficient fine-tuning methods in most cases, all while requiring fewer trainable parameters. Notably, on the ViT-Large model, AdaMSS achieves 4.7\\% higher average accuracy than LoRA across seven tasks, using just 15.4\\% of the trainable parameters. On RoBERTa-Large, AdaMSS outperforms PiSSA by 7\\% in average accuracy across six tasks while reducing the number of trainable parameters by approximately 94.4\\%. These results demonstrate the effectiveness of AdaMSS in parameter-efficient fine-tuning. The code for AdaMSS is available at https://github.com/jzheng20/AdaMSS."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d864a20ea41dc4f563686d70",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/db36f4d603cc9e3a2a5e10b93e6428f2-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-65c6e5466a306fc987f128fb",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/1c85c302ece39939c1b334c78f7ee1b8-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "dd076b462807c44d397aed359bd965309f3f6d30f61b4ba03a40a362fa495823"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-78b6b11d4aff4209f3d46d82",
+        "task_sha256": "dd076b462807c44d397aed359bd965309f3f6d30f61b4ba03a40a362fa495823",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "Motivated by PiSSA, the later paper updates the principal components of the pretrained weight and splits fine-tuning across multiple subspaces.",
+          "inherited": "Fine-tuning only the principal components of the pretrained weight matrix.",
+          "changed": "An adaptive multi-subspace decomposition instead of a single subspace.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To overcome this limitation, we introduce Principal Singular values and Singular vectors Adaptation (PiSSA)."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Motivated by PiSSA [2], we focus on updating the principle components of"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose AdaMSS, an adaptive multi-subspace approach for parameter-efficient fine-tuning of large models."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Pissa: principal singular values and singular vectors adaptation of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d864a20ea41dc4f563686d70",
+              "paper_title": "PiSSA: Principal Singular Values and Singular Vectors Adaptation of Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/db36f4d603cc9e3a2a5e10b93e6428f2-Abstract-Conference.html",
+              "url": "https://arxiv.org/pdf/2404.02948",
+              "document_sha256": "472e7951326f498d1d85a5ec956fb248918d12e56dbdb74e721a851724ad1da4",
+              "retrieved_at": "2026-11-30T23:03:21.471527+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To overcome this limitation, we introduce Principal Singular values and Singular vectors Adaptation (PiSSA).",
+              "text_sha256": "cb6dfb12dc9f027314a9678fffd4c3b1d0229288b11a7476f41d7825473ff3ee",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-65c6e5466a306fc987f128fb",
+              "paper_title": "AdaMSS: Adaptive Multi-Subspace Approach for Parameter-Efficient Fine-Tuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/1c85c302ece39939c1b334c78f7ee1b8-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/1c85c302ece39939c1b334c78f7ee1b8-Paper-Conference.pdf",
+              "document_sha256": "b29937dd83a9691880d7f5021583fe7fe93ab3b14fbe2a5d054f1d8ec181fadd",
+              "retrieved_at": "2026-11-30T23:03:22.634592+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "Motivated by PiSSA [2], we focus on updating the principle components of",
+              "text_sha256": "ec83825d5105e733da882ff5595f07cd5a4119c346b5e26c4820f86d5cbd7acc",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-65c6e5466a306fc987f128fb",
+              "paper_title": "AdaMSS: Adaptive Multi-Subspace Approach for Parameter-Efficient Fine-Tuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/1c85c302ece39939c1b334c78f7ee1b8-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/1c85c302ece39939c1b334c78f7ee1b8-Paper-Conference.pdf",
+              "document_sha256": "b29937dd83a9691880d7f5021583fe7fe93ab3b14fbe2a5d054f1d8ec181fadd",
+              "retrieved_at": "2026-11-30T23:03:22.634592+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose AdaMSS, an adaptive multi-subspace approach for parameter-efficient fine-tuning of large models.",
+              "text_sha256": "808a18bff9d9333a3a214f117d427efb7496dce766c700ca17af1f9ad3dc6066",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-65c6e5466a306fc987f128fb",
+              "paper_title": "AdaMSS: Adaptive Multi-Subspace Approach for Parameter-Efficient Fine-Tuning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/1c85c302ece39939c1b334c78f7ee1b8-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/1c85c302ece39939c1b334c78f7ee1b8-Paper-Conference.pdf",
+              "document_sha256": "b29937dd83a9691880d7f5021583fe7fe93ab3b14fbe2a5d054f1d8ec181fadd",
+              "retrieved_at": "2026-11-30T23:03:22.634592+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Pissa: principal singular values and singular vectors adaptation of large language models",
+              "text_sha256": "af3ea5fcde47b3ab55864f0e1383dd74297c69ce75aa8aba9aa1be943fa77b03",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "8aff4b5c0a06a70b69bbc69253ee9a2e21049d6fbd10b6993cda98a2441d1c1c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7856bff5b9bcc77b0658e8a008e34ce0a04af799ffed35bf063849055c1daf2d",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:45.944369+00:00"
+  }
+}

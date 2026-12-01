@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Vision-Language Foundation Models and Multimodal Reasoning",
+    "area": "Multimodal Understanding & Reasoning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-4e5f3e7b748ecba47025493c",
+        "a": "paper-3a5f53f1dab1ac614647b75f",
+        "b": "paper-a69a4d649a7a7d064821bf5e",
+        "state": {
+          "paper_a": {
+            "title": "VATT: Transformers for Multimodal Self-Supervised Learning from Raw Video, Audio and Text",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "We present a framework for learning multimodal representations from unlabeled data using convolution-free Transformer architectures. Specifically, our Video-Audio-Text Transformer (VATT) takes raw signals as inputs and extracts multimodal representations that are rich enough to benefit a variety of downstream tasks. We train VATT end-to-end from scratch using multimodal contrastive losses and evaluate its performance by the downstream tasks of video action recognition, audio event classification, image classification, and text-to-video retrieval. Furthermore, we study a modality-agnostic single-backbone Transformer by sharing weights among the three modalities. We show that the convolution-free VATT outperforms state-of-the-art ConvNet-based architectures in the downstream tasks. Especially, VATT's vision Transformer achieves the top-1 accuracy of 82.1% on Kinetics-400, 83.6% on Kinetics-600, 72.7% on Kinetics-700, and 41.1% on Moments in Time, new records while avoiding supervised pre-training. Transferring to image classification leads to 78.7% top-1 accuracy on ImageNet compared to 64.7% by training the same Transformer from scratch, showing the generalizability of our model despite the domain gap between videos and images. VATT's audio Transformer also sets a new record on waveform-based audio event recognition by achieving the mAP of 39.4% on AudioSet without any supervised pre-training."
+          },
+          "paper_b": {
+            "title": "Scaling Multimodal Pre-Training via Cross-Modality Gradient Harmonization",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Self-supervised pre-training recently demonstrates success on large-scale multimodal data, and state-of-the-art contrastive learning methods often enforce the feature consistency from cross-modality inputs, such as video/audio or video/text pairs. Despite its convenience to formulate and leverage in practice, such cross-modality alignment (CMA) is only a weak and noisy supervision, since two modalities can be semantically misaligned even they are temporally aligned. For example, even in the (often adopted) instructional videos, a speaker can sometimes refer to something that is not visually present in the current frame; and the semantic misalignment would only be more unpredictable for the raw videos collected from unconstrained internet sources. We conjecture that might cause conflicts and biases among modalities, and may hence prohibit CMA from scaling up to training with larger and more heterogeneous data. This paper first verifies our conjecture by observing that, even in the latest VATT pre-training using only narrated videos, there exist strong gradient conflicts between different CMA losses within the same sample triplet (video, audio, text), indicating them as the noisy source of supervision. We then propose to harmonize such gradients during pre-training, via two techniques: (i) cross-modality gradient realignment: modifying different CMA loss gradients for one sample triplet, so that their gradient directions are in more agreement; and (ii) gradient-based curriculum learning: leveraging the gradient conflict information on an indicator of sample noisiness, to develop a curriculum learning strategy to prioritize training with less noisy sample triplets. Applying those gradient harmonization techniques to pre-training VATT on the HowTo100M dataset, we consistently improve its performance on different downstream tasks. Moreover, we are able to scale VATT pre-training to more complicated non-narrative Youtube8M dataset to further improve the state-of-the-arts."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-3a5f53f1dab1ac614647b75f",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/cb3213ada48302953cb0f166464ab356-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-a69a4d649a7a7d064821bf5e",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/eacad5b8e67850f2b8dd33d87691d097-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Vision-Language Foundation Models and Multimodal Reasoning"
+        },
+        "sha256": "1aed68f3c353cd816eeb3e46e5e5e62ddbc6e5c177be1bfc945ca00458031cb7"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-4e5f3e7b748ecba47025493c",
+        "task_sha256": "1aed68f3c353cd816eeb3e46e5e5e62ddbc6e5c177be1bfc945ca00458031cb7",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper studies gradients in VATT's modality-agnostic single-backbone setting and modifies VATT's pre-training pipeline.",
+          "inherited": "VATT's shared-backbone Transformer for multimodal self-supervised pre-training.",
+          "changed": "Gradient-level changes to VATT's pre-training that improve downstream performance.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We present a framework for learning multimodal representations from unlabeled data using convolution-free Transformer architectures."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In this paper, we focus on studying gradients in a modality-agnostic single-backbone setting of VATT [11]."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose to consistently improve the pre-training pipeline in the only baseline in this direction, VATT (modality-agnostic setting), resulting in better downstream performance."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Vatt: Transformers for multimodal self-supervised learning from raw video, audio and text"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-3a5f53f1dab1ac614647b75f",
+              "paper_title": "VATT: Transformers for Multimodal Self-Supervised Learning from Raw Video, Audio and Text",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/cb3213ada48302953cb0f166464ab356-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/cb3213ada48302953cb0f166464ab356-Paper.pdf",
+              "document_sha256": "ebec50ce874239387bb5e7760774c24b48fbd535b1f754cc039bace797e5179e",
+              "retrieved_at": "2026-11-30T22:26:19.199347+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We present a framework for learning multimodal representations from unlabeled data using convolution-free Transformer architectures.",
+              "text_sha256": "1a69d43f2225a14b8f7e44a509822ae2f94827e42667e0e9193bfd2482ba6f37",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a69a4d649a7a7d064821bf5e",
+              "paper_title": "Scaling Multimodal Pre-Training via Cross-Modality Gradient Harmonization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/eacad5b8e67850f2b8dd33d87691d097-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/eacad5b8e67850f2b8dd33d87691d097-Paper-Conference.pdf",
+              "document_sha256": "0f4fb68343348f854e1cbcf50181130399702ee04137c1d8b91070a0cddad6f6",
+              "retrieved_at": "2026-11-30T22:26:20.146020+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "In this paper, we focus on studying gradients in a modality-agnostic single-backbone setting of VATT [11].",
+              "text_sha256": "f6d2a1db62e75f6b876f846953a7ef5cf02bbeefacb70398571a10784f843ad8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a69a4d649a7a7d064821bf5e",
+              "paper_title": "Scaling Multimodal Pre-Training via Cross-Modality Gradient Harmonization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/eacad5b8e67850f2b8dd33d87691d097-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/eacad5b8e67850f2b8dd33d87691d097-Paper-Conference.pdf",
+              "document_sha256": "0f4fb68343348f854e1cbcf50181130399702ee04137c1d8b91070a0cddad6f6",
+              "retrieved_at": "2026-11-30T22:26:20.146020+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "We propose to consistently improve the pre-training pipeline in the only baseline in this direction, VATT (modality-agnostic setting), resulting in better downstream performance.",
+              "text_sha256": "cdb783907e8932d25698e829f211b67ff091f43d11ba8df68a39e9638de64ca4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a69a4d649a7a7d064821bf5e",
+              "paper_title": "Scaling Multimodal Pre-Training via Cross-Modality Gradient Harmonization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/eacad5b8e67850f2b8dd33d87691d097-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/eacad5b8e67850f2b8dd33d87691d097-Paper-Conference.pdf",
+              "document_sha256": "0f4fb68343348f854e1cbcf50181130399702ee04137c1d8b91070a0cddad6f6",
+              "retrieved_at": "2026-11-30T22:26:20.146020+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Vatt: Transformers for multimodal self-supervised learning from raw video, audio and text",
+              "text_sha256": "06415bfa9bddb72d292c247c385b0f28c649216738f5addfbc8d93c4c64f0828",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "8931b3f2182f868f06fab0da1354a98945abd8218631ca5948779e268e755c70"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "43fcfc00961413057334bb0c3562bd25b28f46905809826950c3632299bea22f",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:32.931884+00:00"
+  }
+}

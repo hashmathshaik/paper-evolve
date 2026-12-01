@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1aa34b3e7a19cf926194d06b",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-8da5b1effa658e71ff6a9914",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Correlated Low-Rank Adaptation for ConvNets",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Low-Rank Adaptation (LoRA) methods have demonstrated considerable success in achieving parameter-efficient fine-tuning (PEFT) for Transformer-based foundation models. These methods typically fine-tune individual Transformer layers using independent LoRA adaptations. However, directly applying existing LoRA techniques to convolutional networks (ConvNets) yields unsatisfactory results due to the high correlation between the stacked sequential layers of ConvNets. To overcome this challenge, we introduce a novel framework called Correlated Low-Rank Adaptation (CoLoRA), which explicitly utilizes correlated low-rank matrices to model the inter-layer dependencies among convolutional layers. Additionally, to enhance tuning efficiency, we propose a parameter-free filtering method that enlarges the receptive field of LoRA, thus minimizing interference from non-informative local regions. Comprehensive experiments conducted across various mainstream vision tasks, including image classification, semantic segmentation, and object detection, illustrate that CoLoRA significantly advances the state-of-the-art PEFT approaches. Notably, our CoLoRA achieves superior performance with only 5\\% of trainable parameters, surpassing full fine-tuning in the image classification task on the VTAB-1k dataset using ConvNeXt-S. Code is available at https://github.com/VISION-SJTU/CoLoRA ."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-8da5b1effa658e71ff6a9914",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/b977f77d80bd031aa6ec6ea366207e9c-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "cdda43ab0fbb1c62652d51dc47bbe099d9a50e3d640ec48648f77a34de871626"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1aa34b3e7a19cf926194d06b",
+        "task_sha256": "cdda43ab0fbb1c62652d51dc47bbe099d9a50e3d640ec48648f77a34de871626",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper finds that independent LoRA per convolutional layer adapts ConvNets poorly and replaces it with correlated low-rank matrices across layers.",
+          "inherited": "Parameter-efficient fine-tuning with trainable low-rank matrices, as in LoRA.",
+          "changed": "Low-rank matrices are correlated across adjacent convolutional layers to model inter-layer dependencies.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We observe that introducing independent LoRA into each convolutional layer leads to suboptimal adaptation performance, primarily because the correlations between adjacent convolutional layers are not accounted for."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we introduce a novel framework called Correlated LowRank Adaptation (CoLoRA), which explicitly utilizes correlated low-rank matrices to model the inter-layer dependencies among convolutional layers."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Lora: Low-rank adaptation of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-30T23:19:23.303681+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8da5b1effa658e71ff6a9914",
+              "paper_title": "Correlated Low-Rank Adaptation for ConvNets",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/b977f77d80bd031aa6ec6ea366207e9c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/b977f77d80bd031aa6ec6ea366207e9c-Paper-Conference.pdf",
+              "document_sha256": "01a5aff2ddce91774d78ab183a8d997397b1527f425b31fae6ea51babf0ec0f9",
+              "retrieved_at": "2026-11-30T23:19:24.456611+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "We observe that introducing independent LoRA into each convolutional layer leads to suboptimal adaptation performance, primarily because the correlations between adjacent convolutional layers are not accounted for.",
+              "text_sha256": "797d76e55823eada2a74ee43ddf2fe71bdbcc3cb8b9c0d396230dea0f20b4ec0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8da5b1effa658e71ff6a9914",
+              "paper_title": "Correlated Low-Rank Adaptation for ConvNets",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/b977f77d80bd031aa6ec6ea366207e9c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/b977f77d80bd031aa6ec6ea366207e9c-Paper-Conference.pdf",
+              "document_sha256": "01a5aff2ddce91774d78ab183a8d997397b1527f425b31fae6ea51babf0ec0f9",
+              "retrieved_at": "2026-11-30T23:19:24.456611+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we introduce a novel framework called Correlated LowRank Adaptation (CoLoRA), which explicitly utilizes correlated low-rank matrices to model the inter-layer dependencies among convolutional layers.",
+              "text_sha256": "3d774bb4fd999334b0825f080ea5bbe23dda17e49436ab7d572ef7f8ced00d45",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8da5b1effa658e71ff6a9914",
+              "paper_title": "Correlated Low-Rank Adaptation for ConvNets",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/b977f77d80bd031aa6ec6ea366207e9c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/b977f77d80bd031aa6ec6ea366207e9c-Paper-Conference.pdf",
+              "document_sha256": "01a5aff2ddce91774d78ab183a8d997397b1527f425b31fae6ea51babf0ec0f9",
+              "retrieved_at": "2026-11-30T23:19:24.456611+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Lora: Low-rank adaptation of large language models",
+              "text_sha256": "8f05045ec71983c849525b7dc745473ba395176316a0e6f8d3fbe4cf177ef8fe",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "98ec7d27734ed9db7007c9effcd9ea07dc6fda35271f931f3e33358161f4ea17"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7dc2832c330b4668d9bf45f3a476f93d2c6d1954996aaeec2cb09287c3fd28a6",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:16.307931+00:00"
+  }
+}

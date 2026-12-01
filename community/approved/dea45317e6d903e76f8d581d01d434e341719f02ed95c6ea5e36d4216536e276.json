@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-158956bc244a816ff73b53e4",
+        "a": "paper-457db80eb7598df538a4e849",
+        "b": "paper-357ce3d50f8df0af6186d60c",
+        "state": {
+          "paper_a": {
+            "title": "BESA: Pruning Large Language Models with Blockwise Parameter-Efficient Sparsity Allocation",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Large language models (LLMs) have demonstrated outstanding performance in various tasks, such as text summarization, text question-answering, and etc. While their performance is impressive, the computational footprint due to their vast number of parameters can be prohibitive. Existing solutions such as SparseGPT and Wanda attempt to alleviate this issue through weight pruning. However, their layer-wise approach results in significant perturbation to the model's output and requires meticulous hyperparameter tuning, such as the pruning rate, which can adversely affect overall model performance. To address this, this paper introduces a novel LLM pruning technique dubbed blockwise parameter-efficient sparsity allocation (BESA) by applying a blockwise reconstruction loss. In contrast to the typical layer-wise pruning techniques, BESA is characterized by two distinctive attributes: i) it targets the overall pruning error with respect to individual transformer blocks, and ii) it allocates layer-specific sparsity in a differentiable manner, both of which ensure reduced performance degradation after pruning. Our experiments show that BESA achieves state-of-the-art performance, efficiently pruning LLMs like LLaMA1, and LLaMA2 with 7B to 70B parameters on a single A100 GPU in just five hours. Code is available at https://github.com/OpenGVLab/LLMPrune-BESA."
+          },
+          "paper_b": {
+            "title": "Lua-LLM: Learning Unstructured-Sparsity Allocation for Large Language Models",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Large Language Models (LLMs) have demonstrated remarkable capabilities, yet their extensive parameter scales pose significant challenges for practical deployment. Unstructured pruning has emerged as an effective model compression strategy with minimal performance loss, which introduces fine-grained sparsity for weight parameters. While existing methods employ a layer-wise pruning strategy to avoid the complexity of global pruning for billion-scale LLMs, they require appropriate sparsity allocation for the layer-wise pruning objectives and often lead to suboptimal solutions for the overall model. In this paper, we propose Lua-LLM ($\\textbf{L}$earning $\\textbf{u}$nstructured-sparsity $\\textbf{a}$llocation in LLMs), a learning-based global pruning framework that explores the optimal unstructured sparsity allocation. Unlike existing pruning methods, which primarily focus on allocating per-layer sparsity, Lua-LLM achieves flexible allocation for both layer-wise and intra-layer sparsity. Furthermore, Lua-LLM leverages a soft Top-K operator to approximate the importance-based mask selection mechanism, enabling efficient binary mask learning. Experimental results on LLaMA and OPT families demonstrate significant performance improvements over existing methods."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-457db80eb7598df538a4e849",
+            "url": "https://openreview.net/forum?id=gC6JTEU3jl"
+          },
+          "b": {
+            "paper_id": "paper-357ce3d50f8df0af6186d60c",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/b2c39fe6ce838440faf03a0f780e7a63-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "1a0cb15d866f29facbe8b8c1dde0e51153ba91d395d0a46dcbe42dcd62fa47b0"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-158956bc244a816ff73b53e4",
+        "task_sha256": "1a0cb15d866f29facbe8b8c1dde0e51153ba91d395d0a46dcbe42dcd62fa47b0",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "Lua-LLM learns unstructured sparsity allocation globally, motivated by the point that BESA learns sparsity per transformer block and so yields suboptimal solutions.",
+          "inherited": "Learning the sparsity allocation of LLM weights instead of setting a uniform pruning level.",
+          "changed": "A global learning-based allocation rather than block-wise error minimization.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To address these challenges, we propose the Blockwise Parameter-Efficient Sparsity Allocation (BESA) technique for compressing LLMs, which optimizes pruning rates across different layers"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Although BESA [74] aims to learn sparsity for these fine-grained groups, the substantial computational overhead caused by neural architecture search forces it to minimize the error of each transformer block, which still yields suboptimal solutions."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this paper, we propose Lua-LLM (Learning unstructured-sparsity allocation in LLMs), a learning-based global pruning framework that explores the optimal unstructured sparsity allocation."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "BESA: pruning large language models with blockwise parameter-efficient sparsity allocation"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-457db80eb7598df538a4e849",
+              "paper_title": "BESA: Pruning Large Language Models with Blockwise Parameter-Efficient Sparsity Allocation",
+              "origin_url": "https://openreview.net/forum?id=gC6JTEU3jl",
+              "url": "https://arxiv.org/pdf/2402.16880",
+              "document_sha256": "6d4d4b7d4dfbd2b788225937f2d2ab15ed8910657b362a54dc61bca73f72864c",
+              "retrieved_at": "2026-11-30T23:18:36.301844+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "To address these challenges, we propose the Blockwise Parameter-Efficient Sparsity Allocation (BESA) technique for compressing LLMs, which optimizes pruning rates across different layers",
+              "text_sha256": "4705d574cbeedc62f7e90a00e7c4476367eef461874572d35be68d3735e42209",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-357ce3d50f8df0af6186d60c",
+              "paper_title": "Lua-LLM: Learning Unstructured-Sparsity Allocation for Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/b2c39fe6ce838440faf03a0f780e7a63-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/b2c39fe6ce838440faf03a0f780e7a63-Paper-Conference.pdf",
+              "document_sha256": "e21be437aaf3e6c709b161cbdcbce80f4f5ab6d7706c87b57e1baf02595ea778",
+              "retrieved_at": "2026-11-30T23:18:37.619881+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Although BESA [74] aims to learn sparsity for these fine-grained groups, the substantial computational overhead caused by neural architecture search forces it to minimize the error of each transformer block, which still yields suboptimal solutions.",
+              "text_sha256": "f1893254fbd3c5af37c11eb9be93a313301db2e65c5b9399a6fa22d0843c45c2",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-357ce3d50f8df0af6186d60c",
+              "paper_title": "Lua-LLM: Learning Unstructured-Sparsity Allocation for Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/b2c39fe6ce838440faf03a0f780e7a63-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/b2c39fe6ce838440faf03a0f780e7a63-Paper-Conference.pdf",
+              "document_sha256": "e21be437aaf3e6c709b161cbdcbce80f4f5ab6d7706c87b57e1baf02595ea778",
+              "retrieved_at": "2026-11-30T23:18:37.619881+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this paper, we propose Lua-LLM (Learning unstructured-sparsity allocation in LLMs), a learning-based global pruning framework that explores the optimal unstructured sparsity allocation.",
+              "text_sha256": "d985345159540d800f807b058113d59aff25ccce4a7c5212ea1b07f8da583e1e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-357ce3d50f8df0af6186d60c",
+              "paper_title": "Lua-LLM: Learning Unstructured-Sparsity Allocation for Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/b2c39fe6ce838440faf03a0f780e7a63-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/b2c39fe6ce838440faf03a0f780e7a63-Paper-Conference.pdf",
+              "document_sha256": "e21be437aaf3e6c709b161cbdcbce80f4f5ab6d7706c87b57e1baf02595ea778",
+              "retrieved_at": "2026-11-30T23:18:37.619881+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 15,
+              "text": "BESA: pruning large language models with blockwise parameter-efficient sparsity allocation",
+              "text_sha256": "42abd4b19ccb5a77f7657df0abbff5af5c0a92ff2d47ceb242285bf204d9aeff",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "0002707004fa14a0424c1701e3203145bb7e77eea91e17e941993ed3439726e7"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "dea45317e6d903e76f8d581d01d434e341719f02ed95c6ea5e36d4216536e276",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:14.441041+00:00"
+  }
+}

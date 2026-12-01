@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e62a254d64acd89b5eef0bfc",
+        "a": "paper-19bd556e13be2e566254e7ac",
+        "b": "paper-ecc02376c43c52b74dc5d3ce",
+        "state": {
+          "paper_a": {
+            "title": "Fine-Tuning Language Models with Just Forward Passes",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Fine-tuning language models (LMs) has yielded success on diverse downstream tasks, but as LMs grow in size, backpropagation requires a prohibitively large amount of memory. Zeroth-order (ZO) methods can in principle estimate gradients using only two forward passes but are theorized to be catastrophically slow for optimizing large models. In this work, we propose a memory-efficient zerothorder optimizer (MeZO), adapting the classical ZO-SGD method to operate in-place, thereby fine-tuning LMs with the same memory footprint as inference. For example, with a single A100 80GB GPU, MeZO can train a 30-billion parameter model, whereas fine-tuning with backpropagation can train only a 2.7B LM with the same budget. We conduct comprehensive experiments across model types (masked and autoregressive LMs), model scales (up to 66B), and downstream tasks (classification, multiple-choice, and generation). Our results demonstrate that (1) MeZO significantly outperforms in-context learning and linear probing; (2) MeZO achieves comparable performance to fine-tuning with backpropagation across multiple tasks, with up to 12× memory reduction and up to 2× GPU-hour reduction in our implementation; (3) MeZO is compatible with both full-parameter and parameter-efficient tuning techniques such as LoRA and prefix tuning; (4) MeZO can effectively optimize non-differentiable objectives (e.g., maximizing accuracy or F1). We support our empirical findings with theoretical insights, highlighting how adequate pre-training and task prompts enable MeZO to fine-tune huge models, despite classical ZO analyses suggesting otherwise."
+          },
+          "paper_b": {
+            "title": "FZOO: Fast Zeroth-Order Optimizer for Fine‑Tuning Large Language Models towards Adam‑Scale Speed",
+            "year": 2026,
+            "venue": "ICLR",
+            "abstract": "Fine-tuning large language models (LLMs) often faces GPU memory bottlenecks: the backward pass of first-order optimizers like Adam increases memory usage to more than 10 times the inference level (e.g., 633 GB for OPT-30B). Zeroth-order (ZO) optimizers avoid this cost by estimating gradients only from forward passes, yet existing methods like MeZO usually require many more steps to converge. Can this trade-off between speed and memory in ZO be fundamentally improved? Normalized-SGD demonstrates strong empirical performance with greater memory efficiency than Adam. In light of this, we introduce FZOO, a Fast Zeroth-Order Optimizer toward Adam-Scale Speed. FZOO reduces the total forward passes needed for convergence by employing batched one-sided estimates that adapt step sizes based on the standard deviation of batch losses. It also accelerates per-batch computation through the use of Rademacher random vector perturbations coupled with CUDA's parallel processing. Extensive experiments on diverse models, including RoBERTa-large, OPT (350M-66B), Phi-2, and Llama3, across 11 tasks validate FZOO's effectiveness. On average, FZOO outperforms MeZO by 3 percent in accuracy while requiring 3 times fewer forward passes. For RoBERTa-large, FZOO achieves average improvements of 5.6 percent in accuracy and an 18 times reduction in forward passes compared to MeZO, achieving convergence speeds comparable to Adam. We also provide theoretical analysis proving FZOO's formal equivalence to a normalized-SGD update rule and its convergence guarantees. FZOO integrates smoothly into PEFT techniques, enabling even larger memory savings. Overall, our results make single-GPU, high-speed, full-parameter fine-tuning practical and point toward future work on memory-efficient pre-training."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-19bd556e13be2e566254e7ac",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/a627810151be4d13f907ac898ff7e948-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-ecc02376c43c52b74dc5d3ce",
+            "url": "https://openreview.net/forum?id=NMlF3YjS8E"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "0167c6bc32613ac768aad909a61d729fee100dc963de06f69cab12fae0ec0b4a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e62a254d64acd89b5eef0bfc",
+        "task_sha256": "0167c6bc32613ac768aad909a61d729fee100dc963de06f69cab12fae0ec0b4a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "FZOO improves the speed of memory-efficient zeroth-order language-model fine-tuning discussed for MeZO.",
+          "inherited": "Fine-tuning language models with memory-efficient zeroth-order stochastic gradient descent.",
+          "changed": "It uses batched one-sided estimates and adjusts step sizes using the variation in batch losses.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we propose a memory-efficient zerothorder optimizer (MeZO), adapting the classical ZO-SGD method to operate inplace, thereby fine-tuning LMs with the same memory footprint as inference."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "methods such as MeZO [28] use multiple forward passes to replace the backward pass when estimating gradients. This brings the memory overhead of fine-tuning down to the inference level, but this benefit comes with a significant trade-off in speed"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "FZOO reduces the total forward passes needed for convergence by employing batched one-sided estimates that adapt step-sizes based on the standard deviation of batch losses."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fine-tuning language models with just forward passes"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-19bd556e13be2e566254e7ac",
+              "paper_title": "Fine-Tuning Language Models with Just Forward Passes",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/a627810151be4d13f907ac898ff7e948-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/a627810151be4d13f907ac898ff7e948-Paper-Conference.pdf",
+              "document_sha256": "c00cebc5de03562bcbb0ea61d8290d1e951533d33a1f2bee5b52bad08f5f284e",
+              "retrieved_at": "2026-11-30T03:49:30.750000+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we propose a memory-efficient zerothorder optimizer (MeZO), adapting the classical ZO-SGD method to operate inplace, thereby fine-tuning LMs with the same memory footprint as inference.",
+              "text_sha256": "f15ccc346ee154553c20d00250ac5891bc3ef50a0efc47aebfc6162108709979",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ecc02376c43c52b74dc5d3ce",
+              "paper_title": "FZOO: Fast Zeroth-Order Optimizer for Fine‑Tuning Large Language Models towards Adam‑Scale Speed",
+              "origin_url": "https://openreview.net/forum?id=NMlF3YjS8E",
+              "url": "https://arxiv.org/pdf/2506.09034",
+              "document_sha256": "a3ce3da9d67c6a6f1c18cbe159dd8f78acda8c3a1d2d0b5e24e6809017e671c9",
+              "retrieved_at": "2026-11-30T03:49:32.787447+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "methods such as MeZO [28] use multiple forward passes to replace the backward pass when estimating gradients. This brings the memory overhead of fine-tuning down to the inference level, but this benefit comes with a significant trade-off in speed",
+              "text_sha256": "6b34a47f043604cdd0f4504852d34170bc5c537a269ea985066a0ac7a68e815a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ecc02376c43c52b74dc5d3ce",
+              "paper_title": "FZOO: Fast Zeroth-Order Optimizer for Fine‑Tuning Large Language Models towards Adam‑Scale Speed",
+              "origin_url": "https://openreview.net/forum?id=NMlF3YjS8E",
+              "url": "https://arxiv.org/pdf/2506.09034",
+              "document_sha256": "a3ce3da9d67c6a6f1c18cbe159dd8f78acda8c3a1d2d0b5e24e6809017e671c9",
+              "retrieved_at": "2026-11-30T03:49:32.787447+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "FZOO reduces the total forward passes needed for convergence by employing batched one-sided estimates that adapt step-sizes based on the standard deviation of batch losses.",
+              "text_sha256": "6df6d2086e8632640801d87c024c06f6d43cf0237a109497887aecd4818f60ca",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ecc02376c43c52b74dc5d3ce",
+              "paper_title": "FZOO: Fast Zeroth-Order Optimizer for Fine‑Tuning Large Language Models towards Adam‑Scale Speed",
+              "origin_url": "https://openreview.net/forum?id=NMlF3YjS8E",
+              "url": "https://arxiv.org/pdf/2506.09034",
+              "document_sha256": "a3ce3da9d67c6a6f1c18cbe159dd8f78acda8c3a1d2d0b5e24e6809017e671c9",
+              "retrieved_at": "2026-11-30T03:49:32.787447+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Fine-tuning language models with just forward passes",
+              "text_sha256": "e647b991bbdeedb0c1ec8c190499116ef12c7b98b6a5d5b6c604ead7d9824bbc",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "a931cdff515616dc93ae567ccc9f899de8253cd49f36492d96794fbcc4137bea"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "da569e09a6d634778562705229b1261f3b4899e8239b992eab2d91fa8ceba03e",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:22.181556+00:00"
+  }
+}

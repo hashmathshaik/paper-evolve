@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-93a4a006d42597eac7b6fdbb",
+        "a": "paper-12803f98a881edbf087003a6",
+        "b": "paper-cdddeb55f5d6fe14e7f23aeb",
+        "state": {
+          "paper_a": {
+            "title": "What Makes Convolutional Models Great on Long Sequence Modeling?",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "Convolutional models have been widely used in multiple domains. However, most existing models only use local convolution, making the model unable to handle long-range dependency efficiently. Attention overcomes this problem by aggregating global information but also makes the computational complexity quadratic to the sequence length. Recently, Gu et al. [2021] proposed a model called S4 inspired by the state space model. S4 can be efficiently implemented as a global convolutional model whose kernel size equals the input sequence length. S4 can model much longer sequences than Transformers and achieve significant gains over SoTA on several long-range tasks. Despite its empirical success, S4 is involved. It requires sophisticated parameterization and initialization schemes. As a result, S4 is less intuitive and hard to use. Here we aim to demystify S4 and extract basic principles that contribute to the success of S4 as a global convolutional model. We focus on the structure of the convolution kernel and identify two critical but intuitive principles enjoyed by S4 that are sufficient to make up an effective global convolutional model: 1) The parameterization of the convolutional kernel needs to be efficient in the sense that the number of parameters should scale sub-linearly with sequence length. 2) The kernel needs to satisfy a decaying structure that the weights for convolving with closer neighbors are larger than the more distant ones. Based on the two principles, we propose a simple yet effective convolutional model called Structured Global Convolution (SGConv). SGConv exhibits strong empirical performance over several tasks: 1) With faster speed, SGConv surpasses S4 on Long Range Arena and Speech Command datasets. 2) When plugging SGConv into standard language and vision models, it shows the potential to improve both efficiency and performance."
+          },
+          "paper_b": {
+            "title": "Reparameterized Multi-Resolution Convolutions for Long Sequence Modelling",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Global convolutions have shown increasing promise as powerful general-purpose sequence models. However, training long convolutions is challenging, and kernel parameterizations must be able to learn long-range dependencies without overfitting. This work introduces reparameterized multi-resolution convolutions ($\\texttt{MRConv}$), a novel approach to parameterizing global convolutional kernels for long-sequence modeling. By leveraging multi-resolution convolutions, incorporating structural reparameterization and introducing learnable kernel decay, $\\texttt{MRConv}$ learns expressive long-range kernels that perform well across various data modalities. Our experiments demonstrate state-of-the-art performance on the Long Range Arena, Sequential CIFAR, and Speech Commands tasks among convolution models and linear-time transformers. Moreover, we report improved performance on ImageNet classification by replacing 2D convolutions with 1D $\\texttt{MRConv}$ layers."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-12803f98a881edbf087003a6",
+            "url": "https://openreview.net/forum?id=TGJSPbRpJX-"
+          },
+          "b": {
+            "paper_id": "paper-cdddeb55f5d6fe14e7f23aeb",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/2f9ee101e35b890d9eae79ee27bcd69a-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "f4c528a497db9dca15804ec04b2a69f5abd83b0c4687e530caaf8e84afc0d78a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-93a4a006d42597eac7b6fdbb",
+        "task_sha256": "f4c528a497db9dca15804ec04b2a69f5abd83b0c4687e530caaf8e84afc0d78a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper builds MRConv on the multi-resolution kernel construction introduced by SGConv.",
+          "inherited": "Building large global convolution kernels as a sum of smaller sub-kernels of increasing length.",
+          "changed": "The multi-resolution global kernels are reparameterized for long-sequence modelling.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Based on the two principles, we propose a simple yet effective convolutional model called Structured Global Convolution (SGConv)."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We adopt the multi-resolution approach introduced by SGConv [29], constructing large kernels as the sum of smaller sub-kernels of increasing length but fixed numbers of parameters."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this work, we introduce reparameterized multi-resolution convolutions (MRConv), a method for parameterizing global convolutional kernels for long-sequence modelling, that simplifies, outperforms, and is more efficient than SSMs."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "What makes convolutional models great on long sequence modeling"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-12803f98a881edbf087003a6",
+              "paper_title": "What Makes Convolutional Models Great on Long Sequence Modeling?",
+              "origin_url": "https://openreview.net/forum?id=TGJSPbRpJX-",
+              "url": "https://arxiv.org/pdf/2210.09298",
+              "document_sha256": "06a4f7672a9b12af6be52eb642ea5fd63958ac51e29ceb794e2881feeccb3949",
+              "retrieved_at": "2026-11-30T23:24:02.975420+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Based on the two principles, we propose a simple yet effective convolutional model called Structured Global Convolution (SGConv).",
+              "text_sha256": "9e8c6f3daefd92643ed1cb0a70334b7fbd16abb1f5cb8778fea35e42f76182da",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-cdddeb55f5d6fe14e7f23aeb",
+              "paper_title": "Reparameterized Multi-Resolution Convolutions for Long Sequence Modelling",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/2f9ee101e35b890d9eae79ee27bcd69a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/2f9ee101e35b890d9eae79ee27bcd69a-Paper-Conference.pdf",
+              "document_sha256": "3e4ce3d08f4a5884276f8cebbb81c999a0d170bb70ade3f43b12ca404f36e233",
+              "retrieved_at": "2026-11-30T23:24:03.928442+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "We adopt the multi-resolution approach introduced by SGConv [29], constructing large kernels as the sum of smaller sub-kernels of increasing length but fixed numbers of parameters.",
+              "text_sha256": "2107b5c0640bfcc131fff1bbbf66cfeabcab192c8a77e8456b64470067ef27ef",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-cdddeb55f5d6fe14e7f23aeb",
+              "paper_title": "Reparameterized Multi-Resolution Convolutions for Long Sequence Modelling",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/2f9ee101e35b890d9eae79ee27bcd69a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/2f9ee101e35b890d9eae79ee27bcd69a-Paper-Conference.pdf",
+              "document_sha256": "3e4ce3d08f4a5884276f8cebbb81c999a0d170bb70ade3f43b12ca404f36e233",
+              "retrieved_at": "2026-11-30T23:24:03.928442+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "In this work, we introduce reparameterized multi-resolution convolutions (MRConv), a method for parameterizing global convolutional kernels for long-sequence modelling, that simplifies, outperforms, and is more efficient than SSMs.",
+              "text_sha256": "272c4fa6ef7bc3e51c2485fce964024e69231d8a93e3773b6630415a9fadf9df",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-cdddeb55f5d6fe14e7f23aeb",
+              "paper_title": "Reparameterized Multi-Resolution Convolutions for Long Sequence Modelling",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/2f9ee101e35b890d9eae79ee27bcd69a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/2f9ee101e35b890d9eae79ee27bcd69a-Paper-Conference.pdf",
+              "document_sha256": "3e4ce3d08f4a5884276f8cebbb81c999a0d170bb70ade3f43b12ca404f36e233",
+              "retrieved_at": "2026-11-30T23:24:03.928442+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "What makes convolutional models great on long sequence modeling",
+              "text_sha256": "643ee3089be55db039d278b1c3ae9379b83dadb0366e84ef8e72128b4afb93d2",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "c6b49e2af877a6e553e9c6fd637d6683f9240fcd1a8af5012b177a4b3ab8a12a"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "196dbe09d776e199bf189dd5d621af76ce6e3716d1cef13ebc8808b430d98e18",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:54.070739+00:00"
+  }
+}

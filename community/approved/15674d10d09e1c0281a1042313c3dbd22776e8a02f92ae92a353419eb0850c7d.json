@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-4e274e00cc13fa90831e6502",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-996ec42cf756cab93fee3bf0",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "A geometric framework for momentum-based optimizers for low-rank training",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Low-rank pre-training and fine-tuning have recently emerged as promising techniques for reducing the computational and storage costs of large neural networks. Training low-rank parameterizations typically relies on conventional optimizers such as heavy ball momentum methods or Adam. In this work, we identify and analyze potential difficulties that these training methods encounter when used to train low-rank parameterizations of weights. In particular, we show that classical momentum methods can struggle to converge to a local optimum due to the geometry of the underlying optimization landscape. To address this, we introduce novel training strategies derived from dynamical low-rank approximation, which explicitly account for the underlying geometric structure. Our approach leverages and combines tools from dynamical low-rank approximation and momentum-based optimization to design optimizers that respect the intrinsic geometry of the parameter space. We validate our methods through numerical experiments, demonstrating faster convergence, and stronger validation metrics at given parameter budgets."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-996ec42cf756cab93fee3bf0",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/81f1ae463ed30c5d44ff416d134f9071-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "c629ba5437a186504089d0fbe33297c9ba2eb3c5ca691dac0e67c0d9992ae891"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-4e274e00cc13fa90831e6502",
+        "task_sha256": "c629ba5437a186504089d0fbe33297c9ba2eb3c5ca691dac0e67c0d9992ae891",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper argues that applying standard optimizers such as SGD or Adam directly to low-rank factors, as LoRA does, does not guarantee a good optimization trajectory, and shows classical momentum methods can struggle in this setting.",
+          "inherited": "Training weights as trainable low-rank factors.",
+          "changed": "An analysis of why momentum-based optimizers struggle on low-rank factors.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "one of the most popular methods is LoRA [15], which applied typical optimizers such as stochastic gradient descent (SGD) or Adaptive Moment Estimation (Adam) [17] directly to the low-rank factors. The combination of these optimizers with LoRA does not guarantee an optimal optimization trajectory"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we show that classical momentum methods can struggle to converge to a local optimum"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Lora: Low-rank adaptation of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-30T22:58:14.499712+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-996ec42cf756cab93fee3bf0",
+              "paper_title": "A geometric framework for momentum-based optimizers for low-rank training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/81f1ae463ed30c5d44ff416d134f9071-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/81f1ae463ed30c5d44ff416d134f9071-Paper-Conference.pdf",
+              "document_sha256": "7acb2d04087f55ae04e5be5f7fe1011961648a64540aadba461726ec95844e67",
+              "retrieved_at": "2026-11-30T22:58:15.560556+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "one of the most popular methods is LoRA [15], which applied typical optimizers such as stochastic gradient descent (SGD) or Adaptive Moment Estimation (Adam) [17] directly to the low-rank factors. The combination of these optimizers with LoRA does not guarantee an optimal optimization trajectory",
+              "text_sha256": "896512901e024139f21144b52f158acef4f17e602fbdb488dd04b542f00bef16",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-996ec42cf756cab93fee3bf0",
+              "paper_title": "A geometric framework for momentum-based optimizers for low-rank training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/81f1ae463ed30c5d44ff416d134f9071-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/81f1ae463ed30c5d44ff416d134f9071-Paper-Conference.pdf",
+              "document_sha256": "7acb2d04087f55ae04e5be5f7fe1011961648a64540aadba461726ec95844e67",
+              "retrieved_at": "2026-11-30T22:58:15.560556+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we show that classical momentum methods can struggle to converge to a local optimum",
+              "text_sha256": "d2b559f038e174758707d40be51a3bfa4c15e9b09b11080c99c51aecb561db0b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-996ec42cf756cab93fee3bf0",
+              "paper_title": "A geometric framework for momentum-based optimizers for low-rank training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/81f1ae463ed30c5d44ff416d134f9071-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/81f1ae463ed30c5d44ff416d134f9071-Paper-Conference.pdf",
+              "document_sha256": "7acb2d04087f55ae04e5be5f7fe1011961648a64540aadba461726ec95844e67",
+              "retrieved_at": "2026-11-30T22:58:15.560556+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Lora: Low-rank adaptation of large language models",
+              "text_sha256": "8f05045ec71983c849525b7dc745473ba395176316a0e6f8d3fbe4cf177ef8fe",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "96db852e26a968f9494c37ee88f38c03f0c09e4f22c62ce5be7dde4229382ead"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "15674d10d09e1c0281a1042313c3dbd22776e8a02f92ae92a353419eb0850c7d",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:32.769223+00:00"
+  }
+}

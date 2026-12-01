@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-3c428f2386a10d9d258c14a3",
+        "a": "paper-ceba97d51597e4a654b0ad51",
+        "b": "paper-d8e320d37c0899f7b8a18617",
+        "state": {
+          "paper_a": {
+            "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "A central goal of sequence modeling is designing a single principled model that can address sequence data across a range of modalities and tasks, particularly on long-range dependencies. Although conventional models including RNNs, CNNs, and Transformers have specialized variants for capturing long dependencies, they still struggle to scale to very long sequences of $10000$ or more steps. A promising recent approach proposed modeling sequences by simulating the fundamental state space model (SSM) \\( x'(t) = Ax(t) + Bu(t), y(t) = Cx(t) + Du(t) \\), and showed that for appropriate choices of the state matrix \\( A \\), this system could handle long-range dependencies mathematically and empirically. However, this method has prohibitive computation and memory requirements, rendering it infeasible as a general sequence modeling solution. We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches while preserving their theoretical strengths. Our technique involves conditioning \\( A \\) with a low-rank correction, allowing it to be diagonalized stably and reducing the SSM to the well-studied computation of a Cauchy kernel. S4 achieves strong empirical results across a diverse range of established benchmarks, including (i) 91\\% accuracy on sequential CIFAR-10 with no data augmentation or auxiliary losses, on par with a larger 2-D ResNet, (ii) substantially closing the gap to Transformers on image and language modeling tasks, while performing generation $60\\times$ faster (iii) SoTA on every task from the Long Range Arena benchmark, including solving the challenging Path-X task of length 16k that all prior work fails on, while being as efficient as all competitors."
+          },
+          "paper_b": {
+            "title": "HOPE for a Robust Parameterization of Long-memory State Space Models",
+            "year": 2025,
+            "venue": "ICLR",
+            "abstract": "State-space models (SSMs) that utilize linear, time-invariant (LTI) systems are known for their effectiveness in learning long sequences. To achieve state-of-the-art performance, an SSM often needs a specifically designed initialization, and the training of state matrices is on a logarithmic scale with a very small learning rate. To understand these choices from a unified perspective, we view SSMs through the lens of Hankel operator theory. Building upon it, we develop a new parameterization scheme, called HOPE, for LTI systems that utilizes Markov parameters within Hankel operators. Our approach helps improve the initialization and training stability, leading to a more robust parameterization. We efficiently implement these innovations by nonuniformly sampling the transfer functions of LTI systems, and they require fewer parameters compared to canonical SSMs. When benchmarked against HiPPO-initialized models such as S4 and S4D, an SSM parameterized by Hankel operators demonstrates improved performance on Long-Range Arena (LRA) tasks. Moreover, our new parameterization endows the SSM with non-decaying memory within a fixed time window, which is empirically corroborated by a sequential CIFAR-10 task with padded noise."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ceba97d51597e4a654b0ad51",
+            "url": "https://openreview.net/forum?id=uYLFoz1vlAC"
+          },
+          "b": {
+            "paper_id": "paper-d8e320d37c0899f7b8a18617",
+            "url": "https://openreview.net/forum?id=RZwtbg3qYD"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "a25bb197cb7151a4238d02073d8e3656277bc30a2ad4264fa0d83ddc4ccb35ff"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-3c428f2386a10d9d258c14a3",
+        "task_sha256": "a25bb197cb7151a4238d02073d8e3656277bc30a2ad4264fa0d83ddc4ccb35ff",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper identifies the small learning rate required for the S4 state matrix and proposes HOPE to improve initialization and training stability.",
+          "inherited": "Training the state matrices of the S4 linear time-invariant system.",
+          "changed": "It parameterizes LTI systems using Markov parameters within Hankel operators.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches while preserving their theoretical strengths."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "One often needs to set a smaller learning rate for the matrix A [15], and the LTI systems require reparameterization to be trained stably [35]."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Building upon it, we develop a new parameterization scheme, called HOPE, for LTI systems that utilizes Markov parameters within Hankel operators."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Our approach helps improve the initialization and training stability, leading to a more robust parameterization."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Efficiently modeling long sequences with structured state spaces"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ceba97d51597e4a654b0ad51",
+              "paper_title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+              "origin_url": "https://openreview.net/forum?id=uYLFoz1vlAC",
+              "url": "https://arxiv.org/pdf/2111.00396",
+              "document_sha256": "872b4ef302312d04ef4d55610613c0e59da32c443a2e38552d7cebb7dc3636fa",
+              "retrieved_at": "2026-11-30T04:12:21.007878+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose the Structured State Space sequence model (S4) based on a new parameterization for the SSM, and show that it can be computed much more efficiently than prior approaches while preserving their theoretical strengths.",
+              "text_sha256": "9f56b68b8dcf875b24aaf7e24833ee47cb6331b2c1ec7eedacba887f6c60b30b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d8e320d37c0899f7b8a18617",
+              "paper_title": "HOPE for a Robust Parameterization of Long-memory State Space Models",
+              "origin_url": "https://openreview.net/forum?id=RZwtbg3qYD",
+              "url": "https://arxiv.org/pdf/2405.13975",
+              "document_sha256": "cfc9f46e2e57accb2fc31612f250f4d7f8f799de61f03d107adc601f51181d80",
+              "retrieved_at": "2026-11-30T04:12:21.298823+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "One often needs to set a smaller learning rate for the matrix A [15], and the LTI systems require reparameterization to be trained stably [35].",
+              "text_sha256": "8b8286d3fd51d3fbc122b09c95e7bbbc31b3878d4b81c9e50150447af951fb3c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d8e320d37c0899f7b8a18617",
+              "paper_title": "HOPE for a Robust Parameterization of Long-memory State Space Models",
+              "origin_url": "https://openreview.net/forum?id=RZwtbg3qYD",
+              "url": "https://arxiv.org/pdf/2405.13975",
+              "document_sha256": "cfc9f46e2e57accb2fc31612f250f4d7f8f799de61f03d107adc601f51181d80",
+              "retrieved_at": "2026-11-30T04:12:21.298823+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Building upon it, we develop a new parameterization scheme, called HOPE, for LTI systems that utilizes Markov parameters within Hankel operators.",
+              "text_sha256": "e3b30c119837574aab7390bbe6a0fa54997e9bc7a7cc1cbf0554f41e153c3ce1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d8e320d37c0899f7b8a18617",
+              "paper_title": "HOPE for a Robust Parameterization of Long-memory State Space Models",
+              "origin_url": "https://openreview.net/forum?id=RZwtbg3qYD",
+              "url": "https://arxiv.org/pdf/2405.13975",
+              "document_sha256": "cfc9f46e2e57accb2fc31612f250f4d7f8f799de61f03d107adc601f51181d80",
+              "retrieved_at": "2026-11-30T04:12:21.298823+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "Our approach helps improve the initialization and training stability, leading to a more robust parameterization.",
+              "text_sha256": "a1efb43bd845b49b1dff212fb9b0c70d9f665110870076bac4a94b5dc1ec7121",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d8e320d37c0899f7b8a18617",
+              "paper_title": "HOPE for a Robust Parameterization of Long-memory State Space Models",
+              "origin_url": "https://openreview.net/forum?id=RZwtbg3qYD",
+              "url": "https://arxiv.org/pdf/2405.13975",
+              "document_sha256": "cfc9f46e2e57accb2fc31612f250f4d7f8f799de61f03d107adc601f51181d80",
+              "retrieved_at": "2026-11-30T04:12:21.298823+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 13,
+              "text": "Efficiently modeling long sequences with structured state spaces",
+              "text_sha256": "c9b2629898d16444a2818fe49ef55038a428597ee3db5465c22db60fa1a99c5e",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "ab04834b36b77d8222f4287bab1f955cad75c37e24a6b7d4a78948b37b28bddf"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "93e8f306823a15e118a04713631072a11f33b1700e10e58d7133ecc983019435",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:26.552870+00:00"
+  }
+}

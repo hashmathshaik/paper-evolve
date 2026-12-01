@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-c9e00418f919a3a9ad7413e4",
+        "a": "paper-e0c5686ac897a8551427f62f",
+        "b": "paper-6980e50d4249bd2ef67d9b8f",
+        "state": {
+          "paper_a": {
+            "title": "ABC: Attention with Bounded-memory Control",
+            "year": 2022,
+            "venue": "ACL Anthology",
+            "abstract": "Transformer architectures have achieved state- of-the-art results on a variety of natural language processing (NLP) tasks. However, their attention mechanism comes with a quadratic complexity in sequence lengths, making the computational overhead prohibitive, especially for long sequences. Attention context can be seen as a random-access memory with each token taking a slot. Under this perspective, the memory size grows linearly with the sequence length, and so does the overhead of reading from it. One way to improve the efficiency is to bound the memory size. We show that disparate approaches can be subsumed into one abstraction, attention with bounded-memory control (ABC), and they vary in their organization of the memory. ABC reveals new, unexplored possibilities. First, it connects several efficient attention variants that would otherwise seem apart. Second, this abstraction gives new insights—an established approach (Wang et al., 2020b) previously thought to not be applicable in causal attention, actually is. Last, we present a new instance of ABC, which draws inspiration from existing ABC approaches, but replaces their heuristic memory-organizing functions with a learned, contextualized one. Our experiments on language modeling, machine translation, and masked language model finetuning show that our approach outperforms previous efficient attention models; compared to the strong transformer baselines, it significantly improves the inference time and space efficiency with no or negligible accuracy loss."
+          },
+          "paper_b": {
+            "title": "Gated Slot Attention for Efficient Linear-Time Sequence Modeling",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Linear attention Transformers and their gated variants, celebrated for enabling parallel training and efficient recurrent inference, still fall short in recall-intensive tasks compared to traditional Transformers and demand significant resources for training from scratch.This paper introduces Gated Slot Attention (GSA), which enhances Attention with Bounded-memory-Control (ABC) by incorporating a gating mechanism inspired by Gated Linear Attention (GLA).Essentially, GSA comprises a two-layer GLA linked via $\\operatorname{softmax}$, utilizing context-aware memory reading and adaptive forgetting to improve memory capacity while maintaining compact recurrent state size.This design greatly enhances both training and inference efficiency through GLA's hardware-efficient training algorithm and reduced state size.Additionally, retaining the $\\operatorname{softmax}$ operation is particularly beneficial in ``finetuning pretrained Transformers to RNNs'' (T2R) settings, reducing the need for extensive training from scratch.Extensive experiments confirm GSA's superior performance in scenarios requiring in-context recall and in T2R settings."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-e0c5686ac897a8551427f62f",
+            "url": "https://aclanthology.org/2022.acl-long.515/"
+          },
+          "b": {
+            "paper_id": "paper-6980e50d4249bd2ef67d9b8f",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/d3f39e51f5f634fb16cc3e658f8512b9-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "3dd83fba7cbfafa59063546fa099ecc429edf28dece37c006de93b96262bc938"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-c9e00418f919a3a9ad7413e4",
+        "task_sha256": "3dd83fba7cbfafa59063546fa099ecc429edf28dece37c006de93b96262bc938",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "Gated Slot Attention reformulates ABC as two-pass linear attention and adds a gating mechanism to it.",
+          "inherited": "The attention-with-bounded-memory-control mechanism, in which a fixed set of memory slots is read through softmax.",
+          "changed": "ABC is recast as two-pass linear attention and given a gate inspired by Gated Linear Attention.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We show that disparate approaches can be subsumed into one abstraction, attention with bounded-memory control"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "This paper introduces Gated Slot Attention (GSA), which enhances Attention with Bounded-memory-Control (ABC [63]) by incorporating a gating mechanism inspired by Gated Linear Attention (GLA [96])."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this work, we first reformulate ABC as two-pass linear attention linked via softmax"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "ABC: Attention with bounded-memory control"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-e0c5686ac897a8551427f62f",
+              "paper_title": "ABC: Attention with Bounded-memory Control",
+              "origin_url": "https://aclanthology.org/2022.acl-long.515/",
+              "url": "https://aclanthology.org/2022.acl-long.515.pdf",
+              "document_sha256": "0d4f0120e07aa498766e130f21431ca41a44c064ccc16ed48bdfb7e397b3027f",
+              "retrieved_at": "2026-11-30T22:42:20.406170+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We show that disparate approaches can be subsumed into one abstraction, attention with bounded-memory control",
+              "text_sha256": "457a5fb268b1ca94977db757d0a7b6d2a5601cbf6eb849baebd0752d9abef703",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6980e50d4249bd2ef67d9b8f",
+              "paper_title": "Gated Slot Attention for Efficient Linear-Time Sequence Modeling",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/d3f39e51f5f634fb16cc3e658f8512b9-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/d3f39e51f5f634fb16cc3e658f8512b9-Paper-Conference.pdf",
+              "document_sha256": "23f46824f2485d942f4c3a213f596d47ee81f5541b0822df8e4ce30d6edd6d98",
+              "retrieved_at": "2026-11-30T22:42:21.376937+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "This paper introduces Gated Slot Attention (GSA), which enhances Attention with Bounded-memory-Control (ABC [63]) by incorporating a gating mechanism inspired by Gated Linear Attention (GLA [96]).",
+              "text_sha256": "8a5f8deceeff6f712e88a4732ee99568fcf5d0a750a4c214b5b6d4d9584dbc3e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6980e50d4249bd2ef67d9b8f",
+              "paper_title": "Gated Slot Attention for Efficient Linear-Time Sequence Modeling",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/d3f39e51f5f634fb16cc3e658f8512b9-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/d3f39e51f5f634fb16cc3e658f8512b9-Paper-Conference.pdf",
+              "document_sha256": "23f46824f2485d942f4c3a213f596d47ee81f5541b0822df8e4ce30d6edd6d98",
+              "retrieved_at": "2026-11-30T22:42:21.376937+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "In this work, we first reformulate ABC as two-pass linear attention linked via softmax",
+              "text_sha256": "bf1946c9c6efa6872361b38795cc8565abe30ab1a797f8827f40e3182baa244b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6980e50d4249bd2ef67d9b8f",
+              "paper_title": "Gated Slot Attention for Efficient Linear-Time Sequence Modeling",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/d3f39e51f5f634fb16cc3e658f8512b9-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/d3f39e51f5f634fb16cc3e658f8512b9-Paper-Conference.pdf",
+              "document_sha256": "23f46824f2485d942f4c3a213f596d47ee81f5541b0822df8e4ce30d6edd6d98",
+              "retrieved_at": "2026-11-30T22:42:21.376937+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 14,
+              "text": "ABC: Attention with bounded-memory control",
+              "text_sha256": "d8e131d365a90e331f94b1e477140d8cea05a497f46e91e2686dcb81adbc2670",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "0c39214704f1c2ab23535d304996b49e4527223379a80106ac6082f76bcc421a"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d5ba67fa96b81e0d65dcc1ae42a63dfca53e5497235dbc215a570a11cd75c0cc",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:12.136435+00:00"
+  }
+}

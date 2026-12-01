@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-4552c16464b8ca5f5cb09be3",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-88a4791efac44c2bda74c651",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Efficient Adaptation of Pre-trained Vision Transformer via Householder Transformation",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "A common strategy for Parameter-Efficient Fine-Tuning (PEFT) of pre-trained Vision Transformers (ViTs) involves adapting the model to downstream tasks by learning a low-rank adaptation matrix. This matrix is decomposed into a product of down-projection and up-projection matrices, with the bottleneck dimensionality being crucial for reducing the number of learnable parameters, as exemplified by prevalent methods like LoRA and Adapter. However, these low-rank strategies typically employ a fixed bottleneck dimensionality, which limits their flexibility in handling layer-wise variations. To address this limitation, we propose a novel PEFT approach inspired by Singular Value Decomposition (SVD) for representing the adaptation matrix. SVD decomposes a matrix into the product of a left unitary matrix, a diagonal matrix of scaling values, and a right unitary matrix. We utilize Householder transformations to construct orthogonal matrices that efficiently mimic the unitary matrices, requiring only a vector. The diagonal values are learned in a layer-wise manner, allowing them to flexibly capture the unique properties of each layer. This approach enables the generation of adaptation matrices with varying ranks across different layers, providing greater flexibility in adapting pre-trained models. Experiments on standard downstream vision tasks demonstrate that our method achieves promising fine-tuning performance."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-88a4791efac44c2bda74c651",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/b91cebea9292bfc45a2e674f0b9d4a51-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "f65af12cf8d06e22d72a5198e8ec493904ca09be2c943d41bc61e0c05ca14090"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-4552c16464b8ca5f5cb09be3",
+        "task_sha256": "f65af12cf8d06e22d72a5198e8ec493904ca09be2c943d41bc61e0c05ca14090",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper replaces LoRA's adaptation matrices with its Householder-transformation-based adaptation (HTA).",
+          "inherited": "LoRA-style adaptation of a frozen pretrained model through added adaptation matrices.",
+          "changed": "The adaptation matrix is represented in an SVD-inspired form instead of LoRA's matrices.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we replaced the adaptation matrices of LoRA [1] and Adaptor [22] with HTA"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose a novel PEFT approach inspired by Singular Value Decomposition (SVD) for representing the adaptation matrix."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Lora: Low-rank adaptation of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-30T22:27:02.657209+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-88a4791efac44c2bda74c651",
+              "paper_title": "Efficient Adaptation of Pre-trained Vision Transformer via Householder Transformation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/b91cebea9292bfc45a2e674f0b9d4a51-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/b91cebea9292bfc45a2e674f0b9d4a51-Paper-Conference.pdf",
+              "document_sha256": "cc5fef8d27cd643b71afcecc69c6fc6dbfd969c3f9ae437d4b368556ee9c09f9",
+              "retrieved_at": "2026-11-30T22:27:03.587703+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 8,
+              "text": "we replaced the adaptation matrices of LoRA [1] and Adaptor [22] with HTA",
+              "text_sha256": "26ad6668edeb6e065baa2c3d37523ea48c870fd3459c6f6098974a906b0468bd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-88a4791efac44c2bda74c651",
+              "paper_title": "Efficient Adaptation of Pre-trained Vision Transformer via Householder Transformation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/b91cebea9292bfc45a2e674f0b9d4a51-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/b91cebea9292bfc45a2e674f0b9d4a51-Paper-Conference.pdf",
+              "document_sha256": "cc5fef8d27cd643b71afcecc69c6fc6dbfd969c3f9ae437d4b368556ee9c09f9",
+              "retrieved_at": "2026-11-30T22:27:03.587703+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose a novel PEFT approach inspired by Singular Value Decomposition (SVD) for representing the adaptation matrix.",
+              "text_sha256": "f0ca0bd1e0c0625b903ea1989c7a3bf5e544897f8cad210da7c1cc20bd8f351e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-88a4791efac44c2bda74c651",
+              "paper_title": "Efficient Adaptation of Pre-trained Vision Transformer via Householder Transformation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/b91cebea9292bfc45a2e674f0b9d4a51-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/b91cebea9292bfc45a2e674f0b9d4a51-Paper-Conference.pdf",
+              "document_sha256": "cc5fef8d27cd643b71afcecc69c6fc6dbfd969c3f9ae437d4b368556ee9c09f9",
+              "retrieved_at": "2026-11-30T22:27:03.587703+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Lora: Low-rank adaptation of large language models",
+              "text_sha256": "8f05045ec71983c849525b7dc745473ba395176316a0e6f8d3fbe4cf177ef8fe",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "7985d36bb5d560a3de9c7b615a596c05c3aacd35292a6b937cddd5fe4d30958c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "eb96af28cb0d23cc1c1c145242658c548f9f7147bf50ff19ec4eaecbfb1a63dc",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:29.892576+00:00"
+  }
+}

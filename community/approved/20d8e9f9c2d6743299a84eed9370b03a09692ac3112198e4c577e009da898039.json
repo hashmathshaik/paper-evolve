@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-c99a5412cd46a2ac3c5218de",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-a6beb56adf289edd10bd5c78",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "LoRA-Pro: Are Low-Rank Adapters Properly Optimized?",
+            "year": 2025,
+            "venue": "ICLR",
+            "abstract": "Low-rank adaptation, also known as LoRA, has emerged as a prominent method for parameter-efficient fine-tuning of foundation models. Despite its computational efficiency, LoRA still yields inferior performance compared to full fine-tuning. In this paper, we first uncover a fundamental connection between the optimization processes of LoRA and full fine-tuning: using LoRA for optimization is mathematically equivalent to full fine-tuning using a low-rank gradient for parameter updates. And this low-rank gradient can be expressed in terms of the gradients of the two low-rank matrices in LoRA. Leveraging this insight, we introduce LoRA-Pro, a method that enhances LoRA's performance by strategically adjusting the gradients of these low-rank matrices. This adjustment allows the low-rank gradient to more accurately approximate the full fine-tuning gradient, thereby narrowing the performance gap between LoRA and full fine-tuning. Furthermore, we theoretically derive the optimal solutions for adjusting the gradients of the low-rank matrices, applying them during fine-tuning in LoRA-Pro. We conduct extensive experiments across natural language understanding, dialogue generation, mathematical reasoning, code generation, and image classification tasks, demonstrating that LoRA-Pro substantially improves LoRA's performance, effectively narrowing the gap with full fine-tuning. Code is publicly available at https://github.com/mrflogs/LoRA-Pro."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-a6beb56adf289edd10bd5c78",
+            "url": "https://openreview.net/forum?id=gTwRMU3lJ5"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "4346cceaf26a3eef7468aa3c21776e069ebeff9c67aadf96aeb5e46d808f4370"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-c99a5412cd46a2ac3c5218de",
+        "task_sha256": "4346cceaf26a3eef7468aa3c21776e069ebeff9c67aadf96aeb5e46d808f4370",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "LoRA-Pro analyzes the connection between LoRA optimization and full fine-tuning with low-rank gradients.",
+          "inherited": "Adapting a frozen pretrained model by training low-rank update matrices.",
+          "changed": "It identifies an equivalent low-rank gradient view of LoRA optimization.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In this section, we begin by revisiting LoRA (Hu et al., 2022) in Section 2.1."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this paper, we first uncover a fundamental connection between the optimization processes of LoRA and full fine-tuning: using LoRA for optimization is mathematically equivalent to full fine-tuning using a low-rank gradient for parameter updates."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Lora: Low-rank adaptation of large language"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-30T03:47:53.910668+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a6beb56adf289edd10bd5c78",
+              "paper_title": "LoRA-Pro: Are Low-Rank Adapters Properly Optimized?",
+              "origin_url": "https://openreview.net/forum?id=gTwRMU3lJ5",
+              "url": "https://arxiv.org/pdf/2407.18242",
+              "document_sha256": "38d73464ba32b0945977dfacd74aeb889467e5b56ab3b11c8f5241b2e6e1c5de",
+              "retrieved_at": "2026-11-30T03:47:54.220301+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "In this section, we begin by revisiting LoRA (Hu et al., 2022) in Section 2.1.",
+              "text_sha256": "e42dbe6ed2861c21117179207166bd38c2f7b17aceca1c1ef181af04667eb8e7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a6beb56adf289edd10bd5c78",
+              "paper_title": "LoRA-Pro: Are Low-Rank Adapters Properly Optimized?",
+              "origin_url": "https://openreview.net/forum?id=gTwRMU3lJ5",
+              "url": "https://arxiv.org/pdf/2407.18242",
+              "document_sha256": "38d73464ba32b0945977dfacd74aeb889467e5b56ab3b11c8f5241b2e6e1c5de",
+              "retrieved_at": "2026-11-30T03:47:54.220301+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this paper, we first uncover a fundamental connection between the optimization processes of LoRA and full fine-tuning: using LoRA for optimization is mathematically equivalent to full fine-tuning using a low-rank gradient for parameter updates.",
+              "text_sha256": "5912bf2e72a8e8ff687847f437680cbed5ff53441261383810745fd1c969ddd6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a6beb56adf289edd10bd5c78",
+              "paper_title": "LoRA-Pro: Are Low-Rank Adapters Properly Optimized?",
+              "origin_url": "https://openreview.net/forum?id=gTwRMU3lJ5",
+              "url": "https://arxiv.org/pdf/2407.18242",
+              "document_sha256": "38d73464ba32b0945977dfacd74aeb889467e5b56ab3b11c8f5241b2e6e1c5de",
+              "retrieved_at": "2026-11-30T03:47:54.220301+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Lora: Low-rank adaptation of large language",
+              "text_sha256": "31057519bf3526d2656302dc5b4f0b8b7c89c2f57095b9f7f9ed4a58ea71d599",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "44e6a338d2a5a88c23bc19a10609c34c630ce186510f0c2bbbe4d04f08ac95a8"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "20d8e9f9c2d6743299a84eed9370b03a09692ac3112198e4c577e009da898039",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:11.991394+00:00"
+  }
+}

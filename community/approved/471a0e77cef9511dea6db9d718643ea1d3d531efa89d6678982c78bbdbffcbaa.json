@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a30f0fcbd671e9eacb76d7fa",
+        "a": "paper-d864a20ea41dc4f563686d70",
+        "b": "paper-c1a5b87eee9ea04e4577cc99",
+        "state": {
+          "paper_a": {
+            "title": "PiSSA: Principal Singular Values and Singular Vectors Adaptation of Large Language Models",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "To parameter-efficiently fine-tune (PEFT) large language models (LLMs), the low-rank adaptation (LoRA) method approximates the model changes $\\Delta W \\in \\mathbb{R}^{m \\times n}$ through the product of two matrices $A \\in \\mathbb{R}^{m \\times r}$ and $B \\in \\mathbb{R}^{r \\times n}$, where $r \\ll \\min(m, n)$, $A$ is initialized with Gaussian noise, and $B$ with zeros. LoRA **freezes the original model $W$** and **updates the \"Noise \\& Zero\" adapter**, which may lead to slow convergence. To overcome this limitation, we introduce **P**r**i**ncipal **S**ingular values and **S**ingular vectors **A**daptation (PiSSA). PiSSA shares the same architecture as LoRA, but initializes the adaptor matrices $A$ and $B$ with the principal components of the original matrix $W$, and put the remaining components into a residual matrix $W^{res} \\in \\mathbb{R}^{m \\times n}$ which is frozen during fine-tuning.Compared to LoRA, PiSSA **updates the principal components** while **freezing the \"residual\" parts**, allowing faster convergence and enhanced performance. Comparative experiments of PiSSA and LoRA across 11 different models, ranging from 184M to 70B, encompassing 5 NLG and 8 NLU tasks, reveal that PiSSA consistently outperforms LoRA under identical experimental setups. On the GSM8K benchmark, Gemma-7B fine-tuned with PiSSA achieves an accuracy of 77.7\\%, surpassing LoRA's 74.53\\% by 3.25\\%. Due to the same architecture, PiSSA is also compatible with quantization to further reduce the memory requirement of fine-tuning. Compared to QLoRA, QPiSSA (PiSSA with 4-bit quantization) exhibits smaller quantization errors in the initial stages. Fine-tuning LLaMA-3-70B on GSM8K, QPiSSA attains an accuracy of 86.05\\%, exceeding the performances of QLoRA at 81.73\\%. Leveraging a fast SVD technique, PiSSA can be initialized in only a few seconds, presenting a negligible cost for transitioning from LoRA to PiSSA."
+          },
+          "paper_b": {
+            "title": "The Primacy of Magnitude in Low-Rank Adaptation",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Low-Rank Adaptation (LoRA) offers a parameter-efficient paradigm for tuning large models. While recent spectral initialization methods improve convergence and performance over the naive “Noise &amp; Zeros” scheme, their extra computational and storage overhead undermines efficiency. In this paper, we establish update magnitude as the fundamental driver of LoRA performance and propose LoRAM, a magnitude-driven “Basis &amp; Basis” initialization scheme that matches spectral methods without their inefficiencies. Our key contributions are threefold: (i) Magnitude of weight updates determines convergence. We prove low-rank structures intrinsically bound update magnitudes, unifying hyperparameter tuning in learning rate, scaling factor, and initialization as mechanisms to optimize magnitude regulation. (ii) Spectral initialization succeeds via magnitude amplification. We demystify that the presumed knowledge-driven benefit of spectral component essentially arises from the boost in the weight update magnitude. (iii) A novel and compact initialization strategy, LoRAM, scales deterministic orthogonal bases using pretrained weight magnitudes to simulate spectral gains. Extensive experiments show that LoRAM serves as a strong baseline, retaining the full efficiency of LoRA while matching or outperforming spectral initialization across benchmarks."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d864a20ea41dc4f563686d70",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/db36f4d603cc9e3a2a5e10b93e6428f2-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-c1a5b87eee9ea04e4577cc99",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/0010665e949927b74faf6e3ada6d7f72-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "c7774c1a71bb77a36c826e5a6ba090d6b82f41ed8f79edd146c5a6a7b757f537"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a30f0fcbd671e9eacb76d7fa",
+        "task_sha256": "c7774c1a71bb77a36c826e5a6ba090d6b82f41ed8f79edd146c5a6a7b757f537",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper analyses why PiSSA's spectral initialization of LoRA works and attributes its advantage to singular value weighting.",
+          "inherited": "PiSSA's initialization of LoRA from the spectral decomposition of the pretrained weight matrix.",
+          "changed": "An explanation of PiSSA's benefit in terms of singular value weighting.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "PiSSA shares the same architecture as LoRA, but initializes the adaptor matrices A and B with the principal components of the original matrix W"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The PiSSA method [40] initializes LoRA using the spectral decomposition of pretrained weight matrix"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we show that its key advantage lies in singular value weighting"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Pissa: Principal singular values and singular vectors adaptation of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d864a20ea41dc4f563686d70",
+              "paper_title": "PiSSA: Principal Singular Values and Singular Vectors Adaptation of Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/db36f4d603cc9e3a2a5e10b93e6428f2-Abstract-Conference.html",
+              "url": "https://arxiv.org/pdf/2404.02948",
+              "document_sha256": "472e7951326f498d1d85a5ec956fb248918d12e56dbdb74e721a851724ad1da4",
+              "retrieved_at": "2026-11-30T22:30:35.535913+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "PiSSA shares the same architecture as LoRA, but initializes the adaptor matrices A and B with the principal components of the original matrix W",
+              "text_sha256": "1419ff66c11b122aafcbe0a8cbf4a6e134f0c5847f838c537b62cf845df3f43e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c1a5b87eee9ea04e4577cc99",
+              "paper_title": "The Primacy of Magnitude in Low-Rank Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/0010665e949927b74faf6e3ada6d7f72-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/0010665e949927b74faf6e3ada6d7f72-Paper-Conference.pdf",
+              "document_sha256": "0831eb348d77e624b5a663807a484f44bc1d0efd7b7447546321e13c2e960f71",
+              "retrieved_at": "2026-11-30T22:30:36.775278+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "The PiSSA method [40] initializes LoRA using the spectral decomposition of pretrained weight matrix",
+              "text_sha256": "903c5ef46995fdccbb7dc3fadc7090006e52e6fbd416c42095b9275c40580dfc",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c1a5b87eee9ea04e4577cc99",
+              "paper_title": "The Primacy of Magnitude in Low-Rank Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/0010665e949927b74faf6e3ada6d7f72-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/0010665e949927b74faf6e3ada6d7f72-Paper-Conference.pdf",
+              "document_sha256": "0831eb348d77e624b5a663807a484f44bc1d0efd7b7447546321e13c2e960f71",
+              "retrieved_at": "2026-11-30T22:30:36.775278+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 5,
+              "text": "we show that its key advantage lies in singular value weighting",
+              "text_sha256": "3a2ea786b79c82d1f044c16d78b9397d6f296e29359421595397a72986d9321a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c1a5b87eee9ea04e4577cc99",
+              "paper_title": "The Primacy of Magnitude in Low-Rank Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/0010665e949927b74faf6e3ada6d7f72-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/0010665e949927b74faf6e3ada6d7f72-Paper-Conference.pdf",
+              "document_sha256": "0831eb348d77e624b5a663807a484f44bc1d0efd7b7447546321e13c2e960f71",
+              "retrieved_at": "2026-11-30T22:30:36.775278+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Pissa: Principal singular values and singular vectors adaptation of large language models",
+              "text_sha256": "67bac4b44e4e7a6e659df2a5a562ba45e941ab33fab61f783d6cb9a5de5a2e97",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "c96746f8078c892b8757f5f0f750b5019c5da6721ba61c9225708dae613888c3"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "471a0e77cef9511dea6db9d718643ea1d3d531efa89d6678982c78bbdbffcbaa",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:59.338647+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-cea41ea7db08ce305e93455f",
+        "a": "paper-75e50c01530aa0fdfc3c4b76",
+        "b": "paper-17d6a40fedf7465df07978c5",
+        "state": {
+          "paper_a": {
+            "title": "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time",
+            "year": 2022,
+            "venue": "ICML",
+            "abstract": "The conventional recipe for maximizing model accuracy is to (1) train multiple models with various hyperparameters and (2) pick the individual model which performs best on a held-out validation set, discarding the remainder. In this paper, we revisit the second step of this procedure in the context of fine-tuning large pre-trained models, where fine-tuned models often appear to lie in a single low error basin. We show that averaging the weights of multiple models fine-tuned with different hyperparameter configurations often improves accuracy and robustness. Unlike a conventional ensemble, we may average many models without incurring any additional inference or memory costs—we call the results “model soups.” When fine-tuning large pre-trained models such as CLIP, ALIGN, and a ViT-G pre-trained on JFT, our soup recipe provides significant improvements over the best model in a hyperparameter sweep on ImageNet. The resulting ViT-G model, which attains 90.94% top-1 accuracy on ImageNet, achieved a new state of the art. Furthermore, we show that the model soup approach extends to multiple image classification and natural language processing tasks, improves out-of-distribution performance, and improves zero-shot performance on new downstream tasks. Finally, we analytically relate the performance similarity of weight-averaging and logit-ensembling to flatness of the loss and confidence of the predictions, and validate this relation empirically. Code is available at https://github.com/mlfoundations/model-soups."
+          },
+          "paper_b": {
+            "title": "Lowering the Pre-training Tax for Gradient-based Subset Training: A Lightweight Distributed Pre-Training Toolkit",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Training data and model sizes are increasing exponentially. One way to reduce training time and resources is to train with a carefully selected subset of the full dataset. Prior work uses the gradient signals obtained during a warm-up or “pre-training\" phase over the full dataset, for determining the core subset; if the pre-training phase is too small, the gradients obtained are chaotic and unreliable. As a result, the pre-training phase itself incurs significant time/resource overhead, and prior work has not gone beyond hyperparameter search to reduce pre-training time. Our work explicitly aims to reduce this $\\textbf{pre-training tax}$ in gradient-based subset training. We develop a principled, scalable approach for pre-training in a distributed setup. Our approach is $\\textit{lightweight}$ and $\\textit{minimizes communication}$ between distributed worker nodes. It is the first to utilize the concept of model-soup based distributed training $\\textit{at initialization}$. The key idea is to minimally train an ensemble of models on small, disjointed subsets of the data; we further employ data-driven sparsity and data augmentation for local worker training to boost ensemble diversity. The centralized model, obtained at the end of pre-training by merging the per-worker models, is found to offer stabilized gradient signals to select subsets, on which the main model is further trained. We have validated the effectiveness of our method through extensive experiments on CIFAR-10/100, and ImageNet, using ResNet and WideResNet models. For example, our approach is shown to achieve $\\textbf{15.4$\\times$}$ pre-training speedup and $\\textbf{2.8$\\times$}$ end-to-end speedup on CIFAR10 and ResNet18 without loss of accuracy. The code is at https://github.com/moonbucks/LiPT.git."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-75e50c01530aa0fdfc3c4b76",
+            "url": "https://proceedings.mlr.press/v162/wortsman22a.html"
+          },
+          "b": {
+            "paper_id": "paper-17d6a40fedf7465df07978c5",
+            "url": "https://proceedings.mlr.press/v202/ro23a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "dffabefa32494f8a54ecfa4d3a2db1fa4d7bcc55739520858a15e3140e2b913a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-cea41ea7db08ce305e93455f",
+        "task_sha256": "dffabefa32494f8a54ecfa4d3a2db1fa4d7bcc55739520858a15e3140e2b913a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper applies model-soup weight averaging to distributed pre-training for subset training.",
+          "inherited": "Averaging the weights of independently trained models, including greedy merging.",
+          "changed": "Averaging is used at the pre-training stage across distributed workers without communication between them.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "fine-tuned models often appear to lie in a single low error basin"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We introduce a model-soup-inspired (Wortsman et al., 2022b) efficient ensembling strategy to pre-training, that eliminates communication between distributed models before the pre-training"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "It is the first to utilize the concept of model-soup based distributed training at initialization"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-75e50c01530aa0fdfc3c4b76",
+              "paper_title": "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time",
+              "origin_url": "https://proceedings.mlr.press/v162/wortsman22a.html",
+              "url": "https://proceedings.mlr.press/v162/wortsman22a/wortsman22a.pdf",
+              "document_sha256": "5f7e770b7bfea7463a2909694b1692804fc57d79ccbc54e7dac92855844bfb9c",
+              "retrieved_at": "2026-11-30T23:15:00.622172+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "fine-tuned models often appear to lie in a single low error basin",
+              "text_sha256": "d6f5d4970718e565de593b0a3afae11d84728be25c7d879277121730998e586e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-17d6a40fedf7465df07978c5",
+              "paper_title": "Lowering the Pre-training Tax for Gradient-based Subset Training: A Lightweight Distributed Pre-Training Toolkit",
+              "origin_url": "https://proceedings.mlr.press/v202/ro23a.html",
+              "url": "https://proceedings.mlr.press/v202/ro23a/ro23a.pdf",
+              "document_sha256": "9333373bae221bd020c4102fcc53bdfe5dba142d8bac09359c0bbf6f8a83cf72",
+              "retrieved_at": "2026-11-30T23:15:00.946297+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "We introduce a model-soup-inspired (Wortsman et al., 2022b) efficient ensembling strategy to pre-training, that eliminates communication between distributed models before the pre-training",
+              "text_sha256": "a910d7662e0570b5dc82f8495d96ebc41d10c5c4837c8a88f32bad96a35d110e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-17d6a40fedf7465df07978c5",
+              "paper_title": "Lowering the Pre-training Tax for Gradient-based Subset Training: A Lightweight Distributed Pre-Training Toolkit",
+              "origin_url": "https://proceedings.mlr.press/v202/ro23a.html",
+              "url": "https://proceedings.mlr.press/v202/ro23a/ro23a.pdf",
+              "document_sha256": "9333373bae221bd020c4102fcc53bdfe5dba142d8bac09359c0bbf6f8a83cf72",
+              "retrieved_at": "2026-11-30T23:15:00.946297+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "It is the first to utilize the concept of model-soup based distributed training at initialization",
+              "text_sha256": "0e2542893b99dd9783136bcedd93c313b8992610c01183ede613eb7701e0eed8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-17d6a40fedf7465df07978c5",
+              "paper_title": "Lowering the Pre-training Tax for Gradient-based Subset Training: A Lightweight Distributed Pre-Training Toolkit",
+              "origin_url": "https://proceedings.mlr.press/v202/ro23a.html",
+              "url": "https://proceedings.mlr.press/v202/ro23a/ro23a.pdf",
+              "document_sha256": "9333373bae221bd020c4102fcc53bdfe5dba142d8bac09359c0bbf6f8a83cf72",
+              "retrieved_at": "2026-11-30T23:15:00.946297+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference",
+              "text_sha256": "e1797177ca909096d3d07131c6efca0ec122ff6e95d271dc9c27018e0850261d",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "9a3042176dcd73fa8455dc7256bd26ef31319de7465f246f436b42adce460202"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "1f12a99beb065680d16b6380609e1afbe60c17b9ae97bea19fdbe2d26a1366e7",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:13.966385+00:00"
+  }
+}

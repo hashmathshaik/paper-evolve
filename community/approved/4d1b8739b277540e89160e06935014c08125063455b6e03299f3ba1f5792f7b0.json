@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-1b679c631db0300bdb39cde4",
+        "a": "paper-023329e840e8f885666e8c24",
+        "b": "paper-0406513f4b7501a2a6996caf",
+        "state": {
+          "paper_a": {
+            "title": "Extreme Compression of Large Language Models via Additive Quantization",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "The emergence of accurate open large language models (LLMs) has led to a race towards performant quantization techniques which can enable their execution on end-user devices. In this paper, we revisit the problem of “extreme” LLM compression—defined as targeting extremely low bit counts, such as 2 to 3 bits per parameter—from the point of view of classic methods in Multi-Codebook Quantization (MCQ). Our algorithm, called AQLM, generalizes the classic Additive Quantization (AQ) approach for information retrieval to advance the state-of-the-art in LLM compression, via two innovations: 1) learned additive quantization of weight matrices in input-adaptive fashion, and 2) joint optimization of codebook parameters across each transformer blocks. Broadly, AQLM is the first scheme that is Pareto optimal in terms of accuracy-vs-model-size when compressing to less than 3 bits per parameter, and significantly improves upon all known schemes in the extreme compression (2bit) regime. In addition, AQLM is practical: we provide fast GPU and CPU implementations of AQLM for token generation, which enable us to match or outperform optimized FP16 implementations for speed, while executing in a much smaller memory footprint."
+          },
+          "paper_b": {
+            "title": "CodeGEMM: A Codebook-Centric Approach to Efficient GEMM in Quantized LLMs",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Weight-only quantization is widely used to mitigate the memory-bound nature of LLM inference. Codebook-based methods extend this trend by achieving strong accuracy in the extremely low-bit regime (e.g., 2-bit). However, current kernels rely on dequantization, which repeatedly fetches centroids and reconstructs weights, incurring substantial latency and cache pressure. We present CodeGEMM, a codebook-centric GEMM kernel that replaces dequantization with precomputed inner products between centroids and activations stored in a lightweight Psumbook. At inference, code indices directly gather these partial sums, eliminating per-element lookups and reducing the on-chip footprint. The kernel supports the systematic exploration of latency–memory–accuracy trade-offs under a unified implementation. On Llama-3 models, CodeGEMM delivers 1.83x (8B) and 8.93x (70B) speedups in the 2-bit configuration compared to state-of-the-art codebook-based quantization at comparable accuracy and further improves computing efficiency and memory subsystem utilization."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-023329e840e8f885666e8c24",
+            "url": "https://proceedings.mlr.press/v235/egiazarian24a.html"
+          },
+          "b": {
+            "paper_id": "paper-0406513f4b7501a2a6996caf",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/3151e460c41ba67dc55412861184ef35-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "093ff0792ddd5a478b9ea64908fe344cf78b4c2a52af9f084f11a0c290121337"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-1b679c631db0300bdb39cde4",
+        "task_sha256": "093ff0792ddd5a478b9ea64908fe344cf78b4c2a52af9f084f11a0c290121337",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper builds a GEMM kernel on the additive codebook quantization used by AQLM.",
+          "inherited": "Representing weights as a sum of multiple codebook centroid vectors.",
+          "changed": "A GEMM kernel replaces dequantization with precomputed inner products between centroids and activations.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "from the point of view of classic methods in MultiCodebook Quantization (MCQ)"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In this work, we build upon the additive codebook quantization strategy adopted in AQLM [5], which represents weights as the sum of multiple centroid vectors."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We present CodeGEMM, a codebook-centric GEMM kernel that replaces dequantization with precomputed inner products between centroids and activations"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Extreme compression of large language models via additive quantization"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-023329e840e8f885666e8c24",
+              "paper_title": "Extreme Compression of Large Language Models via Additive Quantization",
+              "origin_url": "https://proceedings.mlr.press/v235/egiazarian24a.html",
+              "url": "https://proceedings.mlr.press/v235/egiazarian24a/egiazarian24a.pdf",
+              "document_sha256": "11571d421f2ad3c92c22a5922bba5f3b07b4d46e868928892d84e96e7ff82f9e",
+              "retrieved_at": "2026-11-30T23:02:56.808448+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "from the point of view of classic methods in MultiCodebook Quantization (MCQ)",
+              "text_sha256": "cdf0a545eac5b6d5d9a050f0b89bde5b038c0517dce7dba0ef11cb6b1d2153bd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0406513f4b7501a2a6996caf",
+              "paper_title": "CodeGEMM: A Codebook-Centric Approach to Efficient GEMM in Quantized LLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/3151e460c41ba67dc55412861184ef35-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/3151e460c41ba67dc55412861184ef35-Paper-Conference.pdf",
+              "document_sha256": "9652a1ded5040fa1927dfe19331409b90a95a0b6380171300ac2d0e7a73591f7",
+              "retrieved_at": "2026-11-30T23:02:57.742380+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "In this work, we build upon the additive codebook quantization strategy adopted in AQLM [5], which represents weights as the sum of multiple centroid vectors.",
+              "text_sha256": "6b84b7619b9171d80dd03c904b56f5bcf39a3cd8dbaacf5917a42651bfef2d94",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0406513f4b7501a2a6996caf",
+              "paper_title": "CodeGEMM: A Codebook-Centric Approach to Efficient GEMM in Quantized LLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/3151e460c41ba67dc55412861184ef35-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/3151e460c41ba67dc55412861184ef35-Paper-Conference.pdf",
+              "document_sha256": "9652a1ded5040fa1927dfe19331409b90a95a0b6380171300ac2d0e7a73591f7",
+              "retrieved_at": "2026-11-30T23:02:57.742380+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We present CodeGEMM, a codebook-centric GEMM kernel that replaces dequantization with precomputed inner products between centroids and activations",
+              "text_sha256": "eb66e82c6ccc5cbc45e0c562d9faaaf84d01299bdeccf3413f35450e2c7ed68e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0406513f4b7501a2a6996caf",
+              "paper_title": "CodeGEMM: A Codebook-Centric Approach to Efficient GEMM in Quantized LLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/3151e460c41ba67dc55412861184ef35-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/3151e460c41ba67dc55412861184ef35-Paper-Conference.pdf",
+              "document_sha256": "9652a1ded5040fa1927dfe19331409b90a95a0b6380171300ac2d0e7a73591f7",
+              "retrieved_at": "2026-11-30T23:02:57.742380+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Extreme compression of large language models via additive quantization",
+              "text_sha256": "42e1ab57de2fe1228362c4f8c4c9f0bf32a119603cb9be97a2d72ef8e78828f1",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b0d1dbca0ed8e24f3e178b911075d740f915bb9f1d022a3f41b0bdf0bd742996"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "4d1b8739b277540e89160e06935014c08125063455b6e03299f3ba1f5792f7b0",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:16.603097+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-040b31b43a61ffdd1adf8ffb",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-2b5e3e55bd0824ecca11a3b6",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Expanding Sparse Tuning for Low Memory Usage",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Parameter-efficient fine-tuning (PEFT) is an effective method for adapting pre-trained vision models to downstream tasks by tuning a small subset of parameters. Among PEFT methods, sparse tuning achieves superior performance by only adjusting the weights most relevant to downstream tasks, rather than densely tuning the whole weight matrix. However, this performance improvement has been accompanied by increases in memory usage, which stems from two factors, i.e., the storage of the whole weight matrix as learnable parameters in the optimizer and the additional storage of tunable weight indexes. In this paper, we propose a method named SNELL (Sparse tuning with kerNELized LoRA) for sparse tuning with low memory usage. To achieve low memory usage, SNELL decomposes the tunable matrix for sparsification into two learnable low-rank matrices, saving from the costly storage of the whole original matrix. A competition-based sparsification mechanism is further proposed to avoid the storage of tunable weight indexes. To maintain the effectiveness of sparse tuning with low-rank matrices, we extend the low-rank decomposition by applying nonlinear kernel functions to the whole-matrix merging. Consequently, we gain an increase in the rank of the merged matrix, enhancing the ability of SNELL in adapting the pre-trained models to downstream tasks. Extensive experiments on multiple downstream tasks show that SNELL achieves state-of-the-art performance with low memory usage, endowing PEFT with sparse tuning to large-scale models. Codes are available at https://github.com/ssfgunner/SNELL."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-2b5e3e55bd0824ecca11a3b6",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/8c420176b45e923cf99dee1d7356a763-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "b07b23f7830a7a2239df0ac228db70797679b0afc6cf8e64cc280678776f5db5"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-040b31b43a61ffdd1adf8ffb",
+        "task_sha256": "b07b23f7830a7a2239df0ac228db70797679b0afc6cf8e64cc280678776f5db5",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "SNELL builds a sparse tuning method around a kernelized version of LoRA to keep memory usage low.",
+          "inherited": "Representing the weight update with two learnable low-rank matrices, as in LoRA.",
+          "changed": "The low-rank matrices are kernelized and used for sparse tuning.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We first introduce the definitions of sparse tuning [64, 20, 1], LoRA [27] and kernel trick [32] (Section 3.1). Then we propose SNELL, a sparse tuning method including kernelized LoRA"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose a method named SNELL (Sparse tuning with kerNELized LoRA) for sparse tuning with low memory usage."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Lora: Low-rank adaptation of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-30T22:40:53.639334+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2b5e3e55bd0824ecca11a3b6",
+              "paper_title": "Expanding Sparse Tuning for Low Memory Usage",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/8c420176b45e923cf99dee1d7356a763-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/8c420176b45e923cf99dee1d7356a763-Paper-Conference.pdf",
+              "document_sha256": "79566b951324d8c9128010b2af7fccd6b1f804fd224cdeeed7887a0dfb6767a7",
+              "retrieved_at": "2026-11-30T22:40:54.773826+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "We first introduce the definitions of sparse tuning [64, 20, 1], LoRA [27] and kernel trick [32] (Section 3.1). Then we propose SNELL, a sparse tuning method including kernelized LoRA",
+              "text_sha256": "e54adb35c832e574342d7982b8d27691b6cc32749b2d3f08a602bc96215ef3ca",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2b5e3e55bd0824ecca11a3b6",
+              "paper_title": "Expanding Sparse Tuning for Low Memory Usage",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/8c420176b45e923cf99dee1d7356a763-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/8c420176b45e923cf99dee1d7356a763-Paper-Conference.pdf",
+              "document_sha256": "79566b951324d8c9128010b2af7fccd6b1f804fd224cdeeed7887a0dfb6767a7",
+              "retrieved_at": "2026-11-30T22:40:54.773826+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose a method named SNELL (Sparse tuning with kerNELized LoRA) for sparse tuning with low memory usage.",
+              "text_sha256": "fc0afd8ceee545f157eb2b37b5e52cf27ca68008571bbaea79699e0e6b379cf6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2b5e3e55bd0824ecca11a3b6",
+              "paper_title": "Expanding Sparse Tuning for Low Memory Usage",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/8c420176b45e923cf99dee1d7356a763-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/8c420176b45e923cf99dee1d7356a763-Paper-Conference.pdf",
+              "document_sha256": "79566b951324d8c9128010b2af7fccd6b1f804fd224cdeeed7887a0dfb6767a7",
+              "retrieved_at": "2026-11-30T22:40:54.773826+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "Lora: Low-rank adaptation of large language models",
+              "text_sha256": "8f05045ec71983c849525b7dc745473ba395176316a0e6f8d3fbe4cf177ef8fe",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "320b39db0c0df7e59e5d18c613eab006e36b065ab377960df7c18217a46daeb4"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b2b9fe30d915c99124fcdd41efc32fd87c96e58caf6acee680b893a67ec8fd80",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:08.881331+00:00"
+  }
+}

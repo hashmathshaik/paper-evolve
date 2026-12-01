@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Privacy and Security in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-c1419cde8a1cc4b7e847c40a",
+        "a": "paper-df6b1294361aa636217e31c4",
+        "b": "paper-63d345ec3406a5a0eff9c610",
+        "state": {
+          "paper_a": {
+            "title": "Falcon: Fast Spectral Inference on Encrypted Data",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "Homomorphic Encryption (HE) based secure Neural Networks(NNs) inference is one of the most promising security solutions to emerging Machine Learning as a Service (MLaaS). In the HE-based MLaaS setting, a client encrypts the sensitive data, and uploads the encrypted data to the server that directly processes the encrypted data without decryption, and returns the encrypted result to the client. The clients' data privacy is preserved since only the client has the private key. Existing HE-enabled Neural Networks (HENNs), however, suffer from heavy computational overheads. The state-of-the-art HENNs adopt ciphertext packing techniques to reduce homomorphic multiplications by packing multiple messages into one single ciphertext. Nevertheless, rotations are required in these HENNs to implement the sum of the elements within the same ciphertext. We observed that HENNs have to pay significant computing overhead on rotations, and each of rotations is $\\sim 10\\times$ more expensive than homomorphic multiplications between ciphertext and plaintext. So the massive rotations have become a primary obstacle of efficient HENNs. In this paper, we propose a fast, frequency-domain deep neural network called Falcon, for fast inferences on encrypted data. Falcon includes a fast Homomorphic Discrete Fourier Transform (HDFT) using block-circulant matrices to homomorphically support spectral operations. We also propose several efficient methods to reduce inference latency, including Homomorphic Spectral Convolution and Homomorphic Spectral Fully Connected operations by combing the batched HE and block-circulant matrices. Our experimental results show Falcon achieves the state-of-the-art inference accuracy and reduces the inference latency by $45.45\\%\\sim 85.34\\%$ over prior HENNs on MNIST and CIFAR-10."
+          },
+          "paper_b": {
+            "title": "PrivCirNet: Efficient Private Inference via Block Circulant Transformation",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Homomorphic encryption (HE)-based deep neural network (DNN) inference protects data and model privacy but suffers from significant computation overhead. We observe transforming the DNN weights into circulant matrices converts general matrix-vector multiplications into HE-friendly 1-dimensional convolutions, drastically reducing the HE computation cost. Hence, in this paper, we propose PrivCirNet, a protocol/network co-optimization framework based on block circulant transformation. At the protocol level, PrivCirNet customizes the HE encoding algorithm that is fully compatible with the block circulant transformation and reduces the computation latency in proportion to the block size. At the network level, we propose a latency-aware formulation to search for the layer-wise block size assignment based on second-order information. PrivCirNet also leverages layer fusion to further reduce the inference cost. We compare PrivCirNet with the state-of-the-art HE-based framework Bolt (IEEE S\\&P 2024) and HE-friendly pruning method SpENCNN (ICML 2023). For ResNet-18 and Vision Transformer (ViT) on Tiny ImageNet, PrivCirNet reduces latency by $5.0\\times$ and $1.3\\times$ with iso-accuracy over Bolt, respectively, and improves accuracy by $4.1$\\% and $12$\\% over SpENCNN, respectively. For MobileNetV2 on ImageNet, PrivCirNet achieves $1.7\\times$ lower latency and $4.2$\\% better accuracy over Bolt and SpENCNN, respectively. Our code and checkpoints are available on Git Hub."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-df6b1294361aa636217e31c4",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/18fc72d8b8aba03a4d84f66efabce82e-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-63d345ec3406a5a0eff9c610",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/ca9873918aa72e9033041f76e77b5c15-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Privacy and Security in Language Models"
+        },
+        "sha256": "274761c6c166f7e1c469e76c1865c3244ded7429ea913678b161108f46dce283"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-c1419cde8a1cc4b7e847c40a",
+        "task_sha256": "274761c6c166f7e1c469e76c1865c3244ded7429ea913678b161108f46dce283",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper notes that Falcon cannot fully leverage block circulant matrices in the ciphertext domain and proposes its own framework based on block circulant transformation.",
+          "inherited": "Using block circulant matrices to speed up inference on homomorphically encrypted data.",
+          "changed": "A protocol/network co-optimization framework built around block circulant transformation.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we propose a fast, frequency-domain deep neural network called Falcon, for fast inferences on encrypted data."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Additionally, in the ciphertext domain, [25] cannot fully leverage block circulant matrices, resulting in limited or even increased latency."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose PrivCirNet, a protocol/network co-optimization framework based on block circulant transformation."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Falcon: Fast spectral inference on encrypted data"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-df6b1294361aa636217e31c4",
+              "paper_title": "Falcon: Fast Spectral Inference on Encrypted Data",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/18fc72d8b8aba03a4d84f66efabce82e-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/18fc72d8b8aba03a4d84f66efabce82e-Paper.pdf",
+              "document_sha256": "dfb471f7ce719f4f877c1d2a55ccc4c8a230d384667d36e1a48a64ff2cfdd4b3",
+              "retrieved_at": "2026-11-30T23:16:29.291397+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we propose a fast, frequency-domain deep neural network called Falcon, for fast inferences on encrypted data.",
+              "text_sha256": "8f56d1112dc9c277ff7c157c887c2249729116393654681fc3ee517ea17325df",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-63d345ec3406a5a0eff9c610",
+              "paper_title": "PrivCirNet: Efficient Private Inference via Block Circulant Transformation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/ca9873918aa72e9033041f76e77b5c15-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/ca9873918aa72e9033041f76e77b5c15-Paper-Conference.pdf",
+              "document_sha256": "6a1f12b882e52a8ed6b3466dfdc28a7b0766f2cc442f9872be49760f98aacdc4",
+              "retrieved_at": "2026-11-30T23:16:30.681836+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "Additionally, in the ciphertext domain, [25] cannot fully leverage block circulant matrices, resulting in limited or even increased latency.",
+              "text_sha256": "ef8d2e9c984c783ddcf0c9ea364b0bf426264648ab98ca059612459ddb18f985",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-63d345ec3406a5a0eff9c610",
+              "paper_title": "PrivCirNet: Efficient Private Inference via Block Circulant Transformation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/ca9873918aa72e9033041f76e77b5c15-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/ca9873918aa72e9033041f76e77b5c15-Paper-Conference.pdf",
+              "document_sha256": "6a1f12b882e52a8ed6b3466dfdc28a7b0766f2cc442f9872be49760f98aacdc4",
+              "retrieved_at": "2026-11-30T23:16:30.681836+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose PrivCirNet, a protocol/network co-optimization framework based on block circulant transformation.",
+              "text_sha256": "20f0e82952b2057960d8a763c8895415cf825ab7ce2cdb65b954eeec3378ad82",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-63d345ec3406a5a0eff9c610",
+              "paper_title": "PrivCirNet: Efficient Private Inference via Block Circulant Transformation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/ca9873918aa72e9033041f76e77b5c15-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/ca9873918aa72e9033041f76e77b5c15-Paper-Conference.pdf",
+              "document_sha256": "6a1f12b882e52a8ed6b3466dfdc28a7b0766f2cc442f9872be49760f98aacdc4",
+              "retrieved_at": "2026-11-30T23:16:30.681836+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Falcon: Fast spectral inference on encrypted data",
+              "text_sha256": "49c345de745be3935357787ab17a28148eb3ae2a3aef17fb4ae15d3607fff9ea",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "48d36831f116a88b2941ced17f1d8d7d0be3ebd84744d5e94a7abfd701880a11"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "0c578237263d33c358e6e4c695e1058decdd5d0a48ac63a9a24a9393a3f78fbb",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:08.794241+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Gradient-Based Learning and Optimization in Neural Networks",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-c0023a1a4bbb736c4e477d64",
+        "a": "paper-f3fca20cbba119f78b5106e3",
+        "b": "paper-b213e3c91e4a723698003050",
+        "state": {
+          "paper_a": {
+            "title": "MicroAdam: Accurate Adaptive Optimization with Low Space Overhead and Provable Convergence",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "We propose a new variant of the Adam optimizer called MicroAdam that specifically minimizes memory overheads, while maintaining theoretical convergence guarantees. We achieve this by compressing the gradient information before it is fed into the optimizer state, thereby reducing its memory footprint significantly. We control the resulting compression error via a novel instance of the classical error feedback mechanism from distributed optimization in which the error correction information is itself compressed to allow for practical memory gains. We prove that the resulting approach maintains theoretical convergence guarantees competitive to those of AMSGrad, while providing good practical performance. Specifically, we show that MicroAdam can be implemented efficiently on GPUs: on both million-scale (BERT) and billion-scale (LLaMA) models, MicroAdam provides practical convergence competitive to that of the uncompressed Adam baseline, with lower memory usage and similar running time. Our code is available at https://github.com/IST-DASLab/MicroAdam."
+          },
+          "paper_b": {
+            "title": "Pay Attention to Small Weights",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Finetuning large pretrained neural networks is known to be resource-intensive, both in terms of memory and computational cost. To mitigate this, a common approach is to restrict training to a subset of the model parameters. By analyzing the relationship between gradients and weights during finetuning, we observe a notable pattern: large gradients are often associated with small-magnitude weights. This correlation is more pronounced in fine-tuning settings than in training from scratch. Motivated by this observation, we propose \\textsc{NanoAdam}, which dynamically updates only the small-magnitude weights during fine-tuning and offers several practical advantages: first, the criterion is \\emph{gradient-free}—the parameter subset can be determined without gradient computation; second, it preserves large-magnitude weights, which are likely to encode critical features learned during pre-training, thereby reducing the risk of catastrophic forgetting; thirdly, it permits the use of larger learning rates and consistently leads to better generalization performance in experiments. We demonstrate this for both NLP and vision tasks."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f3fca20cbba119f78b5106e3",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/000f947dcaff8fbffcc3f53a1314f358-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-b213e3c91e4a723698003050",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/d71a4a6c796cacd9b8a298589943cdf3-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Gradient-Based Learning and Optimization in Neural Networks"
+        },
+        "sha256": "7a2462b4a15da73324ef5ec60dc083173ef99bc9abf7b09599a59a8b0b93775f"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-c0023a1a4bbb736c4e477d64",
+        "task_sha256": "7a2462b4a15da73324ef5ec60dc083173ef99bc9abf7b09599a59a8b0b93775f",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper targets MicroAdam's error-feedback overhead with an optimizer that selects small-magnitude weights.",
+          "inherited": "Reducing the memory overhead of Adam optimization.",
+          "changed": "It selectively updates parameters with small absolute magnitudes.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose a new variant of the Adam optimizer [Kingma and Ba, 2014] called M ICROA DAM that specifically minimizes memory overheads, while maintaining theoretical convergence guarantees."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "MicroAdam [24] compresses gradients using top-k selection and mitigates performance loss via an error feedback mechanism inspired by distributed training. However, it still incurs memory overhead for storing accumulated error and introduces extra computation for quantization and feedback."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Motivated by these findings, we propose NANOA DAM, an optimizer that selectively updates parameters with small absolute magnitudes."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Microadam: Accurate adaptive optimization with low space overhead and provable convergence"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f3fca20cbba119f78b5106e3",
+              "paper_title": "MicroAdam: Accurate Adaptive Optimization with Low Space Overhead and Provable Convergence",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/000f947dcaff8fbffcc3f53a1314f358-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/000f947dcaff8fbffcc3f53a1314f358-Paper-Conference.pdf",
+              "document_sha256": "25977befb7e5f9167bfa4d002172915aa68e2afd696a3dade4e955aa8723c999",
+              "retrieved_at": "2026-11-30T22:39:28.869335+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose a new variant of the Adam optimizer [Kingma and Ba, 2014] called M ICROA DAM that specifically minimizes memory overheads, while maintaining theoretical convergence guarantees.",
+              "text_sha256": "066576223eda9c11a64faef5c9bbcda84d022f6970eaa50aabe5a383c97fd80f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b213e3c91e4a723698003050",
+              "paper_title": "Pay Attention to Small Weights",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/d71a4a6c796cacd9b8a298589943cdf3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/d71a4a6c796cacd9b8a298589943cdf3-Paper-Conference.pdf",
+              "document_sha256": "e8691031b5685d9f6dab64413c5921b050829eb2cd3c35527e86c74a01a4a6f6",
+              "retrieved_at": "2026-11-30T22:39:30.007615+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "MicroAdam [24] compresses gradients using top-k selection and mitigates performance loss via an error feedback mechanism inspired by distributed training. However, it still incurs memory overhead for storing accumulated error and introduces extra computation for quantization and feedback.",
+              "text_sha256": "7fe5f8f2da76f853c42dd6941c5c5b3da8725dc59296cf1d31644963899b26a1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b213e3c91e4a723698003050",
+              "paper_title": "Pay Attention to Small Weights",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/d71a4a6c796cacd9b8a298589943cdf3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/d71a4a6c796cacd9b8a298589943cdf3-Paper-Conference.pdf",
+              "document_sha256": "e8691031b5685d9f6dab64413c5921b050829eb2cd3c35527e86c74a01a4a6f6",
+              "retrieved_at": "2026-11-30T22:39:30.007615+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "Motivated by these findings, we propose NANOA DAM, an optimizer that selectively updates parameters with small absolute magnitudes.",
+              "text_sha256": "7d38337e70efdf90d71d0feaf1ed5a3523b77f7a45060e7a28631a32d47aca3f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b213e3c91e4a723698003050",
+              "paper_title": "Pay Attention to Small Weights",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/d71a4a6c796cacd9b8a298589943cdf3-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/d71a4a6c796cacd9b8a298589943cdf3-Paper-Conference.pdf",
+              "document_sha256": "e8691031b5685d9f6dab64413c5921b050829eb2cd3c35527e86c74a01a4a6f6",
+              "retrieved_at": "2026-11-30T22:39:30.007615+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Microadam: Accurate adaptive optimization with low space overhead and provable convergence",
+              "text_sha256": "a5db9e815a9981fdddac5aacf2278b235640dde3547df9cb6b4354fd9a3e10bc",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "1d87902cc907bf9b74e48f8a99597a3ee479b37430ae254233cccd2bb766d0bb"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "53a422c270a344f2be64b3e913dd13d3e545687cb92b3264d295b49e2bbbad23",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:08.346790+00:00"
+  }
+}

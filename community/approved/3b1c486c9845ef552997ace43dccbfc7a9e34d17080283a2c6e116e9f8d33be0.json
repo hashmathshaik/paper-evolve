@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-8d141d9886c6ea35b9310ad0",
+        "a": "paper-fdc18ff635eaa91f57622727",
+        "b": "paper-7859376c6e238634f8f86271",
+        "state": {
+          "paper_a": {
+            "title": "ShiftAddNet: A Hardware-Inspired Deep Network",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "Multiplication (e.g., convolution) is arguably a cornerstone of modern deep neural networks (DNNs). However, intensive multiplications cause expensive resource costs that challenge DNNs' deployment on resource-constrained edge devices, driving several attempts for multiplication-less deep networks. This paper presented ShiftAddNet, whose main inspiration is drawn from a common practice in energy-efficient hardware implementation, that is, multiplication can be instead performed with additions and logical bit-shifts. We leverage this idea to explicitly parameterize deep networks in this way, yielding a new type of deep network that involves only bit-shift and additive weight layers. This hardware-inspired ShiftAddNet immediately leads to both energy-efficient inference and training, without compromising the expressive capacity compared to standard DNNs. The two complementary operation types (bit-shift and add) additionally enable finer-grained control of the model's learning capacity, leading to more flexible trade-off between accuracy and (training) efficiency, as well as improved robustness to quantization and pruning. We conduct extensive experiments and ablation studies, all backed up by our FPGA-based ShiftAddNet implementation and energy measurements. Compared to existing DNNs or other multiplication-less models, ShiftAddNet aggressively reduces over 80% hardware-quantified energy cost of DNNs training and inference, while offering comparable or better accuracies. Codes and pre-trained models are available at https://github.com/RICE-EIC/ShiftAddNet."
+          },
+          "paper_b": {
+            "title": "ShiftAddViT: Mixture of Multiplication Primitives Towards Efficient Vision Transformer",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Vision Transformers (ViTs) have shown impressive performance and have become a unified backbone for multiple vision tasks. However, both the attention mechanism and multi-layer perceptrons (MLPs) in ViTs are not sufficiently efficient due to dense multiplications, leading to costly training and inference. To this end, we propose to reparameterize pre-trained ViTs with a mixture of multiplication primitives, e.g., bitwise shifts and additions, towards a new type of multiplication-reduced model, dubbed $\\textbf{ShiftAddViT}$, which aims to achieve end-to-end inference speedups on GPUs without requiring training from scratch. Specifically, all $\\texttt{MatMuls}$ among queries, keys, and values are reparameterized using additive kernels, after mapping queries and keys to binary codes in Hamming space. The remaining MLPs or linear layers are then reparameterized with shift kernels. We utilize TVM to implement and optimize those customized kernels for practical hardware deployment on GPUs. We find that such a reparameterization on (quadratic or linear) attention maintains model accuracy, while inevitably leading to accuracy drops when being applied to MLPs. To marry the best of both worlds, we further propose a new mixture of experts (MoE) framework to reparameterize MLPs by taking multiplication or its primitives as experts, e.g., multiplication and shift, and designing a new latency-aware load-balancing loss. Such a loss helps to train a generic router for assigning a dynamic amount of input tokens to different experts according to their latency. In principle, the faster the experts run, the more input tokens they are assigned. Extensive experiments on various 2D/3D Transformer-based vision tasks consistently validate the effectiveness of our proposed ShiftAddViT, achieving up to $\\textbf{5.18$\\times$}$ latency reductions on GPUs and $\\textbf{42.9}$% energy savings, while maintaining a comparable accuracy as original or efficient ViTs. Codes and models are available at https://github.com/GATECH-EIC/ShiftAddViT."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-fdc18ff635eaa91f57622727",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/1cf44d7975e6c86cffa70cae95b5fbb2-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-7859376c6e238634f8f86271",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/69c49f75ca31620f1f0d38093d9f3d9b-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "6e2054b3629bf0223ac0af536f200f86d2e64e94358a01c46353f075f5a72652"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-8d141d9886c6ea35b9310ad0",
+        "task_sha256": "6e2054b3629bf0223ac0af536f200f86d2e64e94358a01c46353f075f5a72652",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper carries the shift-and-add idea of ShiftAddNet to ViTs, starting from pre-trained models instead of full training.",
+          "inherited": "Replacing multiplications with bitwise shifts and additions.",
+          "changed": "Pre-trained ViTs are reparameterized rather than trained from scratch.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We develop training and inference algorithms for ShiftAddNet."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "unlike previous ShiftAddNet [70] which requires full and slow training and dedicated hardware accelerator support, this work starts from pre-trained ViTs"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose to reparameterize pre-trained ViTs with a mixture of multiplication primitives, e.g., bitwise shifts and additions"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Shiftaddnet: A hardware-inspired deep network"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-fdc18ff635eaa91f57622727",
+              "paper_title": "ShiftAddNet: A Hardware-Inspired Deep Network",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/1cf44d7975e6c86cffa70cae95b5fbb2-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/1cf44d7975e6c86cffa70cae95b5fbb2-Paper.pdf",
+              "document_sha256": "c80c3794e7549d344fbfa9fade31e5bbb9871e38cd6422d34c3ef5d8e6d31d4a",
+              "retrieved_at": "2026-11-30T22:47:16.326177+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "We develop training and inference algorithms for ShiftAddNet.",
+              "text_sha256": "c0ec686d391b0245c6e674e2dea3d76df7c1c12b343aed314fcb82430dd733ba",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7859376c6e238634f8f86271",
+              "paper_title": "ShiftAddViT: Mixture of Multiplication Primitives Towards Efficient Vision Transformer",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/69c49f75ca31620f1f0d38093d9f3d9b-Abstract-Conference.html",
+              "url": "https://arxiv.org/pdf/2306.06446",
+              "document_sha256": "3250057f5f82b79143adb5a09a0143b2c6c6a513d1df07d8e05fdad2b53cda9a",
+              "retrieved_at": "2026-11-30T22:47:16.591452+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "unlike previous ShiftAddNet [70] which requires full and slow training and dedicated hardware accelerator support, this work starts from pre-trained ViTs",
+              "text_sha256": "e422775279ea4e8cd25e0f86d4f91eaec6437b28c7ea19c27240de6a972da224",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7859376c6e238634f8f86271",
+              "paper_title": "ShiftAddViT: Mixture of Multiplication Primitives Towards Efficient Vision Transformer",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/69c49f75ca31620f1f0d38093d9f3d9b-Abstract-Conference.html",
+              "url": "https://arxiv.org/pdf/2306.06446",
+              "document_sha256": "3250057f5f82b79143adb5a09a0143b2c6c6a513d1df07d8e05fdad2b53cda9a",
+              "retrieved_at": "2026-11-30T22:47:16.591452+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose to reparameterize pre-trained ViTs with a mixture of multiplication primitives, e.g., bitwise shifts and additions",
+              "text_sha256": "f7348008e13e4391a6ce98d98278bc2501e415e79fd209dfd50a8683d9017f9f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7859376c6e238634f8f86271",
+              "paper_title": "ShiftAddViT: Mixture of Multiplication Primitives Towards Efficient Vision Transformer",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/69c49f75ca31620f1f0d38093d9f3d9b-Abstract-Conference.html",
+              "url": "https://arxiv.org/pdf/2306.06446",
+              "document_sha256": "3250057f5f82b79143adb5a09a0143b2c6c6a513d1df07d8e05fdad2b53cda9a",
+              "retrieved_at": "2026-11-30T22:47:16.591452+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 14,
+              "text": "Shiftaddnet: A hardware-inspired deep network",
+              "text_sha256": "3be70999f67bc4762e8cdeeeb5b905cff116a0f32ccdab336e2cc2a4bac6010a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "df23f37a5acf84352b0787bf2209c2ebbf614bc79edd3c6751c1ca1771582027"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "3b1c486c9845ef552997ace43dccbfc7a9e34d17080283a2c6e116e9f8d33be0",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:52.014021+00:00"
+  }
+}

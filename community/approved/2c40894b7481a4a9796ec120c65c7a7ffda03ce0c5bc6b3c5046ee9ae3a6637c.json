@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e6c1847ed0868b2025315196",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-24d002ac27f85780725b53fa",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Towards Robust and Efficient Federated Low-Rank Adaptation with Heterogeneous Clients",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Federated fine-tuning for Large Language Models (LLMs) has recently gained attention due to the heavy communication overhead of transmitting large model updates. Low Rank Adaptation (LoRA) has been proposed as a solution, yet its application in federated learning is complicated by discordance in aggregation. Existing methods addressing this discordance often suffer from performance degradation at low ranks in heterogeneous data settings. In response, we introduce LoRA-A^2 (Low Rank Adaptation with Alternating freeze and Adaptive rank selection), which demonstrates robustness in challenging settings with low ranks and high data heterogeneity. Our experimental findings reveal that LoRA-A^2 maintains performance even under extreme heterogeneity and low rank conditions, achieving up to a 99.8% reduction in uploaded parameters compared to full fine-tuning without compromising performance. This adaptive mechanism boosts robustness and communication efficiency in federated fine-tuning, enabling the practical deployment of LLMs in resource-constrained environments."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-24d002ac27f85780725b53fa",
+            "url": "https://aclanthology.org/2025.acl-long.19/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency"
+        },
+        "sha256": "ccc24614248587b9c5985b0af2a875ff21d3e5f27b16fc92cbe3074d36303efe"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e6c1847ed0868b2025315196",
+        "task_sha256": "ccc24614248587b9c5985b0af2a875ff21d3e5f27b16fc92cbe3074d36303efe",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "LoRA-A2 modifies federated LoRA with alternating freezing and adaptive rank selection in response to difficulties with naive federated LoRA.",
+          "inherited": "Adapting a frozen pretrained model by training low-rank update matrices.",
+          "changed": "LoRA-A2 alternates which LoRA module is frozen and selects important ranks to update.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Among these, Low-Rank Adaptation (LoRA) (Hu et al., 2022) is particularly noteworthy for its significant reduction in number of communicated parameters. However, naive application of LoRA in Federated Learning (FL) (McMahan et al., 2017) environment comes with several challenges such as aggregation discordance."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "LoRA-A2 incorporates two main strategies: (1) alternating freeze, which switches between freezing LoRA modules B and A in each round, and (2) adaptive rank selection, which identifies and updates only important ranks in LoRA modules."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "LoRA: Low-rank adaptation of large language"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-30T03:40:29.350203+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks.",
+              "text_sha256": "a255fb718a6b0d94cd022449a1a35d3406b9e3d1a1186f5daeb2ad55923fa5d5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-24d002ac27f85780725b53fa",
+              "paper_title": "Towards Robust and Efficient Federated Low-Rank Adaptation with Heterogeneous Clients",
+              "origin_url": "https://aclanthology.org/2025.acl-long.19/",
+              "url": "https://aclanthology.org/2025.acl-long.19.pdf",
+              "document_sha256": "da02ee14554f898813d5c79f46fc2649d0048e07d574e5791a79429a0defa0bb",
+              "retrieved_at": "2026-11-30T03:40:29.592971+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Among these, Low-Rank Adaptation (LoRA) (Hu et al., 2022) is particularly noteworthy for its significant reduction in number of communicated parameters. However, naive application of LoRA in Federated Learning (FL) (McMahan et al., 2017) environment comes with several challenges such as aggregation discordance.",
+              "text_sha256": "621efa6c4a59865ad7fcfb903cef5d425c124b641c0a91fe6a3258b66e3224ad",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-24d002ac27f85780725b53fa",
+              "paper_title": "Towards Robust and Efficient Federated Low-Rank Adaptation with Heterogeneous Clients",
+              "origin_url": "https://aclanthology.org/2025.acl-long.19/",
+              "url": "https://aclanthology.org/2025.acl-long.19.pdf",
+              "document_sha256": "da02ee14554f898813d5c79f46fc2649d0048e07d574e5791a79429a0defa0bb",
+              "retrieved_at": "2026-11-30T03:40:29.592971+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "LoRA-A2 incorporates two main strategies: (1) alternating freeze, which switches between freezing LoRA modules B and A in each round, and (2) adaptive rank selection, which identifies and updates only important ranks in LoRA modules.",
+              "text_sha256": "107913921e7daf1e47efc21f3d2d1f932c8ee1aa41e0ba2c1431cf2843da7abd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-24d002ac27f85780725b53fa",
+              "paper_title": "Towards Robust and Efficient Federated Low-Rank Adaptation with Heterogeneous Clients",
+              "origin_url": "https://aclanthology.org/2025.acl-long.19/",
+              "url": "https://aclanthology.org/2025.acl-long.19.pdf",
+              "document_sha256": "da02ee14554f898813d5c79f46fc2649d0048e07d574e5791a79429a0defa0bb",
+              "retrieved_at": "2026-11-30T03:40:29.592971+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "LoRA: Low-rank adaptation of large language",
+              "text_sha256": "395a005f515c35cc3eb2e15d493b6c1ea3683c544e2008543c7478c24b95957c",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "c2ef27a5f77f625221bd81782ddb71a0a8d6db81bec081876491c8df85ff200f"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "2c40894b7481a4a9796ec120c65c7a7ffda03ce0c5bc6b3c5046ee9ae3a6637c",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:22.646770+00:00"
+  }
+}

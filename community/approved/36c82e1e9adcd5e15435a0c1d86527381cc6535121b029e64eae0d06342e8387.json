@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-8ac3903dcdf836f92d3e3723",
+        "a": "paper-cce5963fedb7c57a324cc754",
+        "b": "paper-657a092abb6fdcc06b2f7538",
+        "state": {
+          "paper_a": {
+            "title": "Prioritized Training on Points that are Learnable, Worth Learning, and not yet Learnt",
+            "year": 2022,
+            "venue": "ICML",
+            "abstract": "Training on web-scale data can take months. But much computation and time is wasted on redundant and noisy points that are already learnt or not learnable. To accelerate training, we introduce Reducible Holdout Loss Selection (RHO-LOSS), a simple but principled technique which selects approximately those points for training that most reduce the model’s generalization loss. As a result, RHO-LOSS mitigates the weaknesses of existing data selection methods: techniques from the optimization literature typically select \"hard\" (e.g. high loss) points, but such points are often noisy (not learnable) or less task-relevant. Conversely, curriculum learning prioritizes \"easy\" points, but such points need not be trained on once learned. In contrast, RHO-LOSS selects points that are learnable, worth learning, and not yet learnt. RHO-LOSS trains in far fewer steps than prior art, improves accuracy, and speeds up training on a wide range of datasets, hyperparameters, and architectures (MLPs, CNNs, and BERT). On the large web-scraped image dataset Clothing-1M, RHO-LOSS trains in 18x fewer steps and reaches 2% higher final accuracy than uniform data shuffling."
+          },
+          "paper_b": {
+            "title": "Towards Accelerated Model Training via Bayesian Data Selection",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Mislabeled, duplicated, or biased data in real-world scenarios can lead to prolonged training and even hinder model convergence. Traditional solutions prioritizing easy or hard samples lack the flexibility to handle such a variety simultaneously. Recent work has proposed a more reasonable data selection principle by examining the data's impact on the model's generalization loss. However, its practical adoption relies on less principled approximations and additional holdout data. This work solves these problems by leveraging a lightweight Bayesian treatment and incorporating off-the-shelf zero-shot predictors built on large-scale pre-trained models. The resulting algorithm is efficient and easy to implement. We perform extensive empirical studies on challenging benchmarks with considerable data noise and imbalance in the online batch selection scenario, and observe superior training efficiency over competitive baselines. Notably, on the challenging WebVision benchmark, our method can achieve similar predictive performance with significantly fewer training iterations than leading data selection methods."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-cce5963fedb7c57a324cc754",
+            "url": "https://proceedings.mlr.press/v162/mindermann22a.html"
+          },
+          "b": {
+            "paper_id": "paper-657a092abb6fdcc06b2f7538",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/1af3e0bf5905e33789979f666c31192d-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "869db04aea0a9152796bd4d203ae40026d8da586a8a534ec6ff81f0565954d78"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-8ac3903dcdf836f92d3e3723",
+        "task_sha256": "869db04aea0a9152796bd4d203ae40026d8da586a8a534ec6ff81f0565954d78",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper revises RHO-LOSS data selection by replacing its validation model with a zero-shot predictor.",
+          "inherited": "Selecting training points according to their effect on loss on unseen data.",
+          "changed": "A zero-shot predictor replaces the validation model, removing the need for holdout data.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose a selection function grounded in probabilistic modelling that quantifies by how much each point would reduce the loss on unseen data if we were to train on it, without actually training on it."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The primary difference is that we use a zero-shot predictor based on pre-trained models to compute the second term in Equation (16), whereas [31] uses a validation model."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We establish a more reasonable approximation of the original objective than RHO-LOSS while eliminating the need for holdout data."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Prioritized training on points that are learnable, worth learning, and not yet learnt"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-cce5963fedb7c57a324cc754",
+              "paper_title": "Prioritized Training on Points that are Learnable, Worth Learning, and not yet Learnt",
+              "origin_url": "https://proceedings.mlr.press/v162/mindermann22a.html",
+              "url": "https://proceedings.mlr.press/v162/mindermann22a/mindermann22a.pdf",
+              "document_sha256": "c8fa73e9256cb70ade58d23b498b4164d601514850add790e1f63a1b3e46cbbe",
+              "retrieved_at": "2026-11-30T22:33:10.566221+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "We propose a selection function grounded in probabilistic modelling that quantifies by how much each point would reduce the loss on unseen data if we were to train on it, without actually training on it.",
+              "text_sha256": "26dca4bd4fa47579e90d05eced1043a8a4a87eabea410f98388d02ce0b4076d7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-657a092abb6fdcc06b2f7538",
+              "paper_title": "Towards Accelerated Model Training via Bayesian Data Selection",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/1af3e0bf5905e33789979f666c31192d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/1af3e0bf5905e33789979f666c31192d-Paper-Conference.pdf",
+              "document_sha256": "5d330afc0fc07dea4d6d51c96f71116797e8bff9080e4685c6b894705b8510c0",
+              "retrieved_at": "2026-11-30T22:33:11.514620+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "The primary difference is that we use a zero-shot predictor based on pre-trained models to compute the second term in Equation (16), whereas [31] uses a validation model.",
+              "text_sha256": "4a49e939c857009a27d8d3df4c6cfe863dbc85e84d13b4a6230ed58c205ababe",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-657a092abb6fdcc06b2f7538",
+              "paper_title": "Towards Accelerated Model Training via Bayesian Data Selection",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/1af3e0bf5905e33789979f666c31192d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/1af3e0bf5905e33789979f666c31192d-Paper-Conference.pdf",
+              "document_sha256": "5d330afc0fc07dea4d6d51c96f71116797e8bff9080e4685c6b894705b8510c0",
+              "retrieved_at": "2026-11-30T22:33:11.514620+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "We establish a more reasonable approximation of the original objective than RHO-LOSS while eliminating the need for holdout data.",
+              "text_sha256": "943888f159876d75be634bc8b231c03f620adaf705ec59bd0e3bf388bd62dcf4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-657a092abb6fdcc06b2f7538",
+              "paper_title": "Towards Accelerated Model Training via Bayesian Data Selection",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/1af3e0bf5905e33789979f666c31192d-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/1af3e0bf5905e33789979f666c31192d-Paper-Conference.pdf",
+              "document_sha256": "5d330afc0fc07dea4d6d51c96f71116797e8bff9080e4685c6b894705b8510c0",
+              "retrieved_at": "2026-11-30T22:33:11.514620+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Prioritized training on points that are learnable, worth learning, and not yet learnt",
+              "text_sha256": "d97f8a5792eaa090993f377273646df25b204f2e24da75f24bd02f76cf2d54ab",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "15beab0bf5155a7b354388f0c0d17dc2fab8b862b8dbf1a7bc88cec7e10ed450"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "36c82e1e9adcd5e15435a0c1d86527381cc6535121b029e64eae0d06342e8387",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:51.194155+00:00"
+  }
+}

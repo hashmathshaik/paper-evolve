@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e98e11fb2707340382031f44",
+        "a": "paper-37cbb708f998d304e618daef",
+        "b": "paper-6aeb8e3cdfe25d04f13abe91",
+        "state": {
+          "paper_a": {
+            "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Large language models (LLMs) show excellent performance but are compute- and memory-intensive. Quantization can reduce memory and accelerate inference. However, existing methods cannot maintain accuracy and hardware efficiency at the same time. We propose SmoothQuant, a training-free, accuracy-preserving, and general-purpose post-training quantization (PTQ) solution to enable 8-bit weight, 8-bit activation (W8A8) quantization for LLMs. Based on the fact that weights are easy to quantize while activations are not, SmoothQuant smooths the activation outliers by offline migrating the quantization difficulty from activations to weights with a mathematically equivalent transformation. SmoothQuant enables an INT8 quantization of both weights and activations for all the matrix multiplications in LLMs, including OPT, BLOOM, GLM, MT-NLG, and LLaMA family. We demonstrate up to 1.56$\\times$ speedup and 2$\\times$ memory reduction for LLMs with negligible loss in accuracy. SmoothQuant enables serving 530B LLM within a single node. Our work offers a turn-key solution that reduces hardware costs and democratizes LLMs."
+          },
+          "paper_b": {
+            "title": "Quaff: Quantized Parameter-Efficient Fine-Tuning under Outlier Spatial Stability Hypothesis",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Large language models (LLMs) have made exciting achievements across various domains, yet their deployment on resource-constrained personal devices remains hindered by the prohibitive computational and memory demands of task-specific fine-tuning. While quantization offers a pathway to efficiency, existing methods struggle to balance performance and overhead, either incurring high computational/memory costs or failing to address activation outliers—a critical bottleneck in quantized fine-tuning. To address these challenges, we propose the Outlier Spatial Stability Hypothesis (OSSH): During fine-tuning, certain activation outlier channels retain stable spatial positions across training iterations. Building on OSSH, we propose Quaff, a Quantized parameter-efficient fine-tuning framework for LLMs, optimizing low-precision activation representations through targeted momentum scaling. Quaff dynamically suppresses outliers exclusively in invariant channels using lightweight operations, eliminating full-precision weight storage and global rescaling while reducing quantization errors. Extensive experiments across ten benchmarks validate OSSH and demonstrate Quaff’s efficacy. Specifically, on the GPQA reasoning benchmark, Quaff achieves a 1.73\\times latency reduction and 30% memory savings over full-precision fine-tuning while improving accuracy by 0.6% on the Phi-3 model, reconciling the triple trade-off between efficiency, performance, and deployability. By enabling consumer-grade GPU fine-tuning (e.g., RTX 2080 Super) without sacrificing model utility, Quaff democratizes personalized LLM deployment. The code is available at https://anonymous.4open.science/r/Quaff-B322/."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-37cbb708f998d304e618daef",
+            "url": "https://proceedings.mlr.press/v202/xiao23c.html"
+          },
+          "b": {
+            "paper_id": "paper-6aeb8e3cdfe25d04f13abe91",
+            "url": "https://aclanthology.org/2025.acl-long.325/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "69428d870f8a8abfdab4399c4cec700dabd06ccc7627e4be6f3829479a2c491a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e98e11fb2707340382031f44",
+        "task_sha256": "69428d870f8a8abfdab4399c4cec700dabd06ccc7627e4be6f3829479a2c491a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper argues SmoothQuant's static scaling breaks when activations shift during fine-tuning and proposes a quantized fine-tuning framework.",
+          "inherited": "Channel-wise scaling to handle activation outliers in LLM weight-activation quantization.",
+          "changed": "Outlier handling is carried into the fine-tuning regime under a stability hypothesis.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose SmoothQuant, a training-free, accuracy-preserving, and generalpurpose post-training quantization (PTQ) solution to enable 8-bit weight, 8-bit activation (W8A8) quantization for LLMs."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Static scaling (Xiao et al., 2023) predefines factors on calibration data, but mismatched scaling amplifies quantization errors as distributions evolve."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Building on OSSH, we propose Quaff, a Quantized parameter-efficient finetuning framework"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Smoothquant: Accurate and efficient post-training quantization for large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-37cbb708f998d304e618daef",
+              "paper_title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v202/xiao23c.html",
+              "url": "https://proceedings.mlr.press/v202/xiao23c/xiao23c.pdf",
+              "document_sha256": "551636e4e0bd9dda9b01186473bc46c72c56e0c190a28fe6b7ed4fa80055372e",
+              "retrieved_at": "2026-11-30T22:56:41.351642+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose SmoothQuant, a training-free, accuracy-preserving, and generalpurpose post-training quantization (PTQ) solution to enable 8-bit weight, 8-bit activation (W8A8) quantization for LLMs.",
+              "text_sha256": "f758c7572f7717a7e16d7c1ea8cd10e6f8d2f1f95e7a8bffa4c76565ef9bb0be",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6aeb8e3cdfe25d04f13abe91",
+              "paper_title": "Quaff: Quantized Parameter-Efficient Fine-Tuning under Outlier Spatial Stability Hypothesis",
+              "origin_url": "https://aclanthology.org/2025.acl-long.325/",
+              "url": "https://aclanthology.org/2025.acl-long.325.pdf",
+              "document_sha256": "56f9b6afccf75c6c20cf02510eda459ee07a7f43a417c42e64becfd94da8c959",
+              "retrieved_at": "2026-11-30T22:56:42.045422+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Static scaling (Xiao et al., 2023) predefines factors on calibration data, but mismatched scaling amplifies quantization errors as distributions evolve.",
+              "text_sha256": "544bd8a71ea04e2efee85108f6b84a8fe285c525e2569b91b077645a2eb0d532",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6aeb8e3cdfe25d04f13abe91",
+              "paper_title": "Quaff: Quantized Parameter-Efficient Fine-Tuning under Outlier Spatial Stability Hypothesis",
+              "origin_url": "https://aclanthology.org/2025.acl-long.325/",
+              "url": "https://aclanthology.org/2025.acl-long.325.pdf",
+              "document_sha256": "56f9b6afccf75c6c20cf02510eda459ee07a7f43a417c42e64becfd94da8c959",
+              "retrieved_at": "2026-11-30T22:56:42.045422+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Building on OSSH, we propose Quaff, a Quantized parameter-efficient finetuning framework",
+              "text_sha256": "2b663028a45f9b2883e68e13d6c8d22d8a12be6bcdbda8e71a7340ac706d5d4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6aeb8e3cdfe25d04f13abe91",
+              "paper_title": "Quaff: Quantized Parameter-Efficient Fine-Tuning under Outlier Spatial Stability Hypothesis",
+              "origin_url": "https://aclanthology.org/2025.acl-long.325/",
+              "url": "https://aclanthology.org/2025.acl-long.325.pdf",
+              "document_sha256": "56f9b6afccf75c6c20cf02510eda459ee07a7f43a417c42e64becfd94da8c959",
+              "retrieved_at": "2026-11-30T22:56:42.045422+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Smoothquant: Accurate and efficient post-training quantization for large language models",
+              "text_sha256": "237dd61ef12604eec7a5546ef879dc646f3577041a76b66e544286aa18eb2e68",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d1cd42e6414b3fdc74b27428baa723a7d4efc2b968381a65880563d8a58c835f"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "38620d0a70cff33b2302e631ac9e4864a7be8c48e556fdb86e8ece536790ea98",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:23.669629+00:00"
+  }
+}

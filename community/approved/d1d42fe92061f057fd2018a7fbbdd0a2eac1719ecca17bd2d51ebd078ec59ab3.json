@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-ebd022f007e409a0b1baa001",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-c1a5b87eee9ea04e4577cc99",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "The Primacy of Magnitude in Low-Rank Adaptation",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Low-Rank Adaptation (LoRA) offers a parameter-efficient paradigm for tuning large models. While recent spectral initialization methods improve convergence and performance over the naive “Noise &amp; Zeros” scheme, their extra computational and storage overhead undermines efficiency. In this paper, we establish update magnitude as the fundamental driver of LoRA performance and propose LoRAM, a magnitude-driven “Basis &amp; Basis” initialization scheme that matches spectral methods without their inefficiencies. Our key contributions are threefold: (i) Magnitude of weight updates determines convergence. We prove low-rank structures intrinsically bound update magnitudes, unifying hyperparameter tuning in learning rate, scaling factor, and initialization as mechanisms to optimize magnitude regulation. (ii) Spectral initialization succeeds via magnitude amplification. We demystify that the presumed knowledge-driven benefit of spectral component essentially arises from the boost in the weight update magnitude. (iii) A novel and compact initialization strategy, LoRAM, scales deterministic orthogonal bases using pretrained weight magnitudes to simulate spectral gains. Extensive experiments show that LoRAM serves as a strong baseline, retaining the full efficiency of LoRA while matching or outperforming spectral initialization across benchmarks."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-c1a5b87eee9ea04e4577cc99",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/0010665e949927b74faf6e3ada6d7f72-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "929e0a98ba8bf0204348a0513f30311512b7a350273ce5b6df56a5dc10af5044"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-ebd022f007e409a0b1baa001",
+        "task_sha256": "929e0a98ba8bf0204348a0513f30311512b7a350273ce5b6df56a5dc10af5044",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "LoRAM introduces scaled deterministic orthogonal bases for LoRA initialization after identifying a convergence limitation of standard initialization.",
+          "inherited": "Adapting a frozen pretrained model by training low-rank update matrices.",
+          "changed": "LoRAM initializes with deterministic orthogonal bases scaled using pretrained weight magnitudes.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The standard LoRA [7] initializes its low-rank matrices with random noise and zeros, referred to as \"Noise & Zero\" scheme, demonstrated to hinder convergence."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "A novel and compact initialization strategy, LoRAM, scales deterministic orthogonal bases using pretrained weight magnitudes to simulate spectral gains."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Lora: Low-rank adaptation of large language"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-30T03:43:33.581858+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks.",
+              "text_sha256": "a255fb718a6b0d94cd022449a1a35d3406b9e3d1a1186f5daeb2ad55923fa5d5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c1a5b87eee9ea04e4577cc99",
+              "paper_title": "The Primacy of Magnitude in Low-Rank Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/0010665e949927b74faf6e3ada6d7f72-Abstract-Conference.html",
+              "url": "https://arxiv.org/pdf/2507.06558",
+              "document_sha256": "b09a16f2748e3a084a1038b23d5b52103be2f18a5e503ff0f22c70be4e9ea418",
+              "retrieved_at": "2026-11-30T03:43:33.904144+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 14,
+              "text": "The standard LoRA [7] initializes its low-rank matrices with random noise and zeros, referred to as \"Noise & Zero\" scheme, demonstrated to hinder convergence.",
+              "text_sha256": "46af5c74696ea0c4900713ad24ebbe58bf93f46ce4840f9f91373c272dd142ba",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c1a5b87eee9ea04e4577cc99",
+              "paper_title": "The Primacy of Magnitude in Low-Rank Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/0010665e949927b74faf6e3ada6d7f72-Abstract-Conference.html",
+              "url": "https://arxiv.org/pdf/2507.06558",
+              "document_sha256": "b09a16f2748e3a084a1038b23d5b52103be2f18a5e503ff0f22c70be4e9ea418",
+              "retrieved_at": "2026-11-30T03:43:33.904144+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "A novel and compact initialization strategy, LoRAM, scales deterministic orthogonal bases using pretrained weight magnitudes to simulate spectral gains.",
+              "text_sha256": "c64c58e2e55b8a85c152af8baf49d878fae58da4853587c73d6c30b996705355",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c1a5b87eee9ea04e4577cc99",
+              "paper_title": "The Primacy of Magnitude in Low-Rank Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/0010665e949927b74faf6e3ada6d7f72-Abstract-Conference.html",
+              "url": "https://arxiv.org/pdf/2507.06558",
+              "document_sha256": "b09a16f2748e3a084a1038b23d5b52103be2f18a5e503ff0f22c70be4e9ea418",
+              "retrieved_at": "2026-11-30T03:43:33.904144+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Lora: Low-rank adaptation of large language",
+              "text_sha256": "31057519bf3526d2656302dc5b4f0b8b7c89c2f57095b9f7f9ed4a58ea71d599",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "5a1eaad6469664262716e408f5696ca7b2d0dac80d57970935b987adb90b8048"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d1d42fe92061f057fd2018a7fbbdd0a2eac1719ecca17bd2d51ebd078ec59ab3",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:24.422398+00:00"
+  }
+}

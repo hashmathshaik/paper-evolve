@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Video Generation with Diffusion and Motion Modeling",
+    "area": "3D Generation & Reconstruction",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-383c28d4f068d3304ed33567",
+        "a": "paper-a29003426865cc118bd54bfb",
+        "b": "paper-8f13cab8c3b17fedc5ea81c6",
+        "state": {
+          "paper_a": {
+            "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "While large-scale unsupervised language models (LMs) learn broad world knowledge and some reasoning skills, achieving precise control of their behavior is difficult due to the completely unsupervised nature of their training. Existing methods for gaining such steerability collect human labels of the relative quality of model generations and fine-tune the unsupervised LM to align with these preferences, often with reinforcement learning from human feedback (RLHF). However, RLHF is a complex and often unstable procedure, first fitting a reward model that reflects the human preferences, and then fine-tuning the large unsupervised LM using reinforcement learning to maximize this estimated reward without drifting too far from the original model. In this paper, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training, essentially solving a classification problem on the human preference data. The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for fitting a reward model, sampling from the LM during fine-tuning, or performing significant hyperparameter tuning. Our experiments show that DPO can fine-tune LMs to align with human preferences as well as or better than existing methods. Notably, fine-tuning with DPO exceeds RLHF's ability to control sentiment of generations and improves response quality in summarization and single-turn dialogue while being substantially simpler to implement and train."
+          },
+          "paper_b": {
+            "title": "Dual-IPO: Dual-Iterative Preference Optimization for Text-to-Video Generation",
+            "year": 2026,
+            "venue": "ICLR",
+            "abstract": "Recent advances in video generation have enabled thrilling experiences in producing realistic videos driven by scalable diffusion transformers. However, they usually fail to produce satisfactory outputs that are aligned to users'authentic demands and preferences. In this work, we introduce Dual-Iterative Optimization (Dual-IPO), an iterative paradigm that sequentially optimizes both the reward model and the video generation model for improved synthesis quality and human preference alignment. For the reward model, our framework ensures reliable and robust reward signals via CoT-guided reasoning, voting-based self-consistency, and preference certainty estimation. Given this, we optimize video foundation models with guidance of signals from reward model's feedback, thus improving the synthesis quality in subject consistency, motion smoothness and aesthetic quality, etc. The reward model and video generation model complement each other and are progressively improved in the multi-round iteration, without requiring tediously manual preference annotations. Comprehensive experiments demonstrate that the proposed Dual-IPO can effectively and consistently improve the video generation quality of base model with various architectures and sizes, even help a model with only 2B parameters surpass a 5B one. Moreover, our analysis experiments and ablation studies identify the rational of our systematic design and the efficacy of each component."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a29003426865cc118bd54bfb",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-8f13cab8c3b17fedc5ea81c6",
+            "url": "https://openreview.net/forum?id=mu8sO1Vw0C"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Video Generation with Diffusion and Motion Modeling"
+        },
+        "sha256": "16733f84b1af4e5b7d7297aa176f71ed16b00b5b6cfa7859f50f6793af8dffbf"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-383c28d4f068d3304ed33567",
+        "task_sha256": "16733f84b1af4e5b7d7297aa176f71ed16b00b5b6cfa7859f50f6793af8dffbf",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "Dual-IPO builds a preference certainty estimator from DPO's reward formulation to filter unreliable labels.",
+          "inherited": "DPO's reward formulation for preference learning.",
+          "changed": "Introduces a preference certainty estimator within iterative reward and video model optimization.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we show how to directly optimize a language model to adhere to human preferences, without explicit reward modeling or reinforcement learning. We propose Direct Preference Optimization (DPO), an algorithm that implicitly optimizes the same objective as existing RLHF algorithms (reward maximization with a KL-divergence constraint) but is simple to implement and straightforward to train."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "To further filter unreliable labels, we introduce a preference certainty estimator (PCE) based on the reward formulation used in DPO Rafailov et al. (2023)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this work, we introduce Dual-Iterative Optimization (Dual-IPO), an iterative paradigm that sequentially optimizes both the reward model and the video generation model for improved synthesis quality and human preference alignment."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Direct preference optimization: Your language model is secretly a reward model"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a29003426865cc118bd54bfb",
+              "paper_title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
+              "document_sha256": "894386aafb8581f85644773b303dd7cd96377cafe5c23e1b6b442ac6f5884e7c",
+              "retrieved_at": "2026-11-29T22:31:16.383411+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "In this paper, we show how to directly optimize a language model to adhere to human preferences, without explicit reward modeling or reinforcement learning. We propose Direct Preference Optimization (DPO), an algorithm that implicitly optimizes the same objective as existing RLHF algorithms (reward maximization with a KL-divergence constraint) but is simple to implement and straightforward to train.",
+              "text_sha256": "f10a73ec9a22df7ddaa6f16b8074115f619dbf3719975e25650f2f02678799fd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8f13cab8c3b17fedc5ea81c6",
+              "paper_title": "Dual-IPO: Dual-Iterative Preference Optimization for Text-to-Video Generation",
+              "origin_url": "https://openreview.net/forum?id=mu8sO1Vw0C",
+              "url": "https://arxiv.org/pdf/2502.02088",
+              "document_sha256": "05994cbb394a69d9ffa5c6c9666bf0e35679189b4b8821ad42ec82e58a029ae6",
+              "retrieved_at": "2026-11-29T22:31:16.974885+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "To further filter unreliable labels, we introduce a preference certainty estimator (PCE) based on the reward formulation used in DPO Rafailov et al. (2023).",
+              "text_sha256": "a3a2aba4ba987d5bf6669789e0b1db5f2230eeef5aaeb977ffcf8da14823b51b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8f13cab8c3b17fedc5ea81c6",
+              "paper_title": "Dual-IPO: Dual-Iterative Preference Optimization for Text-to-Video Generation",
+              "origin_url": "https://openreview.net/forum?id=mu8sO1Vw0C",
+              "url": "https://arxiv.org/pdf/2502.02088",
+              "document_sha256": "05994cbb394a69d9ffa5c6c9666bf0e35679189b4b8821ad42ec82e58a029ae6",
+              "retrieved_at": "2026-11-29T22:31:16.974885+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this work, we introduce Dual-Iterative Optimization (Dual-IPO), an iterative paradigm that sequentially optimizes both the reward model and the video generation model for improved synthesis quality and human preference alignment.",
+              "text_sha256": "a40444414ed9c9e7d70e029e9421eba3dd134083f4a20a138e12dd56ea6e1d94",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8f13cab8c3b17fedc5ea81c6",
+              "paper_title": "Dual-IPO: Dual-Iterative Preference Optimization for Text-to-Video Generation",
+              "origin_url": "https://openreview.net/forum?id=mu8sO1Vw0C",
+              "url": "https://arxiv.org/pdf/2502.02088",
+              "document_sha256": "05994cbb394a69d9ffa5c6c9666bf0e35679189b4b8821ad42ec82e58a029ae6",
+              "retrieved_at": "2026-11-29T22:31:16.974885+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Direct preference optimization: Your language model is secretly a reward model",
+              "text_sha256": "abd3ed48d7c91bce903d69a5b386c66740efe15830310fb235b8470338437672",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "746379e4014fd1a90e7276c2ade2afbfef04bbbaf7b3747ba37092e48a93372c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "6b3bf6105014e3f64068cff055633ff17b0a5d256d670f40ada38b7960bf674f",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:28:24.999701+00:00"
+  }
+}

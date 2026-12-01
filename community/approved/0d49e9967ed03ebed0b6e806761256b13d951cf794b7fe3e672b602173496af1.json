@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Continual Learning with Memory and Plasticity",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-c56bad2b13fa19a8fa7e223c",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-f22464008d4ea9c76483aeb4",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "Controlled Low-Rank Adaptation with Subspace Regularization for Continued Training on Large Language Models",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Large language models (LLMs) exhibit remarkable capabilities in natural language processing but face catastrophic forgetting when learning new tasks, where adaptation to a new domain leads to a substantial decline in performance on previous tasks. In this paper, we propose Controlled LoRA (CLoRA), a subspace regularization method on LoRA structure. Aiming to reduce the scale of output change while introducing minimal constraint on model capacity, CLoRA imposes constraints on the direction of updating matrix’s null space. Experimental results on one-stage LLM finetuning tasks and continual learning settings highlight the superiority of CLoRA as an effective parameter-efficient finetuning method with catastrophic forgetting mitigating. Further investigation for model parameters indicates that CLoRA effectively balances the trade-off between model capacity and degree of forgetting. The code for implementing CLoRA will be publicly available."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-f22464008d4ea9c76483aeb4",
+            "url": "https://aclanthology.org/2025.acl-long.940/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Continual Learning with Memory and Plasticity"
+        },
+        "sha256": "a86fd91605672679f11ed4d601dc6d08b73558b407de901e099a18d12318fe0b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-c56bad2b13fa19a8fa7e223c",
+        "task_sha256": "a86fd91605672679f11ed4d601dc6d08b73558b407de901e099a18d12318fe0b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "CLoRA adds subspace regularization to address the lack of restrictions on LoRA updates beyond their low rank.",
+          "inherited": "Adapting a frozen pretrained model by training low-rank update matrices.",
+          "changed": "CLoRA adds subspace regularization to the LoRA structure.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Notably, a well-established insight related to learning-based methods in PEFT research is that LLMs are primarily finetuned within a specific low-rank subspace, this insight has led to the development of the LowRank Adaptation method (LoRA)(Hu et al., 2021). However, LoRA imposes no restrictions on parameter updates beyond the low-rank constraint, and matrix perturbation theory suggests that even low-rank updates can significantly influence matrix properties (Sherman, 1949; Davis and Kahan, 1970)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this paper, we propose Controlled LoRA (CLoRA), a subspace regularization method on LoRA structure."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Lora: Low-rank adaptation of large language"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-30T03:41:00.977513+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks.",
+              "text_sha256": "a255fb718a6b0d94cd022449a1a35d3406b9e3d1a1186f5daeb2ad55923fa5d5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f22464008d4ea9c76483aeb4",
+              "paper_title": "Controlled Low-Rank Adaptation with Subspace Regularization for Continued Training on Large Language Models",
+              "origin_url": "https://aclanthology.org/2025.acl-long.940/",
+              "url": "https://aclanthology.org/2025.acl-long.940.pdf",
+              "document_sha256": "348b6e447e56a9141089ece91ee4496826c3a7c65726e6dd7d4548b0af5e2760",
+              "retrieved_at": "2026-11-30T03:41:01.168439+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Notably, a well-established insight related to learning-based methods in PEFT research is that LLMs are primarily finetuned within a specific low-rank subspace, this insight has led to the development of the LowRank Adaptation method (LoRA)(Hu et al., 2021). However, LoRA imposes no restrictions on parameter updates beyond the low-rank constraint, and matrix perturbation theory suggests that even low-rank updates can significantly influence matrix properties (Sherman, 1949; Davis and Kahan, 1970).",
+              "text_sha256": "1611979ff7fc97cc25d2bfa9d94cb28dad18bc7e11441c15d28e1c1be73a3d78",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f22464008d4ea9c76483aeb4",
+              "paper_title": "Controlled Low-Rank Adaptation with Subspace Regularization for Continued Training on Large Language Models",
+              "origin_url": "https://aclanthology.org/2025.acl-long.940/",
+              "url": "https://aclanthology.org/2025.acl-long.940.pdf",
+              "document_sha256": "348b6e447e56a9141089ece91ee4496826c3a7c65726e6dd7d4548b0af5e2760",
+              "retrieved_at": "2026-11-30T03:41:01.168439+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this paper, we propose Controlled LoRA (CLoRA), a subspace regularization method on LoRA structure.",
+              "text_sha256": "b71ae7f950a462da44d8b05b3b66463be7a2d005e934d83bb1373d81b4ec02cf",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f22464008d4ea9c76483aeb4",
+              "paper_title": "Controlled Low-Rank Adaptation with Subspace Regularization for Continued Training on Large Language Models",
+              "origin_url": "https://aclanthology.org/2025.acl-long.940/",
+              "url": "https://aclanthology.org/2025.acl-long.940.pdf",
+              "document_sha256": "348b6e447e56a9141089ece91ee4496826c3a7c65726e6dd7d4548b0af5e2760",
+              "retrieved_at": "2026-11-30T03:41:01.168439+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Lora: Low-rank adaptation of large language",
+              "text_sha256": "31057519bf3526d2656302dc5b4f0b8b7c89c2f57095b9f7f9ed4a58ea71d599",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "013979a9deee596bfa164f0518d4ade4bd6fef85a231461c4cd698b535fbbdaa"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "0d49e9967ed03ebed0b6e806761256b13d951cf794b7fe3e672b602173496af1",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:10.436708+00:00"
+  }
+}

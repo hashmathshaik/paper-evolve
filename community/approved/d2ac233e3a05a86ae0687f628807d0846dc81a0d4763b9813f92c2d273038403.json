@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-fcf19166f4ad0bd5fce964d5",
+        "a": "paper-d4c0a6d6955fee2889cd358d",
+        "b": "paper-da8dc73f5729616cef8b41af",
+        "state": {
+          "paper_a": {
+            "title": "Fast Inference from Transformers via Speculative Decoding",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model. In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel. At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution. Our method can accelerate existing off-the-shelf models without retraining or architecture changes. We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
+          },
+          "paper_b": {
+            "title": "Faster Speculative Decoding via Effective Draft Decoder with Pruned Candidate Tree",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Speculative Decoding (SD) is a promising method for reducing the inference latency of large language models (LLMs). A well-designed draft model and an effective draft candidate tree construction method are key to enhancing the acceleration effect of SD. In this paper, we first propose the Effective Draft Decoder (EDD), which treats the LLM as a powerful encoder and generates more accurate draft tokens by leveraging the encoding results as soft prompts. Furthermore, we use KL divergence instead of the standard cross-entropy loss to better align the draft model’s output with the LLM. Next, we introduce the Pruned Candidate Tree (PCT) algorithm to construct a more efficient candidate tree. Specifically, we found that the confidence scores predicted by the draft model are well-calibrated with the acceptance probability of draft tokens. Therefore, PCT estimates the expected time gain for each node in the candidate tree based on confidence scores and retains only the nodes that contribute to acceleration, pruning away redundant nodes. We conducted extensive experiments with various LLMs across four datasets. The experimental results verify the effectiveness of our proposed method, which significantly improves the performance of SD and reduces the inference latency of LLMs."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+            "url": "https://proceedings.mlr.press/v202/leviathan23a.html"
+          },
+          "b": {
+            "paper_id": "paper-da8dc73f5729616cef8b41af",
+            "url": "https://aclanthology.org/2025.acl-long.486/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "a4a61ef5958280fe9ec69d3335578d54b2cc2087ceed43d5c13fd48479f339a7"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-fcf19166f4ad0bd5fce964d5",
+        "task_sha256": "a4a61ef5958280fe9ec69d3335578d54b2cc2087ceed43d5c13fd48479f339a7",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper critiques the earlier draft-training loss and replaces it with KL divergence to match the target model distribution.",
+          "inherited": "Training a draft model for speculative decoding.",
+          "changed": "Trains the draft decoder with KL divergence toward the target LLM distribution.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Furthermore, we found that previous methods (Leviathan et al., 2022; Du et al., 2024) use the standard cross-entropy loss to train the draft model, which deviates from the actual training objective."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Therefore, we use KL divergence as the training loss to force the probability distribution predicted by the EDD to be close to the target LLM"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fast inference from transformers via speculative decoding"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+              "paper_title": "Fast Inference from Transformers via Speculative Decoding",
+              "origin_url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+              "url": "https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf",
+              "document_sha256": "b287adca11d8126e86dfd6facf162f74f2f6dcfefdef9130af7dde35b08e1d1d",
+              "retrieved_at": "2026-11-30T04:25:27.783616+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel.",
+              "text_sha256": "92220134ac0100b5d79a300f167f44a6102748822cbaccf741b44364d71aac4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-da8dc73f5729616cef8b41af",
+              "paper_title": "Faster Speculative Decoding via Effective Draft Decoder with Pruned Candidate Tree",
+              "origin_url": "https://aclanthology.org/2025.acl-long.486/",
+              "url": "https://aclanthology.org/2025.acl-long.486.pdf",
+              "document_sha256": "072e334616abdedf313e412005078d5f2d2b1baf9058304507681aa857b20e89",
+              "retrieved_at": "2026-11-30T04:25:27.992696+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "Furthermore, we found that previous methods (Leviathan et al., 2022; Du et al., 2024) use the standard cross-entropy loss to train the draft model, which deviates from the actual training objective.",
+              "text_sha256": "cb0c3b07c9d30e37831585da41e9651f7a4b3baeccab5840c1315c0f1dadf56c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-da8dc73f5729616cef8b41af",
+              "paper_title": "Faster Speculative Decoding via Effective Draft Decoder with Pruned Candidate Tree",
+              "origin_url": "https://aclanthology.org/2025.acl-long.486/",
+              "url": "https://aclanthology.org/2025.acl-long.486.pdf",
+              "document_sha256": "072e334616abdedf313e412005078d5f2d2b1baf9058304507681aa857b20e89",
+              "retrieved_at": "2026-11-30T04:25:27.992696+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 4,
+              "text": "Therefore, we use KL divergence as the training loss to force the probability distribution predicted by the EDD to be close to the target LLM",
+              "text_sha256": "ee3f3097a2d6129e11fd60017a4f846e9452d78a0227b7de60d08e28969150fb",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-da8dc73f5729616cef8b41af",
+              "paper_title": "Faster Speculative Decoding via Effective Draft Decoder with Pruned Candidate Tree",
+              "origin_url": "https://aclanthology.org/2025.acl-long.486/",
+              "url": "https://aclanthology.org/2025.acl-long.486.pdf",
+              "document_sha256": "072e334616abdedf313e412005078d5f2d2b1baf9058304507681aa857b20e89",
+              "retrieved_at": "2026-11-30T04:25:27.992696+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Fast inference from transformers via speculative decoding",
+              "text_sha256": "221a1ee9f1bb3fc688697db3df26fd94bf783ccfa45b8e2c6b31dc6042565c26",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "3e2a38fca8c931383b33cc7cbad273cf3f1895ddc80df08351419c8ae8933181"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d2ac233e3a05a86ae0687f628807d0846dc81a0d4763b9813f92c2d273038403",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:29.638055+00:00"
+  }
+}

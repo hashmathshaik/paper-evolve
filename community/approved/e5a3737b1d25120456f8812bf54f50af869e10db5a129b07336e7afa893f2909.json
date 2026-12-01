@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-c300fdd60453a136cd7e2ce0",
+        "a": "paper-19bd556e13be2e566254e7ac",
+        "b": "paper-7d29c40a365762de842b0e5b",
+        "state": {
+          "paper_a": {
+            "title": "Fine-Tuning Language Models with Just Forward Passes",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Fine-tuning language models (LMs) has yielded success on diverse downstream tasks, but as LMs grow in size, backpropagation requires a prohibitively large amount of memory. Zeroth-order (ZO) methods can in principle estimate gradients using only two forward passes but are theorized to be catastrophically slow for optimizing large models. In this work, we propose a memory-efficient zerothorder optimizer (MeZO), adapting the classical ZO-SGD method to operate in-place, thereby fine-tuning LMs with the same memory footprint as inference. For example, with a single A100 80GB GPU, MeZO can train a 30-billion parameter model, whereas fine-tuning with backpropagation can train only a 2.7B LM with the same budget. We conduct comprehensive experiments across model types (masked and autoregressive LMs), model scales (up to 66B), and downstream tasks (classification, multiple-choice, and generation). Our results demonstrate that (1) MeZO significantly outperforms in-context learning and linear probing; (2) MeZO achieves comparable performance to fine-tuning with backpropagation across multiple tasks, with up to 12× memory reduction and up to 2× GPU-hour reduction in our implementation; (3) MeZO is compatible with both full-parameter and parameter-efficient tuning techniques such as LoRA and prefix tuning; (4) MeZO can effectively optimize non-differentiable objectives (e.g., maximizing accuracy or F1). We support our empirical findings with theoretical insights, highlighting how adequate pre-training and task prompts enable MeZO to fine-tune huge models, despite classical ZO analyses suggesting otherwise."
+          },
+          "paper_b": {
+            "title": "QuZO: Quantized Zeroth-Order Fine-Tuning for Large Language Models",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Large Language Models (LLMs) are often quantized to lower precision to reduce the memory cost and latency in inference. However, quantization often degrades model performance, thus fine-tuning is required for various downstream tasks. Traditional fine-tuning methods such as stochastic gradient descent and Adam optimization require backpropagation, which is error-prone in the low-precision settings. To overcome these limitations, we propose the Quantized Zeroth-Order (QuZO) framework, specifically designed for fine-tuning LLMs through low-precision (e.g., 4- or 8-bit) forward passes. Our method avoids the low-precision straight-through estimator, which requires backward computation, and instead utilizes optimized stochastic rounding to mitigate increased bias. QuZO simplifies the training process, while achieving results comparable to first-order methods in {\\rm FP}8 and superior accuracy in {\\rm INT}8 and {\\rm INT}4 training. Experiments demonstrate that QuZO achieves competitive performance on classification, multi-choice, and generation tasks under low-bit training, including zero-shot reasoning tasks. Notably, QuZO incurs minimal overhead and reduces memory consumption by 2.94 \\times–5.47 \\times compared to quantized first-order methods during LLaMA-7B fine-tuning."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-19bd556e13be2e566254e7ac",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/a627810151be4d13f907ac898ff7e948-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-7d29c40a365762de842b0e5b",
+            "url": "https://aclanthology.org/2025.emnlp-main.271/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "7636ca5e95eef66f397489e874c1f71f30fdf870eacd9cc6a35543e8600df171"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-c300fdd60453a136cd7e2ce0",
+        "task_sha256": "7636ca5e95eef66f397489e874c1f71f30fdf870eacd9cc6a35543e8600df171",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "QuZO addresses MeZO's lack of low-bit training and quantized perturbations with low-precision forward-pass fine-tuning.",
+          "inherited": "Fine-tuning language models with memory-efficient zeroth-order stochastic gradient descent.",
+          "changed": "It introduces zeroth-order fine-tuning through low-precision forward passes.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we propose a memory-efficient zerothorder optimizer (MeZO), adapting the classical ZO-SGD method to operate inplace, thereby fine-tuning LMs with the same memory footprint as inference."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "MeZO (Malladi et al., 2024) employs a memory-efficient ZO stochastic gradient descent (ZO-SGD) algorithm to fine-tune large language models (LLMs), leveraging parameter-efficient tuning methods such as LoRA (Yang et al., 2024b; Liu et al., 2022). However, MeZO does not consider low-bit model training or quantized perturbations"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose the Quantized Zeroth-Order (QuZO) framework, specifically designed for fine-tuning LLMs through low-precision (e.g., 4- or 8-bit) forward passes."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fine-tuning language models with just forward passes"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-19bd556e13be2e566254e7ac",
+              "paper_title": "Fine-Tuning Language Models with Just Forward Passes",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/a627810151be4d13f907ac898ff7e948-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/a627810151be4d13f907ac898ff7e948-Paper-Conference.pdf",
+              "document_sha256": "c00cebc5de03562bcbb0ea61d8290d1e951533d33a1f2bee5b52bad08f5f284e",
+              "retrieved_at": "2026-11-30T03:48:48.214298+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we propose a memory-efficient zerothorder optimizer (MeZO), adapting the classical ZO-SGD method to operate inplace, thereby fine-tuning LMs with the same memory footprint as inference.",
+              "text_sha256": "f15ccc346ee154553c20d00250ac5891bc3ef50a0efc47aebfc6162108709979",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7d29c40a365762de842b0e5b",
+              "paper_title": "QuZO: Quantized Zeroth-Order Fine-Tuning for Large Language Models",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.271/",
+              "url": "https://aclanthology.org/2025.emnlp-main.271.pdf",
+              "document_sha256": "6c41bd984f40f17847c45db88183c0cdfe3a9204df2b085143aa983f7574d3a5",
+              "retrieved_at": "2026-11-30T03:48:48.455715+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "MeZO (Malladi et al., 2024) employs a memory-efficient ZO stochastic gradient descent (ZO-SGD) algorithm to fine-tune large language models (LLMs), leveraging parameter-efficient tuning methods such as LoRA (Yang et al., 2024b; Liu et al., 2022). However, MeZO does not consider low-bit model training or quantized perturbations",
+              "text_sha256": "720fa4dc28a853b8ef10e716c1667466e9b421f9e23dc37d61ee0dfa20eaa176",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7d29c40a365762de842b0e5b",
+              "paper_title": "QuZO: Quantized Zeroth-Order Fine-Tuning for Large Language Models",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.271/",
+              "url": "https://aclanthology.org/2025.emnlp-main.271.pdf",
+              "document_sha256": "6c41bd984f40f17847c45db88183c0cdfe3a9204df2b085143aa983f7574d3a5",
+              "retrieved_at": "2026-11-30T03:48:48.455715+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose the Quantized Zeroth-Order (QuZO) framework, specifically designed for fine-tuning LLMs through low-precision (e.g., 4- or 8-bit) forward passes.",
+              "text_sha256": "08d620f60613b6df8530135dd506758482c3ca149619669ad73764d6a6bbcc0a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7d29c40a365762de842b0e5b",
+              "paper_title": "QuZO: Quantized Zeroth-Order Fine-Tuning for Large Language Models",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.271/",
+              "url": "https://aclanthology.org/2025.emnlp-main.271.pdf",
+              "document_sha256": "6c41bd984f40f17847c45db88183c0cdfe3a9204df2b085143aa983f7574d3a5",
+              "retrieved_at": "2026-11-30T03:48:48.455715+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Fine-tuning language models with just forward passes",
+              "text_sha256": "e647b991bbdeedb0c1ec8c190499116ef12c7b98b6a5d5b6c604ead7d9824bbc",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "f53ae48c89024dd2e1b762283bfa1e40b2032f914637512d015ea67309407c48"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "e5a3737b1d25120456f8812bf54f50af869e10db5a129b07336e7afa893f2909",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:09.506035+00:00"
+  }
+}

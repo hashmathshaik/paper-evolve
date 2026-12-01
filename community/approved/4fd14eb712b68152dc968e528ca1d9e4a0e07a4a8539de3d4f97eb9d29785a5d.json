@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-b3cddd948c1d8d8fc644d5cf",
+        "a": "paper-f910ba49427713ebf52bb99c",
+        "b": "paper-3f38f882cc1a75f52dc53aaf",
+        "state": {
+          "paper_a": {
+            "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA."
+          },
+          "paper_b": {
+            "title": "BoRA: Towards More Expressive Low-Rank Adaptation with Block Diversity",
+            "year": 2026,
+            "venue": "ICLR",
+            "abstract": "Low-rank adaptation (LoRA) is a parameter-efficient fine-tuning (PEFT) method widely used in large language models (LLMs). It approximates the update of a pretrained weight matrix $W\\in\\mathbb{R}^{m\\times n}$ by the product of two low-rank matrices, $BA$, where $A \\in\\mathbb{R}^{r\\times n}$ and $B\\in\\mathbb{R}^{m\\times r} (r\\ll\\min\\{m,n\\})$. Increasing the dimension $r$ can raise the rank of LoRA weights (i.e., $BA$), which typically improves fine-tuning performance but also significantly increases the number of trainable parameters. In this paper, we propose Block Diversified Low-Rank Adaptation (BoRA), which improves the rank of LoRA weights with a small number of additional parameters. Specifically, BoRA treats the product $BA$ as a block matrix multiplication, where $A$ and $B$ are partitioned into $b$ blocks along the columns and rows, respectively (i.e., $A=[A_1,\\dots,A_b]$ and $B=[B_1,\\dots,B_b]^\\top$). Consequently, the product $BA$ becomes the concatenation of the block products $B_iA_j$ for $i,j\\in[b]$. To enhance the diversity of different block products, BoRA introduces a unique diagonal matrix $Σ_{i,j} \\in \\mathbb{R}^{r\\times r}$ for each block multiplication, resulting in $B_i Σ_{i,j} A_j$. By leveraging these block-wise diagonal matrices, BoRA increases the rank of LoRA weights by a factor of $b$ while only requiring $b^2r$ additional parameters. Extensive experiments across multiple datasets and models demonstrate the superiority of BoRA, and ablation studies further validate its scalability."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f910ba49427713ebf52bb99c",
+            "url": "https://openreview.net/forum?id=nZeVKeeFYf9"
+          },
+          "b": {
+            "paper_id": "paper-3f38f882cc1a75f52dc53aaf",
+            "url": "https://openreview.net/forum?id=eUMJXFgMjM"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "de97aef97511e587efbebdef0d458d518e1f2efa2962f4eb33c02ca0df91e0f2"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-b3cddd948c1d8d8fc644d5cf",
+        "task_sha256": "de97aef97511e587efbebdef0d458d518e1f2efa2962f4eb33c02ca0df91e0f2",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "BoRA analyzes its relationship to LoRA and increases the rank of LoRA weights with few extra parameters.",
+          "inherited": "Adapting a frozen pretrained model by training low-rank update matrices.",
+          "changed": "It introduces a block-diversified adaptation method that increases update rank.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In this section, we analyze the relationships between BoRA, LoRA [8], and MELoRA [26]."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this paper, we propose Block Diversified Low-Rank Adaptation (BoRA), which improves the rank of LoRA weights with a small number of additional parameters."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Lora: Low-rank adaptation of large language"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f910ba49427713ebf52bb99c",
+              "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "origin_url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+              "url": "https://arxiv.org/pdf/2106.09685",
+              "document_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "retrieved_at": "2026-11-30T03:48:53.190175+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+              "text_sha256": "f3b815eed27c7e1ef5fb37125a95f7ec072faa340e60ec986dcd03c32a2e4306",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3f38f882cc1a75f52dc53aaf",
+              "paper_title": "BoRA: Towards More Expressive Low-Rank Adaptation with Block Diversity",
+              "origin_url": "https://openreview.net/forum?id=eUMJXFgMjM",
+              "url": "https://arxiv.org/pdf/2508.06953",
+              "document_sha256": "c6f821d49c12e2368a4bd06ab198e88d2ee99689f263baad77eade34832857db",
+              "retrieved_at": "2026-11-30T03:48:53.399218+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "In this section, we analyze the relationships between BoRA, LoRA [8], and MELoRA [26].",
+              "text_sha256": "d067715f987f0a3e6e2aff8714cbdfe2a27059a132578437a91b702414e6405c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3f38f882cc1a75f52dc53aaf",
+              "paper_title": "BoRA: Towards More Expressive Low-Rank Adaptation with Block Diversity",
+              "origin_url": "https://openreview.net/forum?id=eUMJXFgMjM",
+              "url": "https://arxiv.org/pdf/2508.06953",
+              "document_sha256": "c6f821d49c12e2368a4bd06ab198e88d2ee99689f263baad77eade34832857db",
+              "retrieved_at": "2026-11-30T03:48:53.399218+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this paper, we propose Block Diversified Low-Rank Adaptation (BoRA), which improves the rank of LoRA weights with a small number of additional parameters.",
+              "text_sha256": "b4886f3cc34b01fb79985ab6d2413f409d266cc3abd9c1aba0690d4269ea02e3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3f38f882cc1a75f52dc53aaf",
+              "paper_title": "BoRA: Towards More Expressive Low-Rank Adaptation with Block Diversity",
+              "origin_url": "https://openreview.net/forum?id=eUMJXFgMjM",
+              "url": "https://arxiv.org/pdf/2508.06953",
+              "document_sha256": "c6f821d49c12e2368a4bd06ab198e88d2ee99689f263baad77eade34832857db",
+              "retrieved_at": "2026-11-30T03:48:53.399218+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Lora: Low-rank adaptation of large language",
+              "text_sha256": "31057519bf3526d2656302dc5b4f0b8b7c89c2f57095b9f7f9ed4a58ea71d599",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "fa6234c5378f1e5269c1f5eca4960905639aac0396afad5a202e478a8737df46"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "4fd14eb712b68152dc968e528ca1d9e4a0e07a4a8539de3d4f97eb9d29785a5d",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-01T02:29:04.245049+00:00"
+  }
+}
