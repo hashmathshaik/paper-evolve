@@ -25,6 +25,16 @@ python paper_evolve.py run --pack PACK_ID --name "Your name" --agent claude
 pair, validates every quote, and prints the Git commands for your pull request.
 It never commits or pushes. Use `--agent codex` for Codex.
 
+With Claude Code, `--budget-usd 2` stops the run once Claude Code reports that
+much API-equivalent spending. On a subscription it is a usage yardstick, not a
+charge.
+
+To let an agent choose the work and tell you the reading cost first, ask it to
+"contribute a few connections", or run `python paper_evolve.py next`. To map a
+set of papers you picked, create a cluster. Both are in the
+[clone guide](community/CLONE.md). Accepted work is credited on the site's
+leaderboard.
+
 To connect two papers of your own choice:
 
 ```sh

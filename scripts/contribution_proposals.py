@@ -17,9 +17,17 @@ VENUES = {'aclanthology.org': 'ACL Anthology', 'openreview.net': 'ICLR', 'papers
 compact = lambda text: ''.join(c.casefold() for c in text if c.isalnum())
 
 
+_CORPUS = {}
+
+
 def corpus(root=ROOT):
+    """The collection as (records, raw rows). Kept per file state: validating thousands of proposals reads 22 MB once, not once each."""
     path = Path(root) / 'evolve/corpus.json'
-    return read_records('corpus', input_path=path), json.loads(path.read_text())
+    stat = path.stat()
+    key = (str(path), stat.st_mtime_ns, stat.st_size)
+    if _CORPUS.get('key') != key:
+        _CORPUS.update(key=key, value=(read_records('corpus', input_path=path), json.loads(path.read_text())))
+    return _CORPUS['value']
 
 
 def find(query, records, raw):
@@ -64,7 +72,17 @@ def build(a, b, records, raw, root=ROOT):
             'tasks': [task]}
 
 
-def propose(earlier, later, root=ROOT):
+def issued(root=ROOT):
+    """Every pair that already has a task: (earlier ID, later ID) -> (pack name, task ID). One pass over the packs."""
+    found = {}
+    for path in sorted((Path(root) / 'community/tasks').glob('*.json')):
+        for task in C.read_json(path)['tasks']:
+            found.setdefault((task['a'], task['b']), (path.stem, task['id']))
+    return found
+
+
+def propose(earlier, later, root=ROOT, known=None):
+    """known: pairs the caller already ruled out as new, to skip rescanning every pack and acceptance."""
     root = Path(root)
     records, raw = corpus(root)
 
@@ -81,11 +99,12 @@ def propose(earlier, later, root=ROOT):
         raise ValueError('The earlier paper must be from an earlier year than the later one; swap them or pick another pair.')
     pack = build(a, b, records, raw, root)
     task = pack['tasks'][0]
-    for path in sorted((root / 'community/tasks').glob('*.json')):
-        if any((t['a'], t['b']) == (task['a'], task['b']) for t in C.read_json(path)['tasks']):
-            raise ValueError(f'This pair is already a task in pack {path.stem}. Use: start --pack {path.stem} --task {task["id"]}')
-    if (task['a'], task['b']) in C.load_approved(root / 'community/approved'):
-        raise ValueError('This pair has already been accepted into the graph.')
+    if known is None:
+        existing = issued(root).get((task['a'], task['b']))
+        if existing:
+            raise ValueError(f'This pair is already a task in pack {existing[0]}. Use: start --pack {existing[0]} --task {task["id"]}')
+        if (task['a'], task['b']) in C.load_approved(root / 'community/approved'):
+            raise ValueError('This pair has already been accepted into the graph.')
     path = root / 'community/tasks' / ('proposal-' + task['id'][5:] + '.json')
     atomic_json(path, pack)
     return {'pack': path.stem, 'path': path.relative_to(root).as_posix(), 'task_id': task['id'],

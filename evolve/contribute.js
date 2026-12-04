@@ -1,6 +1,6 @@
-import { readableText } from './text-format.js?v=cbfeddca69cf';
-import { repositoryInfo } from './contribution-repository.js?v=cbfeddca69cf';
-import { loadCorpus, venueName } from './paper-data.js?v=cbfeddca69cf';
+import { readableText } from './text-format.js?v=5db870086fb2';
+import { repositoryInfo } from './contribution-repository.js?v=5db870086fb2';
+import { loadCorpus, venueName } from './paper-data.js?v=5db870086fb2';
 const $ = id => document.getElementById(id),
   fmt = n => Number(n).toLocaleString();
 let catalog = null,
@@ -335,6 +335,21 @@ $('copy-clone').onclick = async () => {
     $('kit-status').textContent = 'Select and copy the commands above.';
   }
 };
+function quickPrompt() {
+  const where = repository ? repository.url : 'the Paper Evolve repository on GitHub';
+  $('quick-prompt').value =
+    `Help me contribute to Paper Evolve (${where}). Clone my fork of it, or use the clone I already have, and read AGENTS.md. Then run: python3 paper_evolve.py next --name "MY NAME" --tool "<your exact agent and model>" and add --topic WORDS for an area I care about. Tell me the reading cost it reports, review the pairs by following the steps it prints, and show me the prepared pull request. Do not push or open the pull request until I say so.`;
+}
+$('copy-quick').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('quick-prompt').value);
+    $('quick-status').textContent = 'Prompt copied. Put your name in, then paste it into Claude Code or Codex.';
+  } catch {
+    $('quick-prompt').focus();
+    $('quick-prompt').select();
+  }
+};
+quickPrompt();
 async function loadRepository() {
   let config = {};
   try {
@@ -342,6 +357,7 @@ async function loadRepository() {
     if (response.ok) config = await response.json();
   } catch {}
   repository = repositoryInfo(config, location.href);
+  quickPrompt();
   if (repository) {
     $('fork-repository').href = repository.forkURL;
     $('fork-repository').hidden = false;

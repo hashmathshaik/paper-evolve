@@ -1,4 +1,4 @@
-import { loadCorpus } from './paper-data.js?v=cbfeddca69cf';
+import { loadCorpus } from './paper-data.js?v=5db870086fb2';
 /** Static Model predictions and Voyage similarity. References alone never imply evolution. */
 const VENUE = { neurips: 'NeurIPS', icml: 'ICML', iclr: 'ICLR', acl: 'ACL', emnlp: 'EMNLP', naacl: 'NAACL' };
 const SHOW = 0.85;

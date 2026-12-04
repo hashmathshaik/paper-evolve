@@ -68,14 +68,14 @@ Decisions: {result['decisions']} ({result['positive_edges']} positive proposals)
 ## Validation
 
 The workspace check passed before export.
-Run `python scripts/community_edges.py check` before committing.
+The repository-wide check runs on the pull request.
 
 Exact source quotes and task fingerprints were validated. This submission has
 not been accepted into the graph or marked human verified. A maintainer should
 review the sources before accepting it.
 '''
     (destination / 'PULL_REQUEST.md').write_text(body)
-    commands = [f'git switch -c {shlex.quote(branch)}', 'python scripts/community_edges.py check',
+    commands = [f'git switch -c {shlex.quote(branch)}',
                 'git add -- ' + ' '.join(shlex.quote(f) for f in files), f'git commit -m {shlex.quote(title)}',
                 f'git push -u origin {shlex.quote(branch)}']
     where = settings['pulls_url'] or 'the Paper Evolve repository on GitHub'

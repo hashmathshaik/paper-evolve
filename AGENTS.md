@@ -1,5 +1,16 @@
 # Paper Evolve
 
+Quickest path for a contribution: run
+`python3 paper_evolve.py next --name "CONTRIBUTOR" --tool "YOUR EXACT AGENT AND MODEL"`
+and follow the steps it prints. It prepares a few open pairs, reports the
+reading cost in tokens and notes work already claimed by open pull requests.
+Tell the contributor that cost before reading. On Windows the command is
+`python`. The workspace `PROMPT.md` carries the review rules, so you do not
+need to read the guides first. After `fetch`, run `read --citing` to see where
+the later paper cites the earlier one before reading any paper in full. `pr`
+is the last step; the repository-wide check runs in CI. Claude Code users can
+type `/connect`. The numbered rules below still apply.
+
 For research-edge contributions:
 
 1. Read `community/CLONE.md` and `community/REVIEW_PROMPT.md`.

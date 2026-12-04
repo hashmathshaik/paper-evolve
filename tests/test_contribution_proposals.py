@@ -105,13 +105,13 @@ class ProposedPairsAndAgentRunner(unittest.TestCase):
         prefix = G.tool_prefix(self.root)
         claude = G.command('claude', self.root, 'PROMPT', prefix, 'some-model')
         allowed = claude[claude.index('--allowedTools') + 1:claude.index('--model')]
-        self.assertEqual([a for a in allowed if a.startswith('Bash')], [f'Bash({prefix} {name}:*)' for name in ('fetch', 'cite', 'check')])
+        self.assertEqual([a for a in allowed if a.startswith('Bash')], [f'Bash({prefix} {name}:*)' for name in ('fetch', 'read', 'cite', 'check')])
         self.assertNotIn('bypassPermissions', claude)
         codex = G.command('codex', self.root, 'PROMPT', prefix)
         self.assertEqual(codex[codex.index('-s') + 1], 'workspace-write')
         self.assertNotIn('--dangerously-bypass-approvals-and-sandbox', codex)
         for name in ('push', ' pr ', ' api '):
-            self.assertNotIn(name, G.instructions(prefix).split('only commands you may run')[1].split('fetch writes')[0])
+            self.assertNotIn(name, G.instructions(prefix).split('only commands you may run')[1].split('After fetch')[0])
 
 
 if __name__ == '__main__':

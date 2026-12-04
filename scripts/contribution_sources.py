@@ -88,6 +88,7 @@ def pdf_url(url, fetch=get):
     links = Links();links.feed(body.decode('utf-8','replace'))
     for href in links.urls:
         candidate = parse.urljoin(final, href)
+        if candidate.startswith('http://'):candidate = 'https://' + candidate[7:]  # PMLR links its PDFs over http
         if parse.urlsplit(candidate).path.lower().endswith('.pdf'):
             try:return official_url(candidate)
             except ValueError:continue
@@ -125,11 +126,14 @@ def fetch_papers(destination, identity, side='both', url=None, file=None, fetch=
     research = destination / 'research';documents = research / 'documents';documents.mkdir(parents=True,exist_ok=True)
     index_path = research / 'index.json'
     index = json.loads(index_path.read_text()) if index_path.exists() else {}
-    results = []
-    for role in (['a','b'] if side == 'both' else [side]):
+    def one(role):
         key = identity + ':' + role
         source = url or task['sources'][role]['url']
         cached = False
+        if not url and not file and key not in index:
+            for other in index.values():  # the same paper fetched for another task in this workspace
+                known = json.loads((documents/(other+'.json')).read_text())
+                if known['paper_id'] == task[role] and known['origin_url'] == task['sources'][role]['url']:index[key] = other;break
         if not url and not file and key in index:
             old_hash = index[key]
             if not re.fullmatch(r'[a-f0-9]{64}',old_hash):raise ValueError('Invalid cached PDF fingerprint.')
@@ -165,9 +169,98 @@ def fetch_papers(destination, identity, side='both', url=None, file=None, fetch=
         text_path.write_text('\n\n'.join(f'--- PDF PAGE {i} ---\n{text}' for i,text in enumerate(pages,1)))
         index[key] = document_hash
         atomic_json(index_path,index)
-        results.append({'side':role,'pages':len(pages),'pdf':str(pdf_path),'text':str(text_path),
-                        'url':final,'document_sha256':document_hash,'cached':cached})
-    return {'task_id':identity,'documents':results,'published':False}
+        return {'side':role,'pages':len(pages),'tokens':sum(map(len,pages))//4,'pdf':str(pdf_path),'text':str(text_path),
+                'url':final,'document_sha256':document_hash,'cached':cached}
+
+    results, failed = [], []
+    for role in (['a','b'] if side == 'both' else [side]):
+        try:results.append(one(role))
+        except ValueError as exc:  # one paper failing must not hide the other
+            failed.append({'side':role,'error':str(exc),'source':task['sources'][role]['url'],
+                           'retry':f'fetch --workspace WORKSPACE --task {identity} --side {role} --url PDF_URL  (the arXiv PDF of the same paper is accepted; OpenReview often refuses automated downloads)'})
+    if not results:raise ValueError('; '.join(f"paper {f['side']}: {f['error']}" for f in failed))
+    return {'task_id':identity,'documents':results,'failed':failed,'published':False,
+            'next':'Before reading a whole paper, run: read --task TASK --citing (where B cites A), then read --side a|b --find WORDS or --pages N-M.'}
+
+
+def fetched(destination, identity, side):
+    destination = Path(destination);task,_ = selected_task(destination,identity)
+    index_path = destination/'research/index.json'
+    index = json.loads(index_path.read_text()) if index_path.exists() else {}
+    documents = destination/'research/documents'
+    saved = [json.loads((documents/(value+'.json')).read_text()) for key,value in index.items()
+             if key == identity+':'+side] or [d for d in (json.loads((documents/(value+'.json')).read_text()) for value in index.values())
+                                              if d['paper_id'] == task[side]]  # the same paper fetched for another task
+    if not saved:raise ValueError(f'Paper {side} of this task is not downloaded yet. Run: fetch --workspace WORKSPACE --task {identity} --side {side}')
+    return task, saved[0]['pages']
+
+
+def windows(pages, pattern, most=25, around=320):
+    """Excerpts around each match, cut at word boundaries and merged when they overlap. Text is exactly as cite will check it."""
+    hits = []
+    for number,text in enumerate(pages,1):
+        last = -1
+        for match in re.finditer(pattern,text,re.I):
+            start,end = max(0,match.start()-around),min(len(text),match.end()+around)
+            if start <= last and hits and hits[-1]['page']==number:
+                hits[-1]['text'] = text[hits[-1]['start']:end].rsplit(' ',1)[0] if end<len(text) else text[hits[-1]['start']:]
+            else:
+                cut = text.find(' ',start)+1 if start else 0
+                hits.append({'page':number,'start':cut,'text':text[cut:end].rsplit(' ',1)[0] if end<len(text) else text[cut:]})
+            last = end
+            if len(hits) >= most:break
+    return [{'page':h['page'],'text':h['text']} for h in hits[:most]]
+
+
+def citation_markers(pages, title, year):
+    """How paper B refers to paper A in its running text: '[18]' or 'Surname … 2019'. None when A is not in B's references.
+
+    The reference entry is found by A's title. A number just before it gives the
+    bracket marker. Otherwise a surname counts only when the running text cites
+    'Surname … year' and that surname also opens the entry, so a namesake cited
+    for a different paper of the same year is not picked up unless both hold.
+    """
+    words = re.findall(r'\w+',title)
+    entry = re.compile(r'[\W_]*'.join(re.escape(w) for w in words),re.I)
+    found = [(n,m) for n,text in enumerate(pages,1) for m in entry.finditer(text)]
+    if not found:return None
+    number,match = found[-1]  # the reference list comes after any mention in the body
+    before = pages[number-1][max(0,match.start()-400):match.start()]
+    numbered = re.findall(r'\[(\d{1,3})\]',before)
+    if numbered:return {'reference_page':number,'style':'numbered','patterns':[r'\[(?:[^\]]*[,;\s–-])?'+numbered[-1]+r'(?:[,;\s–-][^\]]*)?\]']}
+    body = ' '.join(pages)
+    cited = set(re.findall(r'([A-Z][A-Za-z\'’-]{2,})(?: et al\.?| and [A-Z][\w\'’-]+| & [A-Z][\w\'’-]+)?,? \(?'+str(year)+r'[a-z]?\b',body))
+    surnames = [name for name in cited if re.search(r'(?<![\w-])'+re.escape(name)+r'(?![\w-])',before)]
+    if not surnames:return {'reference_page':number,'style':'unknown','patterns':[]}
+    return {'reference_page':number,'style':'author-year',
+            'patterns':[r'(?<![\w-])'+re.escape(name)+r'(?: et al\.?| and [A-Z][\w\'’-]+| & [A-Z][\w\'’-]+)?,? \(?'+str(year)+r'[a-z]?\b' for name in surnames]}
+
+
+def read_paper(destination, identity, side='b', pages=None, find=None, citing=False):
+    """Read a fetched paper in pieces: a page range, every mention of some words, or where B cites A."""
+    if citing:
+        task,text = fetched(destination,identity,'b')
+        paper = task['state']['paper_a']
+        markers = citation_markers(text,paper['title'],paper['year'])
+        if markers is None:
+            return {'task_id':identity,'cited':False,'note':"The earlier paper's title was not found in the later paper's text, so it is probably not in its references. Check with --find before concluding."}
+        last = markers['reference_page']
+        hits = [h for pattern in markers['patterns'] for h in windows(text,pattern)]
+        hits = [h for h in sorted(hits,key=lambda h:h['page']) if h['page'] < last or markers['style']!='numbered'][:25]
+        return {'task_id':identity,'cited':True,'style':markers['style'],'reference_page':last,'mentions':hits,
+                'note':'Excerpts are exact page text; quote from them with cite. A paper cited only inside a list of several is weak evidence.' if hits
+                       else 'The reference entry was found but no in-text citation was matched. Use --find with an author surname.'}
+    task,text = fetched(destination,identity,side)
+    if find:
+        return {'task_id':identity,'side':side,'mentions':windows(text,r'\s+'.join(re.escape(w) for w in find.split()))}
+    if pages:
+        match = re.fullmatch(r'(\d+)(?:-(\d+))?',pages)
+        if not match:raise ValueError('Give pages as N or N-M.')
+        first,last = int(match[1]),int(match[2] or match[1])
+        if not 1 <= first <= last <= len(text):raise ValueError(f'This paper has pages 1-{len(text)}.')
+        return {'task_id':identity,'side':side,'pages':[{'page':n,'text':text[n-1]} for n in range(first,last+1)]}
+    return {'task_id':identity,'side':side,'title':task['state']['paper_'+side]['title'],
+            'pages':[{'page':n,'tokens':len(t)//4} for n,t in enumerate(text,1)],'tokens':sum(map(len,text))//4}
 
 
 def augment(task, material):
@@ -204,7 +297,7 @@ def augment(task, material):
     return state
 
 
-def cite(destination, identity, side, page, kind, quote_file):
+def cite(destination, identity, side, page, kind, quote_file=None, quote=None):
     destination = Path(destination);task,envelope = selected_task(destination,identity)
     if side not in {'a','b'} or kind not in {'passage','citation'} or (side=='a' and kind=='citation'):
         raise ValueError('Use passage for A; passage or citation for B.')
@@ -218,7 +311,8 @@ def cite(destination, identity, side, page, kind, quote_file):
     if compact(task['state']['paper_'+side]['title']) not in compact(' '.join(pages)[:20000]):
         raise ValueError('PDF title does not match the selected paper.')
     if type(page) is not int or not 1<=page<=len(pages):raise ValueError('Physical PDF page is outside the document.')
-    quote = normalize(Path(quote_file).read_text())
+    if (quote is None) == (quote_file is None):raise ValueError('Give the quote with --quote or --quote-file, not both.')
+    quote = normalize(quote if quote is not None else Path(quote_file).read_text())
     if not 16<=len(quote)<=16000 or quote not in normalize(pages[page-1]):
         raise ValueError('Quote is not an exact excerpt of that extracted PDF page.')
     rows = envelope['submission']['decisions'];row = next((r for r in rows if r['task_id']==identity),None)

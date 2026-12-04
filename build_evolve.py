@@ -8,6 +8,10 @@ from community_edges import export_static
 export_static()
 from evolution_starters import export as export_starters
 export_starters(root)
+from contributors import export as export_contributors
+export_contributors(root)
+from contribution_clusters import export as export_clusters
+export_clusters(root)
 from scripts.ui_assets import version_ui
 version_ui(root)
 from contribution_packs import bundles
@@ -24,7 +28,7 @@ out=root/'dist'
 if out.exists():
     shutil.rmtree(out)
 out.mkdir()
-for name in ['index.html','contribute.html','fonts','assets','LICENSE','EVOLVE.md','CONTRIBUTING.md','README.md','docs/MAINTAINING.md','docs/decisions']:
+for name in ['index.html','contribute.html','leaderboard.html','clusters.html','llms.txt','fonts','assets','LICENSE','EVOLVE.md','CONTRIBUTING.md','README.md','docs/MAINTAINING.md','docs/decisions']:
     src=root/name
     if src.is_dir():
         shutil.copytree(src,out/name)
@@ -33,7 +37,7 @@ for name in ['index.html','contribute.html','fonts','assets','LICENSE','EVOLVE.m
         shutil.copy2(src,out/name)
 community=root/'community'
 if community.exists():
-    for name in ['tasks','bundles','REVIEW_PROMPT.md','API.md','CLONE.md','RESEARCH.md','PAPERS.md','venues.json','decision.schema.json','submission-template.json','task-manifest.json']:
+    for name in ['tasks','bundles','clusters','embeddings.json','REVIEW_PROMPT.md','API.md','CLONE.md','RESEARCH.md','PAPERS.md','venues.json','decision.schema.json','submission-template.json','task-manifest.json']:
         src=community/name
         if src.is_dir():shutil.copytree(src,out/'community'/name)
         elif src.exists():

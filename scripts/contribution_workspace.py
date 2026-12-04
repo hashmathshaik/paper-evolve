@@ -12,28 +12,46 @@ def manifest(root=ROOT, refresh=False):
     path = Path(root) / 'community/task-manifest.json'
     document = C.read_json(path) if path.exists() else {'packs': []}
     if refresh:
+        touched = {identity for identity, _ in taken(root)}
         for entry in document['packs']:
-            pack = C.read_json(resolve_pack(entry['id'], root))
-            available = available_tasks(entry['id'], pack, root, entry.get('available_task_ids'))
+            published = entry.get('available_task_ids')
+            if published is not None and touched.isdisjoint(published):  # nothing new here: skip reading the pack
+                entry.update(available_tasks=len(published))
+                continue
+            available = available_tasks(entry['id'], C.read_json(pack_path(entry, root)), root, published)
             entry.update(available_tasks=len(available), available_task_ids=available)
     return document
+
+
+_TAKEN = {}
+
+
+def taken(root=ROOT):
+    """Every (task ID, evidence fingerprint) already submitted or accepted. Each file is read once."""
+    folders = [Path(root) / 'community/submissions', Path(root) / 'community/approved']
+    paths = [sorted(folder.glob('*.json')) for folder in folders]
+    key = (str(root), tuple((len(found), folder.stat().st_mtime_ns if folder.exists() else 0) for found, folder in zip(paths, folders)))
+    if _TAKEN.get('key') != key:
+        rows = set()
+        for path in paths[0] + paths[1]:
+            rows.update((row['task_id'], row['task_sha256']) for row in C.read_json(path)['submission']['decisions'])
+        _TAKEN.update(key=key, rows=rows)
+    return _TAKEN['rows']
 
 
 def available_tasks(pack_id, pack, root=ROOT, published=None):
     """A clone sees committed submissions even when its catalog is older."""
     tasks = C.task_index(pack)
-    available = set(tasks) if published is None else set(tasks).intersection(published)
-    for path in (Path(root) / 'community/submissions').glob('*.json'):
-        document = C.read_json(path)
-        if document.get('pack') != pack_id:continue
-        for row in C.validate_submission(pack, document['submission']):available.discard(row['task_id'])
-    for path in (Path(root) / 'community/approved').glob('*.json'):
-        document = C.read_json(path)
-        C.validate_submission(document['pack'], document['submission'])
-        for row in document['submission']['decisions']:
-            identity = row['task_id']
-            if identity in tasks and row['task_sha256'] == tasks[identity]['sha256']:available.discard(identity)
-    return [identity for identity in tasks if identity in available]
+    done = taken(root)
+    return [identity for identity in tasks if (published is None or identity in published)
+            and (identity, tasks[identity]['sha256']) not in done]
+
+
+def pack_path(entry, root=ROOT):
+    target = (Path(root) / 'community' / entry['path']).resolve()
+    if not target.is_relative_to((Path(root) / 'community/tasks').resolve()):
+        raise ValueError('Pack path must be inside community/tasks.')
+    return target
 
 
 def resolve_pack(value, root=ROOT):
@@ -42,15 +60,25 @@ def resolve_pack(value, root=ROOT):
         return path
     for pack in manifest(root)['packs']:
         if pack['id'] == value:
-            target = (Path(root) / 'community' / pack['path']).resolve()
-            if not target.is_relative_to((Path(root) / 'community/tasks').resolve()):
-                raise ValueError('Pack path must be inside community/tasks.')
-            return target
+            return pack_path(pack, root)
     # Packs added after the catalog snapshot (for example a proposed pair) are found by name.
     direct = Path(root) / 'community/tasks' / (str(value) + '.json')
     if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,120}', str(value)) and direct.is_file():
         return direct
     raise ValueError('Unknown pack. Run the list command to choose one.')
+
+
+# Median fetched paper: 61,635 characters over 54,881 papers downloaded by the fetch command; ~4 characters a token.
+PAPER_TOKENS = 15_400
+
+
+def reading_tokens(task):
+    """Tokens to read one pair once: the prepared evidence alone, and with both full papers fetched.
+
+    Reading only. An agent's own turns, tool calls and re-reads come on top.
+    """
+    prepared = len(json.dumps(task['state'], ensure_ascii=False)) // 4
+    return {'prepared_evidence': prepared, 'with_full_papers': prepared + 2 * PAPER_TOKENS}
 
 
 def blank_decision():

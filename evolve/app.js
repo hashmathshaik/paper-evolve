@@ -1,15 +1,15 @@
-import { createLatestTask } from './ui-task.js?v=cbfeddca69cf';
-import { readableText } from './text-format.js?v=cbfeddca69cf';
-import { renderMath } from './math.js?v=cbfeddca69cf';
-import { createViewport } from './viewport.js?v=cbfeddca69cf';
-import { routeConnections, wireMovableCards } from './graph-layout.js?v=cbfeddca69cf';
-import { createEvolutionHome } from './evolution-home.js?v=cbfeddca69cf';
-import { evolutionHash, parseRoute, paperURL } from './evolution-route.js?v=cbfeddca69cf';
-import { buildNeighbourhood } from './neighbourhood.js?v=cbfeddca69cf';
-import { createDiscoverySearch } from './discovery-search.js?v=cbfeddca69cf';
-import { createPaperReader } from './paper-reader.js?v=cbfeddca69cf';
-import { CARD, STAGE } from './graph-layout.js?v=cbfeddca69cf';
-import { createWorkspace } from './workspace.js?v=cbfeddca69cf';
+import { createLatestTask } from './ui-task.js?v=5db870086fb2';
+import { readableText } from './text-format.js?v=5db870086fb2';
+import { renderMath } from './math.js?v=5db870086fb2';
+import { createViewport } from './viewport.js?v=5db870086fb2';
+import { routeConnections, wireMovableCards } from './graph-layout.js?v=5db870086fb2';
+import { createEvolutionHome } from './evolution-home.js?v=5db870086fb2';
+import { evolutionHash, parseRoute, paperURL } from './evolution-route.js?v=5db870086fb2';
+import { buildNeighbourhood } from './neighbourhood.js?v=5db870086fb2';
+import { createDiscoverySearch } from './discovery-search.js?v=5db870086fb2';
+import { createPaperReader } from './paper-reader.js?v=5db870086fb2';
+import { CARD, STAGE } from './graph-layout.js?v=5db870086fb2';
+import { createWorkspace } from './workspace.js?v=5db870086fb2';
 const workspace = createWorkspace();
 function engage() {
   document.body.classList.add('engaged');
@@ -487,7 +487,7 @@ function switchView(v, { writeHistory = true, cancelTask = true } = {}) {
   }
 }
 document.querySelectorAll('[data-view]').forEach(button => (button.onclick = () => switchView(button.dataset.view)));
-import { createLibrary } from './library.js?v=cbfeddca69cf';
+import { createLibrary } from './library.js?v=5db870086fb2';
 const openLibrary = createLibrary({
   openEvolution,
   selectPaper(record) {

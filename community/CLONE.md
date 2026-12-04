@@ -36,6 +36,118 @@ Open the cloned repository in Claude Code or Codex and give it this prompt:
 For API inference, start with `--method api --tool "Your API model"` and follow
 [API.md](API.md). The same clone, task packs and submission workflow apply.
 
+## Let your agent pick the work
+
+The shortest route. Open the clone in Claude Code or Codex and say "contribute
+a few connections to Paper Evolve". In Claude Code you can also type
+`/connect`. The agent runs:
+
+```sh
+python paper_evolve.py next --name "Your name" --tool "Actual agent / model"
+```
+
+`next` prepares one open pack and prints JSON: the pairs it took, the reading
+cost in tokens, whether an open pull request already covers the pack, and the
+exact commands to run next. `--topic WORDS` narrows it to an area, `--tasks N`
+sets how many pairs to take (default 3), and `--offline` skips the look at open
+pull requests.
+
+The reading cost counts the sources only: the prepared evidence, and that plus
+both full papers at a median of about 15,400 tokens each. Your agent's own
+turns come on top, so treat it as a floor.
+
+## Your own cluster
+
+A cluster is a set of papers you picked to map together. It adds no papers and
+no connections; it gives your agent a bounded place to look.
+
+```sh
+python paper_evolve.py find "words from a title"
+python paper_evolve.py cluster create --name "Model editing" --by "Your name" \
+  --paper "Locating and Editing Factual Associations in GPT" --paper "Mass-Editing Memory in a Transformer"
+python paper_evolve.py cluster show --cluster model-editing
+python paper_evolve.py next --cluster model-editing --name "Your name" --tool "Actual agent / model"
+```
+
+A cluster holds 2 to 200 papers from the collection. `show` ranks its
+earlier-to-later pairs by shared vocabulary so the likeliest links are reviewed
+first; that ranking only orders the work and is never evidence. `create` writes
+`community/clusters/ID.json` and prints the Git steps for its own pull request.
+Merged clusters appear on the site's clusters page.
+
+### Start from one paper
+
+You do not need to know every paper in your area. Name one or two and let the
+tool find the rest:
+
+```sh
+python paper_evolve.py embeddings get
+python paper_evolve.py cluster suggest --paper "Locating and Editing Factual Associations in GPT" --grow 30
+python paper_evolve.py cluster create --name "Model editing" --by "Your name" \
+  --paper "Locating and Editing Factual Associations in GPT" --grow 30
+```
+
+`embeddings get` downloads a 36 MB file of paper embeddings into the ignored
+`work/embeddings/` folder and checks it against the SHA-256 pinned in
+`community/embeddings.json`. With it, `suggest` returns the papers closest to
+any paper you named, out of the whole collection, in about two seconds and with
+nothing to install. Without it, `suggest` still works from the five neighbours
+published for each paper. Look the list over, drop what does not belong, then
+`create`.
+
+### Cluster it your own way
+
+The embeddings are ordinary `.npy` files on the repository's
+[embeddings-v1 release](https://github.com/hashmathshaik/paper-evolve/releases/tag/embeddings-v1):
+`voyage-4-large` vectors of each paper's title and abstract, unit length, one
+row per paper.
+
+| File | Shape | Size |
+| --- | --- | --- |
+| `voyage-4-large-512.i8.npy` | papers × 512, int8 | 36 MB |
+| `voyage-4-large-2048.f16.npy` | papers × 2048, float16 | 290 MB |
+| `ids.json` | the paper ID of each row | 2 MB |
+
+```sh
+python paper_evolve.py embeddings get --full
+```
+
+```python
+import json, numpy as np
+X = np.load('work/embeddings/voyage-4-large-2048.f16.npy').astype('float32')  # (papers, 2048)
+ids = json.load(open('work/embeddings/ids.json'))['ids']                      # ids[i] is the paper of row i
+```
+
+Run k-means, HDBSCAN or anything else over `X`, write the paper IDs of one
+group to a text file, one per line, and turn it into a cluster:
+
+```sh
+python paper_evolve.py cluster create --name "My group" --by "Your name" --file ids.txt
+```
+
+The small file keeps the first 512 dimensions as int8. On 2,000 random papers
+it agrees with the full vectors on 82% of the ten nearest papers, and 99% of
+the true ten are inside its top 30. The float16 file returns the same ten as
+the original float32 vectors. Closeness says two papers are about nearby
+things; it is never evidence of a connection.
+
+## Agents without a terminal
+
+Claude Desktop and other chat apps cannot run commands. Point them at the local
+MCP server in your clone instead. It offers the same actions as tools, runs
+only on your machine and never pushes.
+
+```sh
+claude mcp add paper-evolve -- python3 /path/to/paper-evolve/scripts/mcp_server.py
+codex mcp add paper-evolve -- python3 /path/to/paper-evolve/scripts/mcp_server.py
+```
+
+For Claude Desktop, add the same command under `mcpServers` in its
+configuration file. The tools that only read (search, list, read a paper,
+suggest a cluster, validate) are marked read-only, so a client can run them
+without asking you each time; the ones that write to your clone or download
+something are not.
+
 ## One command with Claude Code or Codex
 
 If the `claude` or `codex` command line tool is installed and signed in, `run`

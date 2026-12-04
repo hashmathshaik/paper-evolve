@@ -1,6 +1,6 @@
-import { loadCorpus, readPaper, venueName } from './paper-data.js?v=cbfeddca69cf';
-import { escapeHTML as esc, readableText } from './text-format.js?v=cbfeddca69cf';
-import { renderMath } from './math.js?v=cbfeddca69cf';
+import { loadCorpus, readPaper, venueName } from './paper-data.js?v=5db870086fb2';
+import { escapeHTML as esc, readableText } from './text-format.js?v=5db870086fb2';
+import { renderMath } from './math.js?v=5db870086fb2';
 const groupLabel = name => (name === 'Unclustered' ? 'Uncategorized research' : name);
 import {
   createLandscapeTimeline,
@@ -9,7 +9,7 @@ import {
   AREA_SHORT,
   HUES,
   NEUTRAL,
-} from './landscape-timeline.js?v=cbfeddca69cf';
+} from './landscape-timeline.js?v=5db870086fb2';
 const scattered = new Set(['Unclustered', 'Specialized / Niche Topics']); // catch-all groups, not real topics
 export function createLibrary({ selectPaper, openEvolution }) {
   let records = null,

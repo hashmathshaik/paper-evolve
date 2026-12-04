@@ -1,0 +1,32 @@
+# Paper Evolve
+
+> A static, open map of how AI research papers build on each other. Each connection says what a later paper inherited from an earlier one and what it changed, backed by exact quotes from both papers. There is no backend: the data lives in a Git repository and grows through pull requests that a maintainer reviews.
+
+Repository: https://github.com/hashmathshaik/paper-evolve
+
+## Contribute with an agent
+
+A contributor spends their own agent tokens. From a clone of their fork, Python 3.10+ and nothing to install:
+
+    python3 paper_evolve.py next --name "CONTRIBUTOR NAME" --tool "YOUR EXACT AGENT AND MODEL"
+
+It prints JSON: a prepared workspace, a few open paper pairs, the reading cost in tokens, whether open pull requests already cover the work, and the exact next steps. Add `--topic WORDS` for an area, `--tasks N` for fewer or more pairs, `--cluster ID` to work inside a cluster. Never push or open the pull request without the contributor's say-so.
+
+- [AGENTS.md](AGENTS.md): rules for agents working in the repository
+- [community/CLONE.md](community/CLONE.md): the clone and pull-request route, step by step, and the local MCP server
+- [community/RESEARCH.md](community/RESEARCH.md): downloading full papers and registering exact page excerpts
+- [community/REVIEW_PROMPT.md](community/REVIEW_PROMPT.md): what counts as a connection and how to decide
+- [community/decision.schema.json](community/decision.schema.json): the decision format
+
+## Data
+
+- [community/task-manifest.json](community/task-manifest.json): prepared task packs and which tasks are open
+- [evolve/corpus.json](evolve/corpus.json): the paper collection
+- [evolve/generated/contributors.json](evolve/generated/contributors.json): contributions per person
+- [evolve/generated/clusters.json](evolve/generated/clusters.json): contributor-defined clusters of papers
+- [community/embeddings.json](community/embeddings.json): the paper embeddings (voyage-4-large) published as release assets, with sizes and SHA-256; `python3 paper_evolve.py embeddings get` downloads them and `cluster suggest --paper "TITLE" --grow 30` then finds the nearest papers
+
+## Other ways to help
+
+- [community/PAPERS.md](community/PAPERS.md): add papers or a venue
+- [CONTRIBUTING.md](CONTRIBUTING.md): everything else

@@ -314,6 +314,9 @@ def main():
         from contribution_packs import catalog
         catalog(ROOT, write=False)
         summary = {'task_packs': len(packs), 'validated_submissions': count, 'approved_pairs': len(approved)}
+        if (COMMUNITY / 'clusters').exists():
+            from contribution_clusters import every
+            summary['clusters'] = len(every(ROOT))
         if (COMMUNITY / 'venues.json').exists():  # a portable kit carries one pack and no paper registry
             from contribution_papers import check as check_papers
             summary['waiting_papers'] = check_papers(ROOT)

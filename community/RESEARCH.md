@@ -37,14 +37,33 @@ not complete identity verification. Supported hosts include arXiv, ACL Anthology
 OpenReview, PMLR, NeurIPS, CVF, JMLR and AAAI. Redirects are checked before being
 followed. Access failures do not authorize bypassing paywalls or browser challenges.
 
+## Read only what you need
+
+A full paper is about 15,000 tokens. Start with where the later paper cites the
+earlier one, which is usually a few hundred:
+
+```sh
+python paper_evolve.py read --workspace work/contributions/PACK_ID --task TASK_ID --citing
+python paper_evolve.py read --workspace work/contributions/PACK_ID --task TASK_ID --side a --find "character net"
+python paper_evolve.py read --workspace work/contributions/PACK_ID --task TASK_ID --side b --pages 3-4
+```
+
+`--citing` finds the earlier paper in the later paper's reference list, works
+out how it is cited (`[12]` or `Carroll et al., 2019`) and prints every in-text
+mention with its page. It reports `cited: false` when the title is not in the
+references at all. Without options, `read` lists the pages and their size. The
+excerpts are the exact page text, so you can quote from them directly.
+
 ## Attach a new quote
 
-Write an exact excerpt from one PDF page into `quote.txt`, then:
+Pass an exact excerpt from one PDF page:
 
 ```sh
 python paper_evolve.py cite --workspace work/contributions/PACK_ID \
-  --task TASK_ID --side b --page 4 --kind citation --quote-file quote.txt
+  --task TASK_ID --side b --page 4 --kind citation --quote "The exact excerpt."
 ```
+
+`--quote-file quote.txt` does the same from a file, for long excerpts.
 
 Use `--kind passage` for an A method passage or a B method/results passage.
 Use `--kind citation` for a B passage establishing the link to A. The command

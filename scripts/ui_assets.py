@@ -6,7 +6,7 @@ VERSION=re.compile(r'(\.(?:js|css))\?v=[A-Za-z0-9_.-]+')
 
 def version_ui(root):
     root=Path(root)
-    paths=[root/'index.html',*([root/'contribute.html'] if (root/'contribute.html').exists() else []),*sorted((root/'evolve').glob('*.js')),*sorted((root/'evolve').glob('*.css'))]
+    paths=[root/'index.html',*[root/name for name in ('contribute.html','leaderboard.html','clusters.html') if (root/name).exists()],*sorted((root/'evolve').glob('*.js')),*sorted((root/'evolve').glob('*.css'))]
     source={path:path.read_text() for path in paths}
     canonical='\0'.join(str(path.relative_to(root))+'\0'+VERSION.sub(r'\1?v=BUILD',text) for path,text in source.items())
     identity=hashlib.sha256(canonical.encode()).hexdigest()[:12]
