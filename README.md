@@ -143,9 +143,10 @@ no model and needs no API keys.
 | `scripts/pipeline/` | Maintainer preparation jobs: abstracts, embeddings, citation data and model-reviewed connections. They need the private `work/` caches. |
 | `build_evolve.py`, `scripts/ui_assets.py` | Packages the site into `dist/`; run by the Pages workflow. |
 | `tests/` | Unit tests for the tools, validators and front-end logic. |
-| `paper_atlas/`, `config/`, `remote_jobs/` | The ingestion adapters, per-venue settings and GPU jobs that built the original collection and its topics. |
+| `config/voyage.json` | Settings for the Voyage embedding job: model, dimensions, spending cap. |
 | `docs/` | Decision logs, reproduction notes, review notes and figures. |
-| `legacy/` | The earlier single-page Paper Atlas and its builders, kept for reference. |
+| `legacy/` | The first version, Paper Atlas, kept for reference: its page builders, the ingestion adapters (`legacy/paper_atlas/`), per-venue settings (`legacy/config/`) and GPU jobs (`legacy/remote_jobs/`) that built the original collection and its topics. The live site does not use it. |
+| `work/` (ignored) | The maintainer's offline workshop: downloaded papers, vectors, computed edges and the reading lane (`work/reading/`). Never published. |
 
 </details>
 

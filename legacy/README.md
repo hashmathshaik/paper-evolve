@@ -10,6 +10,11 @@ site (`index.html`, `contribute.html`, `evolve/`) does not use them.
   `report_cell_sizes.py`, `embed_specter2.py`, `spike_map.py`: clustering experiments.
 - `future_work.md`: notes from that stage.
 
-The scripts expect the ignored `data/` directory and import `paper_atlas` from
-the repository root, so run them from the root with `PYTHONPATH=.`, for example
-`PYTHONPATH=. uv run python legacy/build_frontend.py`.
+- `paper_atlas/`: the ingestion adapters, validation and evaluation code that built the original collection.
+- `config/`: per-venue settings the adapters read (`anthology.toml`, `iclr.toml`, `icml.toml`, `neurips.toml`).
+- `remote_jobs/`: self-contained GPU jobs (embedding, projection, clustering, labelling); see `remote_jobs/RUN.md`.
+- `pyproject.toml`, `uv.lock`: the Python environment for all of the above.
+
+Everything here is self-contained and runs from inside this folder, for example
+`cd legacy && uv sync && uv run python build_frontend.py`. The scripts read and
+write the ignored `legacy/data/` directory.

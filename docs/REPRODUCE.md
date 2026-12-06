@@ -1,8 +1,10 @@
 # Reproducing / refreshing Paper Atlas
 
+This is the first version's pipeline. Its code lives in `legacy/`; run every local command below from inside that folder.
+
 Full pipeline, in order. Ingestion + eval run locally; embedding + heavy
 clustering/projection run on your-gpu-host (GPU) via the push/run/pull pattern
-established across this project (see docs/compute.md and remote_jobs/RUN.md).
+established across this project (see docs/compute.md and legacy/remote_jobs/RUN.md).
 
 ## 1. Ingest (local, ~30 min incl. network)
 
@@ -44,7 +46,7 @@ year's papers next cycle re-embeds only those, not the full corpus.
 
 ## 6. Build + ship (local)
 
-    uv run python legacy/build_frontend.py   # -> index.html, self-contained
+    uv run python build_frontend.py   # -> index.html, self-contained
     # host: GitHub Pages, or any static file server. No backend, no GPU at
     # view-time; see conversation notes: build offline, serve static forever.
 

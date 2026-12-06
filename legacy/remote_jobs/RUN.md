@@ -3,11 +3,11 @@
 ## 1. Push code + corpus (run on the Mac)
 
 ```bash
-rsync -av /path/to/paper-atlas/remote_jobs/ \
+rsync -av /path/to/paper-evolve/legacy/remote_jobs/ \
   youruser@your-gpu-host.example.edu:~/paper_atlas/ \
   -e "ssh -J youruser@your-jump-host.example.edu"
 
-rsync -av /path/to/paper-atlas/data/normalized/ \
+rsync -av /path/to/paper-evolve/legacy/data/normalized/ \
   youruser@your-gpu-host.example.edu:~/paper_atlas/data/normalized/ \
   -e "ssh -J youruser@your-jump-host.example.edu"
 ```

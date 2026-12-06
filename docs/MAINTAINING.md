@@ -170,12 +170,20 @@ what makes the project reproducible and defensible, not just working.
 
 ### Local setup
 
+The site build and the contributor tool need only Python 3 and its standard library:
+
 ```bash
-uv sync          # installs the project's Python environment
+python -m unittest discover -s tests && python build_evolve.py
+```
+
+The first version's pipeline (`legacy/`) has its own environment:
+
+```bash
+cd legacy && uv sync
 ```
 
 Data (`data/`) is gitignored and not checked in; you'll need to run the ingestion
-adapters yourself (`paper_atlas/adapters/`) to build a local corpus, or ask in an issue
+adapters yourself (`legacy/paper_atlas/adapters/`) to build a local corpus, or ask in an issue
 if you need a copy of the processed Parquet files for development.
 
 ### The GPU / remote-job pattern
@@ -183,11 +191,11 @@ if you need a copy of the processed Parquet files for development.
 Several phases (embedding, projection, clustering) are compute-heavy enough that they
 were run on a remote GPU box during development, not the author's laptop
 (`docs/compute.md` has the reasoning; the honest summary is a 4096-dim embedding over
-70k+ papers is a bad time on 8GB of unified memory). The `remote_jobs/` directory holds
+70k+ papers is a bad time on 8GB of unified memory). The `legacy/remote_jobs/` directory holds
 self-contained scripts meant to be pushed to *any* GPU machine and run there. They
 don't depend on the rest of this package, only on the normalized Parquet files.
 
-If you have GPU access: `remote_jobs/RUN.md` shows the push → run → pull pattern.
+If you have GPU access: `legacy/remote_jobs/RUN.md` shows the push → run → pull pattern.
 Genericize the hostnames to your own machine. The ones in earlier project history
 pointed at a specific university lab box and have been scrubbed from this public
 version.
