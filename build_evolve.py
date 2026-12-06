@@ -28,7 +28,7 @@ out=root/'dist'
 if out.exists():
     shutil.rmtree(out)
 out.mkdir()
-for name in ['index.html','contribute.html','leaderboard.html','clusters.html','llms.txt','fonts','assets','LICENSE','EVOLVE.md','CONTRIBUTING.md','README.md','docs/MAINTAINING.md','docs/decisions']:
+for name in ['index.html','contribute.html','leaderboard.html','clusters.html','record.html','llms.txt','fonts','assets','LICENSE','EVOLVE.md','CONTRIBUTING.md','README.md','docs/MAINTAINING.md','docs/decisions']:
     src=root/name
     if src.is_dir():
         shutil.copytree(src,out/name)
@@ -37,7 +37,7 @@ for name in ['index.html','contribute.html','leaderboard.html','clusters.html','
         shutil.copy2(src,out/name)
 community=root/'community'
 if community.exists():
-    for name in ['tasks','bundles','clusters','embeddings.json','REVIEW_PROMPT.md','API.md','CLONE.md','RESEARCH.md','PAPERS.md','venues.json','decision.schema.json','submission-template.json','task-manifest.json']:
+    for name in ['tasks','approved','bundles','clusters','embeddings.json','REVIEW_PROMPT.md','API.md','CLONE.md','RESEARCH.md','PAPERS.md','venues.json','decision.schema.json','submission-template.json','task-manifest.json']:
         src=community/name
         if src.is_dir():shutil.copytree(src,out/'community'/name)
         elif src.exists():

@@ -1,6 +1,6 @@
-import { paragraphsHTML, readableText } from './text-format.js?v=5db870086fb2';
-import { renderMath } from './math.js?v=5db870086fb2';
-import { paperRecord, readPaper, venueName } from './paper-data.js?v=5db870086fb2';
+import { paragraphsHTML, readableText } from './text-format.js?v=e222c32ec09a';
+import { renderMath } from './math.js?v=e222c32ec09a';
+import { paperRecord, readPaper, venueName } from './paper-data.js?v=e222c32ec09a';
 const esc = value =>
   String(value ?? '').replace(
     /[&<>"']/g,
@@ -11,6 +11,13 @@ const safeURL = value => (/^https?:\/\//i.test(value || '') ? value : '');
 const proposeURL = (...records) => {
   const urls = records.map(r => safeURL(paperRecord(r).source_url));
   return urls.every(Boolean) ? 'contribute.html?' + new URLSearchParams(urls.map(u => ['pair', u])) : '';
+};
+// The accepted file behind a community connection, shown as a page.
+const recordURL = edge => {
+  const review = edge.communityReview || {};
+  return /^[a-f0-9]{64}$/.test(review.submission_sha256 || '')
+    ? 'record.html?' + new URLSearchParams({ id: review.submission_sha256, task: review.task_id || '' })
+    : '';
 };
 const metadata = p => [p.year, venueName(p.venue)].filter(Boolean).map(esc).join(' <span aria-hidden="true">·</span> ');
 const evidenceLabel = edge =>
@@ -126,7 +133,7 @@ export function createPaperReader({ container, onEvolution, onSelectPaper, onCon
    <section class="reader-section"><h3>What changed</h3><p>${esc(edge.changed)}</p></section>
    ${edge.motivation ? `<section class="reader-section"><h3>Why they are connected</h3><p>${esc(edge.motivation)}</p></section>` : ''}
    <section class="reader-section"><h3>Supporting evidence</h3>${evidence.length ? evidence.map(item => `<div class="reader-evidence">${item.passage ? `<blockquote>${esc(item.passage)}</blockquote>` : '<p class="reader-empty">A supporting passage hasn’t been added for this one yet.</p>'}${safeURL(item.url) ? `<a href="${esc(item.url)}" target="_blank" rel="noopener">Read source ↗</a>` : ''}${item.section ? `<small>${esc(item.section)}</small>` : ''}</div>`).join('') : '<p class="reader-empty">Supporting passages haven’t been added yet.</p>'}</section>
-   ${!edge.humanVerified && proposeURL(earlier, later) ? `<div class="reader-actions"><a class="reader-propose" href="${esc(proposeURL(earlier, later))}">Review this connection yourself →</a></div>` : ''}
+   ${recordURL(edge) || (!edge.humanVerified && proposeURL(earlier, later)) ? `<div class="reader-actions">${recordURL(edge) ? `<a class="reader-propose" href="${esc(recordURL(edge))}">View the full record →</a>` : ''}${!edge.humanVerified && proposeURL(earlier, later) ? `<a class="reader-propose" href="${esc(proposeURL(earlier, later))}">Review this connection yourself →</a>` : ''}</div>` : ''}
    <details class="reader-provenance"><summary>About this connection</summary><p>${edge.communityReview ? (edge.humanVerified ? 'Community submission reviewed by a human maintainer.' : 'Community submission, checked by an AI assistant.') : isPrediction ? 'Predicted by a model from the papers’ text. You can review it yourself.' : 'This connection is part of the curated research example.'}</p>${edge.verification ? `<p>Agreed by ${esc(edge.verification.proposal_model)} and ${esc(edge.verification.review_model)} in separate source reviews.</p>` : ''}${edge.communityReview ? `<p>Contributor: ${esc(edge.communityReview.contributor.name)}<br>Reviewer: ${esc(edge.communityReview.reviewer)}</p><p>${esc(edge.communityReview.note)}</p>` : ''}${isPrediction ? `<p>${esc(edge.model)} · ${esc(edge.basis?.replaceAll('_', ' '))}<br>Self-assessed confidence: ${Number(edge.confidence).toFixed(2)}.</p>` : ''}</details>
   </article>`;
     wirePapers([earlier, later]);

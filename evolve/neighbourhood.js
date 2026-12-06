@@ -1,4 +1,4 @@
-import { loadCorpus } from './paper-data.js?v=5db870086fb2';
+import { loadCorpus } from './paper-data.js?v=e222c32ec09a';
 /** Static Model predictions and Voyage similarity. References alone never imply evolution. */
 const VENUE = { neurips: 'NeurIPS', icml: 'ICML', iclr: 'ICLR', acl: 'ACL', emnlp: 'EMNLP', naacl: 'NAACL' };
 const SHOW = 0.85;
@@ -7,11 +7,24 @@ let corpus = null,
   meta = null,
   community = null,
   additions = null;
-const shards = new Map();
+const shards = new Map(),
+  communityShards = new Map();
 async function json(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return r.json();
+}
+// One file per 500 papers, fetched the first time one of its papers is opened.
+function shard(cache, folder, k) {
+  if (!cache.has(k))
+    cache.set(
+      k,
+      json(`evolve/generated/${folder}/${String(k).padStart(3, '0')}.json`).catch(error => {
+        cache.delete(k);
+        throw error;
+      }),
+    );
+  return cache.get(k);
 }
 async function load() {
   if (!corpus) {
@@ -19,23 +32,19 @@ async function load() {
     byUrl = new Map(corpus.map((p, i) => [p.u, i]));
   }
   if (!meta) meta = await json('evolve/generated/edges/meta.json');
-  if (!community) community = await json('evolve/generated/community.json');
+  if (!community) community = await json('evolve/generated/community/meta.json');
   if (!additions) additions = await json('evolve/generated/additions.json').catch(() => ({ entries: {} }));
+}
+// Accepted community reviews for one paper. meta.shards lists the files that exist.
+async function communityEntry(i) {
+  const k = Math.floor(i / community.shard_size);
+  return community.shards.includes(k) ? (await shard(communityShards, 'community', k))[i] : undefined;
 }
 // A newly added paper has no embedding yet: its neighbours come from shared wording, and say so.
 async function entry(i) {
-  if (i >= meta.papers) return { c: [], s: additions.entries[i]?.s || [], wording: true, ...community.entries[i] };
-  const k = Math.floor(i / meta.shard_size);
-  if (!shards.has(k))
-    shards.set(
-      k,
-      json(`evolve/generated/edges/${String(k).padStart(3, '0')}.json`).catch(error => {
-        shards.delete(k);
-        throw error;
-      }),
-    );
-  const raw = (await shards.get(k))[i] || { c: [], s: [] },
-    extra = community.entries[i];
+  if (i >= meta.papers) return { c: [], s: additions.entries[i]?.s || [], wording: true, ...(await communityEntry(i)) };
+  const [base, extra] = await Promise.all([shard(shards, 'edges', Math.floor(i / meta.shard_size)), communityEntry(i)]),
+    raw = base[i] || { c: [], s: [] };
   if (!extra) return raw;
   return {
     ...raw,

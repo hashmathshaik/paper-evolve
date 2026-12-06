@@ -219,8 +219,39 @@ def export_static(output=None, corpus_path=None, approved_directory=None):
         human += bool(result['human_verified'])
     payload = {'version': VERSION, 'entries': entries, 'meta': {'approved_pairs': len(approved),
                'positive_edges': positives, 'human_reviewed_edges': human}}
-    atomic_json(output or ROOT / 'evolve/generated/community.json', payload)
+    write_shards(output or ROOT / 'evolve/generated/community', payload)
     return payload
+
+
+SHARD = 500  # papers per file, the same split as evolve/generated/edges
+
+
+def write_shards(directory, payload):
+    """NNN.json holds the papers NNN*500 .. NNN*500+499, one paper per line, so a
+    reader loads one small file and a Git diff shows which papers changed."""
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    groups = {}
+    for key in sorted(payload['entries'], key=int):
+        groups.setdefault(int(key) // SHARD, []).append(key)
+    for path in directory.glob('[0-9]*.json'):
+        if int(path.stem) not in groups:
+            path.unlink()
+    for shard, keys in groups.items():
+        lines = [json.dumps(key) + ':' + json.dumps(payload['entries'][key], ensure_ascii=False, separators=(',', ':'), allow_nan=False) for key in keys]
+        temporary = directory / f'{shard:03d}.json.tmp'
+        temporary.write_text('{\n' + ',\n'.join(lines) + '\n}\n')
+        temporary.replace(directory / f'{shard:03d}.json')
+    meta = {'version': payload['version'], 'shard_size': SHARD, **payload['meta'], 'shards': sorted(groups)}
+    (directory / 'meta.json').write_text(json.dumps(meta) + '\n')
+
+
+def read_shards(directory):
+    """Every paper's entry from a directory written by write_shards."""
+    entries = {}
+    for path in sorted(Path(directory).glob('[0-9]*.json')):
+        entries.update(json.loads(path.read_text()))
+    return entries
 
 
 def main():

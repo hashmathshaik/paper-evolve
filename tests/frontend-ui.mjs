@@ -4,6 +4,7 @@ import {readableText,textHTML,paragraphsHTML} from '../evolve/text-format.js';
 import {evolutionHash,parseRoute} from '../evolve/evolution-route.js';
 import {repositoryInfo} from '../evolve/contribution-repository.js';
 import {routeConnections,CARD} from '../evolve/graph-layout.js';
+import {classify,readRecord} from '../evolve/record-model.js';
 function equal(actual,expected){if(actual!==expected)throw new Error(`Expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`)}
 function check(value,label){if(!value)throw new Error(label)}
 equal(readableText('An \\textit{a priori} model with 10\\% gain and 4\\times speedup.'),'An a priori model with 10% gain and 4× speedup.');
@@ -73,3 +74,16 @@ routes.forEach((route,i)=>{
  routes.slice(0,i).forEach(other=>check(Math.abs(other.label.x-route.label.x)>=60||Math.abs(other.label.y-route.label.y)>=22,'Connection labels must not overlap'));
 });
 print('Connections route around cards on separate tracks with distinct labels.');
+
+// Record viewer: the same quote rule as the validator, and no trust in links from a dropped file.
+const packFile={version:'v',topic:'Topic',tasks:[{id:'edge-1',sha256:'s',a:'pa',b:'pb',state:{paper_a:{title:'Earlier',year:2020,abstract:'An earlier abstract.'},paper_b:{title:'Later',year:2022,abstract:'A later abstract.'},citing_sentence:''},sources:{a:{url:'javascript:alert(1)'},b:{url:'https://example.org/b'}}}]};
+const passage=(id,text)=>({id,paper_title:id[0]==='a'?'Earlier':'Later',origin_url:'https://example.org/'+id[0],url:'https://example.org/'+id[0]+'.pdf',page:3,text,document_sha256:'d'});
+const submissionFile={pack:'proposal-x',submission:{version:'v',contributor:{name:'N',tool:'T',method:'manual'},decisions:[{task_id:'edge-1',task_sha256:'s',decision:{related:true,basis:'explicit_statement',relations:[{type:'Extends',confidence:.9}],reason:'r',inherited:'i',changed:'c',evidence:[{source:'a_passage_research_1',quote:'a quote split\nover two lines'},{source:'b_citation_research_1',quote:'words that are not there'}]},source_material:{passages:[passage('a_passage_research_1','Here is a quote   split over two lines, in context.'),passage('b_citation_research_1','The later paper says something else.')]}}]}};
+equal(classify(packFile),'pack');equal(classify(submissionFile),'submission');equal(classify({pack:packFile,submission:submissionFile.submission,review:{}}),'accepted');equal(classify({hello:1}),null);equal(readRecord([[1,2]]),null);
+const alone=readRecord([submissionFile]),joined=readRecord([submissionFile,packFile]);
+equal(alone.cards[0].earlier.title,'Earlier');equal(alone.cards[0].earlier.year,'');equal(joined.cards[0].earlier.year,2020);
+equal(joined.cards[0].earlier.url,'https://example.org/a');equal(readRecord([packFile]).cards[0].earlier.url,'');equal(joined.cards[0].later.url,'https://example.org/b');
+equal(joined.quotes.found,1);equal(joined.quotes.missing,1);
+equal(joined.cards[0].evidence[0].url,'https://example.org/a.pdf#page=3');equal(joined.cards[0].evidence[1].where,'Page 3 · where it cites the earlier paper');
+equal(readRecord([packFile]).cards[0].decided,false);
+print('Record viewer reads packs, submissions and accepted records.');

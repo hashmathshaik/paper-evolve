@@ -36,7 +36,11 @@ Voyage similarity is a separate discovery layer and does not imply influence.
 
 `evolve/paper-data.js` reads the static corpus and abstract shards.
 `evolve/neighbourhood.js` assembles the selected paper's graph from relationship
-shards and the accepted community overlay. `scripts/evolution_starters.py`
+shards and the accepted community overlay, which is split the same way
+(`evolve/generated/community/NNN.json`, 500 papers per file) so that opening a
+paper fetches one small file. `record.html` shows the accepted record behind a
+community connection, or any dropped task pack or submission, as a page.
+`scripts/evolution_starters.py`
 selects diverse, connected starting papers using those same public artifacts;
 it makes no paid requests and requires no private database on GitHub Pages.
 `evolve/evolution-route.js` preserves paper identity in the fragment URL.

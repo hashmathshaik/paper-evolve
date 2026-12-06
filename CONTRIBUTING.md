@@ -64,6 +64,11 @@ Commit only your exported submission (plus its `proposal-…` pack if you chose
 the pair yourself). A maintainer reads the sources before accepting, and
 accepted connections appear on the site with your name.
 
+To read a task pack, your submission or an accepted record as a page, drop the
+JSON file on the site's [record viewer](record.html). It reads the file in your
+browser and shows the papers, the decision and every quote with a link to its
+source.
+
 ## Add papers or a venue
 
 ```sh

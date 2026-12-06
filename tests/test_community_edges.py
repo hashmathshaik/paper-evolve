@@ -80,17 +80,23 @@ class CommunityReviews(unittest.TestCase):
             corpus.write_text(json.dumps(records))
             approved = root / 'approved'
             C.accept(self.pack, self.submission, approved / 'accepted.json', 'Reviewer', 'human', 'Read the source documents.')
-            overlay = C.export_static(root / 'community.json', corpus, approved)
+            overlay = C.export_static(root / 'community', corpus, approved)
             self.assertEqual(overlay['entries']['0']['overrides'], [1])
             self.assertEqual(overlay['meta']['positive_edges'], 1)
             self.assertTrue(overlay['entries']['0']['c'][0][-1]['human_verified'])
+            # The site reads the shard files, so they must say the same as the returned overlay.
+            self.assertEqual(C.read_shards(root / 'community'), overlay['entries'])
+            meta = json.loads((root / 'community/meta.json').read_text())
+            self.assertEqual((meta['shards'], meta['shard_size'], meta['positive_edges']), ([0], C.SHARD, 1))
+            (root / 'community/007.json').write_text('{}')  # a shard no accepted pair uses any more
             # A reviewed abstention can withdraw an existing paid prediction.
             self.decision.update(related=False, basis='insufficient_evidence', relations=[], inherited='', changed='')
             (approved / 'accepted.json').unlink()
             C.accept(self.pack, self.submission, approved / 'negative.json', 'Reviewer', 'human', 'The passages do not establish inheritance.')
-            overlay = C.export_static(root / 'community.json', corpus, approved)
+            overlay = C.export_static(root / 'community', corpus, approved)
             self.assertEqual(overlay['meta']['positive_edges'], 0)
             self.assertEqual(overlay['entries']['0']['overrides'], [1])
+            self.assertEqual(sorted(p.name for p in (root / 'community').iterdir()), ['000.json', 'meta.json'])
 
 
 if __name__ == '__main__':

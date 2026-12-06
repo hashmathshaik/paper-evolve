@@ -44,8 +44,9 @@ class StartingPapers(unittest.TestCase):
 
     def test_accepted_community_withdrawal_overrides_the_old_prediction(self):
         self.save({'0':{'c':[self.row(1,1)]},'1':{'c':[self.row(0,-1)]}})
-        (self.root/'evolve/generated/community.json').write_text(json.dumps({'entries':{
-            '0':{'c':[],'overrides':[1]},'1':{'c':[],'overrides':[0]}}}))
+        (self.root/'evolve/generated/community').mkdir()
+        (self.root/'evolve/generated/community/000.json').write_text(json.dumps({
+            '0':{'c':[],'overrides':[1]},'1':{'c':[],'overrides':[0]}}))
         result=export(self.root)
         self.assertEqual(result['starters'],[])
         self.assertEqual(result['edges'],0)

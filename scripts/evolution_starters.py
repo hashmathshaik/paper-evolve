@@ -14,8 +14,9 @@ def export(root, limit=6):
     edges = root / 'evolve/generated/edges'
     meta_path = edges / 'meta.json'
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
-    overlay_path = root / 'evolve/generated/community.json'
-    overlay = json.loads(overlay_path.read_text()).get('entries', {}) if overlay_path.exists() else {}
+    overlay = {}
+    for path in sorted((root / 'evolve/generated/community').glob('[0-9]*.json')):
+        overlay.update(json.loads(path.read_text()))
     candidates = []
     edge_count = 0
     for path in sorted(edges.glob('[0-9]*.json')):
