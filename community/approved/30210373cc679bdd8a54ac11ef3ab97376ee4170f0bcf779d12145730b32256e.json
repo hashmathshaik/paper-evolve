@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6742b716060b013e517467d9",
+        "a": "paper-304c665a02a59ec77eea42a0",
+        "b": "paper-938c3e80bf444044117607e1",
+        "state": {
+          "paper_a": {
+            "title": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Large Language Models (LLMs), despite their recent impressive accomplishments, are notably cost-prohibitive to deploy, particularly for applications involving long-content generation, such as dialogue systems and story writing. Often, a large amount of transient state information, referred to as the $\\mathsf{KV}$ $\\mathsf{cache}$, is stored in GPU memory in addition to model parameters, scaling linearly with the sequence length and batch size. In this paper, we introduce a novel approach for implementing the $\\mathsf{KV}$ $\\mathsf{cache}$ which significantly reduces its memory footprint. Our approach is based on the noteworthy observation that a small portion of tokens contributes most of the value when computing attention scores. We call these tokens Heavy Hitters ($\\mathsf{H_2}$). Through a comprehensive investigation, we find that ($i$) the emergence of $\\mathsf{H_2}$ is natural and strongly correlates with the frequent co-occurrence of tokens in the text, and ($ii$) removing them results in significant performance degradation. Based on these insights, we propose Heavy Hitter Oracle ($\\mathsf{H_2O}$), a $\\mathsf{KV}$ $\\mathsf{cache}$ eviction policy that dynamically retains a balance of recent and $\\mathsf{H_2}$ tokens. We formulate the $\\mathsf{KV}$ $\\mathsf{cache}$ eviction as a dynamic submodular problem and prove (under mild assumptions) a theoretical guarantee for our novel eviction algorithm which could help guide future work. We validate the accuracy of our algorithm with OPT, LLaMA, and GPT-NeoX across a wide range of tasks. Our implementation of $\\mathsf{H_2O}$ with 20\\% heavy hitters improves the throughput over three leading inference systems DeepSpeed Zero-Inference, Hugging Face Accelerate, and FlexGen by up to $29\\times$, $29\\times$, and $3\\times$ on OPT-6.7B and OPT-30B. With the same batch size, $\\mathsf{H_2O}$ can reduce the latency by up to $1.9\\times$."
+          },
+          "paper_b": {
+            "title": "RefreshKV: Updating Small KV Cache During Long-form Generation",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Generating long sequences of tokens given a long-context input is a very compute-intensive inference scenario for large language models (LLMs). One prominent inference speed-up approach is constructing a smaller key-value (KV) cache, relieving LLMs from computing attention over a long sequence of tokens. While such methods work well to generate short sequences, their performance degrades rapidly for long-form generation. Most KV compression happens once, prematurely removing tokens that can be useful later in the generation. We propose a new inference-time method, RefreshKV, that flexibly alternates between full context attention and attention over a subset of input tokens during generation. After each full attention step, we update the smaller KV cache based on the attention pattern over the entire input. Applying our method to off-the-shelf LLMs achieves comparable speedup to eviction-based methods while improving performance for various long-form generation tasks. Lastly, we show that continued pretraining with our inference setting brings further gains in performance."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-304c665a02a59ec77eea42a0",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/6ceefa7b15572587b78ecfcebb2827f8-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-938c3e80bf444044117607e1",
+            "url": "https://aclanthology.org/2025.acl-long.1211/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "890e1c640e7d5ef8975b5426d57f4f29e46628c5a0ab9ca92e18c32925b765d7"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6742b716060b013e517467d9",
+        "task_sha256": "890e1c640e7d5ef8975b5426d57f4f29e46628c5a0ab9ca92e18c32925b765d7",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "RefreshKV addresses the inability of eviction-based methods such as H2O to recover eliminated tokens.",
+          "inherited": "Reducing attention computation with a smaller KV cache.",
+          "changed": "It periodically uses full attention and updates the smaller cache from the resulting attention pattern.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we introduce a novel approach for implementing the KV cache which significantly reduces its memory footprint."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "However, once an input token is eliminated from the KV cache (either based on locality assumption (Xiao et al., 2023) or by eviction during the generation process (Zhang et al., 2024b)), one cannot recover eliminated tokens."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose a new inference method, RefreshKV, that flexibly alternates between full context attention and attention over a subset of input tokens during generation. After each full attention step, we update the smaller KV cache based on the attention pattern over the entire input."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "H2o: Heavy-hitter oracle for efficient generative inference of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-304c665a02a59ec77eea42a0",
+              "paper_title": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/6ceefa7b15572587b78ecfcebb2827f8-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/6ceefa7b15572587b78ecfcebb2827f8-Paper-Conference.pdf",
+              "document_sha256": "ff4ba98e426219871231e0950dd644e6d1887231b4305950aa6a3a863e5213fd",
+              "retrieved_at": "2026-12-03T22:05:35.433833+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we introduce a novel approach for implementing the KV cache which significantly reduces its memory footprint.",
+              "text_sha256": "37ed4dfb1df5835471d44da8f8eb6beef3995b6a4f561321fe20e8f28b054199",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-938c3e80bf444044117607e1",
+              "paper_title": "RefreshKV: Updating Small KV Cache During Long-form Generation",
+              "origin_url": "https://aclanthology.org/2025.acl-long.1211/",
+              "url": "https://aclanthology.org/2025.acl-long.1211.pdf",
+              "document_sha256": "02ec2444e9c4fa1f7cc831140895baa02736efa525fa65e2f74e4697a80ecc87",
+              "retrieved_at": "2026-12-03T22:05:35.630793+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "However, once an input token is eliminated from the KV cache (either based on locality assumption (Xiao et al., 2023) or by eviction during the generation process (Zhang et al., 2024b)), one cannot recover eliminated tokens.",
+              "text_sha256": "2317e2bfec28b5f4db3c1ac634e6ad3e2a483e6d01d1f570c94637d181db508e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-938c3e80bf444044117607e1",
+              "paper_title": "RefreshKV: Updating Small KV Cache During Long-form Generation",
+              "origin_url": "https://aclanthology.org/2025.acl-long.1211/",
+              "url": "https://aclanthology.org/2025.acl-long.1211.pdf",
+              "document_sha256": "02ec2444e9c4fa1f7cc831140895baa02736efa525fa65e2f74e4697a80ecc87",
+              "retrieved_at": "2026-12-03T22:05:35.630793+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We propose a new inference method, RefreshKV, that flexibly alternates between full context attention and attention over a subset of input tokens during generation. After each full attention step, we update the smaller KV cache based on the attention pattern over the entire input.",
+              "text_sha256": "287d1faef15a9033b2e179fb7ad1e62933d975585e94e34e21f93dfa79c956f9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-938c3e80bf444044117607e1",
+              "paper_title": "RefreshKV: Updating Small KV Cache During Long-form Generation",
+              "origin_url": "https://aclanthology.org/2025.acl-long.1211/",
+              "url": "https://aclanthology.org/2025.acl-long.1211.pdf",
+              "document_sha256": "02ec2444e9c4fa1f7cc831140895baa02736efa525fa65e2f74e4697a80ecc87",
+              "retrieved_at": "2026-12-03T22:05:35.630793+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "H2o: Heavy-hitter oracle for efficient generative inference of large language models",
+              "text_sha256": "15d1cf6d58120bb7061051962762e2190bec71cd9b9de7ca9d8ccfa2f58de7e2",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "5e18b7152753d1ff2f6b7cb1718bbcfc9debc55ba08fffdbc8b66d299f8abf26"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "30210373cc679bdd8a54ac11ef3ab97376ee4170f0bcf779d12145730b32256e",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:58:00.350635+00:00"
+  }
+}

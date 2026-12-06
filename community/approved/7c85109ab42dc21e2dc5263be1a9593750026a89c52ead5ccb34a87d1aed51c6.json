@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Safety and Adversarial Risks in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-f96fa725e9bd4e9afcd18b1e",
+        "a": "paper-a372d225beb08c0c8e561853",
+        "b": "paper-fa4bcb73968372f518758fc6",
+        "state": {
+          "paper_a": {
+            "title": "Assessing the Brittleness of Safety Alignment via Pruning and Low-Rank Modifications",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Large language models (LLMs) show inherent brittleness in their safety mechanisms, as evidenced by their susceptibility to jailbreaking and even non-malicious fine-tuning. This study explores this brittleness of safety alignment by leveraging pruning and low-rank modifications. We develop methods to identify critical regions that are vital for safety guardrails, and that are disentangled from utility-relevant regions at both the neuron and rank levels. Surprisingly, the isolated regions we find are sparse, comprising about $3$ % at the parameter level and $2.5$ % at the rank level. Removing these regions compromises safety without significantly impacting utility, corroborating the inherent brittleness of the model’s safety mechanisms. Moreover, we show that LLMs remain vulnerable to low-cost fine-tuning attacks even when modifications to the safety-critical regions are restricted. These findings underscore the urgent need for more robust safety strategies in LLMs."
+          },
+          "paper_b": {
+            "title": "Improve Safety Training of Large Language Models with Safety-Critical Singular Vectors Localization",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "The rapid advancement of large language models (LLMs) has brought about increased concerns regarding their safety, especially as adversaries develop jailbreak techniques to bypass LLMs’ safety mechanism. Although recent work on safety training with modules such as low-rank adaptation (LoRA) to resist jailbreaks shows promise, these approaches can inadvertently degrade a model’s general utility. In this paper, we propose a novel plug-and-play method that mitigates the impact of safety training on model utility by explicitly locating and leveraging safety-critical singular vectors, which only contribute to safety, within the model’s parameter space. We quantify the safety-criticality of each singular vector as the difference of their importance for safety and utility measured by a corresponding low-rank projection. The top scored singular vectors are located as safety-critical and are used to initialize the LoRA modules within existing safety training methods in a plug-and-play manner, thereby constraining the training updates within safety-critical parameters. Additionally, we propose a dynamic rank number determination strategy to further reduce parameter overhead. Experiments on HarmBench with multiple jailbreak methods validate the effectiveness of our approach in safety training, while evaluations on several utility benchmarks demonstrate that our method successfully mitigates the adverse impact of safety training on model utility, enhancing the utility performance of the evaluated safety training baselines."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a372d225beb08c0c8e561853",
+            "url": "https://proceedings.mlr.press/v235/wei24f.html"
+          },
+          "b": {
+            "paper_id": "paper-fa4bcb73968372f518758fc6",
+            "url": "https://aclanthology.org/2025.acl-long.245/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Safety and Adversarial Risks in Large Language Models"
+        },
+        "sha256": "1eea6561c3bba0d617e8e21552b5386b7f7873874b50c31966efd146a4e173b2"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-f96fa725e9bd4e9afcd18b1e",
+        "task_sha256": "1eea6561c3bba0d617e8e21552b5386b7f7873874b50c31966efd146a4e173b2",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper locates safety-critical singular vectors for safety training, noting that the orthogonal-projection isolation of Wei et al. leaves safety-critical parts as large as the original weights and costly to train.",
+          "inherited": "Isolating safety-critical parameters from utility-related ones with low-rank projection.",
+          "changed": "It locates and leverages safety-critical singular vectors to reduce the impact of safety training on utility.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We develop methods to identify critical regions that are vital for safety guardrails, and that are disentangled from utility-relevant regions at both the neuron and rank levels."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Although Wei et al. (2024) has proposed to use orthogonal projection to remove the utility information from the safety-projected parameters, the resulting safety-critical parts have the same number of parameters as the original ones, leading to high computational cost if safety training these parts."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "mitigates the impact of safety training on model utility by explicitly locating and leveraging safety-critical singular vectors"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Assessing the brittleness of safety alignment via pruning and low-rank modifications"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a372d225beb08c0c8e561853",
+              "paper_title": "Assessing the Brittleness of Safety Alignment via Pruning and Low-Rank Modifications",
+              "origin_url": "https://proceedings.mlr.press/v235/wei24f.html",
+              "url": "https://proceedings.mlr.press/v235/wei24f/wei24f.pdf",
+              "document_sha256": "403aecd4a3cdcfbb2a1961e4236de295c43c6852beea0dd0b77b446dbe605fd8",
+              "retrieved_at": "2026-12-03T21:21:32.438781+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We develop methods to identify critical regions that are vital for safety guardrails, and that are disentangled from utility-relevant regions at both the neuron and rank levels.",
+              "text_sha256": "1e52c5054a3e3c1fb34ebf66e7d08118a8e53cd648368baa09dba5da655a2bad",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-fa4bcb73968372f518758fc6",
+              "paper_title": "Improve Safety Training of Large Language Models with Safety-Critical Singular Vectors Localization",
+              "origin_url": "https://aclanthology.org/2025.acl-long.245/",
+              "url": "https://aclanthology.org/2025.acl-long.245.pdf",
+              "document_sha256": "07ed3ef2fd021180fe3f20e0dbe9a39b21a30da8444e2600a66beae0e2cf8253",
+              "retrieved_at": "2026-12-03T21:21:32.685333+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Although Wei et al. (2024) has proposed to use orthogonal projection to remove the utility information from the safety-projected parameters, the resulting safety-critical parts have the same number of parameters as the original ones, leading to high computational cost if safety training these parts.",
+              "text_sha256": "be91fd60075361904cee550d780d038253ec1554aa5b76e0c607fb8fe6a59a10",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-fa4bcb73968372f518758fc6",
+              "paper_title": "Improve Safety Training of Large Language Models with Safety-Critical Singular Vectors Localization",
+              "origin_url": "https://aclanthology.org/2025.acl-long.245/",
+              "url": "https://aclanthology.org/2025.acl-long.245.pdf",
+              "document_sha256": "07ed3ef2fd021180fe3f20e0dbe9a39b21a30da8444e2600a66beae0e2cf8253",
+              "retrieved_at": "2026-12-03T21:21:32.685333+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "mitigates the impact of safety training on model utility by explicitly locating and leveraging safety-critical singular vectors",
+              "text_sha256": "0f46e0eb22c63bf7715d44aab63a1844018f2cedd2f318e8e20efd039deacd99",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-fa4bcb73968372f518758fc6",
+              "paper_title": "Improve Safety Training of Large Language Models with Safety-Critical Singular Vectors Localization",
+              "origin_url": "https://aclanthology.org/2025.acl-long.245/",
+              "url": "https://aclanthology.org/2025.acl-long.245.pdf",
+              "document_sha256": "07ed3ef2fd021180fe3f20e0dbe9a39b21a30da8444e2600a66beae0e2cf8253",
+              "retrieved_at": "2026-12-03T21:21:32.685333+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Assessing the brittleness of safety alignment via pruning and low-rank modifications",
+              "text_sha256": "cb97f7557540751dfaad837d12defc4f4bc01207f63b98cb6e10fb91db298472",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "ecef1a5bd2a0023b0990163c914fb3517a4b9ae23ca55cb460362babaf567af0"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7c85109ab42dc21e2dc5263be1a9593750026a89c52ead5ccb34a87d1aed51c6",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T02:00:03.647578+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reasoning and Reward in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-9910aef0eaa9dc400fc09452",
+        "a": "paper-a29003426865cc118bd54bfb",
+        "b": "paper-789390e2d2af4cd21e56dd02",
+        "state": {
+          "paper_a": {
+            "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "While large-scale unsupervised language models (LMs) learn broad world knowledge and some reasoning skills, achieving precise control of their behavior is difficult due to the completely unsupervised nature of their training. Existing methods for gaining such steerability collect human labels of the relative quality of model generations and fine-tune the unsupervised LM to align with these preferences, often with reinforcement learning from human feedback (RLHF). However, RLHF is a complex and often unstable procedure, first fitting a reward model that reflects the human preferences, and then fine-tuning the large unsupervised LM using reinforcement learning to maximize this estimated reward without drifting too far from the original model. In this paper, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training, essentially solving a classification problem on the human preference data. The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for fitting a reward model, sampling from the LM during fine-tuning, or performing significant hyperparameter tuning. Our experiments show that DPO can fine-tune LMs to align with human preferences as well as or better than existing methods. Notably, fine-tuning with DPO exceeds RLHF's ability to control sentiment of generations and improves response quality in summarization and single-turn dialogue while being substantially simpler to implement and train."
+          },
+          "paper_b": {
+            "title": "AlignDistil: Token-Level Language Model Alignment as Adaptive Policy Distillation",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "In modern large language models (LLMs), LLM alignment is of crucial importance and is typically achieved through methods such as reinforcement learning from human feedback (RLHF) and direct preference optimization (DPO). However, in most existing methods for LLM alignment, all tokens in the response are optimized using a sparse, response-level reward or preference annotation. The ignorance of token-level rewards may erroneously punish high-quality tokens or encourage low-quality tokens, resulting in suboptimal performance and slow convergence speed. To address this issue, we propose AlignDistil, a RLHF-equivalent distillation method for token-level reward optimization. Specifically, we introduce the reward learned by DPO into the RLHF objective and theoretically prove the equivalence between this objective and a token-level distillation process, where the teacher distribution linearly combines the logits from the DPO model and a reference model. On this basis, we further bridge the accuracy gap between the reward from the DPO model and the pure reward model, by building a contrastive DPO reward with a normal and a reverse DPO model. Moreover, to avoid under- and over-optimization on different tokens, we design a token adaptive logit extrapolation mechanism to construct an appropriate teacher distribution for each token. Experimental results demonstrate the superiority of our AlignDistil over existing methods and showcase fast convergence due to its token-level distributional reward optimization."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a29003426865cc118bd54bfb",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-789390e2d2af4cd21e56dd02",
+            "url": "https://aclanthology.org/2025.acl-long.972/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reasoning and Reward in Large Language Models"
+        },
+        "sha256": "89a77bee7f9b3a7a8bcc29a98a17d3635bafb1d81efe44a2d939ed7af1d106d1"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-9910aef0eaa9dc400fc09452",
+        "task_sha256": "89a77bee7f9b3a7a8bcc29a98a17d3635bafb1d81efe44a2d939ed7af1d106d1",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "AlignDistil plugs the reward learned by DPO into the RLHF objective and proves this objective is equivalent to a token-level distillation.",
+          "inherited": "The implicit reward defined by a DPO-trained policy and a reference model.",
+          "changed": "The DPO reward is used inside the RLHF objective and optimized as token-level distillation.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Specifically, our method starts from introducing the DPO reward (Rafailov et al., 2024b) into the original objective of RLHF."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we introduce the reward learned by DPO into the RLHF objective and theoretically prove the equivalence between this objective and a token-level distillation"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Direct preference optimization: Your language model is secretly a reward model"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a29003426865cc118bd54bfb",
+              "paper_title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
+              "document_sha256": "894386aafb8581f85644773b303dd7cd96377cafe5c23e1b6b442ac6f5884e7c",
+              "retrieved_at": "2026-12-03T19:05:24.557126+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training",
+              "text_sha256": "af84102816d1366c2173726339e722c27d9215951847929ce45c1b553f89dea7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-789390e2d2af4cd21e56dd02",
+              "paper_title": "AlignDistil: Token-Level Language Model Alignment as Adaptive Policy Distillation",
+              "origin_url": "https://aclanthology.org/2025.acl-long.972/",
+              "url": "https://aclanthology.org/2025.acl-long.972.pdf",
+              "document_sha256": "708bec15fadcc0478e654730b52b183d722d150b8e1cc3c18ef2e8a8a37201a5",
+              "retrieved_at": "2026-12-03T19:05:24.820154+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Specifically, our method starts from introducing the DPO reward (Rafailov et al., 2024b) into the original objective of RLHF.",
+              "text_sha256": "3412481a93ccf215f8f4765a60b511250b20d283e5fa96bfc44ac08cacdc5c73",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-789390e2d2af4cd21e56dd02",
+              "paper_title": "AlignDistil: Token-Level Language Model Alignment as Adaptive Policy Distillation",
+              "origin_url": "https://aclanthology.org/2025.acl-long.972/",
+              "url": "https://aclanthology.org/2025.acl-long.972.pdf",
+              "document_sha256": "708bec15fadcc0478e654730b52b183d722d150b8e1cc3c18ef2e8a8a37201a5",
+              "retrieved_at": "2026-12-03T19:05:24.820154+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we introduce the reward learned by DPO into the RLHF objective and theoretically prove the equivalence between this objective and a token-level distillation",
+              "text_sha256": "457d124637d61c7ea26adb33c0c7577e325deffbe69603815fad1bda8fcaa6df",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-789390e2d2af4cd21e56dd02",
+              "paper_title": "AlignDistil: Token-Level Language Model Alignment as Adaptive Policy Distillation",
+              "origin_url": "https://aclanthology.org/2025.acl-long.972/",
+              "url": "https://aclanthology.org/2025.acl-long.972.pdf",
+              "document_sha256": "708bec15fadcc0478e654730b52b183d722d150b8e1cc3c18ef2e8a8a37201a5",
+              "retrieved_at": "2026-12-03T19:05:24.820154+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Direct preference optimization: Your language model is secretly a reward model",
+              "text_sha256": "abd3ed48d7c91bce903d69a5b386c66740efe15830310fb235b8470338437672",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "8cadb3b56a4fed609e1f77fc668849a57acde077df8d261d951eee110c15ea07"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "6b67cb14d028d4dc9ae0e42a42e832fd31306099c89289672d8a61cf3a3e8532",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:58:46.065752+00:00"
+  }
+}

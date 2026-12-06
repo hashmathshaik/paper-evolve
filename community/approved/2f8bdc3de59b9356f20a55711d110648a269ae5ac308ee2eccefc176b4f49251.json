@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-3562f97ded0e0a91e9fda44d",
+        "a": "paper-7f7e440ec1a1647dbfc071a9",
+        "b": "paper-786fd077f76f7afd5cece733",
+        "state": {
+          "paper_a": {
+            "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Large Language Models (LLMs) employ auto-regressive decoding that requires sequential computation, with each step reliant on the previous one’s output. This creates a bottleneck as each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to the accelerator’s cache. While methods such as speculative decoding have been suggested to address this issue, their implementation is impeded by the challenges associated with acquiring and maintaining a separate draft model. In this paper, we present Medusa, an efficient method that augments LLM inference by adding extra decoding heads to predict multiple subsequent tokens in parallel. Using a tree-based attention mechanism, Medusa constructs multiple candidate continuations and verifies them simultaneously in each decoding step. By leveraging parallel processing, Medusa reduces the number of decoding steps required. We present two levels of fine-tuning procedures for Medusa to meet the needs of different use cases: Medusa-1: Medusa is directly fine-tuned on top of a frozen backbone LLM, enabling lossless inference acceleration. Medusa-2: Medusa is fine-tuned together with the backbone LLM, enabling better prediction accuracy of Medusa heads and higher speedup but needing a special training recipe that preserves the model’s capabilities. Moreover, we propose several extensions that improve or expand the utility of Medusa, including a self-distillation to handle situations where no training data is available and a typical acceptance scheme to boost the acceptance rate while maintaining generation quality. We evaluate Medusa on models of various sizes and training procedures. Our experiments demonstrate that Medusa-1 can achieve over 2.2$\\times$ speedup without compromising generation quality, while Medusa-2 further improves the speedup to 2.3-2.8$\\times$."
+          },
+          "paper_b": {
+            "title": "Faster In-Context Learning for LLMs via N-Gram Trie Speculative Decoding",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "As a crucial method in prompt engineering, In-Context Learning (ICL) enhances the generalization and knowledge utilization capabilities of Large Language Models (LLMs) (Dong et al., 2024). However, the lengthy retrieved contexts and limited token throughput in autoregressive models significantly constrain reasoning speed. To address this challenge, we propose N-Gram Trie Speculative Decoding, a novel approach that leverages the overlap between context and model output. This method constructs an n-gram trie from the context to generate drafts, accelerating token generation for LLMs. We evaluate our approach on summarization, Retrieval-Augmented Generation (RAG), and context-based Question Answering (QA) tasks. Experimental results on Vicuna-7B, Llama2-7B-Chat, and Llama3-8B-Instruct demonstrate substantial speed improvements without compromising accuracy. Compared with various strong baselines, our method achieves the highest mean speedup, showcasing its effectiveness and efficiency."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-7f7e440ec1a1647dbfc071a9",
+            "url": "https://proceedings.mlr.press/v235/cai24b.html"
+          },
+          "b": {
+            "paper_id": "paper-786fd077f76f7afd5cece733",
+            "url": "https://aclanthology.org/2025.emnlp-main.911/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "6248ca0bba2994b0ef34fdaaeb78e92c71e55933d98c4c6b94ee6aafa3e69253"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-3562f97ded0e0a91e9fda44d",
+        "task_sha256": "6248ca0bba2994b0ef34fdaaeb78e92c71e55933d98c4c6b94ee6aafa3e69253",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper criticizes discontinuous Medusa predictions for reducing acceptance and proposes context-derived drafts.",
+          "inherited": "Accelerating language-model inference by predicting draft tokens.",
+          "changed": "Generates drafts with an n-gram trie constructed from the context.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To strike a balance, we employ a tree-structured attention mechanism to process multiple candidates concurrently."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "For example, Medusa (Cai et al., 2024) uses some trained Medusa head to predict the next n-tokens, but the prediction is not continuous and it degrades accept rate."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "To address this challenge, we propose N-Gram Trie Speculative Decoding, a novel approach that leverages the overlap between context and model output. This method constructs an n-gram trie from the context to generate drafts, accelerating token generation for LLMs."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Medusa: Simple llm inference acceleration framework with multiple decoding heads"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-7f7e440ec1a1647dbfc071a9",
+              "paper_title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+              "origin_url": "https://proceedings.mlr.press/v235/cai24b.html",
+              "url": "https://proceedings.mlr.press/v235/cai24b/cai24b.pdf",
+              "document_sha256": "99b404204057b0f3fdaf3cca9f024ffba82dcb62a4e8934cdcb89519c94359f5",
+              "retrieved_at": "2026-12-03T20:48:14.115037+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 3,
+              "text": "To strike a balance, we employ a tree-structured attention mechanism to process multiple candidates concurrently.",
+              "text_sha256": "67517c71796c5c33fceaf8323eea62dbeeb3a613e0b1fd58864c88e4e8f2f471",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-786fd077f76f7afd5cece733",
+              "paper_title": "Faster In-Context Learning for LLMs via N-Gram Trie Speculative Decoding",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.911/",
+              "url": "https://aclanthology.org/2025.emnlp-main.911.pdf",
+              "document_sha256": "6a2cd840ca9bd325f70eeff59a0bd119861be154519fce4ddd2a28c1f4ed1138",
+              "retrieved_at": "2026-12-03T20:48:14.429226+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "For example, Medusa (Cai et al., 2024) uses some trained Medusa head to predict the next n-tokens, but the prediction is not continuous and it degrades accept rate.",
+              "text_sha256": "ff95240b616c7b28a17cde227f9beeb7111a6d602dd1ab9a7947de66a944155a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-786fd077f76f7afd5cece733",
+              "paper_title": "Faster In-Context Learning for LLMs via N-Gram Trie Speculative Decoding",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.911/",
+              "url": "https://aclanthology.org/2025.emnlp-main.911.pdf",
+              "document_sha256": "6a2cd840ca9bd325f70eeff59a0bd119861be154519fce4ddd2a28c1f4ed1138",
+              "retrieved_at": "2026-12-03T20:48:14.429226+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "To address this challenge, we propose N-Gram Trie Speculative Decoding, a novel approach that leverages the overlap between context and model output. This method constructs an n-gram trie from the context to generate drafts, accelerating token generation for LLMs.",
+              "text_sha256": "0876f256c85ef0446157fbcb3af8ce21519dcece485f015ad289497fceab2718",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-786fd077f76f7afd5cece733",
+              "paper_title": "Faster In-Context Learning for LLMs via N-Gram Trie Speculative Decoding",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.911/",
+              "url": "https://aclanthology.org/2025.emnlp-main.911.pdf",
+              "document_sha256": "6a2cd840ca9bd325f70eeff59a0bd119861be154519fce4ddd2a28c1f4ed1138",
+              "retrieved_at": "2026-12-03T20:48:14.429226+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Medusa: Simple llm inference acceleration framework with multiple decoding heads",
+              "text_sha256": "ef218c70d0d12c4f52c0f0d5b4bdcdd3c11174427eb7aec8a0b9dd88261516a8",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "899d88b61992fa8c1aac6121a094087ca4dbb32e893c6e54213c2d497a7507f5"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "2f8bdc3de59b9356f20a55711d110648a269ae5ac308ee2eccefc176b4f49251",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:57:17.853288+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-aa0657b98512afabf725c22a",
+        "a": "paper-6893151520cfbffb4e5596dd",
+        "b": "paper-8dd5324eb984b9efe5c543c2",
+        "state": {
+          "paper_a": {
+            "title": "Structured Pruning Learns Compact and Accurate Models",
+            "year": 2022,
+            "venue": "ACL Anthology",
+            "abstract": "The growing size of neural language models has led to increased attention in model compression. The two predominant approaches are pruning, which gradually removes weights from a pre-trained model, and distillation, which trains a smaller compact model to match a larger one. Pruning methods can significantly reduce the model size but hardly achieve large speedups as distillation. However, distillation methods require large amounts of unlabeled data and are expensive to train. In this work, we propose a task-specific structured pruning method CoFi (Coarse- and Fine-grained Pruning), which delivers highly parallelizable subnetworks and matches the distillation methods in both accuracy and latency, without resorting to any unlabeled data. Our key insight is to jointly prune coarse-grained (e.g., layers) and fine-grained (e.g., heads and hidden units) modules, which controls the pruning decision of each parameter with masks of different granularity. We also devise a layerwise distillation strategy to transfer knowledge from unpruned to pruned models during optimization. Our experiments on GLUE and SQuAD datasets show that CoFi yields models with over 10X speedups with a small accuracy drop, showing its effectiveness and efficiency compared to previous pruning and distillation approaches."
+          },
+          "paper_b": {
+            "title": "ZipLM: Inference-Aware Structured Pruning of Language Models",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "The breakthrough performance of large language models (LLMs) comes with major computational footprints and high deployment costs. In this paper, we progress towards resolving this problem by proposing a novel structured compression approach for LLMs, called ZipLM. ZipLM achieves state-of-the-art accuracy-vs-speedup, while matching a set of desired target runtime speedups in any given inference environment. Specifically, given a model, a dataset, an inference environment, as well as a set of speedup targets, ZipLM iteratively identifies and removes components with the worst loss-runtime trade-off. Unlike prior methods that specialize in either the post-training/one-shot or the gradual compression setting, and only for specific families of models such as BERT ( encoder ) or GPT ( decoder ), ZipLM produces state-of-the-art compressed models across all these settings. Furthermore, ZipLM achieves superior results for a fraction of the computational cost relative to prior distillation and pruning techniques, making it a cost-effective approach for generating an entire family of smaller, faster, and highly accurate models, guaranteed to meet the desired inference specifications. In particular, ZipLM outperforms all prior BERT-base distillation and pruning techniques, such as CoFi, MiniLM, and TinyBERT. Moreover, it matches the performance of the heavily optimized MobileBERT model, obtained via extensive architecture search, by simply pruning the baseline BERT-large model. When compressing GPT2, ZipLM outperforms DistilGPT2 while being 60\\% smaller and 30\\% faster. Our code is available at: https://github.com/IST-DASLab/ZipLM."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-6893151520cfbffb4e5596dd",
+            "url": "https://aclanthology.org/2022.acl-long.107/"
+          },
+          "b": {
+            "paper_id": "paper-8dd5324eb984b9efe5c543c2",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/ced46a50befedcb884ccf0cbe8c3ad23-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "0b13530fee3fb09d408e71d40020ba1a64aa79207f23bf4bed1abaf319361072"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-aa0657b98512afabf725c22a",
+        "task_sha256": "0b13530fee3fb09d408e71d40020ba1a64aa79207f23bf4bed1abaf319361072",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "ZipLM addresses manual layer selection in the dynamic layer-mapping approach used by CoFi.",
+          "inherited": "Distillation for structurally pruned models using teacher-student layer mapping.",
+          "changed": "Distills intermediate token representations across the entire model while preserving the hidden dimension.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we propose a task-specific structured pruning method CoFi1 (Coarse- and Fine-grained Pruning), which delivers highly parallelizable subnetworks and matches the distillation methods in both accuracy and latency, without resorting to any unlabeled data."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "A popular approach, introduced in [21] and improved by [59], solves the problem via static [21] or dynamic [59] mapping of a subset of teacher layers to a subset of student layers. Their main limitation is manual layer selection"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We address these challenges differently, by leveraging the fact that ZipLM preserves the hidden dimension size, and propose to use distillation of intermediate token representations across the entire model."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Structured pruning learns compact and accurate models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-6893151520cfbffb4e5596dd",
+              "paper_title": "Structured Pruning Learns Compact and Accurate Models",
+              "origin_url": "https://aclanthology.org/2022.acl-long.107/",
+              "url": "https://aclanthology.org/2022.acl-long.107.pdf",
+              "document_sha256": "8d09e42a1f4375f006b2cd2d3662907e9644ec2169a562cc92c991467bd04080",
+              "retrieved_at": "2026-12-03T19:51:09.919485+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we propose a task-specific structured pruning method CoFi1 (Coarse- and Fine-grained Pruning), which delivers highly parallelizable subnetworks and matches the distillation methods in both accuracy and latency, without resorting to any unlabeled data.",
+              "text_sha256": "e1cd8933ed1262c9b3503354210425d2a3dc12f5ff615e5154a8b6024d888b93",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8dd5324eb984b9efe5c543c2",
+              "paper_title": "ZipLM: Inference-Aware Structured Pruning of Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ced46a50befedcb884ccf0cbe8c3ad23-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ced46a50befedcb884ccf0cbe8c3ad23-Paper-Conference.pdf",
+              "document_sha256": "4706e592d3a0bf5e69a143a9c4425fb7a71f1c076aabc48b055a390dd7cd9b77",
+              "retrieved_at": "2026-12-03T19:51:10.750880+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "A popular approach, introduced in [21] and improved by [59], solves the problem via static [21] or dynamic [59] mapping of a subset of teacher layers to a subset of student layers. Their main limitation is manual layer selection",
+              "text_sha256": "c6605005b6f6c94946839947c53c1a2b02bee13d7689346ec63f9e01a40d6a10",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8dd5324eb984b9efe5c543c2",
+              "paper_title": "ZipLM: Inference-Aware Structured Pruning of Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ced46a50befedcb884ccf0cbe8c3ad23-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ced46a50befedcb884ccf0cbe8c3ad23-Paper-Conference.pdf",
+              "document_sha256": "4706e592d3a0bf5e69a143a9c4425fb7a71f1c076aabc48b055a390dd7cd9b77",
+              "retrieved_at": "2026-12-03T19:51:10.750880+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 5,
+              "text": "We address these challenges differently, by leveraging the fact that ZipLM preserves the hidden dimension size, and propose to use distillation of intermediate token representations across the entire model.",
+              "text_sha256": "36df98bfca4264f946c8bc31fcb65af47aaf88dfec96652e28bd3c5d8fd3b334",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8dd5324eb984b9efe5c543c2",
+              "paper_title": "ZipLM: Inference-Aware Structured Pruning of Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/ced46a50befedcb884ccf0cbe8c3ad23-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/ced46a50befedcb884ccf0cbe8c3ad23-Paper-Conference.pdf",
+              "document_sha256": "4706e592d3a0bf5e69a143a9c4425fb7a71f1c076aabc48b055a390dd7cd9b77",
+              "retrieved_at": "2026-12-03T19:51:10.750880+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 14,
+              "text": "Structured pruning learns compact and accurate models",
+              "text_sha256": "966ddf0e82f932867127a9ebadaa6ec05821b677f9c435ea203a18e21e32ae17",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d790af4bd7cb8e846ed35dace2b9eeb9b74e28ba3e4f5d81f5b1fe611b5972e8"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "719c92e58d0d106778d396b08e23a53f7404559eacf17b5bc90e03d8a3b70504",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:59:01.179819+00:00"
+  }
+}

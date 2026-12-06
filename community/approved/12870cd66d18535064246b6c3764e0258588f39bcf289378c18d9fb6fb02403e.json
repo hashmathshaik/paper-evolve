@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-5409b46aff35d12f15c36b08",
+        "a": "paper-48e367e848a338620a699415",
+        "b": "paper-ad5d1c9b630ac954ff79cb9e",
+        "state": {
+          "paper_a": {
+            "title": "Learning N:M Fine-grained Structured Sparse Neural Networks From Scratch",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "Sparsity in Deep Neural Networks (DNNs) has been widely studied to compress and accelerate the models on resource-constrained environments. It can be generally categorized into unstructured fine-grained sparsity that zeroes out multiple individual weights distributed across the neural network, and structured coarse-grained sparsity which prunes blocks of sub-networks of a neural network. Fine-grained sparsity can achieve a high compression ratio but is not hardware friendly and hence receives limited speed gains. On the other hand, coarse-grained sparsity cannot simultaneously achieve both apparent acceleration on modern GPUs and decent performance. In this paper, we are the first to study training from scratch an N:M fine-grained structured sparse network, which can maintain the advantages of both unstructured fine-grained sparsity and structured coarse-grained sparsity simultaneously on specifically designed GPUs. Specifically, a 2 : 4 sparse network could achieve 2× speed-up without performance drop on Nvidia A100 GPUs. Furthermore, we propose a novel and effective ingredient, sparse-refined straight-through estimator (SR-STE), to alleviate the negative influence of the approximated gradients computed by vanilla STE during optimization. We also define a metric, Sparse Architecture Divergence (SAD), to measure the sparse network’s topology change during the training process. Finally, We justify SR-STE’s advantages with SAD and demonstrate the effectiveness of SR-STE by performing comprehensive experiments on various tasks. Anonymous code and model will be at available at https://github.com/anonymous-NM-sparsity/NM-sparsity."
+          },
+          "paper_b": {
+            "title": "S-STE: Continuous Pruning Function for Efficient 2:4 Sparse Pre-training",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Training deep neural networks (DNNs) is costly. Fortunately, Nvidia Ampere and Hopper GPUs can accelerate matrix multiplications twice as fast as a dense equivalent by implementing 2:4 sparsity. However, previous STE-based 2:4 pre-training methods (\\eg~STE with hard-thresholding, SR-STE) suffer from optimization difficulties because of discontinuous pruning function.In this study, we comprehensively analyse the bottleneck of traditional N:M sparse training and recognize three drawbacks with discontinuity: incorrect descending direction, inability to predict the amount of descent and sparse mask oscillation. In the light of this statement, we propose S-STE, a simple yet powerful 2:4 training method that contains two parts: to continuously project weights to be 2:4 sparse, and to rescale sparse weights with a per-tensor fixed scaling factor. Besides, we adopt minimum-variance unbiased estimation for activation gradient and FP8 quantization for whole process. Results show that our method surpass previous 2:4 pre-training recipes and is comparable even with full parameter models."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-48e367e848a338620a699415",
+            "url": "https://openreview.net/forum?id=K9bw7vqp_s"
+          },
+          "b": {
+            "paper_id": "paper-ad5d1c9b630ac954ff79cb9e",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/3b576711b12ab036b45130fc8eb78504-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "bf22dfc9b433808b8e85298c7647968504c696c9f7a0404e930d55698911e047"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-5409b46aff35d12f15c36b08",
+        "task_sha256": "bf22dfc9b433808b8e85298c7647968504c696c9f7a0404e930d55698911e047",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper addresses issues with SR-STE by proposing continuous sparse projection in S-STE.",
+          "inherited": "Training sparse networks with a straight-through estimator.",
+          "changed": "Continuously projects weights to 2:4 sparsity and rescales them with a fixed factor per tensor.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Furthermore, we propose a novel and effective ingredient, sparse-refined straightthrough estimator (SR-STE), to alleviate the negative influence of the approximated gradients computed by vanilla STE during optimization."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "SR-STE [52] is such a method to train sparse networks from scratch, with a regularization term to stabilize the training. Several subsequent works [21, 51, 8] further accelerate back propagation with sparse computations, and Hu et al. [20] applied it for pre-training language models. However, these sparse training methods still have an accuracy gap compared to dense training. Moreover, SR-STE introduces a regularization strength hyper-parameter, which is hard to tune."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this study, we comprehensively analyse the bottleneck of traditional N:M sparse training and recognize three drawbacks with discontinuity: incorrect descending direction, inability to predict the amount of descent and sparse mask oscillation. In light of this, we propose S-STE, a simple yet powerful 2:4 training method that contains two parts: to continuously project weights to be 2:4 sparse, and to rescale sparse weights with a per-tensor fixed scaling factor."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Learning n:m fine-grained structured sparse neural networks from scratch"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-48e367e848a338620a699415",
+              "paper_title": "Learning N:M Fine-grained Structured Sparse Neural Networks From Scratch",
+              "origin_url": "https://openreview.net/forum?id=K9bw7vqp_s",
+              "url": "https://arxiv.org/pdf/2102.04010",
+              "document_sha256": "2949c41712cb7d4e9469659a44e9c5bef76c749d5828edb3051d7bd8cc023176",
+              "retrieved_at": "2026-12-03T22:31:58.128450+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Furthermore, we propose a novel and effective ingredient, sparse-refined straightthrough estimator (SR-STE), to alleviate the negative influence of the approximated gradients computed by vanilla STE during optimization.",
+              "text_sha256": "c5ecacb182a0e73728ca50e615a9a6538594d5c4a543c3c31b26ade7cf477162",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ad5d1c9b630ac954ff79cb9e",
+              "paper_title": "S-STE: Continuous Pruning Function for Efficient 2:4 Sparse Pre-training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/3b576711b12ab036b45130fc8eb78504-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/3b576711b12ab036b45130fc8eb78504-Paper-Conference.pdf",
+              "document_sha256": "77e9f90e94a150450dc7ca4d300cdc94126b06739283f4c634892379c5c5bbc8",
+              "retrieved_at": "2026-12-03T22:31:59.111972+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "SR-STE [52] is such a method to train sparse networks from scratch, with a regularization term to stabilize the training. Several subsequent works [21, 51, 8] further accelerate back propagation with sparse computations, and Hu et al. [20] applied it for pre-training language models. However, these sparse training methods still have an accuracy gap compared to dense training. Moreover, SR-STE introduces a regularization strength hyper-parameter, which is hard to tune.",
+              "text_sha256": "691e1b6514b3ea63f15d955921f5b167fabece592973b3cc9d5961dd0b8a105e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ad5d1c9b630ac954ff79cb9e",
+              "paper_title": "S-STE: Continuous Pruning Function for Efficient 2:4 Sparse Pre-training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/3b576711b12ab036b45130fc8eb78504-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/3b576711b12ab036b45130fc8eb78504-Paper-Conference.pdf",
+              "document_sha256": "77e9f90e94a150450dc7ca4d300cdc94126b06739283f4c634892379c5c5bbc8",
+              "retrieved_at": "2026-12-03T22:31:59.111972+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this study, we comprehensively analyse the bottleneck of traditional N:M sparse training and recognize three drawbacks with discontinuity: incorrect descending direction, inability to predict the amount of descent and sparse mask oscillation. In light of this, we propose S-STE, a simple yet powerful 2:4 training method that contains two parts: to continuously project weights to be 2:4 sparse, and to rescale sparse weights with a per-tensor fixed scaling factor.",
+              "text_sha256": "2a0e3ac217d258a6678f165b78b06709e2ef6177784b9a9e73201d928c631a4a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ad5d1c9b630ac954ff79cb9e",
+              "paper_title": "S-STE: Continuous Pruning Function for Efficient 2:4 Sparse Pre-training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/3b576711b12ab036b45130fc8eb78504-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/3b576711b12ab036b45130fc8eb78504-Paper-Conference.pdf",
+              "document_sha256": "77e9f90e94a150450dc7ca4d300cdc94126b06739283f4c634892379c5c5bbc8",
+              "retrieved_at": "2026-12-03T22:31:59.111972+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 14,
+              "text": "Learning n:m fine-grained structured sparse neural networks from scratch",
+              "text_sha256": "5f1ff264463a56aec849d0ddeda82b5d972b8f1899fcfb15da85ddae51783796",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "072493f45fdeea42d15630806e7f7f60b84320cf661f240cd5fd544e5ce057ca"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "12870cd66d18535064246b6c3764e0258588f39bcf289378c18d9fb6fb02403e",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:57:41.980071+00:00"
+  }
+}

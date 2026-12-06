@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-7841e34f6ea63db5a7236793",
+        "a": "paper-51b77c100c08e58c50a94061",
+        "b": "paper-6fe961132d7e2971dfe1bed0",
+        "state": {
+          "paper_a": {
+            "title": "Towards Scalable and Stable Parallelization of Nonlinear RNNs",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Transformers and linear state space models can be evaluated in parallel on modern hardware, but evaluating nonlinear RNNs appears to be an inherently sequential problem. Recently, however, Lim et al. '24 developed an approach called DEER, which evaluates nonlinear RNNs in parallel by posing the states as the solution to a fixed-point problem. They derived a parallel form of Newton's method to solve the fixed-point problem and achieved significant speedups over sequential evaluation. However, the computational complexity of DEER is cubic in the state size, and the algorithm can suffer from numerical instability. We address these limitations with two novel contributions. To reduce the computational complexity, we apply quasi-Newton approximations and show they converge comparably to Newton, use less memory, and are faster. To stabilize DEER, we leverage a connection between the Levenberg-Marquardt algorithm and Kalman smoothing, which we call ELK. This connection allows us to stabilize Newton's method while using efficient parallelized Kalman smoothing algorithms to retain performance. Through several experiments, we show that these innovations allow for parallel evaluation of nonlinear RNNs at larger scales and with greater stability."
+          },
+          "paper_b": {
+            "title": "Parallelizing MCMC Across the Sequence Length",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Markov chain Monte Carlo (MCMC) methods are foundational algorithms for Bayesian inference and probabilistic modeling. However, most MCMC algorithms are inherently sequential and their time complexity scales linearly with the sequence length. Previous work on adapting MCMC to modern hardware has therefore focused on running many independent chains in parallel. Here, we take an alternative approach: we propose algorithms to evaluate MCMC samplers in parallel across the chain length. To do this, we build on recent methods for parallel evaluation of nonlinear recursions that formulate the state sequence as a solution to a fixed-point problem and solve for the fixed-point using a parallel form of Newton's method. We show how this approach can be used to parallelize Gibbs, Metropolis-adjusted Langevin, and Hamiltonian Monte Carlo sampling across the sequence length. In several examples, we demonstrate the simulation of up to hundreds of thousands of MCMC samples with only tens of parallel Newton iterations. Additionally, we develop two new parallel quasi-Newton methods to evaluate nonlinear recursions with lower memory costs and reduced runtime. We find that the proposed parallel algorithms accelerate MCMC sampling across multiple examples, in some cases by more than an order of magnitude compared to sequential evaluation."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-51b77c100c08e58c50a94061",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/0b2b199fdd52089b31d3a0120e400b2a-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-6fe961132d7e2971dfe1bed0",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/202886ee1c9ca735cb5bff3a00a69883-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "87ee11eab9907a2d544030bba42a2251be1ba96fc198f0263b333056a8609817"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-7841e34f6ea63db5a7236793",
+        "task_sha256": "87ee11eab9907a2d544030bba42a2251be1ba96fc198f0263b333056a8609817",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper carries the earlier paper's quasi-DEER parallel evaluation of nonlinear recursions over to MCMC samplers and proposes a stochastic quasi-DEER variant.",
+          "inherited": "Quasi-DEER, a quasi-Newton parallel evaluation of nonlinear recursions using only the diagonal of the Jacobian.",
+          "changed": "Parallel evaluation of MCMC chains, with a memory-efficient stochastic quasi-DEER.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Through several experiments, we show that these innovations allow for parallel evaluation of nonlinear RNNs at larger scales and with greater stability."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We therefore propose a stochastic quasi-DEER that is generally memory efficient and still enjoys global convergence guarantees due to Proposition 1 of Gonzalez et al. [8]."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "To reduce computational complexity, Gonzalez et al. [8] proposed quasi-DEER, a quasi-Newton method that retains only the diagonal of the Jacobian matrices"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "we propose algorithms to evaluate MCMC samplers in parallel across the chain length."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Towards scalable and stable parallelization of nonlinear RNNs"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-51b77c100c08e58c50a94061",
+              "paper_title": "Towards Scalable and Stable Parallelization of Nonlinear RNNs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/0b2b199fdd52089b31d3a0120e400b2a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/0b2b199fdd52089b31d3a0120e400b2a-Paper-Conference.pdf",
+              "document_sha256": "237883071ee1c0c35928182b2db919c98e807f857ff192026ecb781c04b0d05f",
+              "retrieved_at": "2026-12-03T20:09:54.213951+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Through several experiments, we show that these innovations allow for parallel evaluation of nonlinear RNNs at larger scales and with greater stability.",
+              "text_sha256": "31b813ba5d14edd243281bba7f22ac16bd1445c263d87585097d6321365da5f1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6fe961132d7e2971dfe1bed0",
+              "paper_title": "Parallelizing MCMC Across the Sequence Length",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/202886ee1c9ca735cb5bff3a00a69883-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/202886ee1c9ca735cb5bff3a00a69883-Paper-Conference.pdf",
+              "document_sha256": "1e179e8b3b9e4d568f9674a1320aaff3d4a2668a03202b052c4e26b3c5e5991a",
+              "retrieved_at": "2026-12-03T20:09:55.575115+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "We therefore propose a stochastic quasi-DEER that is generally memory efficient and still enjoys global convergence guarantees due to Proposition 1 of Gonzalez et al. [8].",
+              "text_sha256": "2ddbbbc521e699ea437d6def01e1efee284ca04cde9fc98a4811377e5983fc66",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6fe961132d7e2971dfe1bed0",
+              "paper_title": "Parallelizing MCMC Across the Sequence Length",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/202886ee1c9ca735cb5bff3a00a69883-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/202886ee1c9ca735cb5bff3a00a69883-Paper-Conference.pdf",
+              "document_sha256": "1e179e8b3b9e4d568f9674a1320aaff3d4a2668a03202b052c4e26b3c5e5991a",
+              "retrieved_at": "2026-12-03T20:09:55.575115+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "To reduce computational complexity, Gonzalez et al. [8] proposed quasi-DEER, a quasi-Newton method that retains only the diagonal of the Jacobian matrices",
+              "text_sha256": "b8bce23ab2bb5eb23db2babead053d5244d55f9a5f0c071af71cfe282f5791a0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6fe961132d7e2971dfe1bed0",
+              "paper_title": "Parallelizing MCMC Across the Sequence Length",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/202886ee1c9ca735cb5bff3a00a69883-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/202886ee1c9ca735cb5bff3a00a69883-Paper-Conference.pdf",
+              "document_sha256": "1e179e8b3b9e4d568f9674a1320aaff3d4a2668a03202b052c4e26b3c5e5991a",
+              "retrieved_at": "2026-12-03T20:09:55.575115+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "we propose algorithms to evaluate MCMC samplers in parallel across the chain length.",
+              "text_sha256": "14ce24798545393200a4b362c386727d3813dcd8a3b0a5b9c60c1e7080b75622",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6fe961132d7e2971dfe1bed0",
+              "paper_title": "Parallelizing MCMC Across the Sequence Length",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/202886ee1c9ca735cb5bff3a00a69883-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/202886ee1c9ca735cb5bff3a00a69883-Paper-Conference.pdf",
+              "document_sha256": "1e179e8b3b9e4d568f9674a1320aaff3d4a2668a03202b052c4e26b3c5e5991a",
+              "retrieved_at": "2026-12-03T20:09:55.575115+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 11,
+              "text": "Towards scalable and stable parallelization of nonlinear RNNs",
+              "text_sha256": "21287987f08942b0509d772ef960c4568be40e656e975434d7a709028f3d9573",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "0d8158ee11c5f2555ca8388a6caceb466315189f4b5b44b8798d5b98e58e345e"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "f78137c295ea872de4ab7bf93b897669b33d08f28fdca83662cc27758e21766f",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:58:16.537428+00:00"
+  }
+}

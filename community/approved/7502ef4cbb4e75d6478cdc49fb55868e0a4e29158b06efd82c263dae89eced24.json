@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-68c67d9d93eaa480640b3bab",
+        "a": "paper-ef5aa038ef3a86ce799aec5b",
+        "b": "paper-5480a0c5faa7689b4f032982",
+        "state": {
+          "paper_a": {
+            "title": "Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "Fine-tuning large pre-trained language models on downstream tasks has become an important paradigm in NLP. However, common practice fine-tunes all of the parameters in a pre-trained model, which becomes prohibitive when a large number of downstream tasks are present. Therefore, many fine-tuning methods are proposed to learn incremental updates of pre-trained weights in a parameter efficient way, e.g., low-rank increments. These methods often evenly distribute the budget of incremental updates across all pre-trained weight matrices, and overlook the varying importance of different weight parameters. As a consequence, the fine-tuning performance is suboptimal. To bridge this gap, we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score. In particular, AdaLoRA parameterizes the incremental updates in the form of singular value decomposition. Such a novel approach allows us to effectively prune the singular values of unimportant updates, which is essentially to reduce their parameter budget but circumvent intensive exact SVD computations. We conduct extensive experiments with several pre-trained models on natural language processing, question answering, and natural language generation to validate the effectiveness of AdaLoRA. Results demonstrate that AdaLoRA manifests notable improvement over baselines, especially in the low budget settings. Our code is publicly available at https://github.com/QingruZhang/AdaLoRA ."
+          },
+          "paper_b": {
+            "title": "Unveiling LoRA Intrinsic Ranks via Salience Analysis",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "The immense parameter scale of large language models underscores the necessity for parameter-efficient fine-tuning methods. Methods based on Low-Rank Adaptation (LoRA) assume the low-rank characteristics of the incremental matrix and optimize the matrix obtained from low-rank decomposition. Although effective, these methods are constrained by a fixed and unalterable intrinsic rank, neglecting the variable importance of matrices. Consequently, methods for adaptive rank allocation are proposed, among which AdaLoRA demonstrates excellent fine-tuning performance. AdaLoRA conducts adaptation based on singular value decomposition (SVD), dynamically allocating intrinsic ranks according to importance. However, it still struggles to achieve a balance between fine-tuning effectiveness and efficiency, leading to limited rank allocation space. Additionally, the importance measurement focuses only on parameters with minimal impact on the loss, neglecting the dominant role of singular values in SVD-based matrices and the fluctuations during training. To address these issues, we propose SalientLoRA, which adaptively optimizes intrinsic ranks of LoRA via salience measurement. Firstly, during rank allocation, the salience measurement analyses the variation of singular value magnitudes across multiple time steps and establishes their inter-dependency relationships to assess the matrix importance. This measurement mitigates instability and randomness that may arise during importance assessment. Secondly, to achieve a balance between fine-tuning performance and efficiency, we propose an adaptive adjustment of time-series window, which adaptively controls the size of time-series for significance measurement and rank reduction during training, allowing for rapid rank allocation while maintaining training stability. This mechanism enables matrics to set a higher initial rank, thus expanding the allocation space for ranks. To evaluate the generality of our method across various tasks, we conduct experiments on natural language understanding (NLU), natural language generation (NLG), and large model instruction tuning tasks. Experimental results demonstrate the superiority of SalientLoRA, which outperforms state-of-the-art methods by 0.96\\%-3.56\\% on multiple datasets. Furthermore, as the rank allocation space expands, our method ensures fine-tuning efficiency, achieving a speed improvement of 94.5\\% compared to AdaLoRA. The code is publicly available at https://github.com/Heyest/SalientLoRA."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ef5aa038ef3a86ce799aec5b",
+            "url": "https://openreview.net/forum?id=lq62uWRJjiY"
+          },
+          "b": {
+            "paper_id": "paper-5480a0c5faa7689b4f032982",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/ed9f00cb7dd5fbdc2175d55e2fdf1b05-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "9f1725503162c5c4c438478847e8cbe337b4c846393e44bdfbf4b9bd80aad2bf"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-68c67d9d93eaa480640b3bab",
+        "task_sha256": "9f1725503162c5c4c438478847e8cbe337b4c846393e44bdfbf4b9bd80aad2bf",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper targets limitations of AdaLoRA in assessing the importance of LoRA ranks and in fine-tuning efficiency, and proposes SalientLoRA to allocate LoRA ranks adaptively.",
+          "inherited": "Adaptive allocation of LoRA ranks over SVD-form incremental matrices.",
+          "changed": "Rank importance is measured by salience, which is used to adaptively optimize the ranks of LoRA.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To bridge this gap, we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "However, AdaLoRA still exhibits limitations in assessing the importance of LoRA ranks and finetuning efficiency"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "AdaLoRA [29] introduces singular value decomposition (SVD) to the incremental matrices"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "To address these issues, we propose SalientLoRA, which unveils the intrinsic ranks of the weight matrix via salience measurement and adaptively optimizes ranks of LoRA."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Adaptive budget allocation for parameter-efficient fine-tuning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ef5aa038ef3a86ce799aec5b",
+              "paper_title": "Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+              "origin_url": "https://openreview.net/forum?id=lq62uWRJjiY",
+              "url": "https://arxiv.org/pdf/2303.10512",
+              "document_sha256": "7afe399a4d0c5cf37c956b0a8afb2294c2d2b289608162b4e49bddecc3b311ef",
+              "retrieved_at": "2026-12-01T00:01:44.040767+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To bridge this gap, we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score.",
+              "text_sha256": "c04fd72eae95b881874fdc142e550ba39b97f45734a4cec65365043c7b0c7148",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5480a0c5faa7689b4f032982",
+              "paper_title": "Unveiling LoRA Intrinsic Ranks via Salience Analysis",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/ed9f00cb7dd5fbdc2175d55e2fdf1b05-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/ed9f00cb7dd5fbdc2175d55e2fdf1b05-Paper-Conference.pdf",
+              "document_sha256": "cbf00318cac4dccc11e5c357c32b8c039617f06527fe4a21955f68457b9ca9ee",
+              "retrieved_at": "2026-12-01T00:01:44.979238+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "However, AdaLoRA still exhibits limitations in assessing the importance of LoRA ranks and finetuning efficiency",
+              "text_sha256": "463918edd239633214c381e95a1dde9f3767cb5c1a4042f6ef50191a59647322",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5480a0c5faa7689b4f032982",
+              "paper_title": "Unveiling LoRA Intrinsic Ranks via Salience Analysis",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/ed9f00cb7dd5fbdc2175d55e2fdf1b05-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/ed9f00cb7dd5fbdc2175d55e2fdf1b05-Paper-Conference.pdf",
+              "document_sha256": "cbf00318cac4dccc11e5c357c32b8c039617f06527fe4a21955f68457b9ca9ee",
+              "retrieved_at": "2026-12-01T00:01:44.979238+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "AdaLoRA [29] introduces singular value decomposition (SVD) to the incremental matrices",
+              "text_sha256": "a0f35dbe12c6bb139c0a960e69f5520cfae3856a85b32bcef964b1e676322fc5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5480a0c5faa7689b4f032982",
+              "paper_title": "Unveiling LoRA Intrinsic Ranks via Salience Analysis",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/ed9f00cb7dd5fbdc2175d55e2fdf1b05-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/ed9f00cb7dd5fbdc2175d55e2fdf1b05-Paper-Conference.pdf",
+              "document_sha256": "cbf00318cac4dccc11e5c357c32b8c039617f06527fe4a21955f68457b9ca9ee",
+              "retrieved_at": "2026-12-01T00:01:44.979238+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "To address these issues, we propose SalientLoRA, which unveils the intrinsic ranks of the weight matrix via salience measurement and adaptively optimizes ranks of LoRA.",
+              "text_sha256": "be8fb679e820dfb957417d5d225cfb7d094fca4a5f0f4eb1c272e6c817d83b27",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-5480a0c5faa7689b4f032982",
+              "paper_title": "Unveiling LoRA Intrinsic Ranks via Salience Analysis",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/ed9f00cb7dd5fbdc2175d55e2fdf1b05-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/ed9f00cb7dd5fbdc2175d55e2fdf1b05-Paper-Conference.pdf",
+              "document_sha256": "cbf00318cac4dccc11e5c357c32b8c039617f06527fe4a21955f68457b9ca9ee",
+              "retrieved_at": "2026-12-01T00:01:44.979238+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 12,
+              "text": "Adaptive budget allocation for parameter-efficient fine-tuning",
+              "text_sha256": "7a649e25fe2388099308c292c0ccea516025e1d02710a86bebc903e77f94594d",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "45f2b9766d82673a34b29178f55fa77c2bf321552ef29d173bc390506495dc69"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7502ef4cbb4e75d6478cdc49fb55868e0a4e29158b06efd82c263dae89eced24",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:58:01.444192+00:00"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Unclustered",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-dfa255ccbbec895e970c5d05",
+        "a": "paper-304b1bc501a26ebf36de046c",
+        "b": "paper-dffe6c21571063b9459dca0e",
+        "state": {
+          "paper_a": {
+            "title": "DataMUX: Data Multiplexing for Neural Networks",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "In this paper, we introduce \\emph{data multiplexing} (DataMUX), a technique that enables deep neural networks to process multiple inputs simultaneously using a single compact representation. DataMUX demonstrates that neural networks are capable of generating accurate predictions over \\emph{mixtures} of inputs, resulting in increased inference throughput with minimal extra memory requirements. Our approach uses two key components -- 1) a multiplexing layer that performs a fixed linear transformation to each input before combining them to create a \"mixed\" representation of the same size as a single input, which is then processed by the base network, and 2) a demultiplexing layer that converts the base network's output back into independent representations before producing predictions for each input. We show the viability of DataMUX for different architectures (Transformers, and to a much lesser extent MLPs and CNNs) across six different tasks spanning sentence classification, named entity recognition and image classification. For instance, DataMUX for Transformers can multiplex up to 20x/40x inputs, achieving up to 11x/18x increase in inference throughput with absolute performance drops of $ < 2\\%$ and $ < 4\\%$ respectively compared to a vanilla Transformer on MNLI, a natural language inference task. We also provide a theoretical construction for multiplexing in self-attention networks and analyze the effect of various design elements in DataMUX."
+          },
+          "paper_b": {
+            "title": "MIMONets: Multiple-Input-Multiple-Output Neural Networks Exploiting Computation in Superposition",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "With the advent of deep learning, progressively larger neural networks have been designed to solve complex tasks. We take advantage of these capacity-rich models to lower the cost of inference by exploiting computation in superposition. To reduce the computational burden per input, we propose Multiple-Input-Multiple-Output Neural Networks (MIMONets) capable of handling many inputs at once. MIMONets augment various deep neural network architectures with variable binding mechanisms to represent an arbitrary number of inputs in a compositional data structure via fixed-width distributed representations. Accordingly, MIMONets adapt nonlinear neural transformations to process the data structure holistically, leading to a speedup nearly proportional to the number of superposed input items in the data structure. After processing in superposition, an unbinding mechanism recovers each transformed input of interest. MIMONets also provide a dynamic trade-off between accuracy and throughput by an instantaneous on-demand switching between a set of accuracy-throughput operating points, yet within a single set of fixed parameters. We apply the concept of MIMONets to both CNN and Transformer architectures resulting in MIMOConv and MIMOFormer, respectively. Empirical evaluations show that MIMOConv achieves $\\approx 2$–$4\\times$ speedup at an accuracy delta within [+0.68, -3.18]% compared to WideResNet CNNs on CIFAR10 and CIFAR100. Similarly, MIMOFormer can handle $2$–$4$ inputs at once while maintaining a high average accuracy within a [-1.07, -3.43]% delta on the long range arena benchmark. Finally, we provide mathematical bounds on the interference between superposition channels in MIMOFormer. Our code is available at https://github.com/IBM/multiple-input-multiple-output-nets."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-304b1bc501a26ebf36de046c",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/6fc46679a7ba2ec82183cf01b80e5133-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-dffe6c21571063b9459dca0e",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/7c7a12559be4501f70d221352514397c-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Unclustered"
+        },
+        "sha256": "6f55145d035deb27edab7306e1865691f0d82e36917a74b7bee51daecaac6682"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-dfa255ccbbec895e970c5d05",
+        "task_sha256": "6f55145d035deb27edab7306e1865691f0d82e36917a74b7bee51daecaac6682",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper shows that DataMUX fails when actual attention is required, despite its claim of high performance with many inputs in superposition.",
+          "inherited": "Processing several inputs at once in superposition within one network.",
+          "changed": "MIMONets, which the paper reports succeed on tasks where DataMUX fails.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we introduce data multiplexing (DataMUX), a technique that enables deep neural networks to process multiple inputs simultaneously using a single compact representation"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "DataMux [13] claims to retain high performance for language understanding tasks, even when using up to 40 inputs in superposition."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In Section 5.2 we show failure of their method when actual attention is required"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "we propose Multiple-Input-MultipleOutput Neural Networks (MIMONets) capable of handling many inputs at once"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "DataMUX: Data multiplexing for neural networks"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-304b1bc501a26ebf36de046c",
+              "paper_title": "DataMUX: Data Multiplexing for Neural Networks",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/6fc46679a7ba2ec82183cf01b80e5133-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/6fc46679a7ba2ec82183cf01b80e5133-Paper-Conference.pdf",
+              "document_sha256": "0c69b46d2620515664c66285e65673752b3ed67509e4c64a5b76079d012bea69",
+              "retrieved_at": "2026-12-03T19:52:06.110876+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we introduce data multiplexing (DataMUX), a technique that enables deep neural networks to process multiple inputs simultaneously using a single compact representation",
+              "text_sha256": "48e207c77a9956f39b05f912e614a2f6888de765fa2728056895671e5b8a7049",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-dffe6c21571063b9459dca0e",
+              "paper_title": "MIMONets: Multiple-Input-Multiple-Output Neural Networks Exploiting Computation in Superposition",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/7c7a12559be4501f70d221352514397c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/7c7a12559be4501f70d221352514397c-Paper-Conference.pdf",
+              "document_sha256": "4f18d0342a874d8434024f071ab350d19882f7458b7f9e5d730ea5b9377ade01",
+              "retrieved_at": "2026-12-03T19:52:07.113883+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 10,
+              "text": "DataMux [13] claims to retain high performance for language understanding tasks, even when using up to 40 inputs in superposition.",
+              "text_sha256": "47287d435c64b9cc020098caa532797034e4afd2606bf8588bfa3d08ba763124",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-dffe6c21571063b9459dca0e",
+              "paper_title": "MIMONets: Multiple-Input-Multiple-Output Neural Networks Exploiting Computation in Superposition",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/7c7a12559be4501f70d221352514397c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/7c7a12559be4501f70d221352514397c-Paper-Conference.pdf",
+              "document_sha256": "4f18d0342a874d8434024f071ab350d19882f7458b7f9e5d730ea5b9377ade01",
+              "retrieved_at": "2026-12-03T19:52:07.113883+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 10,
+              "text": "In Section 5.2 we show failure of their method when actual attention is required",
+              "text_sha256": "173e6008e00b53e83fdc1046f55ef8a40b86d9cf7f309ae8cb1742a77a21a64b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-dffe6c21571063b9459dca0e",
+              "paper_title": "MIMONets: Multiple-Input-Multiple-Output Neural Networks Exploiting Computation in Superposition",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/7c7a12559be4501f70d221352514397c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/7c7a12559be4501f70d221352514397c-Paper-Conference.pdf",
+              "document_sha256": "4f18d0342a874d8434024f071ab350d19882f7458b7f9e5d730ea5b9377ade01",
+              "retrieved_at": "2026-12-03T19:52:07.113883+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "we propose Multiple-Input-MultipleOutput Neural Networks (MIMONets) capable of handling many inputs at once",
+              "text_sha256": "dff400cd9ea0f3ab9b386c8dbe4f7061b0f18e10580beef87cb3dbceb5bd5341",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-dffe6c21571063b9459dca0e",
+              "paper_title": "MIMONets: Multiple-Input-Multiple-Output Neural Networks Exploiting Computation in Superposition",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/7c7a12559be4501f70d221352514397c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/7c7a12559be4501f70d221352514397c-Paper-Conference.pdf",
+              "document_sha256": "4f18d0342a874d8434024f071ab350d19882f7458b7f9e5d730ea5b9377ade01",
+              "retrieved_at": "2026-12-03T19:52:07.113883+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 11,
+              "text": "DataMUX: Data multiplexing for neural networks",
+              "text_sha256": "9382c6a392bcaee0c88dd419ecefd99376feb3c05894959bfe253ba859e8fcad",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "3b51cda210857774fbe5a554234755c4179a8377cabf2e17aef9949b7ee1191c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "8f65906b3bfb6ed01a7cfa31e98f013c556365201f86913fc587371c74c59995",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:59:42.536855+00:00"
+  }
+}

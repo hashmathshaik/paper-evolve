@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Differential Privacy in Machine Learning Algorithms",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-f9fdb28905b18a9283d1e65d",
+        "a": "paper-97c445cceea59307b217e452",
+        "b": "paper-cf9e8bc6052f9f25e10918be",
+        "state": {
+          "paper_a": {
+            "title": "Differentially Private Synthetic Data via Foundation Model APIs 1: Images",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Generating differentially private (DP) synthetic data that closely resembles the original private data is a scalable way to mitigate privacy concerns in the current data-driven world. In contrast to current practices that train customized models for this task, we aim to generate DP Synthetic Data via APIs (DPSDA), where we treat foundation models as blackboxes and only utilize their inference APIs. Such API-based, training-free approaches are easier to deploy as exemplified by the recent surge in the number of API-based apps. These approaches can also leverage the power of large foundation models which are only accessible via their inference APIs. However, this comes with greater challenges due to strictly more restrictive model access and the need to protect privacy from the API provider. In this paper, we present a new framework called Private Evolution (PE) to solve this problem and show its initial promise on synthetic images. Surprisingly, PE can match or even outperform state-of-the-art (SOTA) methods without any model training. For example, on CIFAR10 (with ImageNet as the public data), we achieve FID<= 7.9 with privacy cost {\\epsilon} = 0.67, significantly improving the previous SOTA from {\\epsilon} = 32. We further demonstrate the promise of applying PE on large foundation models such as Stable Diffusion to tackle challenging private datasets with a small number of high-resolution images. The code and data are released at https://github.com/microsoft/DPSDA."
+          },
+          "paper_b": {
+            "title": "Synthesize Privacy-Preserving High-Resolution Images via Private Textual Intermediaries",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Generating high-fidelity, differentially private (DP) synthetic images offers a promising route to share and analyze sensitive visual data without compromising individual privacy. However, existing DP image synthesis methods struggle to produce high-resolution outputs that faithfully capture the structure of the original data. In this paper, we introduce a novel method, referred to as Synthesis via Private Textual Intermediaries (SPTI), that can generate high-resolution DP images with easy adoptions. The key idea is to shift the challenge of DP image synthesis from the image domain to the text domain by leveraging state-of-the-art DP text generation methods. SPTI first summarizes each private image into a concise textual description using image-to-text models, then applies a modified Private Evolution algorithm to generate DP text, and finally reconstructs images using text-to-image models. Notably, SPTI requires no model training, only inferences with off-the-shelf models. Given a private dataset, SPTI produces synthetic images of substantially higher quality than prior DP approaches. On the LSUN Bedroom dataset, SPTI attains an FID $=$ 26.71 under $\\epsilon=1.0$, improving over Private Evolution’s FID of 40.36. Similarly, on MM-CelebA-HQ, SPTI achieves an FID $=$ 33.27 at $\\epsilon=1.0$, compared to 57.01 from DP fine-tuning baselines. Overall, our results demonstrate that Synthesis via Private Textual Intermediaries provides a resource-efficient and proprietary-model-compatible framework for generating high-resolution DP synthetic images, greatly expanding access to private visual datasets. Our code release: https://github.com/MarkGodrick/SPTI"
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-97c445cceea59307b217e452",
+            "url": "https://openreview.net/forum?id=YEhQs8POIo"
+          },
+          "b": {
+            "paper_id": "paper-cf9e8bc6052f9f25e10918be",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/38380a17248c4dfc4f48fc4d836d9b62-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Differential Privacy in Machine Learning Algorithms"
+        },
+        "sha256": "48c3ea16045804e55d6d30fffd55d593083457332cfbd90e78e42804b212d7c3"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-f9fdb28905b18a9283d1e65d",
+        "task_sha256": "48c3ea16045804e55d6d30fffd55d593083457332cfbd90e78e42804b212d7c3",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper moves Private Evolution from the image domain to the text domain and adds an image-based voting step to the PE process.",
+          "inherited": "Private Evolution for differentially private synthetic data generation.",
+          "changed": "Evolution runs on text instead of images, with a cross-modal Image Voting step.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we present a new framework called Private Evolution (PE) to solve this problem and show its initial promise on synthetic images."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "However, directly synthesizing such images by using Private Evolution [27] poses two key challenges."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Based on this insight, we propose Image Voting (Algorithm 2), a cross-modal selection mechanism integrated into the PE process."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "The key idea is to shift the challenge of DP image synthesis from the image domain to the text domain"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Differentially private synthetic data via foundation model apis 1: Images"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-97c445cceea59307b217e452",
+              "paper_title": "Differentially Private Synthetic Data via Foundation Model APIs 1: Images",
+              "origin_url": "https://openreview.net/forum?id=YEhQs8POIo",
+              "url": "https://arxiv.org/pdf/2305.15560",
+              "document_sha256": "4e7b5bc260ec3487f07eb00ca5f77a8ef9c5eb6a671951ab6cc27f22e84dfa08",
+              "retrieved_at": "2026-12-03T20:07:43.773534+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we present a new framework called Private Evolution (PE) to solve this problem and show its initial promise on synthetic images.",
+              "text_sha256": "e771871734e47a3be3977d032cacbbaee4d886eedf8c436d99475257b5c41426",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-cf9e8bc6052f9f25e10918be",
+              "paper_title": "Synthesize Privacy-Preserving High-Resolution Images via Private Textual Intermediaries",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/38380a17248c4dfc4f48fc4d836d9b62-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/38380a17248c4dfc4f48fc4d836d9b62-Paper-Conference.pdf",
+              "document_sha256": "d943bcc8f449beabd97d5990ba408ddd1127ee3c6dbf7d97e1ea1b9e4e57ac96",
+              "retrieved_at": "2026-12-03T20:07:45.474053+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "However, directly synthesizing such images by using Private Evolution [27] poses two key challenges.",
+              "text_sha256": "cd63997c798f46efba5c2538663250a5667cc674141ba6a218b061aa5092edb3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-cf9e8bc6052f9f25e10918be",
+              "paper_title": "Synthesize Privacy-Preserving High-Resolution Images via Private Textual Intermediaries",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/38380a17248c4dfc4f48fc4d836d9b62-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/38380a17248c4dfc4f48fc4d836d9b62-Paper-Conference.pdf",
+              "document_sha256": "d943bcc8f449beabd97d5990ba408ddd1127ee3c6dbf7d97e1ea1b9e4e57ac96",
+              "retrieved_at": "2026-12-03T20:07:45.474053+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 5,
+              "text": "Based on this insight, we propose Image Voting (Algorithm 2), a cross-modal selection mechanism integrated into the PE process.",
+              "text_sha256": "0aeaaf1ec94b3dd3ff2b8ad03e30a88862c5fd14b05e0a341d2a0bc57ba8eb62",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-cf9e8bc6052f9f25e10918be",
+              "paper_title": "Synthesize Privacy-Preserving High-Resolution Images via Private Textual Intermediaries",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/38380a17248c4dfc4f48fc4d836d9b62-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/38380a17248c4dfc4f48fc4d836d9b62-Paper-Conference.pdf",
+              "document_sha256": "d943bcc8f449beabd97d5990ba408ddd1127ee3c6dbf7d97e1ea1b9e4e57ac96",
+              "retrieved_at": "2026-12-03T20:07:45.474053+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "The key idea is to shift the challenge of DP image synthesis from the image domain to the text domain",
+              "text_sha256": "4c13d9406a42fd7c00de0b55304a110756853dc034497d4501c657cd086fdcce",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-cf9e8bc6052f9f25e10918be",
+              "paper_title": "Synthesize Privacy-Preserving High-Resolution Images via Private Textual Intermediaries",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/38380a17248c4dfc4f48fc4d836d9b62-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/38380a17248c4dfc4f48fc4d836d9b62-Paper-Conference.pdf",
+              "document_sha256": "d943bcc8f449beabd97d5990ba408ddd1127ee3c6dbf7d97e1ea1b9e4e57ac96",
+              "retrieved_at": "2026-12-03T20:07:45.474053+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 13,
+              "text": "Differentially private synthetic data via foundation model apis 1: Images",
+              "text_sha256": "60bc1804936d016b95bddfa311539d4af1da6b709fdd65a18ea7aa7fcea0fc57",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "ebb4706ff0845359c04870d86c892ced08ae2af708875a2157f72028141e3042"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d18444d2ddbb4d43871c70ecdd1e859cb7037dd76718dccd1dd611a342834156",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T02:00:04.032613+00:00"
+  }
+}

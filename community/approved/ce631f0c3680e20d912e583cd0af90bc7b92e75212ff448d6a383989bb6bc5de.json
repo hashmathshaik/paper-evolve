@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reasoning and Reward in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d02a974b615791eda376064b",
+        "a": "paper-1deb5b56635009ee0ec86d32",
+        "b": "paper-ec44b7922854ddbb6b9bc50c",
+        "state": {
+          "paper_a": {
+            "title": "Learning When to Think: Shaping Adaptive Reasoning in R1-Style Models via Multi-Stage RL",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Large reasoning models (LRMs) are proficient at generating explicit, step-by-step reasoning sequences before producing final answers. However, such detailed reasoning can introduce substantial computational overhead and latency, particularly for simple problems. To address this over-thinking problem, we explore how to equip LRMs with adaptive thinking capabilities—enabling them to dynamically decide whether or not to engage in explicit reasoning based on problem complexity. Building on R1-style distilled models, we observe that inserting a simple ellipsis (\"...\") into the prompt can stochastically trigger either a thinking or no-thinking mode, revealing a latent controllability in the reasoning behavior. Leveraging this property, we propose AutoThink, a multi-stage reinforcement learning (RL) framework that progressively optimizes reasoning policies via stage-wise reward shaping. AutoThink learns to invoke explicit reasoning only when necessary, while defaulting to succinct responses for simpler tasks. Experiments on five mainstream mathematical benchmarks demonstrate that AutoThink achieves favorable accuracy–efficiency trade-offs compared to recent prompting and RL-based pruning methods. It can be seamlessly integrated into any R1-style model, including both distilled and further fine-tuned variants. Notably, AutoThink improves relative accuracy by 6.4\\% while reducing token usage by 52\\% on DeepSeek-R1-Distill-Qwen-1.5B, establishing a scalable and adaptive reasoning paradigm for LRMs. Project Page: https://github.com/ScienceOne-AI/AutoThink."
+          },
+          "paper_b": {
+            "title": "Thinking-Based Non-Thinking: Solving the Reward Hacking Problem in Training Hybrid Reasoning Models via Reinforcement Learning",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "Large reasoning models (LRMs) have attracted much attention due to their exceptional performance. However, their performance mainly stems from thinking, a long Chain of Thought (CoT), which significantly increase computational overhead. To address this overthinking problem, existing work focuses on using reinforcement learning (RL) to train hybrid reasoning models that automatically decide whether to engage in thinking or not based on the complexity of the query. Unfortunately, using RL will suffer the the reward hacking problem, e.g., the model engages in thinking but is judged as not doing so, resulting in incorrect rewards.To mitigate this problem, existing works either employ supervised fine-tuning (SFT), which incurs high computational costs, or enforce uniform token limits on non-thinking responses, which yields limited mitigation of the problem.In this paper, we propose Thinking-Based Non-Thinking (TNT). It does not employ SFT, and sets different maximum token usage for responses not using thinking across various queries by leveraging information from the solution component of the responses using thinking. Experiments on five mathematical benchmarks demonstrate that TNT reduces token usage by around 50\\\\%$ compared to DeepSeek-R1-Distill-Qwen-1.5B/7B and DeepScaleR-1.5B, while significantly improving accuracy. In fact, TNT achieves the optimal trade-off between accuracy and efficiency among all tested methods. Additionally, the probability of reward hacking problem in TNT’s responses, which are classified as not using thinking, remains below $10\\\\%$ across all tested datasets."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-1deb5b56635009ee0ec86d32",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/16371a9d5fed65d6d78ca3a7fa6e598c-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-ec44b7922854ddbb6b9bc50c",
+            "url": "https://aclanthology.org/2026.acl-long.2122/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reasoning and Reward in Large Language Models"
+        },
+        "sha256": "a32fc7a77d0baee231d71b9e11c6fd05bc064b27ba268fee5154fe664cd0ab13"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d02a974b615791eda376064b",
+        "task_sha256": "a32fc7a77d0baee231d71b9e11c6fd05bc064b27ba268fee5154fe664cd0ab13",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "TNT trains hybrid reasoning models with a reward function modified from the one proposed by Tu et al. (2025).",
+          "inherited": "The reward design for training models that choose between thinking and non-thinking responses.",
+          "changed": "A per-query maximum token usage for non-thinking responses, set from the solution part of thinking responses.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we explore how to equip LRMs with adaptive thinking capabilities, enabling them to dynamically decide whether to engage in explicit reasoning based on problem complexity."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We use the following reward function that is modified from the one proposed by Tu et al. (2025)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "It does not employ SFT, and sets different maximum token usage for responses not using thinking across various queries by leveraging information from the solution component of the responses using thinking."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Learning when to think: Shaping adaptive reasoning in r1-style models via multi-stage"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-1deb5b56635009ee0ec86d32",
+              "paper_title": "Learning When to Think: Shaping Adaptive Reasoning in R1-Style Models via Multi-Stage RL",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/16371a9d5fed65d6d78ca3a7fa6e598c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/16371a9d5fed65d6d78ca3a7fa6e598c-Paper-Conference.pdf",
+              "document_sha256": "1d3d3ddc6710ef3d8584a337c9dd5ae08a95d71d72a757b111360c525e9607eb",
+              "retrieved_at": "2026-12-03T18:49:58.589461+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we explore how to equip LRMs with adaptive thinking capabilities, enabling them to dynamically decide whether to engage in explicit reasoning based on problem complexity.",
+              "text_sha256": "3f5bde80a11e5545b98865c74c9543984812d6ee063b01b819b90d085d2e5898",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ec44b7922854ddbb6b9bc50c",
+              "paper_title": "Thinking-Based Non-Thinking: Solving the Reward Hacking Problem in Training Hybrid Reasoning Models via Reinforcement Learning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.2122/",
+              "url": "https://aclanthology.org/2026.acl-long.2122.pdf",
+              "document_sha256": "0a176edcf9be7cb89e978f13bfa4c8af259afa21d91374febde42d9af090fdaf",
+              "retrieved_at": "2026-12-03T18:49:58.850054+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "We use the following reward function that is modified from the one proposed by Tu et al. (2025)",
+              "text_sha256": "a40ed3c4925f85d3a174b25e0e3ef0ea0548c7f2cbcca8a03bc6e743e81dc796",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ec44b7922854ddbb6b9bc50c",
+              "paper_title": "Thinking-Based Non-Thinking: Solving the Reward Hacking Problem in Training Hybrid Reasoning Models via Reinforcement Learning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.2122/",
+              "url": "https://aclanthology.org/2026.acl-long.2122.pdf",
+              "document_sha256": "0a176edcf9be7cb89e978f13bfa4c8af259afa21d91374febde42d9af090fdaf",
+              "retrieved_at": "2026-12-03T18:49:58.850054+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "It does not employ SFT, and sets different maximum token usage for responses not using thinking across various queries by leveraging information from the solution component of the responses using thinking.",
+              "text_sha256": "a50d82ceaa5f9b7e7cb50ac1e6bdc071dfbb3ebb2dd7ee60b66680cdd81ada93",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ec44b7922854ddbb6b9bc50c",
+              "paper_title": "Thinking-Based Non-Thinking: Solving the Reward Hacking Problem in Training Hybrid Reasoning Models via Reinforcement Learning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.2122/",
+              "url": "https://aclanthology.org/2026.acl-long.2122.pdf",
+              "document_sha256": "0a176edcf9be7cb89e978f13bfa4c8af259afa21d91374febde42d9af090fdaf",
+              "retrieved_at": "2026-12-03T18:49:58.850054+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Learning when to think: Shaping adaptive reasoning in r1-style models via multi-stage",
+              "text_sha256": "360756750bbb05260e8d56d0a1d3470adbcbffc19ce2d9d71d596b089045a895",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "43a339d75640471622b6012a099b6eb441e51dc2a4fe13d92ec93a85efecb2ca"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "ce631f0c3680e20d912e583cd0af90bc7b92e75212ff448d6a383989bb6bc5de",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:59:30.517132+00:00"
+  }
+}

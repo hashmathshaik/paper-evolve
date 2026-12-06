@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Safety and Adversarial Risks in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a19353978a813d00cc95a5a0",
+        "a": "paper-c4db6d74905894418a732dd3",
+        "b": "paper-4e6fb9bbbc84320b4b1616b4",
+        "state": {
+          "paper_a": {
+            "title": "Navigating the OverKill in Large Language Models",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "Large language models are meticulously aligned to be both helpful and harmless. However, recent research points to a potential overkill which means models may refuse to answer benign queries. In this paper, we investigate the factors for overkill by exploring how models handle and determine the safety of queries. Our findings reveal the presence of shortcuts within models, leading to excessive attention to harmful words like ‘kill’ and prompts emphasizing safety will exacerbate overkill. Based on these insights, we introduce Self-Contrastive Decoding (Self-CD), a training-free and model-agnostic strategy, to alleviate this phenomenon. We first extract such excessive attention by amplifying the difference in the model’s output distributions when responding to system prompts that either include or omit an emphasis on safety. Then we determine the final next-token predictions by downplaying the excessive attention via contrastive decoding. Empirical results have indicated that our method has achieved an average reduction of the refusal rate by 20 % while having almost no impact on safety."
+          },
+          "paper_b": {
+            "title": "Please refuse to answer me! Mitigating Over-Refusal in Large Language Models via Adaptive Contrastive Decoding",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "Safety-aligned large language models (LLMs) often generate refusal responses to harmless queries due to the over-refusal problem. However, existing methods for mitigating over-refusal cannot maintain a low refusal ratio for harmless queries while keeping a high refusal ratio for malicious ones. In this paper, we analyze how system prompts with varying safety levels affect LLM refusal behaviors when facing over-refusal queries. A key observation is that, when LLMs suffer from the over-refusal issue, non-refusal tokens remain present in the next-token candidate list, but the model systematically fails to select them, despite the generation of refusal tokens. Based on this observation, we propose a training-free and model-agnostic approach, Adaptive Contrastive Decoding (AdaCD), to mitigate over-refusal while maintaining LLM safety. First, AdaCD compares the output distributions of the LLM with or without an extreme safety system prompt to refine the refusal token distribution. Second, we introduce an adaptive contrastive decoding strategy that dynamically incorporates or removes the refusal token distribution, adaptively boosting the probability of selecting refusal or non-refusal tokens. Experimental results on five benchmark datasets show that, on average, AdaCD reduces the refusal ratio for over-refusal queries by 10.35%, yet still increases the refusal ratio for malicious queries by 0.13%. Code is available at https://shorturl.at/Z31Oe."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-c4db6d74905894418a732dd3",
+            "url": "https://aclanthology.org/2024.acl-long.253/"
+          },
+          "b": {
+            "paper_id": "paper-4e6fb9bbbc84320b4b1616b4",
+            "url": "https://aclanthology.org/2026.acl-long.1823/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Safety and Adversarial Risks in Large Language Models"
+        },
+        "sha256": "059c37311191908e27b8615542f63c0a3b325e339d288161df03089708033aef"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a19353978a813d00cc95a5a0",
+        "task_sha256": "059c37311191908e27b8615542f63c0a3b325e339d288161df03089708033aef",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "AdaCD develops refusal-distribution contrastive decoding with a different extraction prompt and adaptive decoding modes.",
+          "inherited": "Extracting a refusal token distribution through differences between token distributions.",
+          "changed": "AdaCD uses an extreme system prompt and adaptive criteria for switching decoding modes.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Based on these insights, we introduce Self-Contrastive Decoding (Self-CD), a training-free and model-agnostic strategy, to alleviate this phenomenon."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Inspired by (Xu et al., 2024; Shi et al., 2024), we adopt the token distribution difference method to capture refusal token distribution. It is worth noting that our approach differs from existing work in that we leverage an extreme system prompt that maximally decouples refusal behaviors for refusal token distribution extraction, whereas previous works did not perform such decoupling."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Finally, leveraging this distribution, we propose a training-free, modelagnostic adaptive contrastive decoding approach that introduces the agreement ratio and an adaptive confidence constraint as the criteria for switching decoding modes, thereby adjusting the generation probability of refusal tokens."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Navigating the overkill in large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-c4db6d74905894418a732dd3",
+              "paper_title": "Navigating the OverKill in Large Language Models",
+              "origin_url": "https://aclanthology.org/2024.acl-long.253/",
+              "url": "https://aclanthology.org/2024.acl-long.253.pdf",
+              "document_sha256": "63651b32fc810e8e67a05c08dde5a6547186feb3df8c81204a5362029520815a",
+              "retrieved_at": "2026-12-03T19:01:46.307622+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Based on these insights, we introduce Self-Contrastive Decoding (Self-CD), a training-free and model-agnostic strategy, to alleviate this phenomenon.",
+              "text_sha256": "21a75fb76cc57ca2d4dea52a1e5cc6c2a416c76bb6e03bdea3be6abfa7288519",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4e6fb9bbbc84320b4b1616b4",
+              "paper_title": "Please refuse to answer me! Mitigating Over-Refusal in Large Language Models via Adaptive Contrastive Decoding",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1823/",
+              "url": "https://aclanthology.org/2026.acl-long.1823.pdf",
+              "document_sha256": "29031538fdd693c218fbac0c97f820eb8e650f83957e7c23459fc5df08d9fa23",
+              "retrieved_at": "2026-12-03T19:01:46.586792+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "Inspired by (Xu et al., 2024; Shi et al., 2024), we adopt the token distribution difference method to capture refusal token distribution. It is worth noting that our approach differs from existing work in that we leverage an extreme system prompt that maximally decouples refusal behaviors for refusal token distribution extraction, whereas previous works did not perform such decoupling.",
+              "text_sha256": "99ee0900f16f9b72350b53e57f2653d300325c6dcda6fdaf259780dde2eabff6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4e6fb9bbbc84320b4b1616b4",
+              "paper_title": "Please refuse to answer me! Mitigating Over-Refusal in Large Language Models via Adaptive Contrastive Decoding",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1823/",
+              "url": "https://aclanthology.org/2026.acl-long.1823.pdf",
+              "document_sha256": "29031538fdd693c218fbac0c97f820eb8e650f83957e7c23459fc5df08d9fa23",
+              "retrieved_at": "2026-12-03T19:01:46.586792+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "Finally, leveraging this distribution, we propose a training-free, modelagnostic adaptive contrastive decoding approach that introduces the agreement ratio and an adaptive confidence constraint as the criteria for switching decoding modes, thereby adjusting the generation probability of refusal tokens.",
+              "text_sha256": "92234210e24a0cd7d0d790dcfa4ed0074186ff5f64c809d47ed6cdf7146c6f31",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4e6fb9bbbc84320b4b1616b4",
+              "paper_title": "Please refuse to answer me! Mitigating Over-Refusal in Large Language Models via Adaptive Contrastive Decoding",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1823/",
+              "url": "https://aclanthology.org/2026.acl-long.1823.pdf",
+              "document_sha256": "29031538fdd693c218fbac0c97f820eb8e650f83957e7c23459fc5df08d9fa23",
+              "retrieved_at": "2026-12-03T19:01:46.586792+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Navigating the overkill in large language models",
+              "text_sha256": "04b395cfeebbe3610ee02dac341e833b3a2d9cc4f2ee150066255946d03f4c59",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "21df319ff17e8546b079cf2c36a557b2a9e3c89b352083a7bd46398ce748e3b2"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "f11f1c9536387bfd5b51b7b58f86bd1482845b514bf56fb6f72484b96117a63a",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:58:52.729327+00:00"
+  }
+}

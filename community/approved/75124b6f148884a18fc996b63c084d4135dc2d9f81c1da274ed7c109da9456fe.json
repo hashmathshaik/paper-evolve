@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Vision-Language Foundation Models and Multimodal Reasoning",
+    "area": "Multimodal Understanding & Reasoning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-eecb108f1ce0365decea3925",
+        "a": "paper-30e8d8f63a1907f51d283a4d",
+        "b": "paper-4f1d55cc0558731181f21da1",
+        "state": {
+          "paper_a": {
+            "title": "Tent: Fully Test-Time Adaptation by Entropy Minimization",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "A model must adapt itself to generalize to new and different data during testing. In this setting of fully test-time adaptation the model has only the test data and its own parameters. We propose to adapt by test entropy minimization (tent): we optimize the model for confidence as measured by the entropy of its predictions. Our method estimates normalization statistics and optimizes channel-wise affine transformations to update online on each batch. Tent reduces generalization error for image classification on corrupted ImageNet and CIFAR-10/100 and reaches a new state-of-the-art error on ImageNet-C. Tent handles source-free domain adaptation on digit recognition from SVHN to MNIST/MNIST-M/USPS, on semantic segmentation from GTA to Cityscapes, and on the VisDA-C benchmark. These results are achieved in one epoch of test-time optimization without altering training."
+          },
+          "paper_b": {
+            "title": "CLIPTTA: Robust Contrastive Vision-Language Test-Time Adaptation",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Vision-language models (VLMs) like CLIP exhibit strong zero-shot capabilities but often fail to generalize under distribution shifts. Test-time adaptation (TTA) allows models to update at inference time without labeled data, typically via entropy minimization. However, this objective is fundamentally misaligned with the contrastive image-text training of VLMs, limiting adaptation performance and introducing failure modes such as pseudo-label drift and class collapse. We propose CLIPTTA, a new gradient-based TTA method for vision-language models that leverages a soft contrastive loss aligned with CLIP’s pre-training objective. We provide a theoretical analysis of CLIPTTA’s gradients, showing how its batch-aware design mitigates the risk of collapse. We further extend CLIPTTA to the open-set setting, where both in-distribution (ID) and out-of-distribution (OOD) samples are encountered, using an Outlier Contrastive Exposure (OCE) loss to improve OOD detection. Evaluated on 75 datasets spanning diverse distribution shifts, CLIPTTA consistently outperforms entropy-based objectives and is highly competitive with state-of-the-art TTA methods, outperforming them on a large number of datasets and exhibiting more stable performance across diverse shifts."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-30e8d8f63a1907f51d283a4d",
+            "url": "https://openreview.net/forum?id=uXl3bZLkr3c"
+          },
+          "b": {
+            "paper_id": "paper-4f1d55cc0558731181f21da1",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/67e2da8af2476c7441c881fc253042a6-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Vision-Language Foundation Models and Multimodal Reasoning"
+        },
+        "sha256": "334cd870f78fd13563da00ea74a01b6045ff0487c0ca40f1d6ae1863ae8fb9e4"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-eecb108f1ce0365decea3925",
+        "task_sha256": "334cd870f78fd13563da00ea74a01b6045ff0487c0ca40f1d6ae1863ae8fb9e4",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper argues that TENT-style entropy minimization reinforces the predicted class regardless of its correctness and replaces it with a soft contrastive loss for test-time adaptation of CLIP.",
+          "inherited": "Gradient-based test-time adaptation of a model on unlabeled test batches.",
+          "changed": "A soft contrastive loss aligned with CLIP replaces entropy minimization.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we optimize the model for confidence as measured by the entropy of its predictions."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "TENT [11] proposed the widely exploited technique of entropy minimization."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose CLIPTTA, a new gradient-based TTA method for vision-language models that leverages a soft contrastive loss aligned with CLIP"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Such correction is not achievable by sample-wise objectives like TENT, which systematically reinforce the predicted class regardless of its correctness."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Tent: Fully test-time adaptation by entropy minimization"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-30e8d8f63a1907f51d283a4d",
+              "paper_title": "Tent: Fully Test-Time Adaptation by Entropy Minimization",
+              "origin_url": "https://openreview.net/forum?id=uXl3bZLkr3c",
+              "url": "https://arxiv.org/pdf/2006.10726",
+              "document_sha256": "215223e9885dd7208cad9dbff2cf315f1cc96554fedc4660d0d2c4932364e5f7",
+              "retrieved_at": "2026-11-30T23:57:18.100492+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we optimize the model for confidence as measured by the entropy of its predictions.",
+              "text_sha256": "cb6965dc3dc93a00e10a4d417c676c1f762295526d61c4c73b78a450200f8072",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4f1d55cc0558731181f21da1",
+              "paper_title": "CLIPTTA: Robust Contrastive Vision-Language Test-Time Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/67e2da8af2476c7441c881fc253042a6-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/67e2da8af2476c7441c881fc253042a6-Paper-Conference.pdf",
+              "document_sha256": "f289ba36a682cfd5b575b76f708d587439829e6037d91729ef5b4263c81bb400",
+              "retrieved_at": "2026-11-30T23:57:19.245642+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "TENT [11] proposed the widely exploited technique of entropy minimization.",
+              "text_sha256": "8d798a3a9d56e75ceb2725ff923b534a8f865585bb5f8147130e559159faaaaa",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4f1d55cc0558731181f21da1",
+              "paper_title": "CLIPTTA: Robust Contrastive Vision-Language Test-Time Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/67e2da8af2476c7441c881fc253042a6-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/67e2da8af2476c7441c881fc253042a6-Paper-Conference.pdf",
+              "document_sha256": "f289ba36a682cfd5b575b76f708d587439829e6037d91729ef5b4263c81bb400",
+              "retrieved_at": "2026-11-30T23:57:19.245642+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We propose CLIPTTA, a new gradient-based TTA method for vision-language models that leverages a soft contrastive loss aligned with CLIP",
+              "text_sha256": "bee6d522bca88809fe9c76d315eb103d5acff8c17c8851c7efb06417c96ed332",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4f1d55cc0558731181f21da1",
+              "paper_title": "CLIPTTA: Robust Contrastive Vision-Language Test-Time Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/67e2da8af2476c7441c881fc253042a6-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/67e2da8af2476c7441c881fc253042a6-Paper-Conference.pdf",
+              "document_sha256": "f289ba36a682cfd5b575b76f708d587439829e6037d91729ef5b4263c81bb400",
+              "retrieved_at": "2026-11-30T23:57:19.245642+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 6,
+              "text": "Such correction is not achievable by sample-wise objectives like TENT, which systematically reinforce the predicted class regardless of its correctness.",
+              "text_sha256": "7c3d89ba90be8a2c8f6d339d26ce6684974809695537271596a8a66da8029925",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4f1d55cc0558731181f21da1",
+              "paper_title": "CLIPTTA: Robust Contrastive Vision-Language Test-Time Adaptation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/67e2da8af2476c7441c881fc253042a6-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/67e2da8af2476c7441c881fc253042a6-Paper-Conference.pdf",
+              "document_sha256": "f289ba36a682cfd5b575b76f708d587439829e6037d91729ef5b4263c81bb400",
+              "retrieved_at": "2026-11-30T23:57:19.245642+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 11,
+              "text": "Tent: Fully test-time adaptation by entropy minimization",
+              "text_sha256": "7ecc5a6508f30418721ecadc248ea1e91546d4c2febef412760179450e53b55d",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "41eba1ebef8f40784823704391d73d26e80e1c9743d9cec69a4cc3a8dd727237"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "75124b6f148884a18fc996b63c084d4135dc2d9f81c1da274ed7c109da9456fe",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:59:55.077773+00:00"
+  }
+}

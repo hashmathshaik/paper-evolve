@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reasoning and Reward in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-754c28ee753a76cbb5edcd1e",
+        "a": "paper-bc31df9fc569152b6b5c9986",
+        "b": "paper-e1055a3ec1bdf3d7f593fcf3",
+        "state": {
+          "paper_a": {
+            "title": "Group-in-Group Policy Optimization for LLM Agent Training",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Recent advances in group-based reinforcement learning (RL) have driven frontier large language models (LLMs) in single-turn tasks like mathematical reasoning. However, their scalability to multi-turn LLM agent training remains limited. Unlike static tasks, agent-environment interactions unfold over many steps and often yield sparse or delayed rewards, making credit assignment across individual steps significantly more challenging. In this work, we propose Group-in-Group Policy Optimization (GiGPO), a novel RL algorithm that achieves fine-grained credit assignment for LLM agents while preserving the appealing properties of group-based RL: critic-free, low memory, and stable convergence. GiGPO introduces a two-level structure for estimating relative advantage: (i) At the episode-level, GiGPO computes macro relative advantages based on groups of complete trajectories; (ii) At the step-level, GiGPO introduces an anchor state grouping mechanism that retroactively constructs step-level groups by identifying repeated environment states across trajectories. Actions stemming from the same state are grouped together, enabling micro relative advantage estimation. This hierarchical structure effectively captures both global trajectory quality and local step effectiveness without relying on auxiliary models or additional rollouts. We evaluate GiGPO on challenging agent benchmarks, including ALFWorld and WebShop, as well as tool-integrated reasoning on search-augmented QA tasks, using Qwen2.5-1.5B/3B/7B-Instruct. Crucially, GiGPO delivers fine-grained per-step credit signals, achieves performance gains of > 12\\% on ALFWorld and > 9\\% on WebShop over GRPO, and obtains superior performance on QA tasks (42.1\\% on 3B and 47.2\\% on 7B): all while maintaining the same GPU memory overhead, identical LLM rollout, and incurring little to no additional time cost."
+          },
+          "paper_b": {
+            "title": "STAPO: Selective Trajectory-Aware Policy Optimization for LLM Agent Training",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "Reinforcement Learning (RL) is the dominant paradigm for training Large Language Model (LLM) agents on long-horizon tasks. However, sparse and delayed rewards often lead to trajectory neglect, in which agents lose focus on the task goal and interaction history at intermediate steps. Prior work has explored step-level supervision using Shannon-entropy–based uncertainty signals, which conflate inherent state complexity with agent confidence and therefore provide unreliable estimates of decision reliability. To address this issue, we propose normalized entropy, which measures confidence deviations relative to an agent’s average behavior under a given state, thereby strengthening the association between low-quality actions and trajectory neglect. Building on this insight, we introduce Selective Trajectory-Aware Policy Optimization (STAPO), a hierarchical group-based RL framework. STAPO leverages normalized entropy to locate outlier steps associated with trajectory neglect and optimizes them via a joint mechanism of trajectory-aware reward and trajectory-independent penalty, enhancing trajectory awareness while preserving training stability. Extensive experiments on ALFWorld, WebShop, and Search-Augmented QA demonstrate that STAPO achieves state-of-the-art performance while substantially alleviating trajectory neglect, validating its effectiveness and robustness for agentic tasks."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-bc31df9fc569152b6b5c9986",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/420c9f777c0b4f78d515e53cf74d58b2-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-e1055a3ec1bdf3d7f593fcf3",
+            "url": "https://aclanthology.org/2026.acl-long.1308/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reasoning and Reward in Large Language Models"
+        },
+        "sha256": "c888e15232392bc4c77cc3820dbe61ba5aa56bbad718fb1d35947f76a3833f0a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-754c28ee753a76cbb5edcd1e",
+        "task_sha256": "c888e15232392bc4c77cc3820dbe61ba5aa56bbad718fb1d35947f76a3833f0a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper builds its STAPO objective on the two-level advantage formulation of GiGPO and adds selective terms to it.",
+          "inherited": "GiGPO's two-level, group-based advantage formulation for training LLM agents.",
+          "changed": "Adds selective terms to the group-based RL objective.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we propose Group-in-Group Policy Optimization (GiGPO), a novel RL algorithm that achieves fine-grained credit assignment for LLM agents while preserving the appealing properties of group-based RL"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Inspired by GiGPO (Feng et al., 2025), we adopt a two-level advantage formulation"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we introduce Selective Trajectory-Aware Policy Optimization (STAPO), a hierarchical groupbased RL framework."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Group-in-group policy optimization for llm agent training"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "the STAPO framework integrates these selective terms into a group-based RL objective."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-bc31df9fc569152b6b5c9986",
+              "paper_title": "Group-in-Group Policy Optimization for LLM Agent Training",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/420c9f777c0b4f78d515e53cf74d58b2-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/420c9f777c0b4f78d515e53cf74d58b2-Paper-Conference.pdf",
+              "document_sha256": "b16d8a04c74cfc8f38c14b37ca72b455ff20a0f3a6b8fdf27822d2bc5e752ba1",
+              "retrieved_at": "2026-12-03T20:57:08.023272+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we propose Group-in-Group Policy Optimization (GiGPO), a novel RL algorithm that achieves fine-grained credit assignment for LLM agents while preserving the appealing properties of group-based RL",
+              "text_sha256": "31d86df9134d66f29fcd0ad06d1e79a5b78f81bff5b7bba65cba7b67937e2043",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e1055a3ec1bdf3d7f593fcf3",
+              "paper_title": "STAPO: Selective Trajectory-Aware Policy Optimization for LLM Agent Training",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1308/",
+              "url": "https://aclanthology.org/2026.acl-long.1308.pdf",
+              "document_sha256": "6521e0eabc7455542788b3a5e5edb0722457df768c810396ac75756f2bc449c0",
+              "retrieved_at": "2026-12-03T20:57:08.311319+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "Inspired by GiGPO (Feng et al., 2025), we adopt a two-level advantage formulation",
+              "text_sha256": "d70dddfea1c50d10572310e407b99e45e51f0cce0f68fdf8a22bb9e90d6720f8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e1055a3ec1bdf3d7f593fcf3",
+              "paper_title": "STAPO: Selective Trajectory-Aware Policy Optimization for LLM Agent Training",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1308/",
+              "url": "https://aclanthology.org/2026.acl-long.1308.pdf",
+              "document_sha256": "6521e0eabc7455542788b3a5e5edb0722457df768c810396ac75756f2bc449c0",
+              "retrieved_at": "2026-12-03T20:57:08.311319+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we introduce Selective Trajectory-Aware Policy Optimization (STAPO), a hierarchical groupbased RL framework.",
+              "text_sha256": "e3e488e4d9b72bfc3f7cf7d02ce7ad0c31e162026f3b7543d5a616f1dcd0b029",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e1055a3ec1bdf3d7f593fcf3",
+              "paper_title": "STAPO: Selective Trajectory-Aware Policy Optimization for LLM Agent Training",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1308/",
+              "url": "https://aclanthology.org/2026.acl-long.1308.pdf",
+              "document_sha256": "6521e0eabc7455542788b3a5e5edb0722457df768c810396ac75756f2bc449c0",
+              "retrieved_at": "2026-12-03T20:57:08.311319+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Group-in-group policy optimization for llm agent training",
+              "text_sha256": "6b272e403d67994524c909d5deaa3b7d500107c79cfc3b3b36e4bd4b400a9362",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e1055a3ec1bdf3d7f593fcf3",
+              "paper_title": "STAPO: Selective Trajectory-Aware Policy Optimization for LLM Agent Training",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1308/",
+              "url": "https://aclanthology.org/2026.acl-long.1308.pdf",
+              "document_sha256": "6521e0eabc7455542788b3a5e5edb0722457df768c810396ac75756f2bc449c0",
+              "retrieved_at": "2026-12-03T20:57:08.311319+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 5,
+              "text": "the STAPO framework integrates these selective terms into a group-based RL objective.",
+              "text_sha256": "0a8d3f0908adc546068f7c11d09ecd18341d8544dee258c1c1edcdadad1aa00c",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b2ab7784fc1245f8af7abc508cdf910f5d33100eba25f502fdf09a3b14002076"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "194137371f4fb93a302268ff37dc49d61b151f52997a7b501db09fc843825ee3",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:58:12.167063+00:00"
+  }
+}

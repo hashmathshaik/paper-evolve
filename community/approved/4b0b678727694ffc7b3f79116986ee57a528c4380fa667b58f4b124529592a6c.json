@@ -1,0 +1,203 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-3add2b4efc1c4f54b620b0f1",
+        "a": "paper-92b0f397ad262b0c4204bcf7",
+        "b": "paper-7fd7f54320fb6e83e2cbd151",
+        "state": {
+          "paper_a": {
+            "title": "Up or Down? Adaptive Rounding for Post-Training Quantization",
+            "year": 2020,
+            "venue": "ICML",
+            "abstract": "When quantizing neural networks, assigning each floating-point weight to its nearest fixed-point value is the predominant approach. We find that, perhaps surprisingly, this is not the best we can do. In this paper, we propose AdaRound, a better weight-rounding mechanism for post-training quantization that adapts to the data and the task loss. AdaRound is fast, does not require fine-tuning of the network, and only uses a small amount of unlabelled data. We start by theoretically analyzing the rounding problem for a pre-trained neural network. By approximating the task loss with a Taylor series expansion, the rounding task is posed as a quadratic unconstrained binary optimization problem. We simplify this to a layer-wise local loss and propose to optimize this loss with a soft relaxation. AdaRound not only outperforms rounding-to-nearest by a significant margin but also establishes a new state-of-the-art for post-training quantization on several networks and tasks. Without fine-tuning, we can quantize the weights of Resnet18 and Resnet50 to 4 bits while staying within an accuracy loss of 1%."
+          },
+          "paper_b": {
+            "title": "FlexRound: Learnable Rounding based on Element-wise Division for Post-Training Quantization",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Post-training quantization (PTQ) has been gaining popularity for the deployment of deep neural networks on resource-limited devices since unlike quantization-aware training, neither a full training dataset nor end-to-end training is required at all. As PTQ schemes based on reconstructing each layer or block output turn out to be effective to enhance quantized model performance, recent works have developed algorithms to devise and learn a new weight-rounding scheme so as to better reconstruct each layer or block output. In this work, we propose a simple yet effective new weight-rounding mechanism for PTQ, coined FlexRound, based on element-wise division instead of typical element-wise addition such that FlexRound enables jointly learning a common quantization grid size as well as a different scale for each pre-trained weight. Thanks to the reciprocal rule of derivatives induced by element-wise division, FlexRound is inherently able to exploit pre-trained weights when updating their corresponding scales, and thus, flexibly quantize pre-trained weights depending on their magnitudes. We empirically validate the efficacy of FlexRound on a wide range of models and tasks. To the best of our knowledge, our work is the first to carry out comprehensive experiments on not only image classification and natural language understanding but also natural language generation, assuming a per-tensor uniform PTQ setting. Moreover, we demonstrate, for the first time, that large language models can be efficiently quantized, with only a negligible impact on performance compared to half-precision baselines, achieved by reconstructing the output in a block-by-block manner."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-92b0f397ad262b0c4204bcf7",
+            "url": "https://proceedings.mlr.press/v119/nagel20a.html"
+          },
+          "b": {
+            "paper_id": "paper-7fd7f54320fb6e83e2cbd151",
+            "url": "https://proceedings.mlr.press/v202/lee23h.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "3410c66ba2ae906a299b2ce188018bf4ce65ad664b5098ce5e594807c841cc00"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-3add2b4efc1c4f54b620b0f1",
+        "task_sha256": "3410c66ba2ae906a299b2ce188018bf4ce65ad664b5098ce5e594807c841cc00",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper proposes a new weight-rounding mechanism after noting that AdaRound rounds weights only up or down.",
+          "inherited": "Learning a weight-rounding mechanism for post-training quantization by reconstructing layer outputs.",
+          "changed": "Rounding based on element-wise division instead of element-wise addition.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we propose AdaRound, a better weight-rounding mechanism for post-training quantization that adapts to the data and the task loss."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Both BRECQ and QDrop, however, are based on AdaRound that rounds weights only either up or down at most with a"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose a simple yet effective new weight-rounding mechanism for PTQ, coined FlexRound, based on element-wise division instead of typical element-wise addition"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Up or down? Adaptive rounding for posttraining quantization"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Nagel et al. (2020) and Hubara et al. (2021) minimize the mean squared error (in a layer-by-layer fashion) between the full-precision layer"
+            },
+            {
+              "source": "b_citation_research_5",
+              "quote": "by inventing and learning a new weight-rounding mechanism dubbed as AdaRound and AdaQuant, respectively."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-92b0f397ad262b0c4204bcf7",
+              "paper_title": "Up or Down? Adaptive Rounding for Post-Training Quantization",
+              "origin_url": "https://proceedings.mlr.press/v119/nagel20a.html",
+              "url": "https://proceedings.mlr.press/v119/nagel20a/nagel20a.pdf",
+              "document_sha256": "99cb8222b85d4a0adc074b4b3c5296bd8a35b1604022efd07137c1ba918da2aa",
+              "retrieved_at": "2026-12-01T02:50:40.760145+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we propose AdaRound, a better weight-rounding mechanism for post-training quantization that adapts to the data and the task loss.",
+              "text_sha256": "8e1859971d8dfee7502da23e6a795bacac30f5b2625418e8b1be5a939f456e3d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7fd7f54320fb6e83e2cbd151",
+              "paper_title": "FlexRound: Learnable Rounding based on Element-wise Division for Post-Training Quantization",
+              "origin_url": "https://proceedings.mlr.press/v202/lee23h.html",
+              "url": "https://arxiv.org/pdf/2306.00317",
+              "document_sha256": "7462a88b0113b4595639acdc6cf74f4ab7f2b34b829b6426b4ffe489414be9f9",
+              "retrieved_at": "2026-12-01T02:50:41.362749+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Both BRECQ and QDrop, however, are based on AdaRound that rounds weights only either up or down at most with a",
+              "text_sha256": "ec9ac7808332be341abe92599001433cfc1bbe21215676c729a1c00e56160884",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7fd7f54320fb6e83e2cbd151",
+              "paper_title": "FlexRound: Learnable Rounding based on Element-wise Division for Post-Training Quantization",
+              "origin_url": "https://proceedings.mlr.press/v202/lee23h.html",
+              "url": "https://arxiv.org/pdf/2306.00317",
+              "document_sha256": "7462a88b0113b4595639acdc6cf74f4ab7f2b34b829b6426b4ffe489414be9f9",
+              "retrieved_at": "2026-12-01T02:50:41.362749+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose a simple yet effective new weight-rounding mechanism for PTQ, coined FlexRound, based on element-wise division instead of typical element-wise addition",
+              "text_sha256": "c7b0b765e7500a565935b141c75d6da8095c1af98c30c8adb82a471fa5dc2f59",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7fd7f54320fb6e83e2cbd151",
+              "paper_title": "FlexRound: Learnable Rounding based on Element-wise Division for Post-Training Quantization",
+              "origin_url": "https://proceedings.mlr.press/v202/lee23h.html",
+              "url": "https://arxiv.org/pdf/2306.00317",
+              "document_sha256": "7462a88b0113b4595639acdc6cf74f4ab7f2b34b829b6426b4ffe489414be9f9",
+              "retrieved_at": "2026-12-01T02:50:41.362749+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Up or down? Adaptive rounding for posttraining quantization",
+              "text_sha256": "ef8b05a2b8f313989aa79f85bfd802aba8aaf50e96ac661a40117c04da589b70",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7fd7f54320fb6e83e2cbd151",
+              "paper_title": "FlexRound: Learnable Rounding based on Element-wise Division for Post-Training Quantization",
+              "origin_url": "https://proceedings.mlr.press/v202/lee23h.html",
+              "url": "https://arxiv.org/pdf/2306.00317",
+              "document_sha256": "7462a88b0113b4595639acdc6cf74f4ab7f2b34b829b6426b4ffe489414be9f9",
+              "retrieved_at": "2026-12-01T02:50:41.362749+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 2,
+              "text": "Nagel et al. (2020) and Hubara et al. (2021) minimize the mean squared error (in a layer-by-layer fashion) between the full-precision layer",
+              "text_sha256": "43fc8edef9dbfce012757b80673f3848127f59d58060ab31efce9f9c1ddf107e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7fd7f54320fb6e83e2cbd151",
+              "paper_title": "FlexRound: Learnable Rounding based on Element-wise Division for Post-Training Quantization",
+              "origin_url": "https://proceedings.mlr.press/v202/lee23h.html",
+              "url": "https://arxiv.org/pdf/2306.00317",
+              "document_sha256": "7462a88b0113b4595639acdc6cf74f4ab7f2b34b829b6426b4ffe489414be9f9",
+              "retrieved_at": "2026-12-01T02:50:41.362749+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_5",
+              "page": 2,
+              "text": "by inventing and learning a new weight-rounding mechanism dubbed as AdaRound and AdaQuant, respectively.",
+              "text_sha256": "026991b28f8bd5c8a1378e282f3dfdb6390ff481ff891d639cbeff7171d1724a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "9ba3c5d2d1be93a308678187774736eabced478268f43906479752406d7f4657"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "4b0b678727694ffc7b3f79116986ee57a528c4380fa667b58f4b124529592a6c",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:57:21.463559+00:00"
+  }
+}

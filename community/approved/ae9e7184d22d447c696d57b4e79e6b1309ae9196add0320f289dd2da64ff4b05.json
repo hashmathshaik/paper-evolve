@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-37a0264e5ce211fc55355828",
+        "a": "paper-c5366a7753e58bc3c390a9ce",
+        "b": "paper-709cc0791a4b4002f6db45a8",
+        "state": {
+          "paper_a": {
+            "title": "Anti-Oversmoothing in Deep Vision Transformers via the Fourier Domain Analysis: From Theory to Practice",
+            "year": 2022,
+            "venue": "ICLR",
+            "abstract": "Vision Transformer (ViT) has recently demonstrated promise in computer vision problems. However, unlike Convolutional Neural Networks (CNN), it is known that the performance of ViT saturates quickly with depth increasing, due to the observed attention collapse or patch uniformity. Despite a couple of empirical solutions, a rigorous framework studying on this scalability issue remains elusive. In this paper, we first establish a rigorous theory framework to analyze ViT features from the Fourier spectrum domain. We show that the self-attention mechanism inherently amounts to a low-pass filter, which indicates when ViT scales up its depth, excessive low-pass filtering will cause feature maps to only preserve their Direct-Current (DC) component. We then propose two straightforward yet effective techniques to mitigate the undesirable low-pass limitation. The first technique, termed AttnScale, decomposes a self-attention block into low-pass and high-pass components, then rescales and combines these two filters to produce an all-pass self-attention matrix. The second technique, termed FeatScale, re-weights feature maps on separate frequency bands to amplify the high-frequency signals. Both techniques are efficient and hyperparameter-free, while effectively overcoming relevant ViT training artifacts such as attention collapse and patch uniformity. By seamlessly plugging in our techniques to multiple ViT variants, we demonstrate that they consistently help ViTs benefit from deeper architectures, bringing up to 1.1% performance gains \"for free\" (e.g., with little parameter overhead). We publicly release our codes and pre-trained models at https://github.com/VITA-Group/ViT-Anti-Oversmoothing."
+          },
+          "paper_b": {
+            "title": "Length-Induced Embedding Collapse in PLM-based Models",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Text embeddings from PLM-based models enable a wide range of applications, yet their performance often degrades on longer texts. In this paper, we introduce a phenomenon we call Length Collapse, where embeddings of longer texts tend to cluster together. This clustering results in a distributional inconsistency between the embeddings of short and long texts. We further investigate how these differences contribute to the performance decline observed with longer texts across various downstream tasks. Through a rigorous theoretical analysis of the self-attention mechanism, which acts as a low-pass filter in PLM-based models, we demonstrate that as text length increases, the strength of low-pass filtering intensifies, causing embeddings to retain more low-frequency components. As a result, input token features become more similar, leading to clustering and ultimately the collapse of embeddings for longer texts. To address this issue, we propose a simple method, TempScale, which mitigates the Length Collapse phenomenon. By narrowing the gap in low-pass filtering rates between long and short texts, TempScale ensures more consistent embeddings across different text lengths. This approach leads to performance improvements of 0.94% on MTEB and 1.10% on LongEmbed, which focuses specifically on long-context retrieval, providing strong evidence for the validity of our analysis. The source code is available at bluehttps://github.com/Yuqi-Zhou/Length_Collapse."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-c5366a7753e58bc3c390a9ce",
+            "url": "https://openreview.net/forum?id=O476oWmiNNp"
+          },
+          "b": {
+            "paper_id": "paper-709cc0791a4b4002f6db45a8",
+            "url": "https://aclanthology.org/2025.acl-long.1396/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "c389c1f0a00bc8040f6c199fe36003707c1854c97061215afc1671e2e2a611aa"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-37a0264e5ce211fc55355828",
+        "task_sha256": "c389c1f0a00bc8040f6c199fe36003707c1854c97061215afc1671e2e2a611aa",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper uses the earlier paper's Fourier-domain analysis of self-attention to show that attention acts as a low-pass filter whose effect grows with input length.",
+          "inherited": "Analysing self-attention in the Fourier domain, where it behaves as a low-pass filter.",
+          "changed": "The analysis is applied to text embeddings from PLM-based models to explain why embeddings of longer texts become increasingly similar (Length Collapse).",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we first establish a rigorous theory framework to analyze ViT features from the Fourier spectrum domain"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "briefly explain the Fourier transform from (Wang et al., 2022b). Using this framework, we show that the attention mechanism functions as a low-pass filter, with longer input sequences amplifying this effect, resulting in increasingly similar representations."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "To study how text length affects embedding distributions, we analyze the self-attention mechanism in Fourier space (Wang et al., 2022b)"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "we introduce a phenomenon we call Length Collapse, where embeddings of longer texts tend to cluster together"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Anti-oversmoothing in deep vision transformers via the fourier domain analysis: From theory to"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-c5366a7753e58bc3c390a9ce",
+              "paper_title": "Anti-Oversmoothing in Deep Vision Transformers via the Fourier Domain Analysis: From Theory to Practice",
+              "origin_url": "https://openreview.net/forum?id=O476oWmiNNp",
+              "url": "https://arxiv.org/pdf/2203.05962",
+              "document_sha256": "be74d2db950dc3353b8213d08eeec09740e7954a16f962f9cf2b6ad6003eb8bc",
+              "retrieved_at": "2026-12-03T20:29:06.414811+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we first establish a rigorous theory framework to analyze ViT features from the Fourier spectrum domain",
+              "text_sha256": "3999f4f4270722d8ed0ccba0e4e913e73c8e80234c3b3cbfc0433adb147a5182",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-709cc0791a4b4002f6db45a8",
+              "paper_title": "Length-Induced Embedding Collapse in PLM-based Models",
+              "origin_url": "https://aclanthology.org/2025.acl-long.1396/",
+              "url": "https://aclanthology.org/2025.acl-long.1396.pdf",
+              "document_sha256": "703d06de4542b2b22736309ea4ac18741df11dd58027ed156192c158ea68e8eb",
+              "retrieved_at": "2026-12-03T20:29:06.715600+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "briefly explain the Fourier transform from (Wang et al., 2022b). Using this framework, we show that the attention mechanism functions as a low-pass filter, with longer input sequences amplifying this effect, resulting in increasingly similar representations.",
+              "text_sha256": "62f0ce48a4232d9e011b1d1ab1bdfabc79db64c1b15eb8c69fc2aebba3446a7a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-709cc0791a4b4002f6db45a8",
+              "paper_title": "Length-Induced Embedding Collapse in PLM-based Models",
+              "origin_url": "https://aclanthology.org/2025.acl-long.1396/",
+              "url": "https://aclanthology.org/2025.acl-long.1396.pdf",
+              "document_sha256": "703d06de4542b2b22736309ea4ac18741df11dd58027ed156192c158ea68e8eb",
+              "retrieved_at": "2026-12-03T20:29:06.715600+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "To study how text length affects embedding distributions, we analyze the self-attention mechanism in Fourier space (Wang et al., 2022b)",
+              "text_sha256": "af7f022f704bacbff32233876874d58929f2fe30c6689336cbd66be6828c481c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-709cc0791a4b4002f6db45a8",
+              "paper_title": "Length-Induced Embedding Collapse in PLM-based Models",
+              "origin_url": "https://aclanthology.org/2025.acl-long.1396/",
+              "url": "https://aclanthology.org/2025.acl-long.1396.pdf",
+              "document_sha256": "703d06de4542b2b22736309ea4ac18741df11dd58027ed156192c158ea68e8eb",
+              "retrieved_at": "2026-12-03T20:29:06.715600+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "we introduce a phenomenon we call Length Collapse, where embeddings of longer texts tend to cluster together",
+              "text_sha256": "68cfc88ef4ef10035cebfb8c2a2e40972f1b60938a92805ff6e1235d0b02b7e7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-709cc0791a4b4002f6db45a8",
+              "paper_title": "Length-Induced Embedding Collapse in PLM-based Models",
+              "origin_url": "https://aclanthology.org/2025.acl-long.1396/",
+              "url": "https://aclanthology.org/2025.acl-long.1396.pdf",
+              "document_sha256": "703d06de4542b2b22736309ea4ac18741df11dd58027ed156192c158ea68e8eb",
+              "retrieved_at": "2026-12-03T20:29:06.715600+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 12,
+              "text": "Anti-oversmoothing in deep vision transformers via the fourier domain analysis: From theory to",
+              "text_sha256": "6e5d4fd7d2a38cdf8d88c20ae4614e44de28e5f476e4fba007bfb63d09ec6936",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "914cc3edafec5c6f482ac8c185545c887b0ed90172f14724b33cac19c3f030b5"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "ae9e7184d22d447c696d57b4e79e6b1309ae9196add0320f289dd2da64ff4b05",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:57:19.470753+00:00"
+  }
+}

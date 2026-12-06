@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d85d08a2c1d1c2bd2a21a318",
+        "a": "paper-d4c0a6d6955fee2889cd358d",
+        "b": "paper-416d11c477c25239385b461a",
+        "state": {
+          "paper_a": {
+            "title": "Fast Inference from Transformers via Speculative Decoding",
+            "year": 2023,
+            "venue": "ICML",
+            "abstract": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model. In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel. At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution. Our method can accelerate existing off-the-shelf models without retraining or architecture changes. We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
+          },
+          "paper_b": {
+            "title": "CopySpec: Accelerating LLMs with Speculative Copy-and-Paste",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "We introduce CopySpec, a simple yet effective technique to tackle the inefficiencies LLMs face when generating responses that closely resemble previous outputs or responses that can be verbatim extracted from context. CopySpec identifies repeated sequences in the model’s chat history or context and speculates that the same tokens will follow, enabling seamless copying without compromising output quality and without requiring additional GPU memory. To evaluate the effectiveness of our approach, we conducted experiments using seven LLMs and five datasets: MT-Bench, CNN/DM, GSM8K, HumanEval, and our newly created dataset, MT-Redundant. MT-Redundant, introduced in this paper, transforms the second turn of MT-Bench into a request for variations of the first turn’s answer, simulating real-world scenarios where users request modifications to prior responses. Our results demonstrate significant speed-ups: up to 2.35x on CNN/DM, 3.08x on the second turn of select MT-Redundant categories, and 2.66x on the third turn of GSM8K’s self-correction tasks. Importantly, we show that CopySpec integrates seamlessly with speculative decoding, yielding an average 49% additional speed-up over speculative decoding for the second turn of MT-Redundant across all eight categories. While LLMs, even with speculative decoding, suffer from slower inference as context size grows, CopySpec leverages larger contexts to accelerate inference, making it a faster complementary solution. Our code and dataset are publicly available at https://github.com/RazvanDu/CopySpec."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+            "url": "https://proceedings.mlr.press/v202/leviathan23a.html"
+          },
+          "b": {
+            "paper_id": "paper-416d11c477c25239385b461a",
+            "url": "https://aclanthology.org/2025.emnlp-main.1337/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "c4344a26134b8f54812a02190251962adea73baaad655ef8d8431328dcb1277b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d85d08a2c1d1c2bd2a21a318",
+        "task_sha256": "c4344a26134b8f54812a02190251962adea73baaad655ef8d8431328dcb1277b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "CopySpec follows vanilla speculative decoding: speculative tokens are appended to the context and the longest matching prefix is accepted.",
+          "inherited": "Appending speculative tokens and accepting the longest prefix that matches the target model's output.",
+          "changed": "Targets responses that closely resemble previous outputs.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work we introduce speculative decoding"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "This approach mirrors vanilla speculative decoding (Leviathan et al., 2022), where speculative tokens are appended to the context, and the longest prefix matching the"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We introduce CopySpec, a simple yet effective technique to tackle the inefficiencies LLMs face when generating responses that closely resemble previous outputs"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fast inference from transformers via speculative decoding"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d4c0a6d6955fee2889cd358d",
+              "paper_title": "Fast Inference from Transformers via Speculative Decoding",
+              "origin_url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+              "url": "https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf",
+              "document_sha256": "b287adca11d8126e86dfd6facf162f74f2f6dcfefdef9130af7dde35b08e1d1d",
+              "retrieved_at": "2026-12-03T20:49:12.730480+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work we introduce speculative decoding",
+              "text_sha256": "bc35f973c74a9a6a7c0043e6be75d9c9a134ce5d6e9be99a6f9abd60a480491c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-416d11c477c25239385b461a",
+              "paper_title": "CopySpec: Accelerating LLMs with Speculative Copy-and-Paste",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1337/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1337.pdf",
+              "document_sha256": "10eee48f12b44c2360117a737f979839f07b9a02b1f55845565ba19fe7ad1a3a",
+              "retrieved_at": "2026-12-03T20:49:13.220467+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "This approach mirrors vanilla speculative decoding (Leviathan et al., 2022), where speculative tokens are appended to the context, and the longest prefix matching the",
+              "text_sha256": "abc473dc8a8804a8d3313c29c7794d391d2bc3a17ee5d4bb06488069f95ffd4d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-416d11c477c25239385b461a",
+              "paper_title": "CopySpec: Accelerating LLMs with Speculative Copy-and-Paste",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1337/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1337.pdf",
+              "document_sha256": "10eee48f12b44c2360117a737f979839f07b9a02b1f55845565ba19fe7ad1a3a",
+              "retrieved_at": "2026-12-03T20:49:13.220467+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We introduce CopySpec, a simple yet effective technique to tackle the inefficiencies LLMs face when generating responses that closely resemble previous outputs",
+              "text_sha256": "a582fb53d584a60a674b26570e09f0123f8e0a992b6f4e49e8600f70faeea74d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-416d11c477c25239385b461a",
+              "paper_title": "CopySpec: Accelerating LLMs with Speculative Copy-and-Paste",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1337/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1337.pdf",
+              "document_sha256": "10eee48f12b44c2360117a737f979839f07b9a02b1f55845565ba19fe7ad1a3a",
+              "retrieved_at": "2026-12-03T20:49:13.220467+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Fast inference from transformers via speculative decoding",
+              "text_sha256": "221a1ee9f1bb3fc688697db3df26fd94bf783ccfa45b8e2c6b31dc6042565c26",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "ddb3b705a6f72b74e1f2cc4197a2a03f4c72de285df8e2164cd3f83bcbc04d84"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "21f29fc35a4e12b101339d7fae1210fa8de453af88c2edf8f5a43a0714fde4c4",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:59:38.350522+00:00"
+  }
+}

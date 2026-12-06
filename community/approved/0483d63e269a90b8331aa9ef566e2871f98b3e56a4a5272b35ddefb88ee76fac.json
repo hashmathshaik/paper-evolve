@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Safety and Adversarial Risks in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a294e9bf65ef57f9dbcaf5a0",
+        "a": "paper-91535bca675d2e85d92d3973",
+        "b": "paper-7572e5d3c66f02d3cd1cb7f3",
+        "state": {
+          "paper_a": {
+            "title": "Refusal in Language Models Is Mediated by a Single Direction",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Conversational large language models are fine-tuned for both instruction-following and safety, resulting in models that obey benign requests but refuse harmful ones. While this refusal behavior is widespread across chat models, its underlying mechanisms remain poorly understood. In this work, we show that refusal is mediated by a one-dimensional subspace, across 13 popular open-source chat models up to 72B parameters in size. Specifically, for each model, we find a single direction such that erasing this direction from the model's residual stream activations prevents it from refusing harmful instructions, while adding this direction elicits refusal on even harmless instructions. Leveraging this insight, we propose a novel white-box jailbreak method that surgically disables a model's ability to refuse, with minimal effect on other capabilities. This interpretable rank-one weight edit results in an effective jailbreak technique that is simpler and more efficient than fine-tuning. Finally, we mechanistically analyze how adversarial suffixes suppress propagation of the refusal-mediating direction. Our findings underscore the brittleness of current safety fine-tuning methods. More broadly, our work showcases how an understanding of model internals can be leveraged to develop practical methods for controlling model behavior."
+          },
+          "paper_b": {
+            "title": "Stronger Universal and Transferable Attacks by Suppressing Refusals",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Making large language models (LLMs) safe for mass deployment is a complex and ongoing challenge. Efforts have focused on aligning models to human preferences (RLHF), essentially embedding a “safety feature” into the model’s parameters. The Greedy Coordinate Gradient (GCG) algorithm (Zou et al., 2023b) emerges as one of the most popular automated jailbreaks, an attack that circumvents this safety training. So far, it is believed that such optimization-based attacks (unlike hand-crafted ones) are sample-specific. To make them universal and transferable, one has to incorporate multiple samples and models into the objective function. Contrary to this belief, we find that the adversarial prompts discovered by such optimizers are inherently prompt-universal and transferable, even when optimized on a single model and a single harmful request. To further exploit this phenomenon, we introduce IRIS, a new objective to these optimizers to explicitly deactivate the safety feature to create an even stronger universal and transferable attack. Without requiring a large number of queries or accessing output token probabilities, our universal and transferable attack achieves a 25% success rate against the state-of-the-art Circuit Breaker defense (Zou et al., 2024), compared to 2.5% by white-box GCG. Crucially, IRIS also attains state-of-the-art transfer rates on frontier models: GPT-3.5-Turbo (90%), GPT-4o-mini (86%), GPT-4o (76%), o1-mini (54%), o1-preview (48%), o3-mini (66%), and deepseek-reasoner (90%)."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-91535bca675d2e85d92d3973",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/f545448535dfde4f9786555403ab7c49-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-7572e5d3c66f02d3cd1cb7f3",
+            "url": "https://aclanthology.org/2025.naacl-long.302/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Safety and Adversarial Risks in Large Language Models"
+        },
+        "sha256": "46067afc7102898f838d08c7f7b528813d94fdb13fbc12282a723aa0f77ab432"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a294e9bf65ef57f9dbcaf5a0",
+        "task_sha256": "46067afc7102898f838d08c7f7b528813d94fdb13fbc12282a723aa0f77ab432",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "IRIS uses refusal vectors in an objective for adversarial prompt optimization.",
+          "inherited": "A refusal feature represented by a direction in model activations.",
+          "changed": "IRIS introduces an optimization objective that explicitly deactivates the safety feature.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we show that refusal is mediated by a one-dimensional subspace, across 13 popular open-source chat models up to 72B parameters in size."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We first identify two refusal vectors from two different layers that lead the highest jailbreak rate on Llama-3 when directly editing the embeddings as in Arditi et al. (2024). Then, we use those vectors with IRIS and find that layer 10 leads to the best adversarial suffix."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "To further exploit this phenomenon, we introduce IRIS, a new objective to these optimizers to explicitly deactivate the safety feature to create an even stronger universal and transferable attack."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Refusal in language models is mediated by a single direction"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-91535bca675d2e85d92d3973",
+              "paper_title": "Refusal in Language Models Is Mediated by a Single Direction",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/f545448535dfde4f9786555403ab7c49-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/f545448535dfde4f9786555403ab7c49-Paper-Conference.pdf",
+              "document_sha256": "00b84fce7160c8cec3ad5c02dd434292ec386e4b97a5d0e53c03fa40a0854cc6",
+              "retrieved_at": "2026-12-03T20:56:51.405982+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we show that refusal is mediated by a one-dimensional subspace, across 13 popular open-source chat models up to 72B parameters in size.",
+              "text_sha256": "69b9b4a55d0808c7f9eacf65862077aed32ace5e3d62b33fde6f675303453639",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7572e5d3c66f02d3cd1cb7f3",
+              "paper_title": "Stronger Universal and Transferable Attacks by Suppressing Refusals",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.302/",
+              "url": "https://aclanthology.org/2025.naacl-long.302.pdf",
+              "document_sha256": "284ac08b9c8c916e43239c84e3e8efe70b60cb84a053dbdb537db51bba1b94d2",
+              "retrieved_at": "2026-12-03T20:56:51.819232+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 6,
+              "text": "We first identify two refusal vectors from two different layers that lead the highest jailbreak rate on Llama-3 when directly editing the embeddings as in Arditi et al. (2024). Then, we use those vectors with IRIS and find that layer 10 leads to the best adversarial suffix.",
+              "text_sha256": "38e17fda89478a03b91f623a6333811e7b51977ea663455b093ab3bab0004639",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7572e5d3c66f02d3cd1cb7f3",
+              "paper_title": "Stronger Universal and Transferable Attacks by Suppressing Refusals",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.302/",
+              "url": "https://aclanthology.org/2025.naacl-long.302.pdf",
+              "document_sha256": "284ac08b9c8c916e43239c84e3e8efe70b60cb84a053dbdb537db51bba1b94d2",
+              "retrieved_at": "2026-12-03T20:56:51.819232+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "To further exploit this phenomenon, we introduce IRIS, a new objective to these optimizers to explicitly deactivate the safety feature to create an even stronger universal and transferable attack.",
+              "text_sha256": "51b6f2ef4012497107159dbb2799418d42def8972099627f1f6ec865d5a70f0a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7572e5d3c66f02d3cd1cb7f3",
+              "paper_title": "Stronger Universal and Transferable Attacks by Suppressing Refusals",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.302/",
+              "url": "https://aclanthology.org/2025.naacl-long.302.pdf",
+              "document_sha256": "284ac08b9c8c916e43239c84e3e8efe70b60cb84a053dbdb537db51bba1b94d2",
+              "retrieved_at": "2026-12-03T20:56:51.819232+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Refusal in language models is mediated by a single direction",
+              "text_sha256": "debff4be567777268359b7fb6d82ed0e75198f459a490bedc51a530b6a4ee653",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "80f236312f2058f5f7bf23a52a177e879e916a33a6bab25558c5a32cad9d5f67"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "0483d63e269a90b8331aa9ef566e2871f98b3e56a4a5272b35ddefb88ee76fac",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:58:53.104458+00:00"
+  }
+}

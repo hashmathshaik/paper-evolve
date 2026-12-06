@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Unclustered",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-3e1770f5f416680314032a83",
+        "a": "paper-a30306325eb3d5806c032a66",
+        "b": "paper-016f496f192cb4611254fb3b",
+        "state": {
+          "paper_a": {
+            "title": "Block Transformer: Global-to-Local Language Modeling for Fast Inference",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "We introduce the Block Transformer which adopts hierarchical global-to-local modeling to autoregressive transformers to mitigate the inference bottlenecks associated with self-attention. Self-attention requires the key-value (KV) cache of all previous sequences to be retrieved from memory at every decoding step to retrieve context information, leading to two primary bottlenecks during batch inference. First, there is a significant delay in obtaining the first token, as the information of the entire prompt must first be processed to prefill the KV cache. Second, computation of subsequent tokens is bottlenecked by the high memory I/O demand of fetching the entire KV cache, which grows linearly with sequence length, incurring quadratic memory reads overall. We design the Block Transformer to strategically mitigate these costs, by incorporating coarsity and locality into an integrated global-to-local architecture. At the lower layers, we aggregate tokens into fixed size blocks to apply attention across the entire sequence at coarse-grained detail, to capture the global context while minimizing KV cache overhead. At upper layers, we apply attention within each block to decode individual tokens, to model fine-grained details with a lightweight local KV cache. We pretrain vanilla and Block Transformers from scratch and demonstrate that Block Transformers reach 10--20x inference throughput compared to vanilla transformers with equivalent perplexity and zero-shot task performance."
+          },
+          "paper_b": {
+            "title": "PHOTON: Hierarchical Autoregressive Modeling for Lightspeed and Memory-Efficient Language Generation",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "Transformers operate as horizontal token-by-token scanners; at each generation step, attending to an ever-growing sequence of token-level states. This access pattern increases prefill latency and makes long-context decoding more memory-bound, as KV-cache reads and writes dominate inference time over arithmetic operations. We propose Parallel Hierarchical Operation for TOp-down Networks (PHOTON), a hierarchical autoregressive model that replaces horizontal scanning with vertical, multi-resolution context scanning. PHOTON maintains a hierarchy of latent streams: a bottom-up encoder compresses tokens into low-rate contextual states, while lightweight top-down decoders reconstruct fine-grained token representations in parallel. We further introduce recursive generation that updates only the coarsest latent stream and eliminates bottom-up re-encoding. Experimental results show that PHOTON is superior to competitive Transformer-based language models regarding the throughput-quality trade-off, providing advantages in long-context and multi-query tasks. In particular, this reduces decode-time KV-cache traffic, yielding up to 10^{3} \\times higher throughput per unit memory."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a30306325eb3d5806c032a66",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/579b5b84311e122584dedab1d3b7613f-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-016f496f192cb4611254fb3b",
+            "url": "https://aclanthology.org/2026.acl-long.1778/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Unclustered"
+        },
+        "sha256": "822ce150d4625d612fa6b99713e4dc5f70fc92ad9178425da52a36db4252d98a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-3e1770f5f416680314032a83",
+        "task_sha256": "822ce150d4625d612fa6b99713e4dc5f70fc92ad9178425da52a36db4252d98a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "PHOTON develops hierarchical autoregressive modeling beyond Block Transformer with multi-resolution context scanning.",
+          "inherited": "Hierarchical modeling that separates coarse computation from token-level decoding.",
+          "changed": "Introduces multi-resolution vertical scanning over contextual states.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce the Block Transformer which adopts hierarchical global-to-local modeling to autoregressive transformers to mitigate the inference bottlenecks associated with self-attention."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In particular, Block Transformer (Ho et al., 2024) reduces inference-time KV overhead by separating coarse block-level computation from token-level decoding. However, it employs only a single-level hierarchy that largely serves as a block-structured attention mechanism for efficiency, rather than maintaining a persistent multi-level state that is updated across abstractions during inference. We introduce Parallel Hierarchical Operation for TOp-down Networks (PHOTON), a hierarchical autoregressive model that replaces horizontal token-by-token scanning with multi-resolution vertical scanning over contextual states."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose Parallel Hierarchical Operation for TOp-down Networks (PHOTON), a hierarchical autoregressive model that replaces horizontal scanning with vertical, multi-resolution context scanning."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Block transformer: Global-to-local language modeling for fast inference"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a30306325eb3d5806c032a66",
+              "paper_title": "Block Transformer: Global-to-Local Language Modeling for Fast Inference",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/579b5b84311e122584dedab1d3b7613f-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/579b5b84311e122584dedab1d3b7613f-Paper-Conference.pdf",
+              "document_sha256": "3bbec6fc6e8e44aa120e74cfed7b35302ce2699dd3cf9336785a050ad2b89890",
+              "retrieved_at": "2026-12-05T12:48:22.563950+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We introduce the Block Transformer which adopts hierarchical global-to-local modeling to autoregressive transformers to mitigate the inference bottlenecks associated with self-attention.",
+              "text_sha256": "2907eec13953776811dcee278cdab2c2ebb009dbbe96c47a367cd032e1581ed8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-016f496f192cb4611254fb3b",
+              "paper_title": "PHOTON: Hierarchical Autoregressive Modeling for Lightspeed and Memory-Efficient Language Generation",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1778/",
+              "url": "https://aclanthology.org/2026.acl-long.1778.pdf",
+              "document_sha256": "e70b896dbb1f68c45387cb0b93c5d5acc395b25e36c8e55c555cabc61ebcc715",
+              "retrieved_at": "2026-12-05T12:48:23.013896+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "In particular, Block Transformer (Ho et al., 2024) reduces inference-time KV overhead by separating coarse block-level computation from token-level decoding. However, it employs only a single-level hierarchy that largely serves as a block-structured attention mechanism for efficiency, rather than maintaining a persistent multi-level state that is updated across abstractions during inference. We introduce Parallel Hierarchical Operation for TOp-down Networks (PHOTON), a hierarchical autoregressive model that replaces horizontal token-by-token scanning with multi-resolution vertical scanning over contextual states.",
+              "text_sha256": "e3da1f7f620b604c116ac3ad797442c346f3f0eccd137e2023654f5d8ffdb6d7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-016f496f192cb4611254fb3b",
+              "paper_title": "PHOTON: Hierarchical Autoregressive Modeling for Lightspeed and Memory-Efficient Language Generation",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1778/",
+              "url": "https://aclanthology.org/2026.acl-long.1778.pdf",
+              "document_sha256": "e70b896dbb1f68c45387cb0b93c5d5acc395b25e36c8e55c555cabc61ebcc715",
+              "retrieved_at": "2026-12-05T12:48:23.013896+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We propose Parallel Hierarchical Operation for TOp-down Networks (PHOTON), a hierarchical autoregressive model that replaces horizontal scanning with vertical, multi-resolution context scanning.",
+              "text_sha256": "05a0d7a3fa21376c461db110cbdffdcf2e006473b857de01d7963a8a0a59699e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-016f496f192cb4611254fb3b",
+              "paper_title": "PHOTON: Hierarchical Autoregressive Modeling for Lightspeed and Memory-Efficient Language Generation",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1778/",
+              "url": "https://aclanthology.org/2026.acl-long.1778.pdf",
+              "document_sha256": "e70b896dbb1f68c45387cb0b93c5d5acc395b25e36c8e55c555cabc61ebcc715",
+              "retrieved_at": "2026-12-05T12:48:23.013896+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Block transformer: Global-to-local language modeling for fast inference",
+              "text_sha256": "2e558c4c694623e508aa00ca705f3b00bc5898be886e231fd1a47bc6d600b804",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "2d4dae7acb7bb5a706b4579009ea3997424f6d9c3d18c17b824cd4a443690423"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "b5aec1bfa0f281f3ea2c36056bea92f749988b56ede624cba1c1bc02110cea46",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:57:24.378002+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-f143adcc78032b5a52af11bc",
+        "a": "paper-19bd556e13be2e566254e7ac",
+        "b": "paper-b7549e07849d9490a27fba04",
+        "state": {
+          "paper_a": {
+            "title": "Fine-Tuning Language Models with Just Forward Passes",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Fine-tuning language models (LMs) has yielded success on diverse downstream tasks, but as LMs grow in size, backpropagation requires a prohibitively large amount of memory. Zeroth-order (ZO) methods can in principle estimate gradients using only two forward passes but are theorized to be catastrophically slow for optimizing large models. In this work, we propose a memory-efficient zerothorder optimizer (MeZO), adapting the classical ZO-SGD method to operate in-place, thereby fine-tuning LMs with the same memory footprint as inference. For example, with a single A100 80GB GPU, MeZO can train a 30-billion parameter model, whereas fine-tuning with backpropagation can train only a 2.7B LM with the same budget. We conduct comprehensive experiments across model types (masked and autoregressive LMs), model scales (up to 66B), and downstream tasks (classification, multiple-choice, and generation). Our results demonstrate that (1) MeZO significantly outperforms in-context learning and linear probing; (2) MeZO achieves comparable performance to fine-tuning with backpropagation across multiple tasks, with up to 12× memory reduction and up to 2× GPU-hour reduction in our implementation; (3) MeZO is compatible with both full-parameter and parameter-efficient tuning techniques such as LoRA and prefix tuning; (4) MeZO can effectively optimize non-differentiable objectives (e.g., maximizing accuracy or F1). We support our empirical findings with theoretical insights, highlighting how adequate pre-training and task prompts enable MeZO to fine-tune huge models, despite classical ZO analyses suggesting otherwise."
+          },
+          "paper_b": {
+            "title": "AdaZeta: Adaptive Zeroth-Order Tensor-Train Adaption for Memory-Efficient Large Language Models Fine-Tuning",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "Fine-tuning large language models (LLMs) has achieved remarkable performance across various natural language processing tasks, yet it demands more and more memory as model sizes keep growing. To address this issue, the recently proposed Memory-efficient Zeroth-order (MeZO) methods attempt to fine-tune LLMs using only forward passes, thereby avoiding the need for a backpropagation graph. However, significant performance drops and a high risk of divergence have limited their widespread adoption. In this paper, we propose the Adaptive Zeroth-order Tensor-Train Adaption (AdaZeta) framework, specifically designed to improve the performance and convergence of the ZO methods. To enhance dimension-dependent ZO estimation accuracy, we introduce a fast-forward, low-parameter tensorized adapter. To tackle the frequently observed divergence issue in large-scale ZO fine-tuning tasks, we propose an adaptive query number schedule that guarantees convergence. Detailed theoretical analysis and extensive experimental results on Roberta-Large and Llama-2-7B models substantiate the efficacy of our AdaZeta framework in terms of accuracy, memory efficiency, and convergence speed."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-19bd556e13be2e566254e7ac",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/a627810151be4d13f907ac898ff7e948-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-b7549e07849d9490a27fba04",
+            "url": "https://aclanthology.org/2024.emnlp-main.56/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "1e43396cec61dc51b95b43ff0a76d2a6175292b15513b1dfa1a7cbf2183c27a5"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-f143adcc78032b5a52af11bc",
+        "task_sha256": "1e43396cec61dc51b95b43ff0a76d2a6175292b15513b1dfa1a7cbf2183c27a5",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper improves zeroth-order fine-tuning in the line of MeZO, pointing to the limited gains of MeZO-LoRA.",
+          "inherited": "Memory-efficient zeroth-order fine-tuning of language models.",
+          "changed": "The AdaZeta framework, designed to improve the performance and convergence of zeroth-order methods.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we propose a memory-efficient zerothorder optimizer (MeZO), adapting the classical ZO-SGD method to operate inplace, thereby fine-tuning LMs with the same memory footprint as inference."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Although the ZO PEFT method like MeZO-LoRA has been considered in (Malladi et al., 2023), the improvements are limited as the LoRA adapter fails to offer high representational ability with an ultra-low rank."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this paper, we propose the Adaptive Zeroth-order Tensor-Train Adaption (AdaZeta) framework, specifically designed to improve the performance and convergence of the ZO methods."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fine-tuning language models with just forward passes"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-19bd556e13be2e566254e7ac",
+              "paper_title": "Fine-Tuning Language Models with Just Forward Passes",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/a627810151be4d13f907ac898ff7e948-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/a627810151be4d13f907ac898ff7e948-Paper-Conference.pdf",
+              "document_sha256": "c00cebc5de03562bcbb0ea61d8290d1e951533d33a1f2bee5b52bad08f5f284e",
+              "retrieved_at": "2026-12-03T21:01:12.483271+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we propose a memory-efficient zerothorder optimizer (MeZO), adapting the classical ZO-SGD method to operate inplace, thereby fine-tuning LMs with the same memory footprint as inference.",
+              "text_sha256": "f15ccc346ee154553c20d00250ac5891bc3ef50a0efc47aebfc6162108709979",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b7549e07849d9490a27fba04",
+              "paper_title": "AdaZeta: Adaptive Zeroth-Order Tensor-Train Adaption for Memory-Efficient Large Language Models Fine-Tuning",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.56/",
+              "url": "https://aclanthology.org/2024.emnlp-main.56.pdf",
+              "document_sha256": "63bf8c9e948b2cac8a0794478674211481e771162ef6fc431ceff526438017dc",
+              "retrieved_at": "2026-12-03T21:01:12.729817+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Although the ZO PEFT method like MeZO-LoRA has been considered in (Malladi et al., 2023), the improvements are limited as the LoRA adapter fails to offer high representational ability with an ultra-low rank.",
+              "text_sha256": "2f3e77c928600f6b0e4d8268adc8b39f13120098057a62410449a8a1c55ee37c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b7549e07849d9490a27fba04",
+              "paper_title": "AdaZeta: Adaptive Zeroth-Order Tensor-Train Adaption for Memory-Efficient Large Language Models Fine-Tuning",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.56/",
+              "url": "https://aclanthology.org/2024.emnlp-main.56.pdf",
+              "document_sha256": "63bf8c9e948b2cac8a0794478674211481e771162ef6fc431ceff526438017dc",
+              "retrieved_at": "2026-12-03T21:01:12.729817+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In this paper, we propose the Adaptive Zeroth-order Tensor-Train Adaption (AdaZeta) framework, specifically designed to improve the performance and convergence of the ZO methods.",
+              "text_sha256": "88c8fdc56ca3ae514fe30ed1e732cc92f4eac0586d192fe57a5e5975102c21a7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b7549e07849d9490a27fba04",
+              "paper_title": "AdaZeta: Adaptive Zeroth-Order Tensor-Train Adaption for Memory-Efficient Large Language Models Fine-Tuning",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.56/",
+              "url": "https://aclanthology.org/2024.emnlp-main.56.pdf",
+              "document_sha256": "63bf8c9e948b2cac8a0794478674211481e771162ef6fc431ceff526438017dc",
+              "retrieved_at": "2026-12-03T21:01:12.729817+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Fine-tuning language models with just forward passes",
+              "text_sha256": "e647b991bbdeedb0c1ec8c190499116ef12c7b98b6a5d5b6c604ead7d9824bbc",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "9cd6f2e196c833296c679ce6f11601d65f516271a5f19c70349dfa3f6292fc22"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d68775118741d0f879f4bea58829be91b4169060e254f2f10ef21e4dfb5c7cba",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:59:56.209482+00:00"
+  }
+}

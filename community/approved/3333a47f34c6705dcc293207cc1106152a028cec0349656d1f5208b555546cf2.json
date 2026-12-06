@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-10104bb2085f3738f3bd6437",
+        "a": "paper-19bd556e13be2e566254e7ac",
+        "b": "paper-c47a7008be4714e9a6b4cda2",
+        "state": {
+          "paper_a": {
+            "title": "Fine-Tuning Language Models with Just Forward Passes",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Fine-tuning language models (LMs) has yielded success on diverse downstream tasks, but as LMs grow in size, backpropagation requires a prohibitively large amount of memory. Zeroth-order (ZO) methods can in principle estimate gradients using only two forward passes but are theorized to be catastrophically slow for optimizing large models. In this work, we propose a memory-efficient zerothorder optimizer (MeZO), adapting the classical ZO-SGD method to operate in-place, thereby fine-tuning LMs with the same memory footprint as inference. For example, with a single A100 80GB GPU, MeZO can train a 30-billion parameter model, whereas fine-tuning with backpropagation can train only a 2.7B LM with the same budget. We conduct comprehensive experiments across model types (masked and autoregressive LMs), model scales (up to 66B), and downstream tasks (classification, multiple-choice, and generation). Our results demonstrate that (1) MeZO significantly outperforms in-context learning and linear probing; (2) MeZO achieves comparable performance to fine-tuning with backpropagation across multiple tasks, with up to 12× memory reduction and up to 2× GPU-hour reduction in our implementation; (3) MeZO is compatible with both full-parameter and parameter-efficient tuning techniques such as LoRA and prefix tuning; (4) MeZO can effectively optimize non-differentiable objectives (e.g., maximizing accuracy or F1). We support our empirical findings with theoretical insights, highlighting how adequate pre-training and task prompts enable MeZO to fine-tune huge models, despite classical ZO analyses suggesting otherwise."
+          },
+          "paper_b": {
+            "title": "HiFT: A Hierarchical Full Parameter Fine-Tuning Strategy",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "Full-parameter fine-tuning (FPFT) has become the go-to choice for adapting language models (LMs) to downstream tasks due to its excellent performance. As LMs grow in size, fine-tuning the full parameters of LMs requires a prohibitively large amount of GPU memory. Existing approaches utilize zeroth-order optimizer to conserve GPU memory, which potentially compromises the performance of LMs as non-zero order optimizers tend to converge more readily on most downstream tasks. We propose a novel, memory-efficient, optimizer-independent, end-to-end hierarchical fine-tuning strategy, HiFT, which only updates a subset of parameters at each training step. HiFT significantly reduces the amount of gradients and optimizer state parameters residing in GPU memory at the same time, thereby reducing GPU memory usage. Our results demonstrate that: (1) HiFT achieves comparable performance with parameter-efficient fine-tuning and standard FPFT. (2) Results on six models show that HiFT reduces the number of trainable parameters by about 89.18% on average compared to FPFT. (3) HiFT supports FPFT of 7B models for 24G GPU memory devices under mixed precision without using any memory saving techniques. (4) HiFT supports various optimizers including AdamW, AdaGrad, SGD, etc. The source code link is https://github.com/misonsky/HiFT."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-19bd556e13be2e566254e7ac",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/a627810151be4d13f907ac898ff7e948-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-c47a7008be4714e9a6b4cda2",
+            "url": "https://aclanthology.org/2024.emnlp-main.1015/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "eb59c9fd86680879717c7ab7dd6781116f5acd56c10e08f932f93caf7ca1c4ab"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Codex / GPT-6",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-10104bb2085f3738f3bd6437",
+        "task_sha256": "eb59c9fd86680879717c7ab7dd6781116f5acd56c10e08f932f93caf7ca1c4ab",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "HiFT addresses MeZO's instability and poor performance without prompts using hierarchical updates to subsets of model parameters.",
+          "inherited": "Reducing the memory required to fine-tune language models.",
+          "changed": "Uses an optimizer-independent hierarchical strategy that updates a subset of parameters at each step.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we propose a memory-efficient zerothorder optimizer (MeZO), adapting the classical ZO-SGD method to operate inplace, thereby fine-tuning LMs with the same memory footprint as inference."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "MeZO (Malladi et al., 2023) designs a zeroth-order optimizer to reduce memory usage. However, MeZO is unstable and performs poorly without prompts."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose a novel, memory-efficient, optimizer-independent, end-to-end hierarchical fine-tuning strategy, HiFT, which only updates a subset of parameters at each training step."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fine-tuning language models with just forward passes"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-19bd556e13be2e566254e7ac",
+              "paper_title": "Fine-Tuning Language Models with Just Forward Passes",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/a627810151be4d13f907ac898ff7e948-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/a627810151be4d13f907ac898ff7e948-Paper-Conference.pdf",
+              "document_sha256": "c00cebc5de03562bcbb0ea61d8290d1e951533d33a1f2bee5b52bad08f5f284e",
+              "retrieved_at": "2026-12-03T21:12:28.917587+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we propose a memory-efficient zerothorder optimizer (MeZO), adapting the classical ZO-SGD method to operate inplace, thereby fine-tuning LMs with the same memory footprint as inference.",
+              "text_sha256": "f15ccc346ee154553c20d00250ac5891bc3ef50a0efc47aebfc6162108709979",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c47a7008be4714e9a6b4cda2",
+              "paper_title": "HiFT: A Hierarchical Full Parameter Fine-Tuning Strategy",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.1015/",
+              "url": "https://aclanthology.org/2024.emnlp-main.1015.pdf",
+              "document_sha256": "65883fe155d6af20c652b846fac2deba286d00284ee14753c733430e082d2763",
+              "retrieved_at": "2026-12-03T21:12:29.200637+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "MeZO (Malladi et al., 2023) designs a zeroth-order optimizer to reduce memory usage. However, MeZO is unstable and performs poorly without prompts.",
+              "text_sha256": "5b5b712f976b6cfe5a131deafd491e915edbddf9d241e99fde93bf0e2ec21e92",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c47a7008be4714e9a6b4cda2",
+              "paper_title": "HiFT: A Hierarchical Full Parameter Fine-Tuning Strategy",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.1015/",
+              "url": "https://aclanthology.org/2024.emnlp-main.1015.pdf",
+              "document_sha256": "65883fe155d6af20c652b846fac2deba286d00284ee14753c733430e082d2763",
+              "retrieved_at": "2026-12-03T21:12:29.200637+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We propose a novel, memory-efficient, optimizer-independent, end-to-end hierarchical fine-tuning strategy, HiFT, which only updates a subset of parameters at each training step.",
+              "text_sha256": "aa2a616a8a7a900f70fe1313b71eeb4dcc275f08453986b7c7b1218e2620cb14",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c47a7008be4714e9a6b4cda2",
+              "paper_title": "HiFT: A Hierarchical Full Parameter Fine-Tuning Strategy",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.1015/",
+              "url": "https://aclanthology.org/2024.emnlp-main.1015.pdf",
+              "document_sha256": "65883fe155d6af20c652b846fac2deba286d00284ee14753c733430e082d2763",
+              "retrieved_at": "2026-12-03T21:12:29.200637+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Fine-tuning language models with just forward passes",
+              "text_sha256": "e647b991bbdeedb0c1ec8c190499116ef12c7b98b6a5d5b6c604ead7d9824bbc",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d0acb9547aee7fd1fcb494c7aa86e73d8884eb1b6d9fbf4635d7fc352e85e368"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "3333a47f34c6705dcc293207cc1106152a028cec0349656d1f5208b555546cf2",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:56:42.383257+00:00"
+  }
+}

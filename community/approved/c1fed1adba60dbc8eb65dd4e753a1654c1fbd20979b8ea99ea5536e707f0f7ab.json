@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-14ea55f6a141c2bf481b1057",
+        "a": "paper-7364fc3bd849529a0fb3e54b",
+        "b": "paper-0bc28f58db0f3a2030501601",
+        "state": {
+          "paper_a": {
+            "title": "PHEW : Constructing Sparse Networks that Learn Fast and Generalize Well without Training Data",
+            "year": 2021,
+            "venue": "ICML",
+            "abstract": "Methods that sparsify a network at initialization are important in practice because they greatly improve the efficiency of both learning and inference. Our work is based on a recently proposed decomposition of the Neural Tangent Kernel (NTK) that has decoupled the dynamics of the training process into a data-dependent component and an architecture-dependent kernel {–} the latter referred to as Path Kernel. That work has shown how to design sparse neural networks for faster convergence, without any training data, using the Synflow-L2 algorithm. We first show that even though Synflow-L2 is optimal in terms of convergence, for a given network density, it results in sub-networks with “bottleneck” (narrow) layers {–} leading to poor performance as compared to other data-agnostic methods that use the same number of parameters. Then we propose a new method to construct sparse networks, without any training data, referred to as Paths with Higher-Edge Weights (PHEW). PHEW is a probabilistic network formation method based on biased random walks that only depends on the initial weights. It has similar path kernel properties as Synflow-L2 but it generates much wider layers, resulting in better generalization and performance. PHEW achieves significant improvements over the data-independent SynFlow and SynFlow-L2 methods at a wide range of network densities."
+          },
+          "paper_b": {
+            "title": "Towards Data-Agnostic Pruning At Initialization: What Makes a Good Sparse Mask?",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Pruning at initialization (PaI) aims to remove weights of neural networks before training in pursuit of training efficiency besides the inference. While off-the-shelf PaI methods manage to find trainable subnetworks that outperform random pruning, their performance in terms of both accuracy and computational reduction is far from satisfactory compared to post-training pruning and the understanding of PaI is missing. For instance, recent studies show that existing PaI methods only able to find good layerwise sparsities not weights, as the discovered subnetworks are surprisingly resilient against layerwise random mask shuffling and weight re-initialization.In this paper, we study PaI from a brand-new perspective -- the topology of subnetworks. In particular, we propose a principled framework for analyzing the performance of Pruning and Initialization (PaI) methods with two quantities, namely, the number of effective paths and effective nodes. These quantities allow for a more comprehensive understanding of PaI methods, giving us an accurate assessment of different subnetworks at initialization. We systematically analyze the behavior of various PaI methods through our framework and observe a guiding principle for constructing effective subnetworks: *at a specific sparsity, the top-performing subnetwork always presents a good balance between the number of effective nodes and the number of effective paths.*Inspired by this observation, we present a novel data-agnostic pruning method by solving a multi-objective optimization problem. By conducting extensive experiments across different architectures and datasets, our results demonstrate that our approach outperforms state-of-the-art PaI methods while it is able to discover subnetworks that have much lower inference FLOPs (up to 3.4$\\times$). Code will be fully released."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-7364fc3bd849529a0fb3e54b",
+            "url": "https://proceedings.mlr.press/v139/patil21a.html"
+          },
+          "b": {
+            "paper_id": "paper-0bc28f58db0f3a2030501601",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/fd5013ea0c3f96931dec77174eaf9d80-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "3deeefa5eb4a75d16be5ac3a6b9d0a7fcf39d02c14cb6c854acfdd9ccb63603c"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-14ea55f6a141c2bf481b1057",
+        "task_sha256": "3deeefa5eb4a75d16be5ac3a6b9d0a7fcf39d02c14cb6c854acfdd9ccb63603c",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper identifies a decrease in input-output paths caused by PHEW while it increases effective nodes.",
+          "inherited": "Constructing sparse networks through PHEW random walks.",
+          "changed": "It analyzes pruning at initialization through both effective paths and effective nodes.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Then we propose a new method to construct sparse networks, without any training data, referred to as Paths with Higher-Edge Weights (PHEW)."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Furthermore, while PHEW [36] additionally implements random walks to increase the number of effective nodes, it unintentionally decreases the number of input-output paths."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In particular, we propose a principled framework for analyzing the performance of PaI methods with two quantities, namely, the number of effective paths and effective nodes."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Phew: Constructing sparse networks that learn fast and generalize well without training data"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-7364fc3bd849529a0fb3e54b",
+              "paper_title": "PHEW : Constructing Sparse Networks that Learn Fast and Generalize Well without Training Data",
+              "origin_url": "https://proceedings.mlr.press/v139/patil21a.html",
+              "url": "https://proceedings.mlr.press/v139/patil21a/patil21a.pdf",
+              "document_sha256": "eeb414ba90a6dc91400195ce48a676742299b5f58450d4b0f3104ed5d43f12f1",
+              "retrieved_at": "2026-12-05T08:28:50.503203+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Then we propose a new method to construct sparse networks, without any training data, referred to as Paths with Higher-Edge Weights (PHEW).",
+              "text_sha256": "6919f7eacf3c0b5e8d799db0648ed61fa4633f942f66f4d0408427f37f0e1374",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0bc28f58db0f3a2030501601",
+              "paper_title": "Towards Data-Agnostic Pruning At Initialization: What Makes a Good Sparse Mask?",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/fd5013ea0c3f96931dec77174eaf9d80-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/fd5013ea0c3f96931dec77174eaf9d80-Paper-Conference.pdf",
+              "document_sha256": "7900651a04b6a649fd4dc0b534c32fc82669f1522fdb054eec39f33af8ec0198",
+              "retrieved_at": "2026-12-05T08:28:52.571986+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "Furthermore, while PHEW [36] additionally implements random walks to increase the number of effective nodes, it unintentionally decreases the number of input-output paths.",
+              "text_sha256": "26c132bfb62e031cc63e52cc7d7b3443ae834653fe434a248cbefa7b6f871715",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0bc28f58db0f3a2030501601",
+              "paper_title": "Towards Data-Agnostic Pruning At Initialization: What Makes a Good Sparse Mask?",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/fd5013ea0c3f96931dec77174eaf9d80-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/fd5013ea0c3f96931dec77174eaf9d80-Paper-Conference.pdf",
+              "document_sha256": "7900651a04b6a649fd4dc0b534c32fc82669f1522fdb054eec39f33af8ec0198",
+              "retrieved_at": "2026-12-05T08:28:52.571986+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "In particular, we propose a principled framework for analyzing the performance of PaI methods with two quantities, namely, the number of effective paths and effective nodes.",
+              "text_sha256": "0fbd7c920e31d4d573c6fc661eb88f9cd22e040eebbaf9c7309eb93896978235",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0bc28f58db0f3a2030501601",
+              "paper_title": "Towards Data-Agnostic Pruning At Initialization: What Makes a Good Sparse Mask?",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/fd5013ea0c3f96931dec77174eaf9d80-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/fd5013ea0c3f96931dec77174eaf9d80-Paper-Conference.pdf",
+              "document_sha256": "7900651a04b6a649fd4dc0b534c32fc82669f1522fdb054eec39f33af8ec0198",
+              "retrieved_at": "2026-12-05T08:28:52.571986+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Phew: Constructing sparse networks that learn fast and generalize well without training data",
+              "text_sha256": "ae32808a13a65d51c6694fd540d18cfbb099bbc23765340a3ceb99af8eed8f5c",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "ef2d6025ece13229c96c1a66b92c64aa9060c120ec4db1646691c08a2fb752f1"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "c1fed1adba60dbc8eb65dd4e753a1654c1fbd20979b8ea99ea5536e707f0f7ab",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:56:50.322948+00:00"
+  }
+}

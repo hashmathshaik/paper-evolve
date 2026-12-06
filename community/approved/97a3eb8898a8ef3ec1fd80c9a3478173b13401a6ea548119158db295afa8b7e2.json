@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-59a63ea2ab353351b5fb0656",
+        "a": "paper-3ab95d9f7377f6283bbed4f8",
+        "b": "paper-46c025ae621ed14cb06f241d",
+        "state": {
+          "paper_a": {
+            "title": "Confident Adaptive Language Modeling",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Recent advances in Transformer-based large language models (LLMs) have led to significant performance improvements across many tasks. These gains come with a drastic increase in the models' size, potentially leading to slow and costly use at inference time. In practice, however, the series of generations made by LLMs is composed of varying levels of difficulty. While certain predictions truly benefit from the models' full capacity, other continuations are more trivial and can be solved with reduced compute. In this work, we introduce Confident Adaptive Language Modeling (CALM), a framework for dynamically allocating different amounts of compute per input and generation timestep. Early exit decoding involves several challenges that we address here, such as: (1) what confidence measure to use; (2) connecting sequence-level constraints to local per-token exit decisions; and (3) attending back to missing hidden representations due to early exits in previous tokens. Through theoretical analysis and empirical experiments on three diverse text generation tasks, we demonstrate the efficacy of our framework in reducing compute---potential speedup of up to $\\times 3$---while provably maintaining high performance."
+          },
+          "paper_b": {
+            "title": "Fast and Robust Early-Exiting Framework for Autoregressive Language Models with Synchronized Parallel Decoding",
+            "year": 2023,
+            "venue": "ACL Anthology",
+            "abstract": "To tackle the high inference latency exhibited by autoregressive language models, previous studies have proposed an early-exiting framework that allocates adaptive computation paths for each token based on the complexity of generating the subsequent token. However, we observed several shortcomings, including performance degradation caused by a state copying mechanism or numerous exit paths, and sensitivity to exit confidence thresholds. Consequently, we propose a Fast and Robust Early-Exiting (FREE) framework, which incorporates a shallow-deep module and a synchronized parallel decoding. Our framework enables faster inference by synchronizing the decoding process of the current token with previously stacked early-exited tokens. Furthermore, as parallel decoding allows us to observe predictions from both shallow and deep models, we present a novel adaptive threshold estimator that exploits a Beta mixture model to determine suitable confidence thresholds. We empirically demonstrated the superiority of our proposed framework on extensive generation tasks."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-3ab95d9f7377f6283bbed4f8",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/6fac9e316a4ae75ea244ddcef1982c71-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-46c025ae621ed14cb06f241d",
+            "url": "https://aclanthology.org/2023.emnlp-main.362/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "8d6611792fa1e37d20d41bac2402b968980897a145abbfcbdbdb4d7d97da6401"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-59a63ea2ab353351b5fb0656",
+        "task_sha256": "8d6611792fa1e37d20d41bac2402b968980897a145abbfcbdbdb4d7d97da6401",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper finds that the state copying mechanism used for early exiting in the earlier paper performs poorly with larger models and longer outputs, and proposes a different early-exiting framework.",
+          "inherited": "Early-exit decoding for autoregressive language models that varies compute per generated token.",
+          "changed": "A shallow-deep module with synchronized parallel decoding in place of state copying.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we introduce Confident Adaptive Language Modeling (CALM), a framework for dynamically allocating different amounts of compute per input and generation timestep."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "While previous works have proposed the state copying mechanism (Elbayad et al., 2020; Schuster et al., 2022) to efficiently compute these states by reusing hidden states from the early-exited layer, our findings reveal that this method performs poorly with larger models and longer output sequences"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Consequently, we propose a Fast and Robust EarlyExiting (FREE) framework, which incorporates a shallow-deep module and a synchronized parallel decoding."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Confident adaptive language modeling"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-3ab95d9f7377f6283bbed4f8",
+              "paper_title": "Confident Adaptive Language Modeling",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/6fac9e316a4ae75ea244ddcef1982c71-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/6fac9e316a4ae75ea244ddcef1982c71-Paper-Conference.pdf",
+              "document_sha256": "8184a1edefe0fc646223dbb5d84fb92081fc36e3bbce86fd5c39f7c7efb464ac",
+              "retrieved_at": "2026-12-03T19:06:05.983454+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we introduce Confident Adaptive Language Modeling (CALM), a framework for dynamically allocating different amounts of compute per input and generation timestep.",
+              "text_sha256": "6643780d2127ac077f0f23cc511dd0b7fb59eefe802fd8b3b26aec7091e577e1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-46c025ae621ed14cb06f241d",
+              "paper_title": "Fast and Robust Early-Exiting Framework for Autoregressive Language Models with Synchronized Parallel Decoding",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.362/",
+              "url": "https://aclanthology.org/2023.emnlp-main.362.pdf",
+              "document_sha256": "27c12dd938b38e94b12db4eee37e872de833bfb57353c370d1e3879d64d24684",
+              "retrieved_at": "2026-12-03T19:06:06.251912+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "While previous works have proposed the state copying mechanism (Elbayad et al., 2020; Schuster et al., 2022) to efficiently compute these states by reusing hidden states from the early-exited layer, our findings reveal that this method performs poorly with larger models and longer output sequences",
+              "text_sha256": "ac989afb1f2ec24103fa52c2f3f2859397e0d07eecbb956b73912a213d9f5b89",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-46c025ae621ed14cb06f241d",
+              "paper_title": "Fast and Robust Early-Exiting Framework for Autoregressive Language Models with Synchronized Parallel Decoding",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.362/",
+              "url": "https://aclanthology.org/2023.emnlp-main.362.pdf",
+              "document_sha256": "27c12dd938b38e94b12db4eee37e872de833bfb57353c370d1e3879d64d24684",
+              "retrieved_at": "2026-12-03T19:06:06.251912+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Consequently, we propose a Fast and Robust EarlyExiting (FREE) framework, which incorporates a shallow-deep module and a synchronized parallel decoding.",
+              "text_sha256": "966d3c5277af0a5c36683c6d6741419f768dc9a1773b11e108578e87b2a5f5c3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-46c025ae621ed14cb06f241d",
+              "paper_title": "Fast and Robust Early-Exiting Framework for Autoregressive Language Models with Synchronized Parallel Decoding",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.362/",
+              "url": "https://aclanthology.org/2023.emnlp-main.362.pdf",
+              "document_sha256": "27c12dd938b38e94b12db4eee37e872de833bfb57353c370d1e3879d64d24684",
+              "retrieved_at": "2026-12-03T19:06:06.251912+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Confident adaptive language modeling",
+              "text_sha256": "192c9ab5f8ee08eaa373af74b9906178054ba2f6b5929c273805685b34beed10",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "5c51ece815cc5cebae3780b23d7086876e3d7c8db15d88dba9b900be9c78a588"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "97a3eb8898a8ef3ec1fd80c9a3478173b13401a6ea548119158db295afa8b7e2",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:57:46.971878+00:00"
+  }
+}

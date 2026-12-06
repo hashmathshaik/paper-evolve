@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6c3bbb94265a3b40ea6f7b78",
+        "a": "paper-db8bbeea867887f04a34028f",
+        "b": "paper-2f559114d5960257c8001393",
+        "state": {
+          "paper_a": {
+            "title": "Data Engineering for Scaling Language Models to 128K Context",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "We study continual pretraining recipe for scaling language models’ context lengths to 128K, with a focus on data engineering. We hypothesize that long context modeling, in particular the ability to utilize information at arbitrary input locations , is a capability that is mostly already acquired through large-scale pretraining, and that this capability can be readily extended to contexts substantially longer than seen during training (e.g., 4K to 128K) through lightweight continual pretraining on appropriate data mixture. We investigate the quantity and quality of the data for continual pretraining: (1) for quantity, we show that 500 million to 5 billion tokens are enough to enable the model to retrieve information anywhere within the 128K context; (2) for quality, our results equally emphasize domain balance and length upsampling . Concretely, naïvely upsampling longer data on certain domains like books, a common practice of existing work, gives suboptimal performance; a balanced domain mixture is equally important. We demonstrate that continual pretraining of the full model on 1B-5B tokens of such data is an effective and affordable strategy for scaling the context length of language models to 128K. Our recipe outperforms strong open-source long-context models and closes the gap to frontier models like GPT-4 128K."
+          },
+          "paper_b": {
+            "title": "How to Train Long-Context Language Models (Effectively)",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "We study continued training and supervised fine-tuning (SFT) of a language model (LM) to make effective use of long-context information. We first establish a reliable evaluation protocol to guide model development—instead of perplexity or simple needle-in-a-haystack (NIAH) tests, we use a broad set of long-context downstream tasks, and we evaluate models after SFT as this better reveals long-context abilities. Supported by our robust evaluations, we run thorough experiments to decide the data mix for continued pre-training, the instruction tuning dataset, and many other design choices such as position extrapolation. We find that (1) code repositories and books are excellent sources of long data, but it is crucial to combine them with high-quality short-context data; (2) training with a sequence length beyond the evaluation length boosts long-context performance; (3) for SFT, using only short instruction datasets yields strong performance on long-context tasks. Our final model, ProLong-8B, which is initialized from Llama-3 and trained on 40B tokens, demonstrates state-of-the-art long-context performance among similarly sized models at a length of 128K. ProLong outperforms Llama-3.1-8B-Instruct on the majority of long-context tasks despite using only 5% as many tokens during long-context training. Additionally, ProLong can effectively process up to 512K tokens, one of the longest context windows of publicly available LMs."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-db8bbeea867887f04a34028f",
+            "url": "https://proceedings.mlr.press/v235/fu24d.html"
+          },
+          "b": {
+            "paper_id": "paper-2f559114d5960257c8001393",
+            "url": "https://aclanthology.org/2025.acl-long.366/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "d9b1b654f9dcfcd8c944bbf143083b085b52c2b3be0e632e7d1028c45763a298"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6c3bbb94265a3b40ea6f7b78",
+        "task_sha256": "d9b1b654f9dcfcd8c944bbf143083b085b52c2b3be0e632e7d1028c45763a298",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper shows that the claim of Fu et al. (2024), that 0.5B tokens of domain-balanced, length-upsampled data suffice for long-context recall, does not hold under a more holistic evaluation.",
+          "inherited": "Continued pretraining with a data recipe to scale a language model's context length.",
+          "changed": "A more holistic evaluation under which that amount of data is shown not to be sufficient.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We study the continual pretraining recipe for scaling language models’ context lengths to 128K, with a focus on data engineering."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Fu et al. (2024) study the data engineering for this setting and argue that 0.5B tokens of domain-balanced, length-upsampled data is sufficient for acquiring the long-context recall ability"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "which we show is not sufficient if a more holistic evaluation is taken"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Data engineering for scaling language models to 128k context"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-db8bbeea867887f04a34028f",
+              "paper_title": "Data Engineering for Scaling Language Models to 128K Context",
+              "origin_url": "https://proceedings.mlr.press/v235/fu24d.html",
+              "url": "https://proceedings.mlr.press/v235/fu24d/fu24d.pdf",
+              "document_sha256": "eb8ca79d2312eacb8839bd75103333575dcba581555410f93d089e70b40fd7a0",
+              "retrieved_at": "2026-12-03T20:32:52.743199+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We study the continual pretraining recipe for scaling language models’ context lengths to 128K, with a focus on data engineering.",
+              "text_sha256": "0913f4a67bc7ad520ccfc223119bc0fc20e5ea17ca962e581271e70cf5665365",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2f559114d5960257c8001393",
+              "paper_title": "How to Train Long-Context Language Models (Effectively)",
+              "origin_url": "https://aclanthology.org/2025.acl-long.366/",
+              "url": "https://aclanthology.org/2025.acl-long.366.pdf",
+              "document_sha256": "6ab4ead61ed0de9366143f1752cb2d95af3b0d45c9b4380d4f5eddb51e4b85bc",
+              "retrieved_at": "2026-12-03T20:32:53.165292+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 8,
+              "text": "Fu et al. (2024) study the data engineering for this setting and argue that 0.5B tokens of domain-balanced, length-upsampled data is sufficient for acquiring the long-context recall ability",
+              "text_sha256": "131ff322c310658e46266b3f44c88c36c376cdabd0f25621ea511c5b72aca0db",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2f559114d5960257c8001393",
+              "paper_title": "How to Train Long-Context Language Models (Effectively)",
+              "origin_url": "https://aclanthology.org/2025.acl-long.366/",
+              "url": "https://aclanthology.org/2025.acl-long.366.pdf",
+              "document_sha256": "6ab4ead61ed0de9366143f1752cb2d95af3b0d45c9b4380d4f5eddb51e4b85bc",
+              "retrieved_at": "2026-12-03T20:32:53.165292+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 8,
+              "text": "which we show is not sufficient if a more holistic evaluation is taken",
+              "text_sha256": "e08044c96a78f6a17a2ebdb4a63a2ea4ca17cc3b22fad4a8ea340491f4a36063",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2f559114d5960257c8001393",
+              "paper_title": "How to Train Long-Context Language Models (Effectively)",
+              "origin_url": "https://aclanthology.org/2025.acl-long.366/",
+              "url": "https://aclanthology.org/2025.acl-long.366.pdf",
+              "document_sha256": "6ab4ead61ed0de9366143f1752cb2d95af3b0d45c9b4380d4f5eddb51e4b85bc",
+              "retrieved_at": "2026-12-03T20:32:53.165292+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Data engineering for scaling language models to 128k context",
+              "text_sha256": "b2bf8b37c2efc6459c1f5738b2e26b78d2cfd4c489c550cdb19efbf22206b501",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "c4e4a5bab3e8a1d5b79acbb32d82e68d90dfd98c7ec2fc2062393ef107a83268"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "cd77e1b9e3c5d525e657f27d43ce64bdd42776af3eb087f5a29dea7b3a632428",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:58:06.044070+00:00"
+  }
+}

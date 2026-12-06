@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Entity and Relation Extraction from Text",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-804fa6fb7c60c890d207bbc1",
+        "a": "paper-9689f53eb6e52f47512c8818",
+        "b": "paper-7a3f4c5b94f5a40f4d22b9ab",
+        "state": {
+          "paper_a": {
+            "title": "Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) has emerged as a powerful approach to enhancing the reasoning capabilities of Large Language Models (LLMs), yet its underlying mechanisms remain insufficiently understood. In this work, we undertake a pioneering exploration of RLVR through the novel perspective of token entropy patterns, comprehensively analyzing how different tokens influence reasoning performance. By examining token entropy patterns in Chain-of-Thought (CoT) reasoning, we observe that only a small fraction (approximately 20\\%) of tokens exhibit high entropy, and these tokens semantically act as critical forks that steer the model toward diverse reasoning pathways. We further demonstrate that moderately increasing the entropy of these high-entropy tokens via decoding temperature adjustments leads to improved performance, quantitatively confirming their role as decision points in reasoning. We ultimately refine RLVR by restricting policy gradient updates to these forking tokens. Despite utilizing only 20\\% of tokens, our approach achieves comparable performance to full-gradient updates on the Qwen3-8B base model. Moreover, it demonstrates remarkable improvements on the larger Qwen3-32B base model, boosting AIME'25 scores by 11.04 and AIME'24 scores by 7.71. In contrast, training exclusively on the 80\\% lowest-entropy tokens leads to a marked decline in performance. These findings indicate that the efficacy of RLVR primarily arises from optimizing the high-entropy tokens that dictate key reasoning directions. Collectively, our results suggest promising avenues for optimizing RLVR algorithms by strategically leveraging the potential of these high-entropy minority tokens to further enhance the reasoning abilities of LLMs."
+          },
+          "paper_b": {
+            "title": "HTMR: Hybrid Token Masking Reinforcement Learning with Verifiable Rewards for Event Argument Extraction with Multi-Perspective Reasoning",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "Event Argument Extraction (EAE) aims to identify event arguments and assign semantic roles under a predefined schema. Recent work formulates EAE with large language models as a structured conditional generation task and applies Reinforcement Learning with Verifiable Rewards (RLVR) to optimize sequence-level event structures. However, RLVR-based EAE supervision is coarse-grained, as a single reward is assigned to the whole event structure, while optimization happens at the token level. This misalignment causes the same reward to be applied to all tokens, including those not related to event roles or arguments, introducing noise into the gradient updates and weakening the signals for decisions critical to argument extraction. To mitigate this misalignment, we propose Hybrid Token Masking RLVR (HTMR), which selectively updates policy gradients on both high-entropy forking tokens and event-critical tokens that define event structure, along with multi-perspective reasoning. Experiments across multiple benchmarks and models show that HTMR consistently outperforms full-token and high-entropy only RLVR methods. Moreover, HTMR transfers effectively as a plug-and-play approach to other tasks such as named entity recognition and relation classification. The code is publicly available for reproducibility."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-9689f53eb6e52f47512c8818",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/a797c2d2e0c1fdabf4d1ab8cd0b465c6-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-7a3f4c5b94f5a40f4d22b9ab",
+            "url": "https://aclanthology.org/2026.acl-long.910/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Entity and Relation Extraction from Text"
+        },
+        "sha256": "438f32fa8cadb03471ae70e5ef738e4efae045216151b2f3364808783ef89502"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-fable-5-2",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-804fa6fb7c60c890d207bbc1",
+        "task_sha256": "438f32fa8cadb03471ae70e5ef738e4efae045216151b2f3364808783ef89502",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper extends the earlier paper's policy updates on high-entropy tokens by also updating on event-critical tokens.",
+          "inherited": "Restricting RLVR policy gradient updates to high-entropy forking tokens.",
+          "changed": "Event-critical tokens are added to the updated set for event argument extraction.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we undertake a pioneering exploration of RLVR through the novel perspective of token entropy patterns"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "One line of recent RLVR work addresses this issue by selectively applying policy updates to highentropy tokens, which correspond to uncertain decision points during generation (Wang et al., 2025)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Consistent with Forking Token Masking RLVR (FTMR)Wang et al. (2025), token entropy is defined as the entropy of the generation distribution at a position"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "we propose Hybrid Token Masking RLVR (HTMR), which selectively updates policy gradients on both high-entropy forking tokens and eventcritical tokens that define event structure"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Beyond the 80/20 rule: Highentropy minority tokens drive effective reinforcement learning for"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-9689f53eb6e52f47512c8818",
+              "paper_title": "Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/a797c2d2e0c1fdabf4d1ab8cd0b465c6-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/a797c2d2e0c1fdabf4d1ab8cd0b465c6-Paper-Conference.pdf",
+              "document_sha256": "327a313f685a633c6e8cca90fc8325e6ab2de695fdb8277aa84823348c94aa94",
+              "retrieved_at": "2026-12-03T21:00:47.613068+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we undertake a pioneering exploration of RLVR through the novel perspective of token entropy patterns",
+              "text_sha256": "3d5200982316ed821041714e90640ef20935307558163bc85ce06c13ffb1b968",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7a3f4c5b94f5a40f4d22b9ab",
+              "paper_title": "HTMR: Hybrid Token Masking Reinforcement Learning with Verifiable Rewards for Event Argument Extraction with Multi-Perspective Reasoning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.910/",
+              "url": "https://aclanthology.org/2026.acl-long.910.pdf",
+              "document_sha256": "0ef4eba9ff621ec1d92f762ef85dfb81421f7ee6409cbdd1e6a3b2f96b4c3439",
+              "retrieved_at": "2026-12-03T21:00:47.915701+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "One line of recent RLVR work addresses this issue by selectively applying policy updates to highentropy tokens, which correspond to uncertain decision points during generation (Wang et al., 2025).",
+              "text_sha256": "4f51e567dd39033b5fe198b7214e74b15e260fb58178f93a9241452f2027218a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7a3f4c5b94f5a40f4d22b9ab",
+              "paper_title": "HTMR: Hybrid Token Masking Reinforcement Learning with Verifiable Rewards for Event Argument Extraction with Multi-Perspective Reasoning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.910/",
+              "url": "https://aclanthology.org/2026.acl-long.910.pdf",
+              "document_sha256": "0ef4eba9ff621ec1d92f762ef85dfb81421f7ee6409cbdd1e6a3b2f96b4c3439",
+              "retrieved_at": "2026-12-03T21:00:47.915701+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "Consistent with Forking Token Masking RLVR (FTMR)Wang et al. (2025), token entropy is defined as the entropy of the generation distribution at a position",
+              "text_sha256": "861f9172a8e0f9838b862a6644d304f90f0b1da763572f5b2f9ee1b4ee295071",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7a3f4c5b94f5a40f4d22b9ab",
+              "paper_title": "HTMR: Hybrid Token Masking Reinforcement Learning with Verifiable Rewards for Event Argument Extraction with Multi-Perspective Reasoning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.910/",
+              "url": "https://aclanthology.org/2026.acl-long.910.pdf",
+              "document_sha256": "0ef4eba9ff621ec1d92f762ef85dfb81421f7ee6409cbdd1e6a3b2f96b4c3439",
+              "retrieved_at": "2026-12-03T21:00:47.915701+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "we propose Hybrid Token Masking RLVR (HTMR), which selectively updates policy gradients on both high-entropy forking tokens and eventcritical tokens that define event structure",
+              "text_sha256": "00d83d27e738f6a0af1da198d73e5ec3b398ce27aa8a80ee97b2ebce48a40ae6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7a3f4c5b94f5a40f4d22b9ab",
+              "paper_title": "HTMR: Hybrid Token Masking Reinforcement Learning with Verifiable Rewards for Event Argument Extraction with Multi-Perspective Reasoning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.910/",
+              "url": "https://aclanthology.org/2026.acl-long.910.pdf",
+              "document_sha256": "0ef4eba9ff621ec1d92f762ef85dfb81421f7ee6409cbdd1e6a3b2f96b4c3439",
+              "retrieved_at": "2026-12-03T21:00:47.915701+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 18,
+              "text": "Beyond the 80/20 rule: Highentropy minority tokens drive effective reinforcement learning for",
+              "text_sha256": "69c55b62ec3de74603d1cebfef715dc19322ff6f8cd25d2a383ee1cf53988093",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "66b94e8d36439c550b77d047c6588b8c2cfd8a7ffea80e6c914d626b037ab0b7"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "198865573f223702dbce6e6701b37e06b9a523f0fbdee9b3857e74b821009b61",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-06T01:58:20.990654+00:00"
+  }
+}
