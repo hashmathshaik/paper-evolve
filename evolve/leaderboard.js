@@ -17,11 +17,15 @@ function stat(value, label) {
   return span;
 }
 async function board() {
-  const { contributors, totals } = await load('contributors.json');
+  const [{ contributors, totals }, map] = await Promise.all([
+    load('contributors.json'),
+    load('evolution-starters.json').catch(() => null),
+  ]);
+  // The map total is the same number the home page shows: accepted contributions plus model predictions.
   $('board-stats').replaceChildren(
     stat(contributors.length, 'contributors'),
     stat(totals.contributions, 'accepted contributions'),
-    stat(totals.connections, 'connections on the map'),
+    stat(map ? map.edges : totals.connections, 'connections on the map'),
     stat(totals.awaiting_review, 'awaiting review'),
   );
   $('board-rows').replaceChildren(
