@@ -186,7 +186,7 @@ export function routeConnections(links, obstacles, bounds = STAGE) {
       .slice(1)
       .map((q, i) => ({ p: points[i], q, length: Math.hypot(q.x - points[i].x, q.y - points[i].y) }))
       .sort((m, n) => n.length - m.length);
-    const w = (links[index].text || '').length * 5.8 + 20,
+    const w = (links[index].text || '').length * 6.4 + 20, // chips are 11px text
       h = 22,
       box = c => ({ l: c.x - w / 2, r: c.x + w / 2, t: c.y - h / 2, b: c.y + h / 2 });
     const clear = c => {

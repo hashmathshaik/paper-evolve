@@ -1,4 +1,4 @@
-import { loadCorpus } from './paper-data.js?v=e222c32ec09a';
+import { loadCorpus } from './paper-data.js?v=7210be79d890';
 /** Static Model predictions and Voyage similarity. References alone never imply evolution. */
 const VENUE = { neurips: 'NeurIPS', icml: 'ICML', iclr: 'ICLR', acl: 'ACL', emnlp: 'EMNLP', naacl: 'NAACL' };
 const SHOW = 0.85;
@@ -60,7 +60,8 @@ const primary = types =>
   Object.entries(types)
     .filter(([k, p]) => ['Extends', 'Challenges', 'Combines', 'Transfers', 'Revives'].includes(k) && p >= SHOW)
     .sort((a, b) => b[1] - a[1]);
-export async function buildNeighbourhood(record) {
+// limits: earlier and later papers to draw. `pool` holds them all, so the view can say what it left out.
+export async function buildNeighbourhood(record, { earlier = 4, later = 6 } = {}) {
   await load();
   const focus = byUrl.get(record.u);
   if (focus === undefined) return null;
@@ -80,9 +81,21 @@ export async function buildNeighbourhood(record) {
             Number(a.info.quality_tier === 'fulltext_supported_prediction') || b.r - a.r,
       )
       .slice(0, n);
-  const ancestors = pick(-1, 4),
-    descendants = pick(1, 6),
+  const ancestors = pick(-1, earlier),
+    descendants = pick(1, later),
     chosen = [...ancestors, ...descendants];
+  const status = e => (e.info.quality_tier === 'fulltext_supported_prediction' ? 'source_supported' : 'inferred');
+  const pool = predictions.map(e => ({
+    type: primary(e.types)[0][0],
+    types: e.types,
+    status: status(e),
+    year: corpus[e.o].y,
+    venue: VENUE[corpus[e.o].v] || corpus[e.o].v,
+  }));
+  const more = {
+    earlier: predictions.filter(e => e.dir === -1).length - ancestors.length,
+    later: predictions.filter(e => e.dir === 1).length - descendants.length,
+  };
   const used = new Set([focus, ...chosen.map(e => e.o)]),
     similar = raw.s.filter(([o]) => !used.has(o)).slice(0, 3);
   const indices = [focus, ...chosen.map(e => e.o), ...similar.map(([o]) => o)];
@@ -149,7 +162,7 @@ export async function buildNeighbourhood(record) {
       target: `p${b}-c`,
       type: t[0][0],
       types: e.types,
-      status: info.quality_tier === 'fulltext_supported_prediction' ? 'source_supported' : 'inferred',
+      status: status(e),
       inherited: info.inherited,
       changed: info.changed,
       motivation: info.reason,
@@ -185,6 +198,9 @@ export async function buildNeighbourhood(record) {
     height: Math.max(944, Math.max(...lanes.values()) * 278 + 110),
     classificationPending: !raw.checked,
     classificationChecked: raw.checked || 0,
+    limits: { earlier, later },
+    more,
+    pool,
     papers,
     contributions,
     edges,

@@ -1,6 +1,6 @@
-import { loadCorpus, readPaper, venueName } from './paper-data.js?v=e222c32ec09a';
-import { escapeHTML as esc, readableText } from './text-format.js?v=e222c32ec09a';
-import { renderMath } from './math.js?v=e222c32ec09a';
+import { loadCorpus, readPaper, venueName } from './paper-data.js?v=7210be79d890';
+import { escapeHTML as esc, readableText } from './text-format.js?v=7210be79d890';
+import { renderMath } from './math.js?v=7210be79d890';
 const groupLabel = name => (name === 'Unclustered' ? 'Uncategorized research' : name);
 import {
   createLandscapeTimeline,
@@ -9,7 +9,7 @@ import {
   AREA_SHORT,
   HUES,
   NEUTRAL,
-} from './landscape-timeline.js?v=e222c32ec09a';
+} from './landscape-timeline.js?v=7210be79d890';
 const scattered = new Set(['Unclustered', 'Specialized / Niche Topics']); // catch-all groups, not real topics
 export function createLibrary({ selectPaper, openEvolution }) {
   let records = null,
@@ -121,12 +121,19 @@ export function createLibrary({ selectPaper, openEvolution }) {
         groups.get(name).push(p);
       }
     $('library-count').textContent =
-      `${all.length.toLocaleString()} ${all.length === 1 ? 'paper' : 'papers'} · ${query ? 'Matching “' + query + '”' : groupView ? groups.size + ' ' + (area ? (groups.size === 1 ? 'topic' : 'topics') : groups.size === 1 ? 'research area' : 'research areas') : 'Select a paper to read its abstract'}`;
+      `${all.length.toLocaleString()} ${all.length === 1 ? 'paper' : 'papers'} · ${query ? '“' + query + '” in a title or topic' : groupView ? groups.size + ' ' + (area ? (groups.size === 1 ? 'topic' : 'topics') : groups.size === 1 ? 'research area' : 'research areas') : 'Select a paper to read its abstract'}`;
     $('library-sort-field').hidden = groupView || all.length < 2;
     $('library-controls').classList.toggle('group-controls', groupView || all.length < 2);
     $('topic-trail').hidden = !area && !topic && !query && !$('library-year').value && !$('library-venue').value;
     $('topic-trail').innerHTML =
-      `<button id="all-areas">All research</button>${area ? `<span class="breadcrumb-divider" aria-hidden="true">/</span><button id="current-area">${esc(groupLabel(area))}</button>` : ''}${topic ? `<span class="breadcrumb-divider" aria-hidden="true">/</span><span aria-current="page">${esc(groupLabel(topic))}</span>` : ''}`;
+      `<button id="all-areas">All research</button>${area ? `<span class="breadcrumb-divider" aria-hidden="true">/</span><button id="current-area">${esc(groupLabel(area))}</button>` : ''}${topic ? `<span class="breadcrumb-divider" aria-hidden="true">/</span><span aria-current="page">${esc(groupLabel(topic))}</span>` : ''}${query ? `<span class="breadcrumb-divider" aria-hidden="true">/</span><span class="search-chip">Search: “${esc(query)}”<button id="clear-query" aria-label="Clear search ${esc(query)}" title="Clear search">×</button></span>` : ''}`;
+    if (query)
+      $('clear-query').onclick = () => {
+        $('library-search').value = '';
+        page = 0;
+        clearSearch();
+        render();
+      };
     $('all-areas').onclick = () => {
       area = '';
       topic = '';
@@ -324,6 +331,7 @@ export function createLibrary({ selectPaper, openEvolution }) {
       page = 0;
       if (!selection.preserveFilters) for (const id of ['library-year', 'library-venue']) $(id).value = '';
       $('library-search').value = selection.query || '';
+      document.querySelector('main').scrollTop = 0; // a new search starts at its heading
     }
     render();
   };

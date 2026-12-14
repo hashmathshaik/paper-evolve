@@ -1,15 +1,16 @@
-import { createLatestTask } from './ui-task.js?v=e222c32ec09a';
-import { readableText } from './text-format.js?v=e222c32ec09a';
-import { renderMath } from './math.js?v=e222c32ec09a';
-import { createViewport } from './viewport.js?v=e222c32ec09a';
-import { routeConnections, wireMovableCards } from './graph-layout.js?v=e222c32ec09a';
-import { createEvolutionHome } from './evolution-home.js?v=e222c32ec09a';
-import { evolutionHash, parseRoute, paperURL } from './evolution-route.js?v=e222c32ec09a';
-import { buildNeighbourhood } from './neighbourhood.js?v=e222c32ec09a';
-import { createDiscoverySearch } from './discovery-search.js?v=e222c32ec09a';
-import { createPaperReader } from './paper-reader.js?v=e222c32ec09a';
-import { CARD, STAGE } from './graph-layout.js?v=e222c32ec09a';
-import { createWorkspace } from './workspace.js?v=e222c32ec09a';
+import { createLatestTask } from './ui-task.js?v=7210be79d890';
+import { readableText } from './text-format.js?v=7210be79d890';
+import { renderMath } from './math.js?v=7210be79d890';
+import { createViewport } from './viewport.js?v=7210be79d890';
+import { routeConnections, wireMovableCards } from './graph-layout.js?v=7210be79d890';
+import { createEvolutionHome } from './evolution-home.js?v=7210be79d890';
+import { evolutionHash, parseRoute, paperURL } from './evolution-route.js?v=7210be79d890';
+import { buildNeighbourhood } from './neighbourhood.js?v=7210be79d890';
+import { createDiscoverySearch } from './discovery-search.js?v=7210be79d890';
+import { createPaperReader } from './paper-reader.js?v=7210be79d890';
+import { CARD, STAGE } from './graph-layout.js?v=7210be79d890';
+import { createWorkspace } from './workspace.js?v=7210be79d890';
+import { revealCurrent } from './site-nav.js?v=7210be79d890';
 const workspace = createWorkspace();
 function engage() {
   document.body.classList.add('engaged');
@@ -133,17 +134,25 @@ function filtered() {
   const ids = new Set(nodes.map(p => p.id));
   return {
     nodes,
-    edges: data.edges.filter(
-      e =>
-        ids.has(owner(e.source)) &&
-        ids.has(owner(e.target)) &&
-        ($('relation').value === 'All relationships' ||
-          e.type === $('relation').value ||
-          Object.hasOwn(e.types || {}, $('relation').value)) &&
-        ($('evidence').value === 'All evidence' || e.status === $('evidence').value),
-    ),
+    edges: data.edges.filter(e => ids.has(owner(e.source)) && ids.has(owner(e.target)) && edgeKind(e)),
   };
 }
+const edgeKind = e =>
+  ($('relation').value === 'All relationships' ||
+    e.type === $('relation').value ||
+    Object.hasOwn(e.types || {}, $('relation').value)) &&
+  ($('evidence').value === 'All evidence' || e.status === $('evidence').value);
+// Every connection this paper has under the current filters, drawn or not. The year lists only span drawn
+// papers, so an untouched year bound must not cut off connections outside that span.
+const poolTotal = () =>
+  (data.pool || []).filter(
+    e =>
+      (!$('from').selectedIndex || e.year >= +$('from').value) &&
+      (!$('to').selectedIndex || e.year <= +$('to').value) &&
+      ($('venue').value === 'All sources' || e.venue === $('venue').value) &&
+      edgeKind(e),
+  ).length;
+const MORE = { earlier: 4, later: 12 };
 function highlighted() {
   if (mode === 'ancestors') return reachable(selected, true);
   if (mode === 'descendants') return reachable(selected);
@@ -275,8 +284,15 @@ function render() {
         : hi?.has(pathStart) && hi?.has(selected)
           ? 'Tracing ' + paper(pathStart).name + ' → ' + paper(selected).name
           : 'These two papers aren’t linked by a path yet. Pick another later paper, or propose the connection.';
+  const total = Math.max(poolTotal(), edges.length),
+    hiddenCount = data.more ? data.more.earlier + data.more.later : 0;
+  $('show-more').hidden = !hiddenCount;
+  $('show-more').textContent = hiddenCount
+    ? `Show ${Math.min(data.more.earlier, MORE.earlier) + Math.min(data.more.later, MORE.later)} more`
+    : '';
+  $('show-more').title = `${hiddenCount.toLocaleString()} connected ${hiddenCount === 1 ? 'paper is' : 'papers are'} not drawn yet`;
   $('counts').textContent =
-    `${nodes.length} ${nodes.length === 1 ? 'paper' : 'papers'} · ${edges.length} research ${edges.length === 1 ? 'connection' : 'connections'}${similarity ? ' + similarity links' : ''} · ${
+    `${nodes.length} ${nodes.length === 1 ? 'paper' : 'papers'} · ${total > edges.length ? `${edges.length} of ${total.toLocaleString()}` : edges.length} research ${total === 1 ? 'connection' : 'connections'}${similarity ? ' + similarity links' : ''} · ${
       nodes.length
         ? [...new Set(nodes.map(p => p.year))]
             .sort((a, b) => a - b)
@@ -475,6 +491,7 @@ function switchView(v, { writeHistory = true, cancelTask = true } = {}) {
     if (button.dataset.view === v) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
+  revealCurrent();
   $('evolution').hidden = v !== 'evolution';
   $('library').hidden = v === 'evolution';
   const hash = v === 'evolution' ? evolutionHash(activeEvolutionRecord) : '#' + (v === 'map' ? 'landscape' : v);
@@ -487,7 +504,7 @@ function switchView(v, { writeHistory = true, cancelTask = true } = {}) {
   }
 }
 document.querySelectorAll('[data-view]').forEach(button => (button.onclick = () => switchView(button.dataset.view)));
-import { createLibrary } from './library.js?v=e222c32ec09a';
+import { createLibrary } from './library.js?v=7210be79d890';
 const openLibrary = createLibrary({
   openEvolution,
   selectPaper(record) {
@@ -566,6 +583,34 @@ $('reset-layout').onclick = () => {
   saveLayout();
   canvasViewport.frame();
   render();
+};
+// Draws the next batch of connected papers, keeping the reader's filters, selection and place on the canvas.
+$('show-more').onclick = async () => {
+  const button = $('show-more'),
+    record = activeEvolutionRecord,
+    limits = {
+      earlier: data.limits.earlier + (data.more.earlier ? MORE.earlier : 0),
+      later: data.limits.later + (data.more.later ? MORE.later : 0),
+    };
+  button.disabled = true;
+  try {
+    const ego = await buildNeighbourhood(record, limits);
+    if (!ego || record !== activeEvolutionRecord) return;
+    const keep = ['venue', 'relation', 'evidence', 'from', 'to']
+        .filter(id => $(id).selectedIndex > 0)
+        .map(id => [id, $(id).value]),
+      was = selected,
+      showingSimilar = similarity;
+    setData(ego);
+    graphEntering = false;
+    similarity = showingSimilar;
+    $('similarity').setAttribute('aria-pressed', String(similarity));
+    for (const [id, value] of keep) if ([...$(id).options].some(o => o.value === value)) $(id).value = value;
+    selected = ego.papers.some(p => p.id === was) ? was : ego.focus;
+    render();
+  } finally {
+    button.disabled = false;
+  }
 };
 
 function setData(d) {

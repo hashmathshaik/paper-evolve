@@ -1,6 +1,6 @@
-import { readRecord } from './record-model.js?v=e222c32ec09a';
-import { repositoryInfo } from './contribution-repository.js?v=e222c32ec09a';
-import { evolutionHash } from './evolution-route.js?v=e222c32ec09a';
+import { readRecord } from './record-model.js?v=7210be79d890';
+import { repositoryInfo } from './contribution-repository.js?v=7210be79d890';
+import { evolutionHash } from './evolution-route.js?v=7210be79d890';
 /** Shows a task pack, a submission or an accepted record as a page. Dropped files are read here and never sent anywhere. */
 const $ = id => document.getElementById(id);
 // Everything from a file goes in as text, never as HTML.

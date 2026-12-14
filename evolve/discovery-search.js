@@ -1,6 +1,6 @@
-import { readableText } from './text-format.js?v=e222c32ec09a';
-import { renderMath } from './math.js?v=e222c32ec09a';
-import { loadCorpus, venueName } from './paper-data.js?v=e222c32ec09a';
+import { readableText } from './text-format.js?v=7210be79d890';
+import { renderMath } from './math.js?v=7210be79d890';
+import { loadCorpus, venueName } from './paper-data.js?v=7210be79d890';
 const esc = value =>
   String(value ?? '').replace(
     /[&<>"']/g,
@@ -49,7 +49,11 @@ export function createDiscoverySearch({ input, results, selectTopic, selectPaper
       const words = query.split(/\s+/).filter(Boolean),
         matches = text => words.every(word => text.toLowerCase().includes(word));
       const topicMatches = topics.filter(([name]) => matches(name)),
-        paperMatches = query ? records.filter(p => matches(p.t)).sort((a, b) => b.y - a.y) : [];
+        paperMatches = query ? records.filter(p => matches(p.t)).sort((a, b) => b.y - a.y) : [],
+        // The full search (Browse) also matches topic names, so it finds more than these title matches.
+        collectionMatches = query
+          ? records.filter(p => matches(`${p.t} ${p.topic} ${p.leaf} ${p.mega}`)).length
+          : 0;
       const foundTopics = topicMatches.slice(0, 6),
         foundPapers = paperMatches.slice(0, 6);
       results.innerHTML =
@@ -64,7 +68,7 @@ export function createDiscoverySearch({ input, results, selectTopic, selectPaper
               .join('')
           : '') +
         (foundPapers.length
-          ? `<p class="eyebrow">Papers <span>${paperMatches.length.toLocaleString()}</span></p>` +
+          ? `<p class="eyebrow">Papers <span>${paperMatches.length.toLocaleString()} in titles</span></p>` +
             foundPapers
               .map(
                 (p, i) =>
@@ -72,7 +76,11 @@ export function createDiscoverySearch({ input, results, selectTopic, selectPaper
               )
               .join('')
           : '') +
-        (query ? '<button class="search-all">Search the collection →</button>' : '') +
+        (collectionMatches
+          ? `<button class="search-all">See all ${collectionMatches.toLocaleString()} in titles and topics →</button>`
+          : query
+            ? '<button class="search-all">Search the collection →</button>'
+            : '') +
         (!foundTopics.length && !foundPapers.length
           ? '<div class="search-empty"><strong>No suggestions found</strong><p>Press Enter to search the collection.</p></div>'
           : '');
