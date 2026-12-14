@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Retrieval-Augmented Language Understanding and Generation",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-ba7eac9c479d1e7d693d2ba3",
+        "a": "paper-8be8b75d3de82cd3592f1697",
+        "b": "paper-e5567f1b2e3fd9fe857506e8",
+        "state": {
+          "paper_a": {
+            "title": "Let the Expert Stick to His Last: Expert-Specialized Fine-Tuning for Sparse Architectural Large Language Models",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "Parameter-efficient fine-tuning (PEFT) is crucial for customizing Large Language Models (LLMs) with constrained resource. Although there have been various PEFT methods for dense-architecture LLMs, PEFT for sparse-architecture LLMs is still underexplored. In this work, we study the PEFT method for LLMs with the Mixture-of-Experts (MoE) architecture and the contents of this work are mainly threefold: (1) We investigate the dispersion degree of the activated experts in customized tasks, and found that the routing distribution for specific task tend to be highly concentrated, while the distribution of activated experts varies significantly across different tasks. (2) We propose the expert-specialized fine-tuning method, which tunes the experts most relevant to downstream tasks while freezing the other experts; experimental results demonstrate that our method not only improves the tuning efficiency, but also matches or even surpasses the performance of full-parameter fine-tuning. (3) We further analyze the impact of the MoE architecture on expert-specialized fine-tuning. We find that MoE models with finer-grained experts are more advantageous in selecting the combination of experts that are most relevant to downstream tasks, thereby enhancing the both the training efficiency and effectiveness."
+          },
+          "paper_b": {
+            "title": "Understanding and Leveraging the Expert Specialization of Context Faithfulness in Mixture-of-Experts LLMs",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Context faithfulness is essential for reliable reasoning in context-dependent scenarios. However, large language models often struggle to ground their outputs in the provided context, resulting in irrelevant responses.Inspired by the emergent expert specialization observed in mixture-of-experts architectures, this work investigates whether certain experts exhibit specialization in context utilization—offering a potential pathway toward targeted optimization for improved context faithfulness.To explore this, we propose Router Lens, a method that accurately identifies context-faithful experts. Our analysis reveals that these experts progressively amplify attention to relevant contextual information, thereby enhancing context grounding.Building on this insight, we introduce Context-faithful Expert Fine-Tuning (CEFT), a lightweight optimization approach that selectively fine-tunes context-faithful experts.Experiments across a wide range of benchmarks and models demonstrate that CEFT matches or surpasses the performance of full fine-tuning while being significantly more efficient."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-8be8b75d3de82cd3592f1697",
+            "url": "https://aclanthology.org/2024.emnlp-main.46/"
+          },
+          "b": {
+            "paper_id": "paper-e5567f1b2e3fd9fe857506e8",
+            "url": "https://aclanthology.org/2025.emnlp-main.1114/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Retrieval-Augmented Language Understanding and Generation"
+        },
+        "sha256": "dcecd6689389bc74a76b6dc3612555f9af89c73567006edb2c0c5ccc41111367"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-ba7eac9c479d1e7d693d2ba3",
+        "task_sha256": "dcecd6689389bc74a76b6dc3612555f9af89c73567006edb2c0c5ccc41111367",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper fine-tunes only a selected subset of MoE experts, like the earlier ESFT, but selects context-faithful experts instead of relying on the original router to pick task-relevant ones.",
+          "inherited": "Adapting a Mixture-of-Experts LLM by tuning only a subset of its experts.",
+          "changed": "The experts to tune are chosen for context faithfulness rather than by the untuned router network.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose Expert-Specialized FineTuning, or ESFT, which tunes the experts most relevant to downstream tasks while freezing the other experts and modules"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Expert-Specialized Fine-Tuning (ESFT) (Wang et al., 2024b). While ESFT also targets expert-level adaptation by only tuning a subset of experts deemed relevant to the task, it relies on the original, untuned router network to identify these experts"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Building on this insight, we introduce Context-faithful Expert Fine-Tuning (CEFT), a lightweight optimization approach that selectively fine-tunes context-faithful experts."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Let the expert stick to his last: Expert-specialized fine-tuning for sparse architectural"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "These findings facilitate the targeted optimization of the specialized experts (Wang et al., 2024b). Inspired by these, our work investigates the expert specialization of context faithfulness."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-8be8b75d3de82cd3592f1697",
+              "paper_title": "Let the Expert Stick to His Last: Expert-Specialized Fine-Tuning for Sparse Architectural Large Language Models",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.46/",
+              "url": "https://aclanthology.org/2024.emnlp-main.46.pdf",
+              "document_sha256": "fd3bd8c8b50d0f5f8f77aebea7dc7570a8a3fa2341a98e7dc81305bd8c2cb36f",
+              "retrieved_at": "2026-12-06T04:46:50.868041+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose Expert-Specialized FineTuning, or ESFT, which tunes the experts most relevant to downstream tasks while freezing the other experts and modules",
+              "text_sha256": "b2071eb8566164d79782438b5683b55b14a0951c0fa09892671f09c2104f0b85",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e5567f1b2e3fd9fe857506e8",
+              "paper_title": "Understanding and Leveraging the Expert Specialization of Context Faithfulness in Mixture-of-Experts LLMs",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1114/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1114.pdf",
+              "document_sha256": "cae2f1de6ba64e09f4632df8b2cf88fa4d32bdae4f50b72649d2ea7f9812f5d0",
+              "retrieved_at": "2026-12-06T04:46:52.380613+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 7,
+              "text": "Expert-Specialized Fine-Tuning (ESFT) (Wang et al., 2024b). While ESFT also targets expert-level adaptation by only tuning a subset of experts deemed relevant to the task, it relies on the original, untuned router network to identify these experts",
+              "text_sha256": "fdaa692d3f9c2bd0c9c30da4ef8a42d1e24dac108fef9163fd9dda517a76179f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e5567f1b2e3fd9fe857506e8",
+              "paper_title": "Understanding and Leveraging the Expert Specialization of Context Faithfulness in Mixture-of-Experts LLMs",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1114/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1114.pdf",
+              "document_sha256": "cae2f1de6ba64e09f4632df8b2cf88fa4d32bdae4f50b72649d2ea7f9812f5d0",
+              "retrieved_at": "2026-12-06T04:46:52.380613+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Building on this insight, we introduce Context-faithful Expert Fine-Tuning (CEFT), a lightweight optimization approach that selectively fine-tunes context-faithful experts.",
+              "text_sha256": "8741bcc5eca863d6eacef8f37fefd73fcf64674d138601f62f8cf85d40d5eea9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e5567f1b2e3fd9fe857506e8",
+              "paper_title": "Understanding and Leveraging the Expert Specialization of Context Faithfulness in Mixture-of-Experts LLMs",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1114/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1114.pdf",
+              "document_sha256": "cae2f1de6ba64e09f4632df8b2cf88fa4d32bdae4f50b72649d2ea7f9812f5d0",
+              "retrieved_at": "2026-12-06T04:46:52.380613+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Let the expert stick to his last: Expert-specialized fine-tuning for sparse architectural",
+              "text_sha256": "204b9b7594c496e2701ddaeeb7062dde91c4f20750f61c2ee1465790187daa6f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-e5567f1b2e3fd9fe857506e8",
+              "paper_title": "Understanding and Leveraging the Expert Specialization of Context Faithfulness in Mixture-of-Experts LLMs",
+              "origin_url": "https://aclanthology.org/2025.emnlp-main.1114/",
+              "url": "https://aclanthology.org/2025.emnlp-main.1114.pdf",
+              "document_sha256": "cae2f1de6ba64e09f4632df8b2cf88fa4d32bdae4f50b72649d2ea7f9812f5d0",
+              "retrieved_at": "2026-12-06T04:46:52.380613+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 9,
+              "text": "These findings facilitate the targeted optimization of the specialized experts (Wang et al., 2024b). Inspired by these, our work investigates the expert specialization of context faithfulness.",
+              "text_sha256": "da2b6580831571e01f9eac49b24410e11abf5de6eb4eb8ddb93fcf757e466fb6",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e9bbf4e5fe54053dff8d78415e166b5f557c4c35cc614519fc5a2de0c848049c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "2d67d0cd21f2137ed57175a83c6401b3b0157d023376ee1c6949df1a2eb923fe",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:19.852058+00:00"
+  }
+}

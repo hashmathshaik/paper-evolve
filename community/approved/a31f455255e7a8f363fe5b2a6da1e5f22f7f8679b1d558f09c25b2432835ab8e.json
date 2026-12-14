@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Unclustered",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6184edc5d881c4f94294ee50",
+        "a": "paper-cbf2687bc96abbec3fc4f95b",
+        "b": "paper-ab526b1717719b72cf24fdfd",
+        "state": {
+          "paper_a": {
+            "title": "PPL-MCTS: Constrained Textual Generation Through Discriminator-Guided MCTS Decoding",
+            "year": 2022,
+            "venue": "ACL Anthology",
+            "abstract": "Large language models (LM) based on Transformers allow to generate plausible long texts. In this paper, we explore how this generation can be further controlled at decoding time to satisfy certain constraints (e.g. being non-toxic, conveying certain emotions, using a specific writing style, etc.) without fine-tuning the LM.Precisely, we formalize constrained generation as a tree exploration process guided by a discriminator that indicates how well the associated sequence respects the constraint. This approach, in addition to being easier and cheaper to train than fine-tuning the LM, allows to apply the constraint more finely and dynamically. We propose several original methods to search this generation tree, notably the Monte Carlo Tree Search (MCTS) which provides theoretical guarantees on the search efficiency, but also simpler methods based on re-ranking a pool of diverse sequences using the discriminator scores. These methods are evaluated, with automatic and human-based metrics, on two types of constraints and languages: review polarity and emotion control in French and English. We show that discriminator-guided MCTS decoding achieves state-of-the-art results without having to tune the language model, in both tasks and languages. We also demonstrate that other proposed decoding methods based on re-ranking can be really effective when diversity among the generated propositions is encouraged."
+          },
+          "paper_b": {
+            "title": "KCTS: Knowledge-Constrained Tree Search Decoding with Token-Level Hallucination Detection",
+            "year": 2023,
+            "venue": "ACL Anthology",
+            "abstract": "Large Language Models (LLMs) have demonstrated remarkable human-level natural language generation capabilities. However, their potential to generate misinformation, often called the hallucination problem, poses a significant risk to their deployment. A common approach to address this issue is to retrieve relevant knowledge and fine-tune the LLM with the knowledge in its input. Unfortunately, this method incurs high training costs and may cause catastrophic forgetting for multi-tasking models. To overcome these limitations, we propose a knowledge-constrained decoding method called KCTS (Knowledge-Constrained Tree Search), which guides a frozen LM to generate text aligned with the reference knowledge at each decoding step using a knowledge classifier score and MCTS (Monte-Carlo Tree Search). To adapt the sequence-level knowledge classifier to token-level guidance, we also propose a novel token-level hallucination detection method called RIPA (Reward Inflection Point Approximation). Our empirical results on knowledge-grounded dialogue and abstractive summarization demonstrate the strength of KCTS as a plug-and-play, model-agnostic decoding method that can effectively reduce hallucinations in natural language generation."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-cbf2687bc96abbec3fc4f95b",
+            "url": "https://aclanthology.org/2022.naacl-main.215/"
+          },
+          "b": {
+            "paper_id": "paper-ab526b1717719b72cf24fdfd",
+            "url": "https://aclanthology.org/2023.emnlp-main.867/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Unclustered"
+        },
+        "sha256": "405aacd3bd95f1d1d2c23839ecb08797eef03754f71409b9413e75e5573401e3"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6184edc5d881c4f94294ee50",
+        "task_sha256": "405aacd3bd95f1d1d2c23839ecb08797eef03754f71409b9413e75e5573401e3",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "KCTS carries classifier-guided Monte Carlo Tree Search decoding, shown effective for sentiment control in PPL-MCTS, over to keeping a frozen LM's output grounded in reference knowledge.",
+          "inherited": "MCTS decoding of a frozen LM guided by a classifier score, including mean aggregation of simulation values.",
+          "changed": "The tree search is guided by a knowledge classifier so that generated text stays aligned with the reference knowledge.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose several original methods to search this generation tree, notably the Monte Carlo Tree Search (MCTS) which provides theoretical guarantees on the search efficiency"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we propose to use MonteCarlo Tree Search Algorithm (MCTS) (Coulom, 2007; Chaffin et al., 2022a), which can provide a better estimate of the future knowledge groundedness through multiple simulations, as have been proven effective in other scenarios such as sentiment polarity control (Chaffin et al., 2022a,b)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose a knowledge-constrained decoding method called KCTS (Knowledge-Constrained Tree Search), which guides a frozen LM to generate text aligned with the reference knowledge at each decoding step using a knowledge classifier score and MCTS"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "PPL-MCTS: Constrained textual generation through discriminator-guided MCTS decoding"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Following (Chaffin et al., 2022a), we used mean aggregation of all simulations played after this node."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-cbf2687bc96abbec3fc4f95b",
+              "paper_title": "PPL-MCTS: Constrained Textual Generation Through Discriminator-Guided MCTS Decoding",
+              "origin_url": "https://aclanthology.org/2022.naacl-main.215/",
+              "url": "https://aclanthology.org/2022.naacl-main.215.pdf",
+              "document_sha256": "cb047ea7ee0660197722a386ede0f91704cb113e5033be62d2c8448e56c65f31",
+              "retrieved_at": "2026-12-06T09:39:17.403931+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose several original methods to search this generation tree, notably the Monte Carlo Tree Search (MCTS) which provides theoretical guarantees on the search efficiency",
+              "text_sha256": "97525f51364d542a41b57f170c4a11f2a59395cc45111c3d29038755a58a59f5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ab526b1717719b72cf24fdfd",
+              "paper_title": "KCTS: Knowledge-Constrained Tree Search Decoding with Token-Level Hallucination Detection",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.867/",
+              "url": "https://aclanthology.org/2023.emnlp-main.867.pdf",
+              "document_sha256": "fad132a9962c23b77c6049d23357aef32162cc9d95ad5331d69356f62d915e04",
+              "retrieved_at": "2026-12-06T09:39:17.989506+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "we propose to use MonteCarlo Tree Search Algorithm (MCTS) (Coulom, 2007; Chaffin et al., 2022a), which can provide a better estimate of the future knowledge groundedness through multiple simulations, as have been proven effective in other scenarios such as sentiment polarity control (Chaffin et al., 2022a,b)",
+              "text_sha256": "ea91e87ad1b128e8164bacbf93bf5a344159ec59dd4fcbb4152ae3469f1fb4e9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ab526b1717719b72cf24fdfd",
+              "paper_title": "KCTS: Knowledge-Constrained Tree Search Decoding with Token-Level Hallucination Detection",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.867/",
+              "url": "https://aclanthology.org/2023.emnlp-main.867.pdf",
+              "document_sha256": "fad132a9962c23b77c6049d23357aef32162cc9d95ad5331d69356f62d915e04",
+              "retrieved_at": "2026-12-06T09:39:17.989506+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose a knowledge-constrained decoding method called KCTS (Knowledge-Constrained Tree Search), which guides a frozen LM to generate text aligned with the reference knowledge at each decoding step using a knowledge classifier score and MCTS",
+              "text_sha256": "29e6ab79575c58666601407fd34975c9dde4255f6c882d05d1bc83fa2b3988a5",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ab526b1717719b72cf24fdfd",
+              "paper_title": "KCTS: Knowledge-Constrained Tree Search Decoding with Token-Level Hallucination Detection",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.867/",
+              "url": "https://aclanthology.org/2023.emnlp-main.867.pdf",
+              "document_sha256": "fad132a9962c23b77c6049d23357aef32162cc9d95ad5331d69356f62d915e04",
+              "retrieved_at": "2026-12-06T09:39:17.989506+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "PPL-MCTS: Constrained textual generation through discriminator-guided MCTS decoding",
+              "text_sha256": "891c3aeca95fa3d7d74fd90aabf1d1fd8e63c64f5f7dd2b170a2c0ea9735b15d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ab526b1717719b72cf24fdfd",
+              "paper_title": "KCTS: Knowledge-Constrained Tree Search Decoding with Token-Level Hallucination Detection",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.867/",
+              "url": "https://aclanthology.org/2023.emnlp-main.867.pdf",
+              "document_sha256": "fad132a9962c23b77c6049d23357aef32162cc9d95ad5331d69356f62d915e04",
+              "retrieved_at": "2026-12-06T09:39:17.989506+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 4,
+              "text": "Following (Chaffin et al., 2022a), we used mean aggregation of all simulations played after this node.",
+              "text_sha256": "1b37f2aa16505dfe5122cce1055337f69bb846c1a10e4c7a96194472b655f879",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "0202e4ed95491f2ece093a667ad6c32ea16d9ab4b6dae3dab50a6577a5cee6e3"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "a31f455255e7a8f363fe5b2a6da1e5f22f7f8679b1d558f09c25b2432835ab8e",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:35.319750+00:00"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-ba449fefa4fe85507507a28b",
+        "a": "paper-2d795be90a98926260799d54",
+        "b": "paper-fc0125db3339e0a88e82587f",
+        "state": {
+          "paper_a": {
+            "title": "Generalized Federated Learning via Sharpness Aware Minimization",
+            "year": 2022,
+            "venue": "ICML",
+            "abstract": "Federated Learning (FL) is a promising framework for performing privacy-preserving, distributed learning with a set of clients. However, the data distribution among clients often exhibits non-IID, i.e., distribution shift, which makes efficient optimization difficult. To tackle this problem, many FL algorithms focus on mitigating the effects of data heterogeneity across clients by increasing the performance of the global model. However, almost all algorithms leverage Empirical Risk Minimization (ERM) to be the local optimizer, which is easy to make the global model fall into a sharp valley and increase a large deviation of parts of local clients. Therefore, in this paper, we revisit the solutions to the distribution shift problem in FL with a focus on local learning generality. To this end, we propose a general, effective algorithm, \\texttt{FedSAM}, based on Sharpness Aware Minimization (SAM) local optimizer, and develop a momentum FL algorithm to bridge local and global models, \\texttt{MoFedSAM}. Theoretically, we show the convergence analysis of these two algorithms and demonstrate the generalization bound of \\texttt{FedSAM}. Empirically, our proposed algorithms substantially outperform existing FL studies and significantly decrease the learning deviation."
+          },
+          "paper_b": {
+            "title": "Federated Learning with Manifold Regularization and Normalized Update Reaggregation",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Federated Learning (FL) is an emerging collaborative machine learning framework where multiple clients train the global model without sharing their own datasets. In FL, the model inconsistency caused by the local data heterogeneity across clients results in the near-orthogonality of client updates, which leads to the global update norm reduction and slows down the convergence. Most previous works focus on eliminating the difference of parameters (or gradients) between the local and global models, which may fail to reflect the model inconsistency due to the complex structure of the machine learning model and the Euclidean space's limitation in meaningful geometric representations.In this paper, we propose FedMRUR by adopting the manifold model fusion scheme and a new global optimizer to alleviate the negative impacts.Concretely, FedMRUR adopts a hyperbolic graph manifold regularizer enforcing the representations of the data in the local and global models are close to each other in a low-dimensional subspace. Because the machine learning model has the graph structure, the distance in hyperbolic space can reflect the model bias better than the Euclidean distance.In this way, FedMRUR exploits the manifold structures of the representations to significantly reduce the model inconsistency.FedMRUR also aggregates the client updates norms as the global update norm, which can appropriately enlarge each client's contribution to the global update, thereby mitigating the norm reduction introduced by the near-orthogonality of client updates.Furthermore, we theoretically prove that our algorithm can achieve a linear speedup property $\\mathcal{O}(\\frac{1}{\\sqrt{SKT}})$ for non-convex setting under partial client participation, where $S$ is the participated clients number, $K$ is the local interval and $T$ is the total number of communication rounds.Experiments demonstrate that FedMRUR can achieve a new state-of-the-art (SOTA) accuracy with less communication."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-2d795be90a98926260799d54",
+            "url": "https://proceedings.mlr.press/v162/qu22a.html"
+          },
+          "b": {
+            "paper_id": "paper-fc0125db3339e0a88e82587f",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/acf2b98eeb09b21968c2de6b1c6952e9-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency"
+        },
+        "sha256": "d011245fa6253e8c9321ffb70e903a1cd15ec57e0543552d7fdeb79ec8f131ec"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-ba449fefa4fe85507507a28b",
+        "task_sha256": "d011245fa6253e8c9321ffb70e903a1cd15ec57e0543552d7fdeb79ec8f131ec",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper builds its federated learning algorithm on top of MoFedSAM and compares its convergence bound with the MoFedSAM bound.",
+          "inherited": "The MoFedSAM federated training scheme, with sharpness-aware local training and a client momentum term.",
+          "changed": "It adds a manifold model fusion regularizer and a new global optimizer that reaggregates normalized updates.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose a general, effective algorithm, FedSAM, based on Sharpness Aware Minimization (SAM) local optimizer, and develop a momentum FL algorithm to bridge local and global models, MoFedSAM."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "FedMRUR is on the top of MoFedSAM [31] due to its excellent performance"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "the first term is less than the first term in MoFedSAM paper, which validates FedMRUR achieves faster convergence than MoFedSAM."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "we propose FedMRUR by adopting the manifold model fusion scheme and a new global optimizer to alleviate the negative impacts."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Generalized federated learning via sharpness aware minimization"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-2d795be90a98926260799d54",
+              "paper_title": "Generalized Federated Learning via Sharpness Aware Minimization",
+              "origin_url": "https://proceedings.mlr.press/v162/qu22a.html",
+              "url": "https://proceedings.mlr.press/v162/qu22a/qu22a.pdf",
+              "document_sha256": "974380bf8d97c1d3bce4e42483f9649644924084d0d224ed0b96fe58c314b457",
+              "retrieved_at": "2026-12-14T02:44:02.703366+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose a general, effective algorithm, FedSAM, based on Sharpness Aware Minimization (SAM) local optimizer, and develop a momentum FL algorithm to bridge local and global models, MoFedSAM.",
+              "text_sha256": "bc27a17e9eede6c77b4c229c7368945e996d9a907097e4c12c4d0372cfc3de6d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-fc0125db3339e0a88e82587f",
+              "paper_title": "Federated Learning with Manifold Regularization and Normalized Update Reaggregation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/acf2b98eeb09b21968c2de6b1c6952e9-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/acf2b98eeb09b21968c2de6b1c6952e9-Paper-Conference.pdf",
+              "document_sha256": "7a516b5fb8e44938ff6cb85fe1026914aef89cda446fe97ace82b1dbadfa5a62",
+              "retrieved_at": "2026-12-14T02:44:05.415884+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 6,
+              "text": "FedMRUR is on the top of MoFedSAM [31] due to its excellent performance",
+              "text_sha256": "8d68914cea17ba6f16fc4ebc5ac6578555b1b52a52dc358fe34cafae83bf7c0c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-fc0125db3339e0a88e82587f",
+              "paper_title": "Federated Learning with Manifold Regularization and Normalized Update Reaggregation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/acf2b98eeb09b21968c2de6b1c6952e9-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/acf2b98eeb09b21968c2de6b1c6952e9-Paper-Conference.pdf",
+              "document_sha256": "7a516b5fb8e44938ff6cb85fe1026914aef89cda446fe97ace82b1dbadfa5a62",
+              "retrieved_at": "2026-12-14T02:44:05.415884+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 7,
+              "text": "the first term is less than the first term in MoFedSAM paper, which validates FedMRUR achieves faster convergence than MoFedSAM.",
+              "text_sha256": "3ea1c6f83728f487f2fc60c96bfd2c957039d673d318b4a4e090ec7432901389",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-fc0125db3339e0a88e82587f",
+              "paper_title": "Federated Learning with Manifold Regularization and Normalized Update Reaggregation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/acf2b98eeb09b21968c2de6b1c6952e9-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/acf2b98eeb09b21968c2de6b1c6952e9-Paper-Conference.pdf",
+              "document_sha256": "7a516b5fb8e44938ff6cb85fe1026914aef89cda446fe97ace82b1dbadfa5a62",
+              "retrieved_at": "2026-12-14T02:44:05.415884+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "we propose FedMRUR by adopting the manifold model fusion scheme and a new global optimizer to alleviate the negative impacts.",
+              "text_sha256": "21e72cb8a1285f93278deb6f892ef3782533881ca2279de7699cc2b7f45cbfff",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-fc0125db3339e0a88e82587f",
+              "paper_title": "Federated Learning with Manifold Regularization and Normalized Update Reaggregation",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/acf2b98eeb09b21968c2de6b1c6952e9-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/acf2b98eeb09b21968c2de6b1c6952e9-Paper-Conference.pdf",
+              "document_sha256": "7a516b5fb8e44938ff6cb85fe1026914aef89cda446fe97ace82b1dbadfa5a62",
+              "retrieved_at": "2026-12-14T02:44:05.415884+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 12,
+              "text": "Generalized federated learning via sharpness aware minimization",
+              "text_sha256": "79252206123a0330ea353e862bfed634e93fd00f94c5ad0cee39c23a8bbd6c02",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "57c723c74eea3617307c71cd390312a1ed7f8b905dd2579d7abbd6dd349724af"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "2ac9cbc9498458f1236b2bed527f63b236be26d918235a24e6edf761b57b789c",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:19.682833+00:00"
+  }
+}

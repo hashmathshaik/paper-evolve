@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-45d144c66d280eb74386e24e",
+        "a": "paper-b9e6d894c570f23ec403aa59",
+        "b": "paper-d50595fc0beb80617415f922",
+        "state": {
+          "paper_a": {
+            "title": "Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "In this paper, we unveil that Language Models (LMs) can acquire new capabilities by assimilating parameters from homologous models without retraining or GPUs. We first introduce DARE to set most delta parameters (i.e., the disparity between fine-tuned and pre-trained parameters) to zeros without affecting the abilities of Supervised Fine-Tuning (SFT) LMs, which randomly D rops delta parameters with a ratio $p$ A nd RE scales the remaining ones by $1 / (1 - p)$ to approximate the original embeddings. Then, we use DARE as a versatile plug-in to sparsify delta parameters of multiple SFT homologous models for mitigating parameter interference and merge them into a single model by parameter fusing. We experiment with encoder- and decoder-based LMs, showing that: (1) SFT delta parameter value ranges are typically small (within 0.002) with extreme redundancy, and DARE can effortlessly eliminate 90% or even 99% of them; (2) DARE can merge multiple task-specific LMs into one LM with diverse capabilities. Notably, this phenomenon is more pronounced in large-scale LMs, where the merged LM reveals the potential to surpass the performance of any source LM, providing a new discovery. We also utilize DARE to create a merged LM that ranks first among models with 7 billion parameters on the Open LLM Leaderboard."
+          },
+          "paper_b": {
+            "title": "MergeME: Model Merging Techniques for Homogeneous and Heterogeneous MoEs",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "The recent success of specialized Large Language Models (LLMs) in domains such as mathematical reasoning and coding has led to growing interest in methods for merging these expert LLMs into a unified Mixture-of-Experts (MoE) model, with the goal of enhancing performance in each domain while retaining effectiveness on general tasks. However, effective merging of expert models remains an open challenge, especially for models with highly divergent weight parameters or different architectures. State-of-the-art MoE merging methods only work with homogeneous model architectures and rely on simple unweighted averaging to merge expert layers, which does not address parameter interference and requires extensive fine-tuning of the merged MoE to restore performance. To address these limitations, this paper introduces new MoE merging techniques, including strategies to mitigate parameter interference, routing heuristics to reduce the need for MoE fine-tuning, and a novel method for merging experts with different architectures. Extensive experiments across multiple domains demonstrate the effectiveness of our proposed methods, reducing fine-tuning costs, improving performance over state-of-the-art methods, and expanding the applicability of MoE merging."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-b9e6d894c570f23ec403aa59",
+            "url": "https://proceedings.mlr.press/v235/yu24p.html"
+          },
+          "b": {
+            "paper_id": "paper-d50595fc0beb80617415f922",
+            "url": "https://aclanthology.org/2025.naacl-long.117/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "dbed13a4ca951549f758a2b85f590d6dd9091065b28b5c4dddc090458f1734f3"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-45d144c66d280eb74386e24e",
+        "task_sha256": "dbed13a4ca951549f758a2b85f590d6dd9091065b28b5c4dddc090458f1734f3",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper applies Dare, which randomly trims and rescales task vectors to resolve parameter interference, to the setting of merging domain expert models into an MoE.",
+          "inherited": "Randomly dropping task-vector parameters and rescaling the rest to reduce interference when merging.",
+          "changed": "Dare is used inside an MoE merging setup for domain experts, in contrast to BTX.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We first introduce DARE to set most delta parameters (i.e., the disparity between fine-tuned and pre-trained parameters) to zeros without affecting the abilities of Supervised Fine-Tuning (SFT) LMs"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "In contrast to BTX, we mitigate model interference by employing previous SoTA methods in this MoE setup, namely Dare and Ties."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "SoTA methods like Dare and Ties (Yadav et al., 2024; Yu et al., 2024) trim the task vector to resolve parameter interference: Dare trims the task vector randomly and rescales, while Ties sets vector parameters to zero by magnitude and adjusts signs to reduce conflicts."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "In this paper, we investigate how to effectively merge different domain expert models into a unified MoE model."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Language models are super mario: Absorbing abilities from homologous models as a free lunch"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-b9e6d894c570f23ec403aa59",
+              "paper_title": "Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch",
+              "origin_url": "https://proceedings.mlr.press/v235/yu24p.html",
+              "url": "https://proceedings.mlr.press/v235/yu24p/yu24p.pdf",
+              "document_sha256": "0a2c1e2c245ee548fdf421df2615c613e962e864074e37ccd748d5c5d15f2d8c",
+              "retrieved_at": "2026-12-06T09:38:45.609314+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We first introduce DARE to set most delta parameters (i.e., the disparity between fine-tuned and pre-trained parameters) to zeros without affecting the abilities of Supervised Fine-Tuning (SFT) LMs",
+              "text_sha256": "d71c1c2290070ba3111ae20e132241a7cd19d5caaadbbf9277d4d4c1cd539fae",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d50595fc0beb80617415f922",
+              "paper_title": "MergeME: Model Merging Techniques for Homogeneous and Heterogeneous MoEs",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.117/",
+              "url": "https://aclanthology.org/2025.naacl-long.117.pdf",
+              "document_sha256": "1b90dfcf12d538404a835c4a6aa783f73890f1dec85b2e2285f27deaac41ddc7",
+              "retrieved_at": "2026-12-06T09:38:46.027049+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "In contrast to BTX, we mitigate model interference by employing previous SoTA methods in this MoE setup, namely Dare and Ties.",
+              "text_sha256": "72cde36ff846ce111e9a7a1e54c2513f36efd01086189dd266b5b684317de279",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d50595fc0beb80617415f922",
+              "paper_title": "MergeME: Model Merging Techniques for Homogeneous and Heterogeneous MoEs",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.117/",
+              "url": "https://aclanthology.org/2025.naacl-long.117.pdf",
+              "document_sha256": "1b90dfcf12d538404a835c4a6aa783f73890f1dec85b2e2285f27deaac41ddc7",
+              "retrieved_at": "2026-12-06T09:38:46.027049+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "SoTA methods like Dare and Ties (Yadav et al., 2024; Yu et al., 2024) trim the task vector to resolve parameter interference: Dare trims the task vector randomly and rescales, while Ties sets vector parameters to zero by magnitude and adjusts signs to reduce conflicts.",
+              "text_sha256": "b0480acbb8f8b6593c26336fd30e8e2f3ee7a0252a8bfae6f8192755d552a8f9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d50595fc0beb80617415f922",
+              "paper_title": "MergeME: Model Merging Techniques for Homogeneous and Heterogeneous MoEs",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.117/",
+              "url": "https://aclanthology.org/2025.naacl-long.117.pdf",
+              "document_sha256": "1b90dfcf12d538404a835c4a6aa783f73890f1dec85b2e2285f27deaac41ddc7",
+              "retrieved_at": "2026-12-06T09:38:46.027049+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "In this paper, we investigate how to effectively merge different domain expert models into a unified MoE model.",
+              "text_sha256": "8c22ff5ed35db72f6266a528e15ca07892250ee12cf8e391d1060b80f0e46281",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d50595fc0beb80617415f922",
+              "paper_title": "MergeME: Model Merging Techniques for Homogeneous and Heterogeneous MoEs",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.117/",
+              "url": "https://aclanthology.org/2025.naacl-long.117.pdf",
+              "document_sha256": "1b90dfcf12d538404a835c4a6aa783f73890f1dec85b2e2285f27deaac41ddc7",
+              "retrieved_at": "2026-12-06T09:38:46.027049+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 12,
+              "text": "Language models are super mario: Absorbing abilities from homologous models as a free lunch",
+              "text_sha256": "c02937db19363068f053061e0aa5fd0da8db9c54f893991cdabee4af0f24b907",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d4167374e99d2210dc8e235ed80f27a5eca52e4ac042f443cb4d2d204b12c49c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "47c9487ed39c085c4ffaef6da5aa4870465849060b60b410f41cfaaea7e3684f",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:22.675844+00:00"
+  }
+}

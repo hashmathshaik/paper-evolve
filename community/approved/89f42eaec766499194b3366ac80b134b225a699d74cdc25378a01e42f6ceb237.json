@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-76ecd0d792d9b3aa66bf0076",
+        "a": "paper-2232466d10c9355f6bd16f11",
+        "b": "paper-3090142778ac7f52972ad031",
+        "state": {
+          "paper_a": {
+            "title": "Retrieval Head Mechanistically Explains Long-Context Factuality",
+            "year": 2025,
+            "venue": "ICLR",
+            "abstract": "Despite the recent progress in long-context language models, it remains elusive how transformer-based models exhibit the capability to retrieve relevant information from arbitrary locations within the long context. This paper aims to address this question. Our systematic investigation across a wide spectrum of models reveals that a special type of attention heads are largely responsible for retrieving information, which we dub retrieval heads. We identify intriguing properties of retrieval heads:(1) universal: all the explored models with long-context capability have a set of retrieval heads; (2) sparse: only a small portion (less than 5\\%) of the attention heads are retrieval. (3) intrinsic: retrieval heads already exist in models pretrained with short context. When extending the context length by continual pretraining, it is still the same set of heads that perform information retrieval. (4) dynamically activated: take Llama-2 7B for example, 12 retrieval heads always attend to the required information no matter how the context is changed. The rest of the retrieval heads are activated in different contexts. (5) causal: completely pruning retrieval heads leads to failure in retrieving relevant information and results in hallucination, while pruning random non-retrieval heads does not affect the model's retrieval ability. We further show that retrieval heads strongly influence chain-of-thought (CoT) reasoning, where the model needs to frequently refer back the question and previously-generated context. Conversely, tasks where the model directly generates the answer using its intrinsic knowledge are less impacted by masking out retrieval heads. These observations collectively explain which internal part of the model seeks information from the input tokens. We believe our insights will foster future research on reducing hallucination, improving reasoning, and compressing the KV cache."
+          },
+          "paper_b": {
+            "title": "Evolving Sparsity: Leveraging Token Importance Dynamics for Efficient LLM Decoding with Sparse Attention",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "Efficient long-context inference remains a major challenge for large language models (LLMs), as the cost of attention computation during auto-regressive decoding grows linearly with the context length. Recent sparse attention methods attempt to reduce the computational burden by selecting a subset of tokens at each step, while most rely on static importance scores that are repeatedly computed over the entire cache, overlooking the relational dynamics of the decoding process. In this work, we revisit sparse attention in LLMs and propose to model token importance as a dynamic process that evolves over decoding steps and propagates through model layers. To efficiently measure token importance, we propose two lightweight mechanisms: (1) Cross-Step Accumulation, which incrementally maintains long-term, query-agnostic importance via decayed accumulation of sparse attention scores, avoiding recomputing the importance of decoded tokens; and (2) Cross-Layer Propagation, which leverages the model’s intrinsic Retrieval Heads to compute query-aware indices and efficiently propagate them across layers; Together, these mechanisms preserve both stable context memory and adaptive query relevance while reduce redundant computation. We evaluate our approach on PG-19, RULER, LongBench, and mathematical reasoning benchmarks using models employing Multi-Head and Grouped-Query Attention. Under varying KV cache budgets, our method consistently outperforms prior sparse attention baselines, approaches full attention performance in most settings, and achieves speedups of up to 5.36\\times for attention latency and 2.33\\times for end-to-end decoding. Our code is available at: https://github.com/iLearn-Lab/ACL26-EvoSparse."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-2232466d10c9355f6bd16f11",
+            "url": "https://openreview.net/forum?id=EytBpUGB1Z"
+          },
+          "b": {
+            "paper_id": "paper-3090142778ac7f52972ad031",
+            "url": "https://aclanthology.org/2026.acl-long.530/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "4e32271fc71e6956d09dfdbd8ec81c54094e1aadf94a5c0c0b34765fef1354c9"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-76ecd0d792d9b3aa66bf0076",
+        "task_sha256": "4e32271fc71e6956d09dfdbd8ec81c54094e1aadf94a5c0c0b34765fef1354c9",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper uses the retrieval heads identified by Wu et al. to guide other attention heads in sparse-attention decoding.",
+          "inherited": "The finding that a few attention heads retrieve relevant information from long context.",
+          "changed": "Token indices found by the retrieval heads guide the standard heads in later layers.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "reveals that a special type of attention heads are largely responsible for retrieving relevant information from long context, which we dub retrieval heads."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "While prior research has identified the existence of specialized Retrieval Heads (Wu et al., 2024), we observe a critical behavioral divergence during decoding."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we utilize the indices identified by the few Retrieval Heads to guide the Standard Heads in subsequent layers."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Retrieval head mechanistically explains long-context factuality"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-2232466d10c9355f6bd16f11",
+              "paper_title": "Retrieval Head Mechanistically Explains Long-Context Factuality",
+              "origin_url": "https://openreview.net/forum?id=EytBpUGB1Z",
+              "url": "https://arxiv.org/pdf/2404.15574",
+              "document_sha256": "4b8e8c3a76339fc608d0a73c24216bcebf51094be7d45111b5498efd028d46fd",
+              "retrieved_at": "2026-12-14T08:46:23.181405+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "reveals that a special type of attention heads are largely responsible for retrieving relevant information from long context, which we dub retrieval heads.",
+              "text_sha256": "ce1b1226b1bef4a1a5c2c78e4a194bbbd60b299b97f8d04997a3c7b0f2944b6d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3090142778ac7f52972ad031",
+              "paper_title": "Evolving Sparsity: Leveraging Token Importance Dynamics for Efficient LLM Decoding with Sparse Attention",
+              "origin_url": "https://aclanthology.org/2026.acl-long.530/",
+              "url": "https://aclanthology.org/2026.acl-long.530.pdf",
+              "document_sha256": "697d07966130e56cd0104cbe689070bca8c6acdafd13cde6d13f102ca2a190f4",
+              "retrieved_at": "2026-12-14T08:46:26.164827+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "While prior research has identified the existence of specialized Retrieval Heads (Wu et al., 2024), we observe a critical behavioral divergence during decoding.",
+              "text_sha256": "816b882f46a16c06c0f90df1ea0f0f587b93e996515427d38e5bd2f4709a34af",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3090142778ac7f52972ad031",
+              "paper_title": "Evolving Sparsity: Leveraging Token Importance Dynamics for Efficient LLM Decoding with Sparse Attention",
+              "origin_url": "https://aclanthology.org/2026.acl-long.530/",
+              "url": "https://aclanthology.org/2026.acl-long.530.pdf",
+              "document_sha256": "697d07966130e56cd0104cbe689070bca8c6acdafd13cde6d13f102ca2a190f4",
+              "retrieved_at": "2026-12-14T08:46:26.164827+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "we utilize the indices identified by the few Retrieval Heads to guide the Standard Heads in subsequent layers.",
+              "text_sha256": "f684f781368949156305d139fdbdbce23ba01b24ee30e8d9afa70e4482717570",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3090142778ac7f52972ad031",
+              "paper_title": "Evolving Sparsity: Leveraging Token Importance Dynamics for Efficient LLM Decoding with Sparse Attention",
+              "origin_url": "https://aclanthology.org/2026.acl-long.530/",
+              "url": "https://aclanthology.org/2026.acl-long.530.pdf",
+              "document_sha256": "697d07966130e56cd0104cbe689070bca8c6acdafd13cde6d13f102ca2a190f4",
+              "retrieved_at": "2026-12-14T08:46:26.164827+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Retrieval head mechanistically explains long-context factuality",
+              "text_sha256": "02b7858e443d6ef7b6dfdc0c3bb74d054864d150ae1be9440443916547b2f15f",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "7e45a8e8b841bbbc8af3d219e882d24ee0bfcb6450f9dca22e8071ef5b538443"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "89f42eaec766499194b3366ac80b134b225a699d74cdc25378a01e42f6ceb237",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:44.550494+00:00"
+  }
+}

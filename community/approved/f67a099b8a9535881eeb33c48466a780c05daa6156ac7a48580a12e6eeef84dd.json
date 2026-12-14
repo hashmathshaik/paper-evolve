@@ -1,0 +1,203 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d1ae9301300f636de324fb83",
+        "a": "paper-f03b51964a23e783aeec23e8",
+        "b": "paper-86fda76f6e07a8a0eabd2195",
+        "state": {
+          "paper_a": {
+            "title": "Bottom-Up Abstractive Summarization",
+            "year": 2018,
+            "venue": "ACL Anthology",
+            "abstract": "Neural summarization produces outputs that are fluent and readable, but which can be poor at content selection, for instance often copying full sentences from the source document. This work explores the use of data-efficient content selectors to over-determine phrases in a source document that should be part of the summary. We use this selector as a bottom-up attention step to constrain the model to likely phrases. We show that this approach improves the ability to compress text, while still generating fluent summaries. This two-step process is both simpler and higher performing than other end-to-end content selection models, leading to significant improvements on ROUGE for both the CNN-DM and NYT corpus. Furthermore, the content selector can be trained with as little as 1,000 sentences making it easy to transfer a trained summarizer to a new domain."
+          },
+          "paper_b": {
+            "title": "Mixture Content Selection for Diverse Sequence Generation",
+            "year": 2019,
+            "venue": "ACL Anthology",
+            "abstract": "Generating diverse sequences is important in many NLP applications such as question generation or summarization that exhibit semantically one-to-many relationships between source and the target sequences. We present a method to explicitly separate diversification from generation using a general plug-and-play module (called SELECTOR) that wraps around and guides an existing encoder-decoder model. The diversification stage uses a mixture of experts to sample different binary masks on the source sequence for diverse content selection. The generation stage uses a standard encoder-decoder model given each selected content from the source sequence. Due to the non-differentiable nature of discrete sampling and the lack of ground truth labels for binary mask, we leverage a proxy for ground truth mask and adopt stochastic hard-EM for training. In question generation (SQuAD) and abstractive summarization (CNN-DM), our method demonstrates significant improvements in accuracy, diversity and training efficiency, including state-of-the-art top-1 accuracy in both datasets, 6% gain in top-5 accuracy, and 3.7 times faster training over a state-of-the-art model. Our code is publicly available at https://github.com/clovaai/FocusSeq2Seq."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f03b51964a23e783aeec23e8",
+            "url": "https://aclanthology.org/D18-1443/"
+          },
+          "b": {
+            "paper_id": "paper-86fda76f6e07a8a0eabd2195",
+            "url": "https://aclanthology.org/D19-1308/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "c199222d21adb1f762496be92d443c7062ffc7e29d2d438a2a02172799fe79b8"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d1ae9301300f636de324fb83",
+        "task_sha256": "c199222d21adb1f762496be92d443c7062ffc7e29d2d438a2a02172799fe79b8",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper names bottom-up summarization as its closest work, takes its copy-target labels to train content selection, and lets the generator learn to use the selected content instead of hard-limiting copying.",
+          "inherited": "Selecting source content first and using it to guide an encoder-decoder generator.",
+          "changed": "A separate plug-and-play module handles diversification, and the generator learns how to use the selected content.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "use a data-efficient content selector to overdetermine phrases in a source document that should be part of the summary."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The most relevant work to ours are Subramanian et al. (2018) and Gehrmann et al. (2018)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Additionally, our method allows models to learn how to utilize information from the selected content, whereas Gehrmann et al. (2018) manually limit the copying mechanism on non-selected contents."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "In abstractive summarization, we generate focus guide using copy target generation by Gehrmann et al. (2018)"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "We present a method to explicitly separate diversification from generation using a general plug-and-play module"
+            },
+            {
+              "source": "b_citation_research_5",
+              "quote": "Bottom-Up Abstractive Summarization"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f03b51964a23e783aeec23e8",
+              "paper_title": "Bottom-Up Abstractive Summarization",
+              "origin_url": "https://aclanthology.org/D18-1443/",
+              "url": "https://aclanthology.org/D18-1443.pdf",
+              "document_sha256": "bdf00c21b4f0aef37a823351859e4600a13b1e4cd3e25ca3215a57ae04be5c63",
+              "retrieved_at": "2026-12-06T09:48:47.637078+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "use a data-efficient content selector to overdetermine phrases in a source document that should be part of the summary.",
+              "text_sha256": "4a7f7d49d5457576fea04081e4480296d1b488120418b62457b1b30c93ff8317",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-86fda76f6e07a8a0eabd2195",
+              "paper_title": "Mixture Content Selection for Diverse Sequence Generation",
+              "origin_url": "https://aclanthology.org/D19-1308/",
+              "url": "https://aclanthology.org/D19-1308.pdf",
+              "document_sha256": "6c873d889900674f64a80c1434acc906a75c0f6188f44287bb30776d74c5e144",
+              "retrieved_at": "2026-12-06T09:48:47.800101+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "The most relevant work to ours are Subramanian et al. (2018) and Gehrmann et al. (2018).",
+              "text_sha256": "b640f6f3f5b89b8e327bc7358da9db559ec9fb86aab9fcdd9b8ca40b79fa589f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-86fda76f6e07a8a0eabd2195",
+              "paper_title": "Mixture Content Selection for Diverse Sequence Generation",
+              "origin_url": "https://aclanthology.org/D19-1308/",
+              "url": "https://aclanthology.org/D19-1308.pdf",
+              "document_sha256": "6c873d889900674f64a80c1434acc906a75c0f6188f44287bb30776d74c5e144",
+              "retrieved_at": "2026-12-06T09:48:47.800101+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "Additionally, our method allows models to learn how to utilize information from the selected content, whereas Gehrmann et al. (2018) manually limit the copying mechanism on non-selected contents.",
+              "text_sha256": "9d71b459b0b684cb551734febd3964298f4d4ebf157251539bc41180015b827c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-86fda76f6e07a8a0eabd2195",
+              "paper_title": "Mixture Content Selection for Diverse Sequence Generation",
+              "origin_url": "https://aclanthology.org/D19-1308/",
+              "url": "https://aclanthology.org/D19-1308.pdf",
+              "document_sha256": "6c873d889900674f64a80c1434acc906a75c0f6188f44287bb30776d74c5e144",
+              "retrieved_at": "2026-12-06T09:48:47.800101+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 5,
+              "text": "In abstractive summarization, we generate focus guide using copy target generation by Gehrmann et al. (2018)",
+              "text_sha256": "b47d99e269924a9c09d57d315af4a91a390f4b2fbb121f212010c2481a309519",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-86fda76f6e07a8a0eabd2195",
+              "paper_title": "Mixture Content Selection for Diverse Sequence Generation",
+              "origin_url": "https://aclanthology.org/D19-1308/",
+              "url": "https://aclanthology.org/D19-1308.pdf",
+              "document_sha256": "6c873d889900674f64a80c1434acc906a75c0f6188f44287bb30776d74c5e144",
+              "retrieved_at": "2026-12-06T09:48:47.800101+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_4",
+              "page": 1,
+              "text": "We present a method to explicitly separate diversification from generation using a general plug-and-play module",
+              "text_sha256": "d7d46319cac4d0243b6b02ca6d2898313c580a9e998b4bc2852f3841de85a118",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-86fda76f6e07a8a0eabd2195",
+              "paper_title": "Mixture Content Selection for Diverse Sequence Generation",
+              "origin_url": "https://aclanthology.org/D19-1308/",
+              "url": "https://aclanthology.org/D19-1308.pdf",
+              "document_sha256": "6c873d889900674f64a80c1434acc906a75c0f6188f44287bb30776d74c5e144",
+              "retrieved_at": "2026-12-06T09:48:47.800101+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_5",
+              "page": 10,
+              "text": "Bottom-Up Abstractive Summarization",
+              "text_sha256": "d3ab98292401b8c1f1b44c81bb2d757ca9ed4853525efd86aa4153b91fb6e82c",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "6f31ea0ce23bf6a3acef3a62060be5a931e1cf24aace982d003801e23a0e8db7"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "f67a099b8a9535881eeb33c48466a780c05daa6156ac7a48580a12e6eeef84dd",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:30.117523+00:00"
+  }
+}

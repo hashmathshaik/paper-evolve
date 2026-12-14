@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-aac00d7a65cf695923172f67",
+        "a": "paper-bc07e4921c0a5083383a5f47",
+        "b": "paper-713daba148a9f2b466b19f8b",
+        "state": {
+          "paper_a": {
+            "title": "An Efficient Framework for Clustered Federated Learning",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "We address the problem of Federated Learning (FL) where users are distributed and partitioned into clusters. This setup captures settings where different groups of users have their own objectives (learning tasks) but by aggregating their data with others in the same cluster (same learning task), they can leverage the strength in numbers in order to perform more efficient Federated Learning. We propose a new framework dubbed the Iterative Federated Clustering Algorithm (IFCA), which alternately estimates the cluster identities of the users and optimizes model parameters for the user clusters via gradient descent. We analyze the convergence rate of this algorithm first in a linear model with squared loss and then for generic strongly convex and smooth loss functions. We show that in both settings, with good initialization, IFCA converges at an exponential rate, and discuss the optimality of the statistical error rate. When the clustering structure is ambiguous, we propose to train the models by combining IFCA with the weight sharing technique in multi-task learning. In the experiments, we show that our algorithm can succeed even if we relax the requirements on initialization with random initialization and multiple restarts. We also present experimental results showing that our algorithm is efficient in non-convex problems such as neural networks. We demonstrate the benefits of IFCA over the baselines on several clustered FL benchmarks."
+          },
+          "paper_b": {
+            "title": "Structured Federated Learning through Clustered Additive Modeling",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Heterogeneous federated learning without assuming any structure is challenging due to the conflicts among non-identical data distributions of clients. In practice, clients often comprise near-homogeneous clusters so training a server-side model per cluster mitigates the conflicts. However, FL with client clustering often suffers from “clustering collapse'', i.e., one cluster's model excels on increasing clients, and reduces to single-model FL. Moreover, cluster-wise models hinder knowledge sharing between clusters and each model depends on fewer clients. Furthermore, the static clustering assumption on data may not hold for dynamically changing models, which are sensitive to cluster imbalance/initialization or outliers. To address these challenges, we propose ''Clustered Additive Modeling (CAM)'', which applies a globally shared model $\\Theta_g$ on top of the cluster-wise models $\\Theta_{1:K}$, i.e., $y=h(x;\\Theta_g)+f(x;\\Theta_k)$ for clients of cluster-$k$. The global model captures the features shared by all clusters so $\\Theta_{1:K}$ are enforced to focus on the difference among clusters. To train CAM, we develop a novel Fed-CAM algorithm that alternates between client clustering and training global/cluster models to predict the residual of each other. We can easily modify any existing clustered FL methods by CAM and significantly improve their performance without ‘’clustering collapse'' in different non-IID settings. We also provide a convergence analysis of Fed-CAM algorithm."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-bc07e4921c0a5083383a5f47",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/e32cc80bf07915058ce90722ee17bb71-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-713daba148a9f2b466b19f8b",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/8668fdc7b2ddf55a0e235824c66f2eee-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency"
+        },
+        "sha256": "7228ef43c83aaf7d683df78b7271767fe63f54177c301b2d5aa31bbc0dde0576"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-aac00d7a65cf695923172f67",
+        "task_sha256": "7228ef43c83aaf7d683df78b7271767fe63f54177c301b2d5aa31bbc0dde0576",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper builds IFCA-CAM by carrying IFCA's min-loss cluster assignment criterion over to its CAM model.",
+          "inherited": "IFCA's min-loss criterion for assigning clients to clusters.",
+          "changed": "CAM is a model-agnostic modification of clustered FL methods, with IFCA as one method it is applied to.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose a new framework dubbed the Iterative Federated Clustering Algorithm (IFCA), which alternately estimates the cluster identities of the users and optimizes model parameters for the user clusters via gradient descent"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We extend the min-loss criterion used in IFCA [6] to CAM for cluster assignment"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "CAM is a general model-agnostic method that can modify any existing clustered FL methods"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "An efficient framework for clustered federated learning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-bc07e4921c0a5083383a5f47",
+              "paper_title": "An Efficient Framework for Clustered Federated Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/e32cc80bf07915058ce90722ee17bb71-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/e32cc80bf07915058ce90722ee17bb71-Paper.pdf",
+              "document_sha256": "81516ae8bd53309df2cec727d9414c62e7263963dfb2087f15aad4a911c81ba0",
+              "retrieved_at": "2026-12-14T01:06:53.047102+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose a new framework dubbed the Iterative Federated Clustering Algorithm (IFCA), which alternately estimates the cluster identities of the users and optimizes model parameters for the user clusters via gradient descent",
+              "text_sha256": "173f123fed4d07cfc6437f407434979a1a5f30630aeacca062b2f56b2526955e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-713daba148a9f2b466b19f8b",
+              "paper_title": "Structured Federated Learning through Clustered Additive Modeling",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/8668fdc7b2ddf55a0e235824c66f2eee-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/8668fdc7b2ddf55a0e235824c66f2eee-Paper-Conference.pdf",
+              "document_sha256": "4340802e89321d12c050a14720e5de6ecfd9e0af45d2cb6c257f8dbc621ababb",
+              "retrieved_at": "2026-12-14T01:06:56.295181+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "We extend the min-loss criterion used in IFCA [6] to CAM for cluster assignment",
+              "text_sha256": "fb338315fc58828d57142a9a57b730da9d970e006bba8af61839bc70eb477d8d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-713daba148a9f2b466b19f8b",
+              "paper_title": "Structured Federated Learning through Clustered Additive Modeling",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/8668fdc7b2ddf55a0e235824c66f2eee-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/8668fdc7b2ddf55a0e235824c66f2eee-Paper-Conference.pdf",
+              "document_sha256": "4340802e89321d12c050a14720e5de6ecfd9e0af45d2cb6c257f8dbc621ababb",
+              "retrieved_at": "2026-12-14T01:06:56.295181+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "CAM is a general model-agnostic method that can modify any existing clustered FL methods",
+              "text_sha256": "ef41605279e8778686c6283306e30dcdcebb08e9e3473c69e09d3124bf1ff5e6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-713daba148a9f2b466b19f8b",
+              "paper_title": "Structured Federated Learning through Clustered Additive Modeling",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/8668fdc7b2ddf55a0e235824c66f2eee-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/8668fdc7b2ddf55a0e235824c66f2eee-Paper-Conference.pdf",
+              "document_sha256": "4340802e89321d12c050a14720e5de6ecfd9e0af45d2cb6c257f8dbc621ababb",
+              "retrieved_at": "2026-12-14T01:06:56.295181+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "An efficient framework for clustered federated learning",
+              "text_sha256": "e2ac888eb72ec24dae24d05268c4afe9e51c29a7c53fc06605eb6ba54154434e",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e9f1156e902ab0e5fc8324b923076303e137f21e8267572d68533c085180bd56"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "e10af6ea4eb4c5a996a398fb57a038ea020ad3a4a46c91d8deeb3ff37f180fcf",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:10.982921+00:00"
+  }
+}

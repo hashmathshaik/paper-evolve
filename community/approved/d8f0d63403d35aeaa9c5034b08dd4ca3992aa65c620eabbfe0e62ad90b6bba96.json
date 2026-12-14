@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-a642f77e4f75d5b8e2af8bc2",
+        "a": "paper-ef5aa038ef3a86ce799aec5b",
+        "b": "paper-59d6ebbb3b7bf75f7dbd9d54",
+        "state": {
+          "paper_a": {
+            "title": "Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+            "year": 2023,
+            "venue": "ICLR",
+            "abstract": "Fine-tuning large pre-trained language models on downstream tasks has become an important paradigm in NLP. However, common practice fine-tunes all of the parameters in a pre-trained model, which becomes prohibitive when a large number of downstream tasks are present. Therefore, many fine-tuning methods are proposed to learn incremental updates of pre-trained weights in a parameter efficient way, e.g., low-rank increments. These methods often evenly distribute the budget of incremental updates across all pre-trained weight matrices, and overlook the varying importance of different weight parameters. As a consequence, the fine-tuning performance is suboptimal. To bridge this gap, we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score. In particular, AdaLoRA parameterizes the incremental updates in the form of singular value decomposition. Such a novel approach allows us to effectively prune the singular values of unimportant updates, which is essentially to reduce their parameter budget but circumvent intensive exact SVD computations. We conduct extensive experiments with several pre-trained models on natural language processing, question answering, and natural language generation to validate the effectiveness of AdaLoRA. Results demonstrate that AdaLoRA manifests notable improvement over baselines, especially in the low budget settings. Our code is publicly available at https://github.com/QingruZhang/AdaLoRA ."
+          },
+          "paper_b": {
+            "title": "DoRA: Enhancing Parameter-Efficient Fine-Tuning with Dynamic Rank Distribution",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "Fine-tuning large-scale pre-trained models is inherently a resource-intensive task. While it can enhance the capabilities of the model, it also incurs substantial computational costs, posing challenges to the practical application of downstream tasks. Existing parameter-efficient fine-tuning (PEFT) methods such as Low-Rank Adaptation (LoRA) rely on a bypass framework that ignores the differential parameter budget requirements across weight matrices, which may lead to suboptimal fine-tuning outcomes. To address this issue, we introduce the Dynamic Low-Rank Adaptation (DoRA) method. DoRA decomposes high-rank LoRA layers into structured single-rank components, allowing for dynamic pruning of parameter budget based on their importance to specific tasks during training, which makes the most of the limited parameter budget. Experimental results demonstrate that DoRA can achieve competitive performance compared with LoRA and full model fine-tuning, and outperform various strong baselines with the same storage parameter budget. Our code is available at github"
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ef5aa038ef3a86ce799aec5b",
+            "url": "https://openreview.net/forum?id=lq62uWRJjiY"
+          },
+          "b": {
+            "paper_id": "paper-59d6ebbb3b7bf75f7dbd9d54",
+            "url": "https://aclanthology.org/2024.acl-long.626/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "2181ee61098ed339ca7784f14d4b9e5a53ca73ae616cc68552b7c7f892786cba"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-a642f77e4f75d5b8e2af8bc2",
+        "task_sha256": "2181ee61098ed339ca7784f14d4b9e5a53ca73ae616cc68552b7c7f892786cba",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper states that its DoRA method makes improvements based on AdaLoRA and LoRA.",
+          "inherited": "Allocating a limited parameter budget across low-rank adaptation layers according to importance.",
+          "changed": "LoRA layers are decomposed into single-rank components that are pruned dynamically by importance during training.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To bridge this gap, we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We make improvements based on LoRA (Hu et al., 2022a) and AdaLoRA (Zhang et al., 2023), as shown in Table 1."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "DoRA decomposes high-rank LoRA layers into structured single-rank components, allowing for dynamic pruning of parameter budget based on their importance to specific tasks during training"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Adaptive budget allocation for parameter-efficient fine-tuning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ef5aa038ef3a86ce799aec5b",
+              "paper_title": "Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+              "origin_url": "https://openreview.net/forum?id=lq62uWRJjiY",
+              "url": "https://arxiv.org/pdf/2303.10512",
+              "document_sha256": "7afe399a4d0c5cf37c956b0a8afb2294c2d2b289608162b4e49bddecc3b311ef",
+              "retrieved_at": "2026-12-14T07:46:43.145933+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To bridge this gap, we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score.",
+              "text_sha256": "c04fd72eae95b881874fdc142e550ba39b97f45734a4cec65365043c7b0c7148",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-59d6ebbb3b7bf75f7dbd9d54",
+              "paper_title": "DoRA: Enhancing Parameter-Efficient Fine-Tuning with Dynamic Rank Distribution",
+              "origin_url": "https://aclanthology.org/2024.acl-long.626/",
+              "url": "https://aclanthology.org/2024.acl-long.626.pdf",
+              "document_sha256": "56b61678b0ba37b753407c5287d9b0d17d6aa9d6ad92e41ce3942a6b2af67cca",
+              "retrieved_at": "2026-12-14T07:46:45.291310+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "We make improvements based on LoRA (Hu et al., 2022a) and AdaLoRA (Zhang et al., 2023), as shown in Table 1.",
+              "text_sha256": "b5024a1d0f98c9832614ebb47b0cfe1eef4731a07ebf435b3a93a37a00c1c722",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-59d6ebbb3b7bf75f7dbd9d54",
+              "paper_title": "DoRA: Enhancing Parameter-Efficient Fine-Tuning with Dynamic Rank Distribution",
+              "origin_url": "https://aclanthology.org/2024.acl-long.626/",
+              "url": "https://aclanthology.org/2024.acl-long.626.pdf",
+              "document_sha256": "56b61678b0ba37b753407c5287d9b0d17d6aa9d6ad92e41ce3942a6b2af67cca",
+              "retrieved_at": "2026-12-14T07:46:45.291310+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "DoRA decomposes high-rank LoRA layers into structured single-rank components, allowing for dynamic pruning of parameter budget based on their importance to specific tasks during training",
+              "text_sha256": "26627dffb7ace906901f7c47619517f76da838a5c1ddfdacf450b416ca9e5cc6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-59d6ebbb3b7bf75f7dbd9d54",
+              "paper_title": "DoRA: Enhancing Parameter-Efficient Fine-Tuning with Dynamic Rank Distribution",
+              "origin_url": "https://aclanthology.org/2024.acl-long.626/",
+              "url": "https://aclanthology.org/2024.acl-long.626.pdf",
+              "document_sha256": "56b61678b0ba37b753407c5287d9b0d17d6aa9d6ad92e41ce3942a6b2af67cca",
+              "retrieved_at": "2026-12-14T07:46:45.291310+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Adaptive budget allocation for parameter-efficient fine-tuning",
+              "text_sha256": "7a649e25fe2388099308c292c0ccea516025e1d02710a86bebc903e77f94594d",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "ce9dd3aafcc59a8e9a6062ec11f212f981f9bcb4b422546e43cdfa6d0658189f"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d8f0d63403d35aeaa9c5034b08dd4ca3992aa65c620eabbfe0e62ad90b6bba96",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:08.114869+00:00"
+  }
+}

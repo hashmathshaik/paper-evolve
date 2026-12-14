@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-5dad2f42a0a9d09da638e40e",
+        "a": "paper-304c665a02a59ec77eea42a0",
+        "b": "paper-1ca113001f43081d9f1d1112",
+        "state": {
+          "paper_a": {
+            "title": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Large Language Models (LLMs), despite their recent impressive accomplishments, are notably cost-prohibitive to deploy, particularly for applications involving long-content generation, such as dialogue systems and story writing. Often, a large amount of transient state information, referred to as the $\\mathsf{KV}$ $\\mathsf{cache}$, is stored in GPU memory in addition to model parameters, scaling linearly with the sequence length and batch size. In this paper, we introduce a novel approach for implementing the $\\mathsf{KV}$ $\\mathsf{cache}$ which significantly reduces its memory footprint. Our approach is based on the noteworthy observation that a small portion of tokens contributes most of the value when computing attention scores. We call these tokens Heavy Hitters ($\\mathsf{H_2}$). Through a comprehensive investigation, we find that ($i$) the emergence of $\\mathsf{H_2}$ is natural and strongly correlates with the frequent co-occurrence of tokens in the text, and ($ii$) removing them results in significant performance degradation. Based on these insights, we propose Heavy Hitter Oracle ($\\mathsf{H_2O}$), a $\\mathsf{KV}$ $\\mathsf{cache}$ eviction policy that dynamically retains a balance of recent and $\\mathsf{H_2}$ tokens. We formulate the $\\mathsf{KV}$ $\\mathsf{cache}$ eviction as a dynamic submodular problem and prove (under mild assumptions) a theoretical guarantee for our novel eviction algorithm which could help guide future work. We validate the accuracy of our algorithm with OPT, LLaMA, and GPT-NeoX across a wide range of tasks. Our implementation of $\\mathsf{H_2O}$ with 20\\% heavy hitters improves the throughput over three leading inference systems DeepSpeed Zero-Inference, Hugging Face Accelerate, and FlexGen by up to $29\\times$, $29\\times$, and $3\\times$ on OPT-6.7B and OPT-30B. With the same batch size, $\\mathsf{H_2O}$ can reduce the latency by up to $1.9\\times$."
+          },
+          "paper_b": {
+            "title": "Attention Score is not All You Need for Token Importance Indicator in KV Cache Reduction: Value Also Matters",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "Scaling the context size of large language models (LLMs) enables them to perform various new tasks, e.g., book summarization. However, the memory cost of the Key and Value (KV) cache in attention significantly limits the practical applications of LLMs. Recent works have explored token pruning for KV cache reduction in LLMs, relying solely on attention scores as a token importance indicator. However, our investigation into value vector norms revealed a notably non-uniform pattern questioning their reliance only on attention scores. Inspired by this, we propose a new method: Value-Aware Token Pruning (VATP) which uses both attention scores and the $ \\ell_{1} $ norm of value vectors to evaluate token importance. Extensive experiments on LLaMA2-7B-chat and Vicuna-v1.5-7B across 16 LongBench tasks demonstrate that VATP outperforms attention-score-only baselines in over 12 tasks, confirming the effectiveness of incorporating value vector norms into token importance evaluation of LLMs."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-304c665a02a59ec77eea42a0",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/6ceefa7b15572587b78ecfcebb2827f8-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-1ca113001f43081d9f1d1112",
+            "url": "https://aclanthology.org/2024.emnlp-main.1178/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "1f22c9325172f64ba5c845a14430b57b50006dd35f74c166f021567d3df76493"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-5dad2f42a0a9d09da638e40e",
+        "task_sha256": "1f22c9325172f64ba5c845a14430b57b50006dd35f74c166f021567d3df76493",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper multiplies the earlier paper's accumulated attention score by the value vector norm to rank tokens for KV cache pruning, giving an H2O variant.",
+          "inherited": "Ranking tokens for KV cache removal by the accumulated attention score.",
+          "changed": "Token importance is the product of the value vector norm and the attention score.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we introduce a novel approach for implementing the KV cache which significantly reduces its memory footprint."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Here we use the accumulated attention score proposed by H2 O (Zhang et al., 2023), resulting in H2 O w/ VATP variant."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "VATP uses the product of value vector norm and attention score to evaluate the importance of each token’s KV cache."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "H2o: Heavy-hitter oracle for efficient generative inference of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-304c665a02a59ec77eea42a0",
+              "paper_title": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/6ceefa7b15572587b78ecfcebb2827f8-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/6ceefa7b15572587b78ecfcebb2827f8-Paper-Conference.pdf",
+              "document_sha256": "ff4ba98e426219871231e0950dd644e6d1887231b4305950aa6a3a863e5213fd",
+              "retrieved_at": "2026-12-06T06:51:12.875078+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we introduce a novel approach for implementing the KV cache which significantly reduces its memory footprint.",
+              "text_sha256": "37ed4dfb1df5835471d44da8f8eb6beef3995b6a4f561321fe20e8f28b054199",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1ca113001f43081d9f1d1112",
+              "paper_title": "Attention Score is not All You Need for Token Importance Indicator in KV Cache Reduction: Value Also Matters",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.1178/",
+              "url": "https://aclanthology.org/2024.emnlp-main.1178.pdf",
+              "document_sha256": "da30a1bf1b4c70de8af1cd3d528344c60df4f5d8a264142ed51399f29ef429b7",
+              "retrieved_at": "2026-12-06T06:51:14.581838+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "Here we use the accumulated attention score proposed by H2 O (Zhang et al., 2023), resulting in H2 O w/ VATP variant.",
+              "text_sha256": "51556ba29854c83a1adbab4c6a727baf5693697ac3d2220a2b2d1dbc02381971",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1ca113001f43081d9f1d1112",
+              "paper_title": "Attention Score is not All You Need for Token Importance Indicator in KV Cache Reduction: Value Also Matters",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.1178/",
+              "url": "https://aclanthology.org/2024.emnlp-main.1178.pdf",
+              "document_sha256": "da30a1bf1b4c70de8af1cd3d528344c60df4f5d8a264142ed51399f29ef429b7",
+              "retrieved_at": "2026-12-06T06:51:14.581838+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "VATP uses the product of value vector norm and attention score to evaluate the importance of each token’s KV cache.",
+              "text_sha256": "3969214a3d4369a65d82752488bdb90d72ab120a5efa946d1f94f0f62263e342",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-1ca113001f43081d9f1d1112",
+              "paper_title": "Attention Score is not All You Need for Token Importance Indicator in KV Cache Reduction: Value Also Matters",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.1178/",
+              "url": "https://aclanthology.org/2024.emnlp-main.1178.pdf",
+              "document_sha256": "da30a1bf1b4c70de8af1cd3d528344c60df4f5d8a264142ed51399f29ef429b7",
+              "retrieved_at": "2026-12-06T06:51:14.581838+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 7,
+              "text": "H2o: Heavy-hitter oracle for efficient generative inference of large language models",
+              "text_sha256": "15d1cf6d58120bb7061051962762e2190bec71cd9b9de7ca9d8ccfa2f58de7e2",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "961b80addd06085adb03145b793d0d255ddf2c3ad09c07a68a5e11bad121ae7c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d1df2c968d3c3192e9856e063f135bf15ed42381fcd09631de02deb7ff8fbfc6",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:33.814169+00:00"
+  }
+}

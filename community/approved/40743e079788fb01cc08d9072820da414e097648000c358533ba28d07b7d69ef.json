@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-993adad7c3352fae6871ed03",
+        "a": "paper-ec0db3bd43627b4e99bdf543",
+        "b": "paper-c9de6150e502e193d4fd2cc3",
+        "state": {
+          "paper_a": {
+            "title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Efficiently serving large language models (LLMs) requires batching many requests together to reduce the cost per request. Yet, the key-value (KV) cache, which stores attention keys and values to avoid re-computations, significantly increases memory demands and becomes the new bottleneck in speed and memory usage. This memory demand increases with larger batch sizes and longer context lengths. Additionally, the inference speed is limited by the size of KV cache, as the GPU’s SRAM must load the entire KV cache from the main GPU memory for each token generated, causing the computational core to be idle during this process. A straightforward and effective solution to reduce KV cache size is quantization, which decreases the total bytes taken by KV cache. However, there is a lack of in-depth studies that explore the element distribution of KV cache to understand the hardness and limitation of KV cache quantization. To fill the gap, we conducted a comprehensive study on the element distribution in KV cache of popular LLMs. Our findings indicate that the key cache should be quantized per-channel, i.e., group elements along the channel dimension and quantize them together. In contrast, the value cache should be quantized per-token. From this analysis, we developed a tuning-free 2bit KV cache quantization algorithm, named KIVI. With the hardware-friendly implementation, KIVI can enable Llama (Llama-2), Falcon, and Mistral models to maintain almost the same quality while using 2.6$\\times$ less peak memory usage (including the model weight). This reduction in memory usage enables up to 4x larger batch size, bringing $2.35 \\times \\sim 3.47 \\times$ throughput on real LLM inference workload."
+          },
+          "paper_b": {
+            "title": "Accurate KV Cache Quantization with Outlier Tokens Tracing",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "The impressive capabilities of Large Language Models (LLMs) come at the cost of substantial computational resources during deployment. While KV Cache can significantly reduce recomputation during inference, it also introduces additional memory overhead. KV Cache quantization presents a promising solution, striking a good balance between memory usage and accuracy. Previous research has shown that the Keys are distributed by channel, while the Values are distributed by token. Consequently, the common practice is to apply channel-wise quantization to the Keys and token-wise quantization to the Values. However, our further investigation reveals that a small subset of unusual tokens exhibit unique characteristics that deviate from this pattern, which can substantially impact quantization accuracy. To address this, we develop a simple yet effective method to identify these tokens accurately during the decoding process and exclude them from quantization as outlier tokens, significantly improving overall accuracy. Extensive experiments show that our method achieves significant accuracy improvements under 2-bit quantization and can deliver a 6.4 times reduction in memory usage and a 2.3 times increase in throughput."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ec0db3bd43627b4e99bdf543",
+            "url": "https://proceedings.mlr.press/v235/liu24bz.html"
+          },
+          "b": {
+            "paper_id": "paper-c9de6150e502e193d4fd2cc3",
+            "url": "https://aclanthology.org/2025.acl-long.631/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "db6f75c45b67451fbd464bc87e2c75e4fcf2bb4aeffcb70912507fd9d047fed4"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-993adad7c3352fae6871ed03",
+        "task_sha256": "db6f75c45b67451fbd464bc87e2c75e4fcf2bb4aeffcb70912507fd9d047fed4",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper keeps the earlier KIVI scheme of channel-wise Key and token-wise Value quantization and adds tracing of outlier tokens, which are excluded from quantization.",
+          "inherited": "Tuning-free low-bit KV cache quantization with per-channel Keys and per-token Values.",
+          "changed": "Outlier tokens are identified during decoding and kept out of quantization, and Keys and Values are both compressed every G steps.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "From this analysis, we developed a tuning-free 2bit KV cache quantization algorithm, named KIVI."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Following KIVI (Liu et al., 2024b), we use channel-wise Key quantization and token-wise Value quantization."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "To address this, we develop a simple yet effective method to identify these tokens accurately during the decoding process and exclude them from quantization as outlier tokens, significantly improving overall accuracy."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "KIVI: A tuning-free asymmetric 2bit quantization for KV cache"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "There are some differences in the processing of group and residual tokens between OTT and KIVI. KIVI compresses the Keys every G steps, while compressing the Values at each step. We choose to compress both the Keys and Values every G steps for more consistent processing of KV Cache."
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ec0db3bd43627b4e99bdf543",
+              "paper_title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+              "origin_url": "https://proceedings.mlr.press/v235/liu24bz.html",
+              "url": "https://proceedings.mlr.press/v235/liu24bz/liu24bz.pdf",
+              "document_sha256": "205965fbe86d1f0e3194dc88f47d830b1fa73a47ebeb2cb9a8e8351454e999b6",
+              "retrieved_at": "2026-12-06T07:24:21.660192+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "From this analysis, we developed a tuning-free 2bit KV cache quantization algorithm, named KIVI.",
+              "text_sha256": "13990e2765b2df41477e9fba819570807b7b9d97e3e7441ee65713800903eb07",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c9de6150e502e193d4fd2cc3",
+              "paper_title": "Accurate KV Cache Quantization with Outlier Tokens Tracing",
+              "origin_url": "https://aclanthology.org/2025.acl-long.631/",
+              "url": "https://aclanthology.org/2025.acl-long.631.pdf",
+              "document_sha256": "5b6f04156f11d5ba42f19b8b5a5185f02a3883e1c1090a766e34fdff6cba3b19",
+              "retrieved_at": "2026-12-06T07:24:22.440383+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "Following KIVI (Liu et al., 2024b), we use channel-wise Key quantization and token-wise Value quantization.",
+              "text_sha256": "e16efd3546876387cb9b65fd975abba634610afa9e060e9a01cd4e5f936eb436",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c9de6150e502e193d4fd2cc3",
+              "paper_title": "Accurate KV Cache Quantization with Outlier Tokens Tracing",
+              "origin_url": "https://aclanthology.org/2025.acl-long.631/",
+              "url": "https://aclanthology.org/2025.acl-long.631.pdf",
+              "document_sha256": "5b6f04156f11d5ba42f19b8b5a5185f02a3883e1c1090a766e34fdff6cba3b19",
+              "retrieved_at": "2026-12-06T07:24:22.440383+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "To address this, we develop a simple yet effective method to identify these tokens accurately during the decoding process and exclude them from quantization as outlier tokens, significantly improving overall accuracy.",
+              "text_sha256": "d6d415147bb203a0066f4e38e8c2f85c8330060291e8f06d210091e514c1ef80",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c9de6150e502e193d4fd2cc3",
+              "paper_title": "Accurate KV Cache Quantization with Outlier Tokens Tracing",
+              "origin_url": "https://aclanthology.org/2025.acl-long.631/",
+              "url": "https://aclanthology.org/2025.acl-long.631.pdf",
+              "document_sha256": "5b6f04156f11d5ba42f19b8b5a5185f02a3883e1c1090a766e34fdff6cba3b19",
+              "retrieved_at": "2026-12-06T07:24:22.440383+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "KIVI: A tuning-free asymmetric 2bit quantization for KV cache",
+              "text_sha256": "26aec6f91ac1d5fa1ae66adf0c7ede125802201cc85939b6b3de74fa3a884e12",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c9de6150e502e193d4fd2cc3",
+              "paper_title": "Accurate KV Cache Quantization with Outlier Tokens Tracing",
+              "origin_url": "https://aclanthology.org/2025.acl-long.631/",
+              "url": "https://aclanthology.org/2025.acl-long.631.pdf",
+              "document_sha256": "5b6f04156f11d5ba42f19b8b5a5185f02a3883e1c1090a766e34fdff6cba3b19",
+              "retrieved_at": "2026-12-06T07:24:22.440383+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 5,
+              "text": "There are some differences in the processing of group and residual tokens between OTT and KIVI. KIVI compresses the Keys every G steps, while compressing the Values at each step. We choose to compress both the Keys and Values every G steps for more consistent processing of KV Cache.",
+              "text_sha256": "f2df3008152d9692aefeddf181ea549fccfb85a95c7e3172197f501c9b8d5ca5",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b379240119c86e02ec675a57ed9071d6092a85b646782c78c809a2f2617d14ac"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "40743e079788fb01cc08d9072820da414e097648000c358533ba28d07b7d69ef",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:01.782386+00:00"
+  }
+}

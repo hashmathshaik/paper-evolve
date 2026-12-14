@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Multilingual Neural Language Modeling and Embedding",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-17ed2ace20a0d6cdb8f5ec15",
+        "a": "paper-bba41e189a5e6d48b22cbf46",
+        "b": "paper-f4701320b5e5c59cee0f0a3b",
+        "state": {
+          "paper_a": {
+            "title": "The Best of Both Worlds: Combining Recent Advances in Neural Machine Translation",
+            "year": 2018,
+            "venue": "ACL Anthology",
+            "abstract": "The past year has witnessed rapid advances in sequence-to-sequence (seq2seq) modeling for Machine Translation (MT). The classic RNN-based approaches to MT were first out-performed by the convolutional seq2seq model, which was then out-performed by the more recent Transformer model. Each of these new approaches consists of a fundamental architecture accompanied by a set of modeling and training techniques that are in principle applicable to other seq2seq architectures. In this paper, we tease apart the new architectures and their accompanying techniques in two ways. First, we identify several key modeling and training techniques, and apply them to the RNN architecture, yielding a new RNMT+ model that outperforms all of the three fundamental architectures on the benchmark WMT’14 English to French and English to German tasks. Second, we analyze the properties of each fundamental seq2seq architecture and devise new hybrid architectures intended to combine their strengths. Our hybrid models obtain further improvements, outperforming the RNMT+ model on both benchmark datasets."
+          },
+          "paper_b": {
+            "title": "Multi-Head Highly Parallelized LSTM Decoder for Neural Machine Translation",
+            "year": 2021,
+            "venue": "ACL Anthology",
+            "abstract": "One of the reasons Transformer translation models are popular is that self-attention networks for context modelling can be easily parallelized at sequence level. However, the computational complexity of a self-attention network is O(n^2), increasing quadratically with sequence length. By contrast, the complexity of LSTM-based approaches is only O(n). In practice, however, LSTMs are much slower to train than self-attention networks as they cannot be parallelized at sequence level: to model context, the current LSTM state relies on the full LSTM computation of the preceding state. This has to be computed n times for a sequence of length n. The linear transformations involved in the LSTM gate and state computations are the major cost factors in this. To enable sequence-level parallelization of LSTMs, we approximate full LSTM context modelling by computing hidden states and gates with the current input and a simple bag-of-words representation of the preceding tokens context. This allows us to compute each input step efficiently in parallel, avoiding the formerly costly sequential linear transformations. We then connect the outputs of each parallel step with computationally cheap element-wise computations. We call this the Highly Parallelized LSTM. To further constrain the number of LSTM parameters, we compute several small HPLSTMs in parallel like multi-head attention in the Transformer. The experiments show that our MHPLSTM decoder achieves significant BLEU improvements, while being even slightly faster than the self-attention network in training, and much faster than the standard LSTM."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-bba41e189a5e6d48b22cbf46",
+            "url": "https://aclanthology.org/P18-1008/"
+          },
+          "b": {
+            "paper_id": "paper-f4701320b5e5c59cee0f0a3b",
+            "url": "https://aclanthology.org/2021.acl-long.23/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Multilingual Neural Language Modeling and Embedding"
+        },
+        "sha256": "cf7ec2e54d0dc2bb9a8073f4db3f022e478d05f8208baa8b38b924e6b5cc6997"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-17ed2ace20a0d6cdb8f5ec15",
+        "task_sha256": "cf7ec2e54d0dc2bb9a8073f4db3f022e478d05f8208baa8b38b924e6b5cc6997",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper builds its highly parallelized LSTM decoder on the layer-normalized LSTM from Chen et al., which had been shown to improve over a Transformer decoder.",
+          "inherited": "A layer-normalized LSTM decoder for neural machine translation.",
+          "changed": "The LSTM's linear transformations are computed in parallel over the whole sequence.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "First, we identify several key modeling and training techniques, and apply them to the RNN architecture, yielding a new RNMT+ model that outperforms all of the three fundamental architectures on the benchmark"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We design our HPLSTM based on the Layer Normalization (Ba et al., 2016) enhanced LSTM (LNLSTM) presented by Chen et al. (2018)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Chen et al. (2018) shows that an LSTM-based decoder can further improve the performance over the Transformer."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "In this paper, we investigate how we can efficiently parallelize all linear transformations of an LSTM at the sequence level"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "The best of both worlds: Combining recent advances in neural machine translation"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-bba41e189a5e6d48b22cbf46",
+              "paper_title": "The Best of Both Worlds: Combining Recent Advances in Neural Machine Translation",
+              "origin_url": "https://aclanthology.org/P18-1008/",
+              "url": "https://aclanthology.org/P18-1008.pdf",
+              "document_sha256": "696341e55a0d7145842bf34cfb15ab6efc29e844f2386b4a1203ed3e30bb37da",
+              "retrieved_at": "2026-12-06T09:43:47.068086+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "First, we identify several key modeling and training techniques, and apply them to the RNN architecture, yielding a new RNMT+ model that outperforms all of the three fundamental architectures on the benchmark",
+              "text_sha256": "2e6125521f72886d38bd4bb2c318cc9c0bb7ec5abc184a538f773f2fd8c6a0f0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f4701320b5e5c59cee0f0a3b",
+              "paper_title": "Multi-Head Highly Parallelized LSTM Decoder for Neural Machine Translation",
+              "origin_url": "https://aclanthology.org/2021.acl-long.23/",
+              "url": "https://aclanthology.org/2021.acl-long.23.pdf",
+              "document_sha256": "fd673f2ac98f66d55b189d2e484ad8615fa6aff228ec37bffd16a90655b52a9a",
+              "retrieved_at": "2026-12-06T09:43:47.360390+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "We design our HPLSTM based on the Layer Normalization (Ba et al., 2016) enhanced LSTM (LNLSTM) presented by Chen et al. (2018)",
+              "text_sha256": "430775643e19fa718a7d496e283432e69b5dba9b8134b040049c19e4742533af",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f4701320b5e5c59cee0f0a3b",
+              "paper_title": "Multi-Head Highly Parallelized LSTM Decoder for Neural Machine Translation",
+              "origin_url": "https://aclanthology.org/2021.acl-long.23/",
+              "url": "https://aclanthology.org/2021.acl-long.23.pdf",
+              "document_sha256": "fd673f2ac98f66d55b189d2e484ad8615fa6aff228ec37bffd16a90655b52a9a",
+              "retrieved_at": "2026-12-06T09:43:47.360390+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "Chen et al. (2018) shows that an LSTM-based decoder can further improve the performance over the Transformer.",
+              "text_sha256": "163a7eccca04de8ffbee4949aec86d5d5df9362a2cc4f99f91ce897f987b9516",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f4701320b5e5c59cee0f0a3b",
+              "paper_title": "Multi-Head Highly Parallelized LSTM Decoder for Neural Machine Translation",
+              "origin_url": "https://aclanthology.org/2021.acl-long.23/",
+              "url": "https://aclanthology.org/2021.acl-long.23.pdf",
+              "document_sha256": "fd673f2ac98f66d55b189d2e484ad8615fa6aff228ec37bffd16a90655b52a9a",
+              "retrieved_at": "2026-12-06T09:43:47.360390+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "In this paper, we investigate how we can efficiently parallelize all linear transformations of an LSTM at the sequence level",
+              "text_sha256": "d4d4289c650995e05e4eae09fecb3a3f9ccb4eb5ae01870e75ea9d01dfa0e5f0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f4701320b5e5c59cee0f0a3b",
+              "paper_title": "Multi-Head Highly Parallelized LSTM Decoder for Neural Machine Translation",
+              "origin_url": "https://aclanthology.org/2021.acl-long.23/",
+              "url": "https://aclanthology.org/2021.acl-long.23.pdf",
+              "document_sha256": "fd673f2ac98f66d55b189d2e484ad8615fa6aff228ec37bffd16a90655b52a9a",
+              "retrieved_at": "2026-12-06T09:43:47.360390+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_4",
+              "page": 9,
+              "text": "The best of both worlds: Combining recent advances in neural machine translation",
+              "text_sha256": "67f7865d9e9f5c0db93c0ba702cf4857c7225fb9f7790ab92101a428342b40a4",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "39cede09c313a263ab085f0e48a9fe9ae1312150910703c20a4d3e2fc4c93fcf"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "21e3bf78e0fc41816ae3125dd326e587ff029b3ecc60d2e4b2697ba0b062e1c1",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:01.322310+00:00"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-28305705ed42e896627ea090",
+        "a": "paper-857a3e7b0e6a25fc4b8436c5",
+        "b": "paper-536c6bf9050a4fbe0f5de5f0",
+        "state": {
+          "paper_a": {
+            "title": "Not All Heads Matter: A Head-Level KV Cache Compression Method with Integrated Retrieval and Reasoning",
+            "year": 2025,
+            "venue": "ICLR",
+            "abstract": "Key-Value (KV) caching is a common technique to enhance the computational efficiency of Large Language Models (LLMs), but its memory overhead grows rapidly with input length. Prior work has shown that not all tokens are equally important for text generation, proposing layer-level KV cache compression to selectively retain key information. Recognizing the distinct roles of attention heads in generation, we propose HeadKV, a head-level KV cache compression method, and HeadKV-R2, which leverages a novel contextual reasoning ability estimation for compression. Our approach operates at the level of individual heads, estimating their importance for contextual QA tasks that require both retrieval and reasoning capabilities. Extensive experiments across diverse benchmarks (LongBench, LooGLE), model architectures (e.g., Llama-3-8B-Instruct, Mistral-7B-Instruct), and long-context abilities tests demonstrate that our head-level KV cache compression significantly outperforms strong baselines, particularly in low-resource settings (KV size = 64&128). Notably, our method retains just 1.5% of the KV cache while achieving 97% of the performance of the full KV cache on the contextual question answering benchmark. Codes are available at https://github.com/FYYFU/HeadKV"
+          },
+          "paper_b": {
+            "title": "REAL: REtrieval-reAsoning and Logic-constructed Attention Behaviors for Long-Context KV Cache Compression",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "The growing sequence length of large language models poses significant challenges for key-value (KV) caches. Existing state-of-the-art cache eviction methods primarily analyze the inference behavior of attention heads in successful retrieval-reasoning cases, often overlooking diverse behaviors in failure cases, such as bias and distraction. This oversight limits the potential to leverage heterogeneous head behaviors for improved eviction performance. Inspired by the confusion matrix, we introduce an Attention Behavior Matrix to comprehensively analyze attention head behaviors in both success and failure scenarios. By maximizing the signal-to-noise ratio — strengthening valid reasoning pathways in success cases while inhibiting noise from bias and distraction in failure cases — we propose REtrieval-reAsoning and Logic-constructed (REAL) KV cache eviction, the first method to leverage multi-behavior analysis. Comprehensive evaluations show that REAL achieves remarkable performance across various models and benchmarks; notably, on LongBench v2, it achieves comparable accuracy to the strongest baseline, HeadKV-R2, while requiring 32x less space. By offering a novel perspective on behavior analysis, we pave the way for a shift from success-only to comprehensive, failure-aware methods in long-context modeling. Our code is available at https://github.com/yonseicasl/REAL."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-857a3e7b0e6a25fc4b8436c5",
+            "url": "https://openreview.net/forum?id=FJFVmeXusW"
+          },
+          "b": {
+            "paper_id": "paper-536c6bf9050a4fbe0f5de5f0",
+            "url": "https://aclanthology.org/2026.acl-long.1811/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "3e89c2f60eb7f91f3798dce0a355416663fbd63c446fbef9b86bc5a9927c23e6"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-28305705ed42e896627ea090",
+        "task_sha256": "3e89c2f60eb7f91f3798dce0a355416663fbd63c446fbef9b86bc5a9927c23e6",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper builds on HeadKV's head-level analysis of retrieval and reasoning behavior, which considers only successful cases, by also analysing attention head behavior in failure cases.",
+          "inherited": "Analysing individual attention heads by their retrieval and reasoning behavior for head-level KV cache compression.",
+          "changed": "Head behaviors in failure cases, such as the influence of misleading context, are analysed as well.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose HeadKV, a head-level KV cache compression method, and HeadKV-R2, which leverages a novel contextual reasoning ability estimation for compression."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "HeadKV (Fu et al., 2025) further extends this work by analyzing both retrieval and reasoning behaviors. However, these methods focus exclusively on successful cases, where the model"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In HeadKV-R2 (Fu et al., 2025), the correct answer is derived from c2 given background r, while the influence of misleading c1 is neglected."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "we introduce an Attention Behavior Matrix to comprehensively analyze attention head behaviors in both success and failure scenarios."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Not All Heads Matter: A Head-Level KV Cache Compression Method with Integrated Retrieval"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-857a3e7b0e6a25fc4b8436c5",
+              "paper_title": "Not All Heads Matter: A Head-Level KV Cache Compression Method with Integrated Retrieval and Reasoning",
+              "origin_url": "https://openreview.net/forum?id=FJFVmeXusW",
+              "url": "https://arxiv.org/pdf/2410.19258",
+              "document_sha256": "f74bfe1b417d161818cbbe6f1a2a633e2330f09dabb88f8483b83b63ca66b52c",
+              "retrieved_at": "2026-12-06T09:48:53.499067+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose HeadKV, a head-level KV cache compression method, and HeadKV-R2, which leverages a novel contextual reasoning ability estimation for compression.",
+              "text_sha256": "dc1709ddde2b6a941cf59eaf00c6fca868d0a1749a6298080cbf81d315c094fa",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-536c6bf9050a4fbe0f5de5f0",
+              "paper_title": "REAL: REtrieval-reAsoning and Logic-constructed Attention Behaviors for Long-Context KV Cache Compression",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1811/",
+              "url": "https://aclanthology.org/2026.acl-long.1811.pdf",
+              "document_sha256": "7e740b0dfd9252ef3d30def93dc097e3bb2ce2c80cea6382a42a515a311a043e",
+              "retrieved_at": "2026-12-06T09:48:54.246620+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "HeadKV (Fu et al., 2025) further extends this work by analyzing both retrieval and reasoning behaviors. However, these methods focus exclusively on successful cases, where the model",
+              "text_sha256": "78f06e14d8141586c4bbb3b4ecdb768d93af6c8e94e466e6acea5221d73e4ae4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-536c6bf9050a4fbe0f5de5f0",
+              "paper_title": "REAL: REtrieval-reAsoning and Logic-constructed Attention Behaviors for Long-Context KV Cache Compression",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1811/",
+              "url": "https://aclanthology.org/2026.acl-long.1811.pdf",
+              "document_sha256": "7e740b0dfd9252ef3d30def93dc097e3bb2ce2c80cea6382a42a515a311a043e",
+              "retrieved_at": "2026-12-06T09:48:54.246620+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 4,
+              "text": "In HeadKV-R2 (Fu et al., 2025), the correct answer is derived from c2 given background r, while the influence of misleading c1 is neglected.",
+              "text_sha256": "32b89d01a0699c4785eb3ea8a3839cc793f1a06d90f34d6d54d500b194b590bf",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-536c6bf9050a4fbe0f5de5f0",
+              "paper_title": "REAL: REtrieval-reAsoning and Logic-constructed Attention Behaviors for Long-Context KV Cache Compression",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1811/",
+              "url": "https://aclanthology.org/2026.acl-long.1811.pdf",
+              "document_sha256": "7e740b0dfd9252ef3d30def93dc097e3bb2ce2c80cea6382a42a515a311a043e",
+              "retrieved_at": "2026-12-06T09:48:54.246620+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "we introduce an Attention Behavior Matrix to comprehensively analyze attention head behaviors in both success and failure scenarios.",
+              "text_sha256": "bdff13a6cb8c8dc4cff5c05a195c2068a6df73cf4e0e481510c0fcf4e935ca23",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-536c6bf9050a4fbe0f5de5f0",
+              "paper_title": "REAL: REtrieval-reAsoning and Logic-constructed Attention Behaviors for Long-Context KV Cache Compression",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1811/",
+              "url": "https://aclanthology.org/2026.acl-long.1811.pdf",
+              "document_sha256": "7e740b0dfd9252ef3d30def93dc097e3bb2ce2c80cea6382a42a515a311a043e",
+              "retrieved_at": "2026-12-06T09:48:54.246620+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_4",
+              "page": 10,
+              "text": "Not All Heads Matter: A Head-Level KV Cache Compression Method with Integrated Retrieval",
+              "text_sha256": "014230b66f27eab3ca6bcaa6c04bf97c1d6c192c8537ca0a17bb8b73a705a3a4",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "c9987bb13723df34b2a47497eaedd63ee1ed1ef117474638f7487d2f38eba25f"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "3c1a65b7cba5ad3a1c0ac6253d67d57c6979b9973b7732825039f1e74097e8ae",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:09.351826+00:00"
+  }
+}

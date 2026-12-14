@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-4ace991c43ca1dcf9b19a704",
+        "a": "paper-d092c78fb045e9de193ad18b",
+        "b": "paper-8786c723e8e9802e4e8fcba8",
+        "state": {
+          "paper_a": {
+            "title": "An Emulator for Fine-tuning Large Language Models using Small Language Models",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Widely used language models (LMs) are typically built by scaling up a two-stage training pipeline: a pre-training stage that uses a very large, diverse dataset of text and a fine-tuning (sometimes, 'alignment') stage that uses targeted examples or other specifications of desired behaviors. While it has been hypothesized that knowledge and skills come from pre-training, and fine-tuning mostly filters this knowledge and skillset, this intuition has not been extensively tested. To aid in doing so, we introduce a novel technique for decoupling the knowledge and skills gained in these two stages, enabling a direct answer to the question,\"What would happen if we combined the knowledge learned by a large model during pre-training with the knowledge learned by a small model during fine-tuning (or vice versa)?\"Using an RL-based framework derived from recent developments in learning from human preferences, we introduce emulated fine-tuning (EFT), a principled and practical method for sampling from a distribution that approximates (or 'emulates') the result of pre-training and fine-tuning at different scales. Our experiments with EFT show that scaling up fine-tuning tends to improve helpfulness, while scaling up pre-training tends to improve factuality. Beyond decoupling scale, we show that EFT enables test-time adjustment of competing behavioral traits like helpfulness and harmlessness without additional training. Finally, a special case of emulated fine-tuning, which we call LM up-scaling, avoids resource-intensive fine-tuning of large pre-trained models by ensembling them with small fine-tuned models, essentially emulating the result of fine-tuning the large pre-trained model. Up-scaling consistently improves helpfulness and factuality of instruction-following models in the Llama, Llama-2, and Falcon families, without additional hyperparameters or training."
+          },
+          "paper_b": {
+            "title": "Portable Reward Tuning: Towards Reusable Fine-Tuning across Different Pretrained Models",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "While foundation models have been exploited for various expert tasks with their fine-tuned parameters, any foundation model will be eventually outdated due to its old knowledge or limited capability, and thus should be replaced by a new foundation model. Subsequently, to benefit from its latest knowledge or improved capability, the new foundation model should be fine-tuned on each task again, which incurs not only the additional training cost but also the maintenance cost of the task-specific data. Existing work address this problem by inference-time tuning, i.e., modifying the output probability from the new foundation model by the outputs from the old foundation model and its fine-tuned model, which involves an additional inference cost by the latter two models. In this paper, we explore a new fine-tuning principle (which we call portable reward tuning; PRT) that reduces the inference cost by its nature, based on the reformulation of fine-tuning as the reward maximization with Kullback-Leibler regularization. Specifically, instead of fine-tuning parameters of the foundation models, PRT trains the reward model explicitly through the same loss as in fine-tuning. During inference, the reward model can be used with any foundation model (with the same set of vocabularies or labels) through the formulation of reward maximization. Experimental results, including both vision and language models, show that the PRT-trained model can achieve comparable accuracy with less inference cost, in comparison to the existing work of inference-time tuning."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d092c78fb045e9de193ad18b",
+            "url": "https://openreview.net/forum?id=Eo7kv0sllr"
+          },
+          "b": {
+            "paper_id": "paper-8786c723e8e9802e4e8fcba8",
+            "url": "https://proceedings.mlr.press/v267/chijiwa25a.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "d8c25b48d960a2f138dc7861d06e010b0a554f1b1addb81448c9d95949921910"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-4ace991c43ca1dcf9b19a704",
+        "task_sha256": "d8c25b48d960a2f138dc7861d06e010b0a554f1b1addb81448c9d95949921910",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper builds on the reward-maximization view of fine-tuning that emulated fine-tuning established, to cut inference overhead.",
+          "inherited": "Viewing fine-tuning as KL-regularized reward maximization, so tuning can be carried to a different pretrained model.",
+          "changed": "A fine-tuning principle meant to reduce the inference overhead of inference-time tuning.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we introduce a novel technique for decoupling the knowledge and skills gained in these two stages"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "our baseline is the emulated fine-tuning (EFT; Mitchell et al. (2024)) which established the interpretation of inferencetime tuning based on KL-regularized reward maximization."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose a new fine-tuning principle, Portable Reward Tuning (PRT), that reduces the inference overhead by its nature, based on the reformulation of fine-tuning as the reward maximization."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "An emulator for fine-tuning large language models using small language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d092c78fb045e9de193ad18b",
+              "paper_title": "An Emulator for Fine-tuning Large Language Models using Small Language Models",
+              "origin_url": "https://openreview.net/forum?id=Eo7kv0sllr",
+              "url": "https://arxiv.org/pdf/2310.12962",
+              "document_sha256": "f82019ba5ac86ec88dd58e3e807936641fe448c065fb79537cb581d5fe4af429",
+              "retrieved_at": "2026-12-14T05:35:43.807534+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we introduce a novel technique for decoupling the knowledge and skills gained in these two stages",
+              "text_sha256": "53e10713396d37e7bc8c0b50c84e4ea4c63bf797803fad9f7bdd6021a097c8b1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8786c723e8e9802e4e8fcba8",
+              "paper_title": "Portable Reward Tuning: Towards Reusable Fine-Tuning across Different Pretrained Models",
+              "origin_url": "https://proceedings.mlr.press/v267/chijiwa25a.html",
+              "url": "https://arxiv.org/pdf/2502.12776",
+              "document_sha256": "3cfe120414de4229e940e6af2cb49d8a476db5fc19adfd306e4886d9018d9361",
+              "retrieved_at": "2026-12-14T05:35:45.914248+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 8,
+              "text": "our baseline is the emulated fine-tuning (EFT; Mitchell et al. (2024)) which established the interpretation of inferencetime tuning based on KL-regularized reward maximization.",
+              "text_sha256": "f0e2cad756dbae70b37fae7e27441f586d332ec976f57900ec14a0c5b3d06258",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8786c723e8e9802e4e8fcba8",
+              "paper_title": "Portable Reward Tuning: Towards Reusable Fine-Tuning across Different Pretrained Models",
+              "origin_url": "https://proceedings.mlr.press/v267/chijiwa25a.html",
+              "url": "https://arxiv.org/pdf/2502.12776",
+              "document_sha256": "3cfe120414de4229e940e6af2cb49d8a476db5fc19adfd306e4886d9018d9361",
+              "retrieved_at": "2026-12-14T05:35:45.914248+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose a new fine-tuning principle, Portable Reward Tuning (PRT), that reduces the inference overhead by its nature, based on the reformulation of fine-tuning as the reward maximization.",
+              "text_sha256": "da2058243202b87eea15e0fd4a160b8a137e55fbb3be55eca73e821470f715f0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8786c723e8e9802e4e8fcba8",
+              "paper_title": "Portable Reward Tuning: Towards Reusable Fine-Tuning across Different Pretrained Models",
+              "origin_url": "https://proceedings.mlr.press/v267/chijiwa25a.html",
+              "url": "https://arxiv.org/pdf/2502.12776",
+              "document_sha256": "3cfe120414de4229e940e6af2cb49d8a476db5fc19adfd306e4886d9018d9361",
+              "retrieved_at": "2026-12-14T05:35:45.914248+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "An emulator for fine-tuning large language models using small language models",
+              "text_sha256": "33aa4f416c3e6d597d3555e2c434a56f458923639ac8056638ed8f62b948df7c",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "195e66bf3b9d98b53218f8aa70e5a0a64de5624e812fdd6c1cafe1195cfb8d66"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "ab03594c272f01e9c926616f9409d69b3b82dcfc2eba12793c1ba49f7b3170ec",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:25.124707+00:00"
+  }
+}

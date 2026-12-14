@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Parameter Efficient Adaptation in Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-c877c4236c85c45884ea5fa9",
+        "a": "paper-84ee1ff057c59ebf6dab2bdf",
+        "b": "paper-9eb4fb29b468e51aaf8ba149",
+        "state": {
+          "paper_a": {
+            "title": "GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Training Large Language Models (LLMs) presents significant memory challenges, predominantly due to the growing size of weights and optimizer states. Common memory-reduction approaches, such as low-rank adaptation (LoRA), add a trainable low-rank matrix to the frozen pre-trained weight in each layer, reducing trainable parameters and optimizer states. However, such approaches typically underperform training with full-rank weights in both pre-training and fine-tuning stages since they limit the parameter search to a low-rank subspace and alter the training dynamics, and further, may require full-rank warm start. In this work, we propose Gradient Low-Rank Projection (GaLore), a training strategy that allows full-parameter learning but is more memory-efficient than common low-rank adaptation methods such as LoRA. Our approach reduces memory usage by up to 65.5% in optimizer states while maintaining both efficiency and performance for pre-training on LLaMA 1B and 7B architectures with C4 dataset with up to 19.7B tokens, and on fine-tuning RoBERTa on GLUE tasks. Our 8-bit GaLore further reduces optimizer memory by up to 82.5% and total training memory by 63.3%, compared to a BF16 baseline. Notably, we demonstrate, for the first time, the feasibility of pre-training a 7B model on consumer GPUs with 24GB memory (e.g., NVIDIA RTX 4090) without model parallel, checkpointing, or offloading strategies."
+          },
+          "paper_b": {
+            "title": "Subspace Optimization for Large Language Models with Convergence Guarantees",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Subspace optimization algorithms, such as GaLore (Zhao et al., 2024), have gained attention for pre-training and fine-tuning large language models (LLMs) due to their memory efficiency. However, their convergence guarantees remain unclear, particularly in stochastic settings. In this paper, we reveal that GaLore does not always converge to the optimal solution and provide an explicit counterexample to support this finding. We further explore the conditions under which GaLore achieves convergence, showing that it does so when either (i) a sufficiently large mini-batch size is used or (ii) the gradient noise is isotropic. More significantly, we introduce GoLore ( G radient rand o m Lo w- r ank proj e ction), a novel variant of GaLore that provably converges in typical stochastic settings, even with standard batch sizes. Our convergence analysis extends naturally to other subspace optimization algorithms. Finally, we empirically validate our theoretical results and thoroughly test the proposed mechanisms. Codes are available at https://github.com/pkumelon/Golore."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-84ee1ff057c59ebf6dab2bdf",
+            "url": "https://proceedings.mlr.press/v235/zhao24s.html"
+          },
+          "b": {
+            "paper_id": "paper-9eb4fb29b468e51aaf8ba149",
+            "url": "https://proceedings.mlr.press/v267/he25i.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Parameter Efficient Adaptation in Language Models"
+        },
+        "sha256": "9d8691ad27a1ba5fe28cf4882208400be2987c5bdcd046194bbb73600ffbe21b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-c877c4236c85c45884ea5fa9",
+        "task_sha256": "9d8691ad27a1ba5fe28cf4882208400be2987c5bdcd046194bbb73600ffbe21b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper shows with a counterexample that GaLore does not always converge to the optimal solution.",
+          "inherited": "The GaLore approach of projecting full-parameter gradients into a low-rank subspace to save memory.",
+          "changed": "A convergence analysis of GaLore that exposes a failure case instead of a new projection scheme.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we propose Gradient Low-Rank Projection (GaLore), a training strategy that allows fullparameter learning but is more memory-efficient than common low-rank adaptation methods such as LoRA."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "(Zhao et al., 2024) proposes a novel Gradient Low-Rank Projection (GaLore) approach that allows much more memoryefficient full-parameter learning"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we reveal that GaLore does not always converge to the optimal solution and provide an explicit counterexample to support this finding"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Galore: Memory-efficient llm training by gradient low-rank projection"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-84ee1ff057c59ebf6dab2bdf",
+              "paper_title": "GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection",
+              "origin_url": "https://proceedings.mlr.press/v235/zhao24s.html",
+              "url": "https://proceedings.mlr.press/v235/zhao24s/zhao24s.pdf",
+              "document_sha256": "53b0a2155d1844cbf1e14630f01e11836ad02e04908a9c664a1ec6d6e7246c50",
+              "retrieved_at": "2026-12-14T05:01:06.023714+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we propose Gradient Low-Rank Projection (GaLore), a training strategy that allows fullparameter learning but is more memory-efficient than common low-rank adaptation methods such as LoRA.",
+              "text_sha256": "12a43a38ba10ed6f418f0c5722ea03752d4878e039d1434e1bc9a2020b8fc577",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9eb4fb29b468e51aaf8ba149",
+              "paper_title": "Subspace Optimization for Large Language Models with Convergence Guarantees",
+              "origin_url": "https://proceedings.mlr.press/v267/he25i.html",
+              "url": "https://arxiv.org/pdf/2410.11289",
+              "document_sha256": "3e2d96ced9bc505d45a0d986d54b38e1a5df98ba8b24a8906f58183aaf5bb16e",
+              "retrieved_at": "2026-12-14T05:01:09.795746+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "(Zhao et al., 2024) proposes a novel Gradient Low-Rank Projection (GaLore) approach that allows much more memoryefficient full-parameter learning",
+              "text_sha256": "1970a1af3d5f3ff3eb2dd6a92fd82a738a79ee9bf8ef6c7b97b9619d225add8b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9eb4fb29b468e51aaf8ba149",
+              "paper_title": "Subspace Optimization for Large Language Models with Convergence Guarantees",
+              "origin_url": "https://proceedings.mlr.press/v267/he25i.html",
+              "url": "https://arxiv.org/pdf/2410.11289",
+              "document_sha256": "3e2d96ced9bc505d45a0d986d54b38e1a5df98ba8b24a8906f58183aaf5bb16e",
+              "retrieved_at": "2026-12-14T05:01:09.795746+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we reveal that GaLore does not always converge to the optimal solution and provide an explicit counterexample to support this finding",
+              "text_sha256": "bf54fa7af5704efbd6b303e9326169b2f64a5edb046e0b190ed8777819e9942f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9eb4fb29b468e51aaf8ba149",
+              "paper_title": "Subspace Optimization for Large Language Models with Convergence Guarantees",
+              "origin_url": "https://proceedings.mlr.press/v267/he25i.html",
+              "url": "https://arxiv.org/pdf/2410.11289",
+              "document_sha256": "3e2d96ced9bc505d45a0d986d54b38e1a5df98ba8b24a8906f58183aaf5bb16e",
+              "retrieved_at": "2026-12-14T05:01:09.795746+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Galore: Memory-efficient llm training by gradient low-rank projection",
+              "text_sha256": "b95164ff2a24c7e9381470a121514e031313138b9c1647a8651e19a1f0484965",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e703c2603a525ca9d6505edd87bd7a267e240510fb85d9135a204fe0f7066dac"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "af78f0c9fd8e548116a3d8bda8b17c4ad48b84f95a971a64665641592c75c275",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:26.244431+00:00"
+  }
+}

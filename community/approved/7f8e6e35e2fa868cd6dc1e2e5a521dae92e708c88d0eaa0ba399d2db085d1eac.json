@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-242092fb4ece58eef4d88378",
+        "a": "paper-52d81d62ba9ec7ce93720fb6",
+        "b": "paper-49737be4e2df22d122c4eecd",
+        "state": {
+          "paper_a": {
+            "title": "QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "We introduce QuaRot, a new Quantization scheme based on Rotations, which is able to quantize LLMs end-to-end, including all weights, activations, and KV cache in 4 bits. QuaRot rotates LLMs in a way that removes outliers from the hidden state without changing the output, making quantization easier. This computational invariance is applied to the hidden state (residual) of the LLM, as well as to the activations of the feed-forward components, aspects of the attention mechanism, and to the KV cache. The result is a quantized model where all matrix multiplications are performed in 4 bits, without any channels identified for retention in higher precision. Our 4-bit quantized LLAMA2-70B model has losses of at most 0.47 WikiText-2 perplexity and retains 99% of the zero-shot performance. We also show that QuaRot can provide lossless 6 and 8 bit LLAMA-2 models without any calibration data using round-to-nearest quantization. Code is available at github.com/spcl/QuaRot."
+          },
+          "paper_b": {
+            "title": "RoSTE: An Efficient Quantization-Aware Supervised Fine-Tuning Approach for Large Language Models",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Supervised fine-tuning is a standard method for adapting pre-trained large language models (LLMs) to downstream tasks. Quantization has been recently studied as a post-training technique for efficient LLM deployment. To obtain quantized fine-tuned LLMs, conventional pipelines would first fine-tune the pre-trained models, followed by post-training quantization. This often yields suboptimal performance as it fails to leverage the synergy between fine-tuning and quantization. To effectively realize low-bit quantization of weights, activations and KV caches in LLMs, we propose an algorithm named Rotated Straight-Through-Estimator (RoSTE), which combines quantization-aware supervised fine-tuning (QA-SFT) with an adaptive rotation strategy that identifies an effective rotation configuration to reduce activation outliers. We provide theoretical insights on RoSTE by analyzing its prediction error when applied to an overparameterized least square quantized training problem. Our findings reveal that the prediction error is directly proportional to the quantization error of the converged weights, which can be effectively managed through an optimized rotation configuration. Experiments on Pythia, Qwen and Llama models of different sizes demonstrate the effectiveness of RoSTE. Compared to existing post-SFT quantization baselines, our method consistently achieves superior performances across various tasks and different LLM architectures. Our code is available at https://github.com/OptimAI-Lab/RoSTE."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-52d81d62ba9ec7ce93720fb6",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/b5b939436789f76f08b9d0da5e81af7c-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-49737be4e2df22d122c4eecd",
+            "url": "https://proceedings.mlr.press/v267/wei25n.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "bbea62f9a501846ca9d2a4c8523948d3f599b61dac3b7cafd221746dec96f336"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-242092fb4ece58eef4d88378",
+        "task_sha256": "bbea62f9a501846ca9d2a4c8523948d3f599b61dac3b7cafd221746dec96f336",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper carries the rotation-based quantization of QuaRot into quantization-aware supervised fine-tuning.",
+          "inherited": "Rotating weights and activations to reduce outliers before quantization.",
+          "changed": "Rotation is combined with quantization-aware fine-tuning, with an adaptive choice of rotation configuration.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce QuaRot, a new Quantization scheme based on Rotations, which is able to quantize LLMs end-to-end, including all weights, activations, and KV cache in 4 bits."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Our work is inspired by recent findings on rotation-based PTQ methods (Ashkboos et al., 2024b; Liu et al., 2024)"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "combines quantization-aware supervised fine-tuning (QASFT) with an adaptive rotation strategy that identifies an effective rotation configuration to reduce activation outliers"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Quarot: Outlier-free 4-bit inference in rotated llms"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-52d81d62ba9ec7ce93720fb6",
+              "paper_title": "QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/b5b939436789f76f08b9d0da5e81af7c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/b5b939436789f76f08b9d0da5e81af7c-Paper-Conference.pdf",
+              "document_sha256": "18383749475f04c71bb5d563148c791c1f2a5db60efb28a888538ff97b44b2ef",
+              "retrieved_at": "2026-12-14T05:25:28.810773+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We introduce QuaRot, a new Quantization scheme based on Rotations, which is able to quantize LLMs end-to-end, including all weights, activations, and KV cache in 4 bits.",
+              "text_sha256": "554147446639f113cfb48c23edf32fc2af0ccca4bccbbae4629bb67105dbbc02",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-49737be4e2df22d122c4eecd",
+              "paper_title": "RoSTE: An Efficient Quantization-Aware Supervised Fine-Tuning Approach for Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/wei25n.html",
+              "url": "https://arxiv.org/pdf/2502.09003",
+              "document_sha256": "2c89cca465eb3acc3aafbe13cd0dff8aa178b96bf29b33ae06bf97c065c748de",
+              "retrieved_at": "2026-12-14T05:25:31.816688+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Our work is inspired by recent findings on rotation-based PTQ methods (Ashkboos et al., 2024b; Liu et al., 2024)",
+              "text_sha256": "d9a4b18242f50ee92a4b65b3a7693a63a1313421415552acf273d89ec7e76167",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-49737be4e2df22d122c4eecd",
+              "paper_title": "RoSTE: An Efficient Quantization-Aware Supervised Fine-Tuning Approach for Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/wei25n.html",
+              "url": "https://arxiv.org/pdf/2502.09003",
+              "document_sha256": "2c89cca465eb3acc3aafbe13cd0dff8aa178b96bf29b33ae06bf97c065c748de",
+              "retrieved_at": "2026-12-14T05:25:31.816688+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "combines quantization-aware supervised fine-tuning (QASFT) with an adaptive rotation strategy that identifies an effective rotation configuration to reduce activation outliers",
+              "text_sha256": "522365078203116e1b3f2675ec924efc08dd67af2057638e179ef3d02450316b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-49737be4e2df22d122c4eecd",
+              "paper_title": "RoSTE: An Efficient Quantization-Aware Supervised Fine-Tuning Approach for Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/wei25n.html",
+              "url": "https://arxiv.org/pdf/2502.09003",
+              "document_sha256": "2c89cca465eb3acc3aafbe13cd0dff8aa178b96bf29b33ae06bf97c065c748de",
+              "retrieved_at": "2026-12-14T05:25:31.816688+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Quarot: Outlier-free 4-bit inference in rotated llms",
+              "text_sha256": "a9d896cb1a95299d806baa2d0d93b62db91aae6673c1ea0457b676078a0fc940",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "52fc281cba9a7312b3efea31957ad1b0a9899f0fce17ae47761d8b6371c7271e"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "7f8e6e35e2fa868cd6dc1e2e5a521dae92e708c88d0eaa0ba399d2db085d1eac",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:07.039514+00:00"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reasoning and Reward in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-5f175968ed1990fa7f01d7c7",
+        "a": "paper-bdb5796ea656ab37b935bd4e",
+        "b": "paper-0f286c391510427b9cfdc329",
+        "state": {
+          "paper_a": {
+            "title": "The First Few Tokens Are All You Need: An Efficient and Effective Unsupervised Prefix Fine-Tuning Method for Reasoning Models",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Improving the reasoning capabilities of large language models (LLMs) typically requires supervised fine-tuning with labeled data or computationally expensive sampling. We introduce Unsupervised Prefix Fine-Tuning (UPFT), which leverages the observation of Prefix Self-Consistency -- the shared initial reasoning steps across diverse solution trajectories -- to enhance LLM reasoning efficiency. By training exclusively on the initial prefix substrings (as few as 8 tokens), UPFT removes the need for labeled data or exhaustive sampling. Experiments on reasoning benchmarks show that UPFT matches the performance of supervised methods such as Rejection Sampling Fine-Tuning, while reducing training time by 75\\% and sampling cost by 99\\%. Further analysis reveals that errors tend to appear in later stages of the reasoning process and that prefix-based training preserves the model’s structural knowledge. This work demonstrates how minimal unsupervised fine-tuning can unlock substantial reasoning gains in LLMs, offering a scalable and resource-efficient alternative to conventional approaches."
+          },
+          "paper_b": {
+            "title": "Long-Chain Reasoning Distillation via Adaptive Prefix Alignment",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "Large Language Models (LLMs) have demonstrated remarkable reasoning capabilities, particularly in solving complex mathematical problems. Recent studies show that distilling long reasoning trajectories can effectively enhance the reasoning performance of small-scale student models. However, teacher-generated reasoning trajectories are often excessively long and structurally complex, making them difficult for student models to learn. This mismatch leads to a gap between the provided supervision signal and the learning capacity of the student model. To address this challenge, we propose Prefix-ALIGNment distillation (P-ALIGN), a framework that fully exploits teacher CoTs for distillation through adaptive prefix alignment. Specifically, P-ALIGN adaptively truncates teacher-generated reasoning trajectories by determining whether the remaining suffix is concise and sufficient to guide the student model. Then, P-ALIGN leverages the teacher-generated prefix to supervise the student model, encouraging effective prefix alignment. Experiments on multiple mathematical reasoning benchmarks demonstrate that P-ALIGN outperforms all baselines by over 3%. Further analysis indicates that the prefixes constructed by P-ALIGN provide more effective supervision signals, while avoiding the negative impact of redundant and uncertain reasoning components. All codes are available at https://github.com/NEUIR/P-ALIGN."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-bdb5796ea656ab37b935bd4e",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/0d6da26625f780df1572cf7c8dc3faa6-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-0f286c391510427b9cfdc329",
+            "url": "https://aclanthology.org/2026.acl-long.822/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reasoning and Reward in Large Language Models"
+        },
+        "sha256": "d5b2e4e06e4e2b1608e9cef61f775086496796bf244ac277934e49bd5ea4b84a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-5f175968ed1990fa7f01d7c7",
+        "task_sha256": "d5b2e4e06e4e2b1608e9cef61f775086496796bf244ac277934e49bd5ea4b84a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "P-ALIGN replaces the fixed-budget prefix truncation of UPFT (Ji et al.) with adaptive prefix truncation for distilling teacher reasoning, to avoid the overly short reasoning patterns of prefix-based SFT.",
+          "inherited": "Supervising fine-tuning with prefixes of reasoning trajectories, based on the observation that these prefixes are typically consistent.",
+          "changed": "The prefix is truncated adaptively rather than at a fixed token budget, and it is used to distill teacher chains of thought into a student.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce Unsupervised Prefix Fine-Tuning (UPFT), which leverages the observation of Prefix Self-Consistency"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "This design avoids overfitting to incomplete or overly short reasoning patterns, a common issue in prefix-based SFT methods (Ji et al., 2025)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose Prefix-ALIGNment distillation (P-ALIGN), a framework that fully exploits teacher CoTs for distillation through adaptive prefix alignment. Specifically, P-ALIGN adaptively truncates teacher-generated reasoning trajectories"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "The first few tokens are all you need: An efficient and effective unsupervised prefix"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Specifically, Ji et al. (2025) observe that the prefixes of reasoning trajectories are typically consistent; they then extract such prefixes and mix them with full CoTs as supervision during SFT."
+            },
+            {
+              "source": "b_citation_research_5",
+              "quote": "Compared with UPFT, P-ALIGN achieves an improvement of more than 2%, demonstrating the crucial role of adaptive prefix alignment, rather than relying on brute-force prefix truncation with a fixed token budget for SFT."
+            },
+            {
+              "source": "b_citation_research_6",
+              "quote": "UPFT (Ji et al., 2025)"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-bdb5796ea656ab37b935bd4e",
+              "paper_title": "The First Few Tokens Are All You Need: An Efficient and Effective Unsupervised Prefix Fine-Tuning Method for Reasoning Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/0d6da26625f780df1572cf7c8dc3faa6-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/0d6da26625f780df1572cf7c8dc3faa6-Paper-Conference.pdf",
+              "document_sha256": "993f5aa4b2ea5abeb7966131a317139beeabebb2b757900828116bd7d9898001",
+              "retrieved_at": "2026-12-06T09:46:35.764404+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We introduce Unsupervised Prefix Fine-Tuning (UPFT), which leverages the observation of Prefix Self-Consistency",
+              "text_sha256": "9e8e8a719b3e35ff5a57e0c41f3cdd38a433c32e16a89eb4d1c87a1212889622",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0f286c391510427b9cfdc329",
+              "paper_title": "Long-Chain Reasoning Distillation via Adaptive Prefix Alignment",
+              "origin_url": "https://aclanthology.org/2026.acl-long.822/",
+              "url": "https://aclanthology.org/2026.acl-long.822.pdf",
+              "document_sha256": "0a14e12b675ad81c34a27f8553a9f222ac1a9c76f677196db5c465851bdb5d74",
+              "retrieved_at": "2026-12-06T09:46:36.019596+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "This design avoids overfitting to incomplete or overly short reasoning patterns, a common issue in prefix-based SFT methods (Ji et al., 2025).",
+              "text_sha256": "e34c6f270e018b17f5c5310aa78ae6601636734a42555dd6fc2ca6286b874338",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0f286c391510427b9cfdc329",
+              "paper_title": "Long-Chain Reasoning Distillation via Adaptive Prefix Alignment",
+              "origin_url": "https://aclanthology.org/2026.acl-long.822/",
+              "url": "https://aclanthology.org/2026.acl-long.822.pdf",
+              "document_sha256": "0a14e12b675ad81c34a27f8553a9f222ac1a9c76f677196db5c465851bdb5d74",
+              "retrieved_at": "2026-12-06T09:46:36.019596+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose Prefix-ALIGNment distillation (P-ALIGN), a framework that fully exploits teacher CoTs for distillation through adaptive prefix alignment. Specifically, P-ALIGN adaptively truncates teacher-generated reasoning trajectories",
+              "text_sha256": "bf9f4a24e843a1c9c90d97fda5d9bc3534d710d1c9edcb77b820c8b431b582f1",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0f286c391510427b9cfdc329",
+              "paper_title": "Long-Chain Reasoning Distillation via Adaptive Prefix Alignment",
+              "origin_url": "https://aclanthology.org/2026.acl-long.822/",
+              "url": "https://aclanthology.org/2026.acl-long.822.pdf",
+              "document_sha256": "0a14e12b675ad81c34a27f8553a9f222ac1a9c76f677196db5c465851bdb5d74",
+              "retrieved_at": "2026-12-06T09:46:36.019596+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 20,
+              "text": "The first few tokens are all you need: An efficient and effective unsupervised prefix",
+              "text_sha256": "4558126b6abbe2152a51a9571bdad301ab51b7e6887c26d9ea5a42d48239c103",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0f286c391510427b9cfdc329",
+              "paper_title": "Long-Chain Reasoning Distillation via Adaptive Prefix Alignment",
+              "origin_url": "https://aclanthology.org/2026.acl-long.822/",
+              "url": "https://aclanthology.org/2026.acl-long.822.pdf",
+              "document_sha256": "0a14e12b675ad81c34a27f8553a9f222ac1a9c76f677196db5c465851bdb5d74",
+              "retrieved_at": "2026-12-06T09:46:36.019596+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 3,
+              "text": "Specifically, Ji et al. (2025) observe that the prefixes of reasoning trajectories are typically consistent; they then extract such prefixes and mix them with full CoTs as supervision during SFT.",
+              "text_sha256": "8803db07dbf97b54db421ad27c38fde2567eaecc10e576964042ed4117d2040f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0f286c391510427b9cfdc329",
+              "paper_title": "Long-Chain Reasoning Distillation via Adaptive Prefix Alignment",
+              "origin_url": "https://aclanthology.org/2026.acl-long.822/",
+              "url": "https://aclanthology.org/2026.acl-long.822.pdf",
+              "document_sha256": "0a14e12b675ad81c34a27f8553a9f222ac1a9c76f677196db5c465851bdb5d74",
+              "retrieved_at": "2026-12-06T09:46:36.019596+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_5",
+              "page": 6,
+              "text": "Compared with UPFT, P-ALIGN achieves an improvement of more than 2%, demonstrating the crucial role of adaptive prefix alignment, rather than relying on brute-force prefix truncation with a fixed token budget for SFT.",
+              "text_sha256": "d9dc1e1376783e435b3f3905db7b81308bcabbaf63578a07dcda48a9587e5646",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-0f286c391510427b9cfdc329",
+              "paper_title": "Long-Chain Reasoning Distillation via Adaptive Prefix Alignment",
+              "origin_url": "https://aclanthology.org/2026.acl-long.822/",
+              "url": "https://aclanthology.org/2026.acl-long.822.pdf",
+              "document_sha256": "0a14e12b675ad81c34a27f8553a9f222ac1a9c76f677196db5c465851bdb5d74",
+              "retrieved_at": "2026-12-06T09:46:36.019596+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_6",
+              "page": 5,
+              "text": "UPFT (Ji et al., 2025)",
+              "text_sha256": "850c5b4a7081a1ce19990aeb637f211944e04cdcc8aa1c675e7ccbe702040322",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "9bee5ee42bd66f0efab89d8799bc674f99373e54120452c5376003ee5d7de26f"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "9d4533ee5c9852a05c31213a05daefce15d7b0a0e5b3aae6da9d4c2f4d40de66",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:34.362379+00:00"
+  }
+}

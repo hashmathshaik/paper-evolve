@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Gradient-Based Learning and Optimization in Neural Networks",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-5c278617d6aaee409c498b02",
+        "a": "paper-c319365228fa6352999246d5",
+        "b": "paper-ecddda12c6ea539ef0798de2",
+        "state": {
+          "paper_a": {
+            "title": "Sample-Efficient Linear Representation Learning from Non-IID Non-Isotropic Data",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "A powerful concept behind much of the recent progress in machine learning is the extraction of common features across data from heterogeneous sources or tasks. Intuitively, using all of one's data to learn a common representation function benefits both computational effort and statistical generalization by leaving a smaller number of parameters to fine-tune on a given task. Toward theoretically grounding these merits, we propose a general setting of recovering linear operators $M$ from noisy vector measurements $y = Mx + w$, where the covariates $x$ may be both non-i.i.d. and non-isotropic. We demonstrate that existing isotropy-agnostic representation learning approaches incur biases on the representation update, which causes the scaling of the noise terms to lose favorable dependence on the number of source tasks. This in turn can cause the sample complexity of representation learning to be bottlenecked by the single-task data size. We introduce an adaptation, $\\texttt{De-bias&Feature-Whiten}$ ($\\texttt{DFW}$), of the popular alternating minimization-descent scheme proposed independently in Collins et al., (2021) and Nayer and Vaswani (2022), and establish linear convergence to the optimal representation with noise level scaling down with the $\\textit{total}$ source data size. This leads to generalization bounds on the same order as an oracle empirical risk minimizer. We verify the vital importance of $\\texttt{DFW}$ on various numerical simulations. In particular, we show that vanilla alternating-minimization descent fails catastrophically even for iid, but mildly non-isotropic data. Our analysis unifies and generalizes prior work, and provides a flexible framework for a wider range of applications, such as in controls and dynamical systems."
+          },
+          "paper_b": {
+            "title": "On The Concurrence of Layer-wise Preconditioning Methods and Provable Feature Learning",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Layer-wise preconditioning methods are a family of memory-efficient optimization algorithms that introduce preconditioners per axis of each layer’s weight tensors. These methods have seen a recent resurgence, demonstrating impressive performance relative to entry-wise (\"diagonal\") preconditioning methods such as Adam(W) on a wide range of neural network optimization tasks. Complementary to their practical performance, we demonstrate that layer-wise preconditioning methods are provably necessary from a statistical perspective. To showcase this, we consider two prototypical models, linear representation learning and single-index learning , which are widely used to study how typical algorithms efficiently learn useful features to enable generalization. In these problems, we show SGD is a suboptimal feature learner when extending beyond ideal isotropic inputs $\\mathbf{x} \\sim \\mathsf{N}(\\mathbf{0}, \\mathbf{I})$ and well-conditioned settings typically assumed in prior work. We demonstrate theoretically and numerically that this suboptimality is fundamental, and that layer-wise preconditioning emerges naturally as the solution. We further show that standard tools like Adam preconditioning and batch-norm only mildly mitigate these issues, supporting the unique benefits of layer-wise preconditioning."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-c319365228fa6352999246d5",
+            "url": "https://openreview.net/forum?id=Tr3fZocrI6"
+          },
+          "b": {
+            "paper_id": "paper-ecddda12c6ea539ef0798de2",
+            "url": "https://proceedings.mlr.press/v267/zhang25bh.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Gradient-Based Learning and Optimization in Neural Networks"
+        },
+        "sha256": "37a68e76f6977f011061d9ed539fe64b206274c2305f38a240445286fd36ec8e"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-5c278617d6aaee409c498b02",
+        "task_sha256": "37a68e76f6977f011061d9ed539fe64b206274c2305f38a240445286fd36ec8e",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper places DFW within a family of preconditioned optimizers and proposes a KFAC algorithm with condition-number-free convergence.",
+          "inherited": "Preconditioned optimization for two-layer linear representation learning.",
+          "changed": "It unifies prior algorithms as preconditioned optimizers and gives a KFAC algorithm with condition-number-free convergence.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce an adaptation, De-bias & Feature-Whiten (DFW), of the popular alternating minimization-descent scheme proposed independently in Collins et al. [2021] and Nayer and Vaswani [2022], and establish linear convergence to the optimal representation with noise level scaling down with the total source data size."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Interestingly, we note that these right-preconditioner-only variants subsume the DFW algorithm for two-layer linear representation learning proposed in Zhang et al. (2024b); thus we may see the guarantee therein as support of the above algorithms from a feature learning perspective, albeit weaker than Theorem 3.6."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "In this paper, we show that many prior linear representation learning algorithms belong to the same family of (preconditioned) optimizers. We then propose an algorithm coinciding with KFAC that achieves the first condition-number-free convergence rate."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Sample-efficient linear representation learning from non-IID non-isotropic data"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-c319365228fa6352999246d5",
+              "paper_title": "Sample-Efficient Linear Representation Learning from Non-IID Non-Isotropic Data",
+              "origin_url": "https://openreview.net/forum?id=Tr3fZocrI6",
+              "url": "https://arxiv.org/pdf/2308.04428",
+              "document_sha256": "b1a8528927934096b950658af7353ecdef20c99a18a84f53fd2115d482579e62",
+              "retrieved_at": "2026-12-14T05:00:34.748939+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We introduce an adaptation, De-bias & Feature-Whiten (DFW), of the popular alternating minimization-descent scheme proposed independently in Collins et al. [2021] and Nayer and Vaswani [2022], and establish linear convergence to the optimal representation with noise level scaling down with the total source data size.",
+              "text_sha256": "f967f1edec04bab4ca16f6837d62d55c02a07b15229292afaf3a27bd71b60cef",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ecddda12c6ea539ef0798de2",
+              "paper_title": "On The Concurrence of Layer-wise Preconditioning Methods and Provable Feature Learning",
+              "origin_url": "https://proceedings.mlr.press/v267/zhang25bh.html",
+              "url": "https://arxiv.org/pdf/2502.01763",
+              "document_sha256": "7ceb132cdbca13bb0a900cf1f00b9deb74c71ca7e6b4daa5dc7e2ea5e3187faf",
+              "retrieved_at": "2026-12-14T05:00:35.958825+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 44,
+              "text": "Interestingly, we note that these right-preconditioner-only variants subsume the DFW algorithm for two-layer linear representation learning proposed in Zhang et al. (2024b); thus we may see the guarantee therein as support of the above algorithms from a feature learning perspective, albeit weaker than Theorem 3.6.",
+              "text_sha256": "0451543fdbc033915abb844c86a8ff68d67f0b3e02602d1c46087ed9a57eb520",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ecddda12c6ea539ef0798de2",
+              "paper_title": "On The Concurrence of Layer-wise Preconditioning Methods and Provable Feature Learning",
+              "origin_url": "https://proceedings.mlr.press/v267/zhang25bh.html",
+              "url": "https://arxiv.org/pdf/2502.01763",
+              "document_sha256": "7ceb132cdbca13bb0a900cf1f00b9deb74c71ca7e6b4daa5dc7e2ea5e3187faf",
+              "retrieved_at": "2026-12-14T05:00:35.958825+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 21,
+              "text": "In this paper, we show that many prior linear representation learning algorithms belong to the same family of (preconditioned) optimizers. We then propose an algorithm coinciding with KFAC that achieves the first condition-number-free convergence rate.",
+              "text_sha256": "dd7f298708b7394fc4377bcbdfcc28df167e9fe2f00f92fd84fa31ac1fb14b2b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-ecddda12c6ea539ef0798de2",
+              "paper_title": "On The Concurrence of Layer-wise Preconditioning Methods and Provable Feature Learning",
+              "origin_url": "https://proceedings.mlr.press/v267/zhang25bh.html",
+              "url": "https://arxiv.org/pdf/2502.01763",
+              "document_sha256": "7ceb132cdbca13bb0a900cf1f00b9deb74c71ca7e6b4daa5dc7e2ea5e3187faf",
+              "retrieved_at": "2026-12-14T05:00:35.958825+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 20,
+              "text": "Sample-efficient linear representation learning from non-IID non-isotropic data",
+              "text_sha256": "b99ef2a71564ef8527ac00e26a8361aa49da13c2d803c8df368333987dba380c",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "25a4873f8925c4910f444f8115563df84c296f4d16b2509d63e422fb00d82b03"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "3fec3bbbfc2c4ed416570308c52416d42915a8ac877d7f080d78ab02cba41005",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:33.190407+00:00"
+  }
+}

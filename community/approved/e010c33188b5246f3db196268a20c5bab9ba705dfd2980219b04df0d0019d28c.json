@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-c6a65957f928dc00f04326c3",
+        "a": "paper-46b44f0ddad72ed2d18a5f73",
+        "b": "paper-b12378080ad899f019358aaf",
+        "state": {
+          "paper_a": {
+            "title": "SliceGPT: Compress Large Language Models by Deleting Rows and Columns",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Large language models have become the cornerstone of natural language processing, but their use comes with substantial costs in terms of compute and memory resources. Sparsification provides a solution to alleviate these resource constraints, and recent works have shown that trained models can be sparsified post-hoc. Existing sparsification techniques face challenges as they need additional data structures and offer constrained speedup with current hardware. In this paper we present SliceGPT, a new post-training sparsification scheme which replaces each weight matrix with a smaller (dense) matrix, reducing the embedding dimension of the network. Through extensive experimentation, we show that SliceGPT can remove up to 25% of the model parameters (including embeddings) for LLAMA2-70B, OPT 66B and Phi-2 models while maintaining 99%, 99% and 90% zero-shot task performance of the dense model respectively. Our sliced models run on fewer GPUs and run faster without any additional code optimization: on 24GB consumer GPUs we reduce the total compute for inference on LLAMA2-70B to 64% of that of the dense model; on 40GB A100 GPUs we reduce it to 66%. We offer a new insight, computational invariance in transformer networks, which enables SliceGPT and we hope it will inspire and enable future avenues to reduce memory and computation demands for pre-trained models. Code is available at: https://github.com/microsoft/TransformerCompression"
+          },
+          "paper_b": {
+            "title": "DenoiseRotator: Enhance Pruning Robustness for LLMs via Importance Concentration",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Pruning is a widely used technique to compress large language models (LLMs) by removing unimportant weights, but it often suffers from significant performance degradation—especially under semi-structured sparsity constraints. Existing pruning methods primarily focus on estimating the importance of individual weights, which limits their ability to preserve critical capabilities of the model. In this work, we propose a new perspective: rather than merely selecting which weights to prune, we first redistribute parameter importance to make the model inherently more amenable to pruning. By minimizing the information entropy of normalized importance scores, our approach concentrates importance onto a smaller subset of weights, thereby enhancing pruning robustness. We instantiate this idea through DenoiseRotator, which applies learnable orthogonal transformations to the model’s weight matrices. Our method is model-agnostic and can be seamlessly integrated with existing pruning techniques such as Magnitude, SparseGPT, and Wanda. Evaluated on LLaMA3, Qwen2.5, and Mistral models under 50% unstructured and 2:4 semi-structured sparsity, DenoiseRotator consistently improves perplexity and zero-shot accuracy. For instance, on LLaMA3-70B pruned with SparseGPT at 2:4 semi-structured sparsity, DenoiseRotator reduces the perplexity gap to the dense model by 58%, narrowing the degradation from 8.1 to 3.4 points."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-46b44f0ddad72ed2d18a5f73",
+            "url": "https://openreview.net/forum?id=vXxardq6db"
+          },
+          "b": {
+            "paper_id": "paper-b12378080ad899f019358aaf",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/5c7695d94aee91daecc62b3832fe824c-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "e72a5c90581e8f85e3e9d90db9476b4dc63482b6ed1ba08f86468f197cfceebc"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-c6a65957f928dc00f04326c3",
+        "task_sha256": "e72a5c90581e8f85e3e9d90db9476b4dc63482b6ed1ba08f86468f197cfceebc",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper uses the computational invariance shown in SliceGPT to apply learned orthogonal rotations that prepare an LLM for pruning.",
+          "inherited": "Applying orthogonal transformations to transformer weight matrices without changing the model output.",
+          "changed": "The orthogonal transformations are learned to concentrate parameter importance before pruning.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We introduce the idea of computational invariance: we show that we can apply orthogonalmatrix transformations to each weight matrix in a transformer without changing the model."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "we instantiate this idea through DenoiseRotator, a framework that applies learnable orthogonal transformations to reparameterize weight matrices, leveraging the computational invariance [2] of Transformer architectures."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "these transformations are trained to rotate the weight matrices in a way that concentrates the importance scores into a smaller subset of parameters, thereby enhancing pruning robustness."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "SliceGPT: Compress large language models by deleting rows and columns"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-46b44f0ddad72ed2d18a5f73",
+              "paper_title": "SliceGPT: Compress Large Language Models by Deleting Rows and Columns",
+              "origin_url": "https://openreview.net/forum?id=vXxardq6db",
+              "url": "https://arxiv.org/pdf/2401.15024",
+              "document_sha256": "cd316e8a42239f34d8aabdf55fe8449cde6c0d6eb67b1dec1d891ab9bb8b385c",
+              "retrieved_at": "2026-12-14T01:53:52.524746+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "We introduce the idea of computational invariance: we show that we can apply orthogonalmatrix transformations to each weight matrix in a transformer without changing the model.",
+              "text_sha256": "6b965766c9b22210e9cf597ecb62c807bd04e73e23063061fc63070c47d8cf70",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b12378080ad899f019358aaf",
+              "paper_title": "DenoiseRotator: Enhance Pruning Robustness for LLMs via Importance Concentration",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/5c7695d94aee91daecc62b3832fe824c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/5c7695d94aee91daecc62b3832fe824c-Paper-Conference.pdf",
+              "document_sha256": "8e3ee4a22c9f3da22e685867efcd17acd8b64557c20511c6081937e6638bff9f",
+              "retrieved_at": "2026-12-14T01:53:59.547933+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "we instantiate this idea through DenoiseRotator, a framework that applies learnable orthogonal transformations to reparameterize weight matrices, leveraging the computational invariance [2] of Transformer architectures.",
+              "text_sha256": "04d85320849b3aa1d2597f8734ee99b96bc5a95431dc7b1223c86aebde45cc14",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b12378080ad899f019358aaf",
+              "paper_title": "DenoiseRotator: Enhance Pruning Robustness for LLMs via Importance Concentration",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/5c7695d94aee91daecc62b3832fe824c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/5c7695d94aee91daecc62b3832fe824c-Paper-Conference.pdf",
+              "document_sha256": "8e3ee4a22c9f3da22e685867efcd17acd8b64557c20511c6081937e6638bff9f",
+              "retrieved_at": "2026-12-14T01:53:59.547933+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "these transformations are trained to rotate the weight matrices in a way that concentrates the importance scores into a smaller subset of parameters, thereby enhancing pruning robustness.",
+              "text_sha256": "5f70540edb58a598a974a0b6200da3e0b780b5f848169501b4f31b93e848839b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-b12378080ad899f019358aaf",
+              "paper_title": "DenoiseRotator: Enhance Pruning Robustness for LLMs via Importance Concentration",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/5c7695d94aee91daecc62b3832fe824c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/5c7695d94aee91daecc62b3832fe824c-Paper-Conference.pdf",
+              "document_sha256": "8e3ee4a22c9f3da22e685867efcd17acd8b64557c20511c6081937e6638bff9f",
+              "retrieved_at": "2026-12-14T01:53:59.547933+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "SliceGPT: Compress large language models by deleting rows and columns",
+              "text_sha256": "23e24f8e04903836804519ba5e827a28f087191aa2eb99b21ec40801d761816b",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "74230d60ae159a6f40a9ebd498e59afb1baabc5db9046c32c2cbd7351c60f296"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "e010c33188b5246f3db196268a20c5bab9ba705dfd2980219b04df0d0019d28c",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:25.252193+00:00"
+  }
+}

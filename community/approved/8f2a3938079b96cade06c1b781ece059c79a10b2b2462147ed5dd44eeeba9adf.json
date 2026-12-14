@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reasoning and Reward in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-f191888d8e4a0914823d7f52",
+        "a": "paper-a29003426865cc118bd54bfb",
+        "b": "paper-2d74f34a9922650e4f21bef5",
+        "state": {
+          "paper_a": {
+            "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "While large-scale unsupervised language models (LMs) learn broad world knowledge and some reasoning skills, achieving precise control of their behavior is difficult due to the completely unsupervised nature of their training. Existing methods for gaining such steerability collect human labels of the relative quality of model generations and fine-tune the unsupervised LM to align with these preferences, often with reinforcement learning from human feedback (RLHF). However, RLHF is a complex and often unstable procedure, first fitting a reward model that reflects the human preferences, and then fine-tuning the large unsupervised LM using reinforcement learning to maximize this estimated reward without drifting too far from the original model. In this paper, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training, essentially solving a classification problem on the human preference data. The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for fitting a reward model, sampling from the LM during fine-tuning, or performing significant hyperparameter tuning. Our experiments show that DPO can fine-tune LMs to align with human preferences as well as or better than existing methods. Notably, fine-tuning with DPO exceeds RLHF's ability to control sentiment of generations and improves response quality in summarization and single-turn dialogue while being substantially simpler to implement and train."
+          },
+          "paper_b": {
+            "title": "Energy-Based Preference Model Offers Better Offline Alignment than the Bradley-Terry Preference Model",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Since the debut of DPO, it has been shown that aligning a target LLM with human preferences via the KL-constrained RLHF loss is mathematically equivalent to a special kind of reward modeling task. Concretely, the task requires: 1) using the target LLM to parameterize the reward model, and 2) tuning the reward model so that it has a 1:1 linear relationship with the true reward. However, we identify a significant issue: the DPO loss might have multiple minimizers, of which only one satisfies the required linearity condition. The problem arises from a well-known issue of the underlying Bradley-Terry preference model: it does not always have a unique maximum likelihood estimator (MLE). Consequently, the minimizer of the RLHF loss might be unattainable because it is merely one among many minimizers of the DPO loss. As a better alternative, we propose an energy-based preference model (EBM) that always has a unique MLE, inherently satisfying the linearity requirement. To showcase the practical utility of replacing BTM with our EBM in the context of offline alignment, we adapt a simple yet scalable objective function from the recent literature on fitting EBM and name it as Energy Preference Alignment (EPA). Empirically, we demonstrate that EPA consistently delivers better performance on open benchmarks compared to DPO, thereby validating the theoretical superiority of our EBM."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a29003426865cc118bd54bfb",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-2d74f34a9922650e4f21bef5",
+            "url": "https://proceedings.mlr.press/v267/hong25i.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reasoning and Reward in Large Language Models"
+        },
+        "sha256": "0981fc9b1cd942c5585ac95bd5b77c638035b996e48c4201ebfb116108f418e6"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-f191888d8e4a0914823d7f52",
+        "task_sha256": "0981fc9b1cd942c5585ac95bd5b77c638035b996e48c4201ebfb116108f418e6",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper argues that the DPO loss can have multiple minimizers, so the linearity that the earlier paper's result relies on may not be reached, and proposes an energy-based alternative.",
+          "inherited": "Offline alignment by fitting the policy-parameterized reward to preference data as in DPO.",
+          "changed": "Proposes an energy-based preference model in place of the Bradley-Terry model used by DPO.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training, essentially solving a classification problem on the human preference data."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "If the maximum likelihood estimator (MLE) uniquely exists, Rafailov et al. (2023) show that the MLE will make the slope-1 linearity hold."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "The poster child example of this offline approach is DPO (Rafailov et al., 2023)"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "However, we identify a significant issue: the DPO loss might have multiple minimizers, of which only one satisfies the required linearity condition."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Direct preference optimization: Your language model is secretly a reward model"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a29003426865cc118bd54bfb",
+              "paper_title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
+              "document_sha256": "894386aafb8581f85644773b303dd7cd96377cafe5c23e1b6b442ac6f5884e7c",
+              "retrieved_at": "2026-12-14T06:36:01.274136+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training, essentially solving a classification problem on the human preference data.",
+              "text_sha256": "8cf564085bdb5f7f1cd87886cd3908ba274aaa6dc3b281bb610d67bdba74dbc2",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2d74f34a9922650e4f21bef5",
+              "paper_title": "Energy-Based Preference Model Offers Better Offline Alignment than the Bradley-Terry Preference Model",
+              "origin_url": "https://proceedings.mlr.press/v267/hong25i.html",
+              "url": "https://arxiv.org/pdf/2412.13862",
+              "document_sha256": "8a2f7ed11e05bd7e1991b6105abdfee9cdff5f138365e97a895e56b0e7370b3d",
+              "retrieved_at": "2026-12-14T06:36:02.522077+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "If the maximum likelihood estimator (MLE) uniquely exists, Rafailov et al. (2023) show that the MLE will make the slope-1 linearity hold.",
+              "text_sha256": "b4206e95dda6d11432efebb2882725deda9cc2970fcc3cf8072887f144885977",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2d74f34a9922650e4f21bef5",
+              "paper_title": "Energy-Based Preference Model Offers Better Offline Alignment than the Bradley-Terry Preference Model",
+              "origin_url": "https://proceedings.mlr.press/v267/hong25i.html",
+              "url": "https://arxiv.org/pdf/2412.13862",
+              "document_sha256": "8a2f7ed11e05bd7e1991b6105abdfee9cdff5f138365e97a895e56b0e7370b3d",
+              "retrieved_at": "2026-12-14T06:36:02.522077+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "The poster child example of this offline approach is DPO (Rafailov et al., 2023)",
+              "text_sha256": "0e1b9d3a69afaef30266b99c5c06c806742be08de8867f0aa476473324846e74",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2d74f34a9922650e4f21bef5",
+              "paper_title": "Energy-Based Preference Model Offers Better Offline Alignment than the Bradley-Terry Preference Model",
+              "origin_url": "https://proceedings.mlr.press/v267/hong25i.html",
+              "url": "https://arxiv.org/pdf/2412.13862",
+              "document_sha256": "8a2f7ed11e05bd7e1991b6105abdfee9cdff5f138365e97a895e56b0e7370b3d",
+              "retrieved_at": "2026-12-14T06:36:02.522077+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "However, we identify a significant issue: the DPO loss might have multiple minimizers, of which only one satisfies the required linearity condition.",
+              "text_sha256": "2a153b2c20c6fd1938c44fd64fcadc3dcd282d001fd0bd0e22ff12a07135551c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-2d74f34a9922650e4f21bef5",
+              "paper_title": "Energy-Based Preference Model Offers Better Offline Alignment than the Bradley-Terry Preference Model",
+              "origin_url": "https://proceedings.mlr.press/v267/hong25i.html",
+              "url": "https://arxiv.org/pdf/2412.13862",
+              "document_sha256": "8a2f7ed11e05bd7e1991b6105abdfee9cdff5f138365e97a895e56b0e7370b3d",
+              "retrieved_at": "2026-12-14T06:36:02.522077+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 10,
+              "text": "Direct preference optimization: Your language model is secretly a reward model",
+              "text_sha256": "abd3ed48d7c91bce903d69a5b386c66740efe15830310fb235b8470338437672",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e69c40bc5b5c90503e137acc479d88188b28122dd017f8fef3a8ced0d5d29bdc"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "8f2a3938079b96cade06c1b781ece059c79a10b2b2462147ed5dd44eeeba9adf",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:44.326626+00:00"
+  }
+}

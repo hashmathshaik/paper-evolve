@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-4bb08a0b2d508f2601cc8feb",
+        "a": "paper-92fbf8b9f8401cac449cfa53",
+        "b": "paper-60a873c6efe51f1c4c6ff89f",
+        "state": {
+          "paper_a": {
+            "title": "Large scale distributed neural network training through online distillation",
+            "year": 2018,
+            "venue": "ICLR",
+            "abstract": "Techniques such as ensembling and distillation promise model quality improvements when paired with almost any base model. However, due to increased test-time cost (for ensembles) and increased complexity of the training pipeline (for distillation), these techniques are challenging to use in industrial settings. In this paper we explore a variant of distillation which is relatively straightforward to use as it does not require a complicated multi-stage setup or many new hyperparameters. Our first claim is that online distillation enables us to use extra parallelism to fit very large datasets about twice as fast. Crucially, we can still speed up training even after we have already reached the point at which additional parallelism provides no benefit for synchronous or asynchronous stochastic gradient descent. Two neural networks trained on disjoint subsets of the data can share knowledge by encouraging each model to agree with the predictions the other model would have made. These predictions can come from a stale version of the other model so they can be safely computed using weights that only rarely get transmitted. Our second claim is that online distillation is a cost-effective way to make the exact predictions of a model dramatically more reproducible. We support our claims using experiments on the Criteo Display Ad Challenge dataset, ImageNet, and the largest to-date dataset used for neural language modeling, containing $6\\times 10^{11}$ tokens and based on the Common Crawl repository of web data."
+          },
+          "paper_b": {
+            "title": "Distributed Distillation for On-Device Learning",
+            "year": 2020,
+            "venue": "NeurIPS",
+            "abstract": "On-device learning promises collaborative training of machine learning models across edge devices without the sharing of user data. In state-of-the-art on-device learning algorithms, devices communicate their model weights over a decentralized communication network. Transmitting model weights requires huge communication overhead and means only devices with identical model architectures can be included. To overcome these limitations, we introduce a distributed distillation algorithm where devices communicate and learn from soft-decision (softmax) outputs, which are inherently architecture-agnostic and scale only with the number of classes. The communicated soft-decisions are each model's outputs on a public, unlabeled reference dataset, which serves as a common vocabulary between devices. We prove that our algorithm converges with probability 1 to a stationary point where all devices in the communication network distill the entire network's knowledge on the reference data, regardless of their local connections. Our analysis assumes smooth loss functions, which can be non-convex. Simulations support our theoretical findings and show that even a naive implementation of our algorithm significantly reduces the communication overhead while achieving an overall comparable performance to state-of-the-art, depending on the regime. By requiring little communication overhead and allowing for cross-architecture training, we remove two main obstacles to scaling on-device learning."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-92fbf8b9f8401cac449cfa53",
+            "url": "https://openreview.net/forum?id=rkr1UDeC-"
+          },
+          "b": {
+            "paper_id": "paper-60a873c6efe51f1c4c6ff89f",
+            "url": "https://papers.nips.cc/paper_files/paper/2020/hash/fef6f971605336724b5e6c0c12dc2534-Abstract.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Federated Learning with Heterogeneous Clients and Communication Efficiency"
+        },
+        "sha256": "1682bb09f0c8d903782ba5aebd9564f3a9e39f54059b2ecd76184a6a64d0860a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-4bb08a0b2d508f2601cc8feb",
+        "task_sha256": "1682bb09f0c8d903782ba5aebd9564f3a9e39f54059b2ecd76184a6a64d0860a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper takes the earlier co-distillation objective and extends it from a fully connected set of workers to devices on a decentralized communication graph.",
+          "inherited": "Co-distillation, where models are trained jointly with a loss that pulls their soft predictions toward each other.",
+          "changed": "Devices learn from each other's soft-decision outputs in a decentralized network rather than over a complete graph.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we explore a variant of distillation which is relatively straightforward to use as it does not require a complicated multi-stage setup or many new hyperparameters."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "This objective in (3) is what co-distillation [20] would minimize in our on-device scenario if we had a fully-connected (complete) graph."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we introduce a distributed distillation algorithm where devices communicate and learn from soft-decision (softmax) outputs"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Large scale distributed neural network training through online distillation"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-92fbf8b9f8401cac449cfa53",
+              "paper_title": "Large scale distributed neural network training through online distillation",
+              "origin_url": "https://openreview.net/forum?id=rkr1UDeC-",
+              "url": "https://arxiv.org/pdf/1804.03235",
+              "document_sha256": "4e2d07f816a1237f588d95a88ffafae64544147a6165d8361147f43df8e84e2b",
+              "retrieved_at": "2026-12-07T02:46:38.196138+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we explore a variant of distillation which is relatively straightforward to use as it does not require a complicated multi-stage setup or many new hyperparameters.",
+              "text_sha256": "6b164e93777c4dcd9152b3a5d1bc7b340e853c9bff4ccc0a212881f710fff970",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-60a873c6efe51f1c4c6ff89f",
+              "paper_title": "Distributed Distillation for On-Device Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/fef6f971605336724b5e6c0c12dc2534-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/fef6f971605336724b5e6c0c12dc2534-Paper.pdf",
+              "document_sha256": "60d376a9e1b0078295fcfb43f27644f2cdcc956cb924d7671129a1a1b4bbcc28",
+              "retrieved_at": "2026-12-07T02:46:39.108188+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "This objective in (3) is what co-distillation [20] would minimize in our on-device scenario if we had a fully-connected (complete) graph.",
+              "text_sha256": "c74b5c560b8cb72e994b634ef7c7207865643e1ec43499f557c5938001354de6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-60a873c6efe51f1c4c6ff89f",
+              "paper_title": "Distributed Distillation for On-Device Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/fef6f971605336724b5e6c0c12dc2534-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/fef6f971605336724b5e6c0c12dc2534-Paper.pdf",
+              "document_sha256": "60d376a9e1b0078295fcfb43f27644f2cdcc956cb924d7671129a1a1b4bbcc28",
+              "retrieved_at": "2026-12-07T02:46:39.108188+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we introduce a distributed distillation algorithm where devices communicate and learn from soft-decision (softmax) outputs",
+              "text_sha256": "d2121ce50407b8eff6c0741a64dce27937e8786240b62ca10d7f6d8883ab65c3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-60a873c6efe51f1c4c6ff89f",
+              "paper_title": "Distributed Distillation for On-Device Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2020/hash/fef6f971605336724b5e6c0c12dc2534-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2020/file/fef6f971605336724b5e6c0c12dc2534-Paper.pdf",
+              "document_sha256": "60d376a9e1b0078295fcfb43f27644f2cdcc956cb924d7671129a1a1b4bbcc28",
+              "retrieved_at": "2026-12-07T02:46:39.108188+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Large scale distributed neural network training through online distillation",
+              "text_sha256": "a366f34a4ff7cd619718b598986e65f9bad762b1ccc1789bcee07fd351081d97",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b913698fbb347b356960c3c9b286c3b25b34218d1d068e0c7ccef5152128f56b"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "bf4f99032db125d76a447f38d1d6cd1829803c4117c2fbae69e0fae825ba7559",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:25.356618+00:00"
+  }
+}

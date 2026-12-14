@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-23459713c08d597df68f4f6d",
+        "a": "paper-14c846ec4539a1936ee4794d",
+        "b": "paper-963a5bbae702f162fb13f6e9",
+        "state": {
+          "paper_a": {
+            "title": "Overcoming Oscillations in Quantization-Aware Training",
+            "year": 2022,
+            "venue": "ICML",
+            "abstract": "When training neural networks with simulated quantization, we observe that quantized weights can, rather unexpectedly, oscillate between two grid-points. The importance of this effect and its impact on quantization-aware training (QAT) are not well-understood or investigated in literature. In this paper, we delve deeper into the phenomenon of weight oscillations and show that it can lead to a significant accuracy degradation due to wrongly estimated batch-normalization statistics during inference and increased noise during training. These effects are particularly pronounced in low-bit ($\\leq$ 4-bits) quantization of efficient networks with depth-wise separable layers, such as MobileNets and EfficientNets. In our analysis we investigate several previously proposed QAT algorithms and show that most of these are unable to overcome oscillations. Finally, we propose two novel QAT algorithms to overcome oscillations during training: oscillation dampening and iterative weight freezing. We demonstrate that our algorithms achieve state-of-the-art accuracy for low-bit (3 & 4 bits) weight and activation quantization of efficient architectures, such as MobileNetV2, MobileNetV3, and EfficentNet-lite on ImageNet. Our source code is available at https://github.com/qualcomm-ai-research/oscillations-qat."
+          },
+          "paper_b": {
+            "title": "Oscillation-Reduced MXFP4 Training for Vision Transformers",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Pre-training Transformers in FP4 precision is becoming a promising approach to gain substantial speedup, but it comes with a considerable loss of accuracy. Microscaling (MX) data format provides a fine-grained per-group quantization method to improve the representation ability of the FP4 format and is supported by the next-generation Blackwell GPU architecture. However, training with MXFP4 data format still results in significant degradation and there is a lack of systematic research on the reason. In this work, we propose a novel training method TetraJet for a more accurate FP4 training. We comprehensively evaluate all of the quantizers involved in the training, and identify the weight oscillation problem in the forward pass as the main source of the degradation in MXFP4 training. Therefore, we introduce two novel methods, EMA Quantizer (Q-EMA) and Adaptive Ramping Optimizer (Q-Ramping), to resolve the oscillation problem. Extensive experiments on Vision Transformers demonstrate that TetraJet consistently outperforms the existing 4-bit training methods, and Q-EMA & Q-Ramping can provide additional enhancement by effectively reducing oscillation. We decreased the accuracy degradation by more than 50% compared to the baseline, and can even achieve competitive performance compared to full precision training."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-14c846ec4539a1936ee4794d",
+            "url": "https://proceedings.mlr.press/v162/nagel22a.html"
+          },
+          "b": {
+            "paper_id": "paper-963a5bbae702f162fb13f6e9",
+            "url": "https://proceedings.mlr.press/v267/chen25bu.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "ea7b86e69239225ebccd5e13ccc6e8c6dae10e4b3963bea3145365fd263f50b4"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-23459713c08d597df68f4f6d",
+        "task_sha256": "ea7b86e69239225ebccd5e13ccc6e8c6dae10e4b3963bea3145365fd263f50b4",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper takes up the weight oscillation problem studied by the earlier paper and addresses it in MXFP4 training.",
+          "inherited": "Weight oscillation during quantized training as a cause of accuracy loss, and the idea of reducing it.",
+          "changed": "It identifies oscillation as the main source of degradation in MXFP4 training of vision transformers.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we delve deeper into the phenomenon of weight oscillations"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Nagel et al. (2022) proposed methods that can be generalized to reduce oscillation in MXFP4 pretraining"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "identify the weight oscillation problem in the forward pass as the main source of the degradation"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Overcoming oscillations in quantizationaware training"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-14c846ec4539a1936ee4794d",
+              "paper_title": "Overcoming Oscillations in Quantization-Aware Training",
+              "origin_url": "https://proceedings.mlr.press/v162/nagel22a.html",
+              "url": "https://proceedings.mlr.press/v162/nagel22a/nagel22a.pdf",
+              "document_sha256": "00edde10fcd8981a6286eacf136a236bfb9fe3de896f0def9f43ec3226e69a23",
+              "retrieved_at": "2026-12-14T05:21:07.618065+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we delve deeper into the phenomenon of weight oscillations",
+              "text_sha256": "9038d5d77816ee522193c1a896b4ac409de679b651fc3a639ff16f9a9dfeccfb",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-963a5bbae702f162fb13f6e9",
+              "paper_title": "Oscillation-Reduced MXFP4 Training for Vision Transformers",
+              "origin_url": "https://proceedings.mlr.press/v267/chen25bu.html",
+              "url": "https://arxiv.org/pdf/2502.20853",
+              "document_sha256": "25665c7d22eac0e62104dae94a03f1b3633632c386ed5107dd8151a3692402aa",
+              "retrieved_at": "2026-12-14T05:21:10.638778+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Nagel et al. (2022) proposed methods that can be generalized to reduce oscillation in MXFP4 pretraining",
+              "text_sha256": "1cb3f2b4bfc2ae6a850f3c46a8e0f0237a35938bda10a6d8620271fb28bf006f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-963a5bbae702f162fb13f6e9",
+              "paper_title": "Oscillation-Reduced MXFP4 Training for Vision Transformers",
+              "origin_url": "https://proceedings.mlr.press/v267/chen25bu.html",
+              "url": "https://arxiv.org/pdf/2502.20853",
+              "document_sha256": "25665c7d22eac0e62104dae94a03f1b3633632c386ed5107dd8151a3692402aa",
+              "retrieved_at": "2026-12-14T05:21:10.638778+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "identify the weight oscillation problem in the forward pass as the main source of the degradation",
+              "text_sha256": "751ef54060b04efa1b1dbc7d0aaccabc5ed8067e81dbc8f49a4922bceb133265",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-963a5bbae702f162fb13f6e9",
+              "paper_title": "Oscillation-Reduced MXFP4 Training for Vision Transformers",
+              "origin_url": "https://proceedings.mlr.press/v267/chen25bu.html",
+              "url": "https://arxiv.org/pdf/2502.20853",
+              "document_sha256": "25665c7d22eac0e62104dae94a03f1b3633632c386ed5107dd8151a3692402aa",
+              "retrieved_at": "2026-12-14T05:21:10.638778+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "Overcoming oscillations in quantizationaware training",
+              "text_sha256": "d8ee9db358b4cad19f000c3edaac991fe88959068f8bb9c8c3b69cff0f72c8d5",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "5c6c6cc7aea0237437b979b21ef0a54e8c9a72e40f3659b73c85574361897e8a"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "4f2ac5f32b86b0415b885640963de0e0de4041c049ee5343e30f5d1c740cabd9",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:06.760390+00:00"
+  }
+}

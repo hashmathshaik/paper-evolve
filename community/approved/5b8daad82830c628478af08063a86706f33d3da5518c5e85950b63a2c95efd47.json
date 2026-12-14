@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Time Series Forecasting and Temporal Analysis",
+    "area": "Cross-Cutting & Specialized Research",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-f48300aee1c9ebe45a24b168",
+        "a": "paper-a3f50de35046ff8407ac37ee",
+        "b": "paper-db47a22a976d98d4cd18f40f",
+        "state": {
+          "paper_a": {
+            "title": "Do We Need Zero Training Loss After Achieving Zero Training Error?",
+            "year": 2020,
+            "venue": "ICML",
+            "abstract": "Overparameterized deep networks have the capacity to memorize training data with zero \\emph{training error}. Even after memorization, the \\emph{training loss} continues to approach zero, making the model overconfident and the test performance degraded. Since existing regularizers do not directly aim to avoid zero training loss, it is hard to tune their hyperparameters in order to maintain a fixed/preset level of training loss. We propose a direct solution called \\emph{flooding} that intentionally prevents further reduction of the training loss when it reaches a reasonably small value, which we call the \\emph{flood level}. Our approach makes the loss float around the flood level by doing mini-batched gradient descent as usual but gradient ascent if the training loss is below the flood level. This can be implemented with one line of code and is compatible with any stochastic optimizer and other regularizers. With flooding, the model will continue to “random walk” with the same non-zero training loss, and we expect it to drift into an area with a flat loss landscape that leads to better generalization. We experimentally show that flooding improves performance and, as a byproduct, induces a double descent curve of the test loss."
+          },
+          "paper_b": {
+            "title": "WaveBound: Dynamic Error Bounds for Stable Time Series Forecasting",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Time series forecasting has become a critical task due to its high practicality in real-world applications such as traffic, energy consumption, economics and finance, and disease analysis. Recent deep-learning-based approaches have shown remarkable success in time series forecasting. Nonetheless, due to the dynamics of time series data, deep networks still suffer from unstable training and overfitting. Inconsistent patterns appearing in real-world data lead the model to be biased to a particular pattern, thus limiting the generalization. In this work, we introduce the dynamic error bounds on training loss to address the overfitting issue in time series forecasting. Consequently, we propose a regularization method called WaveBound which estimates the adequate error bounds of training loss for each time step and feature at each iteration. By allowing the model to focus less on unpredictable data, WaveBound stabilizes the training process, thus significantly improving generalization. With the extensive experiments, we show that WaveBound consistently improves upon the existing models in large margins, including the state-of-the-art model."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a3f50de35046ff8407ac37ee",
+            "url": "https://proceedings.mlr.press/v119/ishida20a.html"
+          },
+          "b": {
+            "paper_id": "paper-db47a22a976d98d4cd18f40f",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/7b99e3c648898b9e4923dea0aeb4afa1-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Time Series Forecasting and Temporal Analysis"
+        },
+        "sha256": "7e3697375a8c1f651cc86c34cafd57ad6fde007775d7d1ffaf4235361aa4b6a2"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-f48300aee1c9ebe45a24b168",
+        "task_sha256": "7e3697375a8c1f651cc86c34cafd57ad6fde007775d7d1ffaf4235361aa4b6a2",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper adapts the flooding regularizer to time series forecasting, where it argues the original flooding does not apply, by introducing dynamic error bounds on the training loss.",
+          "inherited": "Keeping the training loss from falling below a lower bound to avoid overfitting.",
+          "changed": "Dynamic error bounds on the training loss for time series forecasting instead of a single constant flood level.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose a direct solution called flooding that intentionally prevents further reduction of the training loss when it reaches a reasonably small value, which we call the flood level."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "However, the original flooding is not applicable to time series forecasting mainly due to the following two main reasons."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Ishida et al. [10] suggested flooding, which restricts the training loss to stay above a certain constant."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "we introduce the dynamic error bounds on training loss to address the overfitting issue in time series forecasting"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Do we need zero training loss after achieving zero training error"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a3f50de35046ff8407ac37ee",
+              "paper_title": "Do We Need Zero Training Loss After Achieving Zero Training Error?",
+              "origin_url": "https://proceedings.mlr.press/v119/ishida20a.html",
+              "url": "https://proceedings.mlr.press/v119/ishida20a/ishida20a.pdf",
+              "document_sha256": "ebe1311bcd67ee05a923276da5695b7a86aa1fa594f65b2767b0340df2d10e6b",
+              "retrieved_at": "2026-12-14T01:51:58.518896+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose a direct solution called flooding that intentionally prevents further reduction of the training loss when it reaches a reasonably small value, which we call the flood level.",
+              "text_sha256": "2470382a02a0fa54a1a09a32307f00aea38e4029928c4808ec57b57f9c7a8665",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-db47a22a976d98d4cd18f40f",
+              "paper_title": "WaveBound: Dynamic Error Bounds for Stable Time Series Forecasting",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/7b99e3c648898b9e4923dea0aeb4afa1-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/7b99e3c648898b9e4923dea0aeb4afa1-Paper-Conference.pdf",
+              "document_sha256": "5ef270f41420591be59e626ff13694e8b19a8f68934c0227df11aa69e898bff2",
+              "retrieved_at": "2026-12-14T01:52:02.231640+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "However, the original flooding is not applicable to time series forecasting mainly due to the following two main reasons.",
+              "text_sha256": "a60d86870b4fa86599070c37bf948a9ddd23aa439045af0cfc34e42934a6d48f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-db47a22a976d98d4cd18f40f",
+              "paper_title": "WaveBound: Dynamic Error Bounds for Stable Time Series Forecasting",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/7b99e3c648898b9e4923dea0aeb4afa1-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/7b99e3c648898b9e4923dea0aeb4afa1-Paper-Conference.pdf",
+              "document_sha256": "5ef270f41420591be59e626ff13694e8b19a8f68934c0227df11aa69e898bff2",
+              "retrieved_at": "2026-12-14T01:52:02.231640+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "Ishida et al. [10] suggested flooding, which restricts the training loss to stay above a certain constant.",
+              "text_sha256": "f3f084491265d4b448baf6b3bfe6f099e06fe03eb0c8f01f1ebea87d9e8684fd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-db47a22a976d98d4cd18f40f",
+              "paper_title": "WaveBound: Dynamic Error Bounds for Stable Time Series Forecasting",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/7b99e3c648898b9e4923dea0aeb4afa1-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/7b99e3c648898b9e4923dea0aeb4afa1-Paper-Conference.pdf",
+              "document_sha256": "5ef270f41420591be59e626ff13694e8b19a8f68934c0227df11aa69e898bff2",
+              "retrieved_at": "2026-12-14T01:52:02.231640+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "we introduce the dynamic error bounds on training loss to address the overfitting issue in time series forecasting",
+              "text_sha256": "00a96924582417438efa78f5482e036083e115ddc3b40f436e00841f4c14e3d3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-db47a22a976d98d4cd18f40f",
+              "paper_title": "WaveBound: Dynamic Error Bounds for Stable Time Series Forecasting",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/7b99e3c648898b9e4923dea0aeb4afa1-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/7b99e3c648898b9e4923dea0aeb4afa1-Paper-Conference.pdf",
+              "document_sha256": "5ef270f41420591be59e626ff13694e8b19a8f68934c0227df11aa69e898bff2",
+              "retrieved_at": "2026-12-14T01:52:02.231640+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 10,
+              "text": "Do we need zero training loss after achieving zero training error",
+              "text_sha256": "60a55bf54fa64cd4f5f920791c6c983c0716fbcb57719f340aa9dc5a2625ed01",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "4dd3b5b6286353ad3c4140f3d71288c394d39a7c1982a849ed7e335e68b7bf63"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "5b8daad82830c628478af08063a86706f33d3da5518c5e85950b63a2c95efd47",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:45.591492+00:00"
+  }
+}

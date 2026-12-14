@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-ae8c3e6de37f39e4bf91074e",
+        "a": "paper-ea3e2b155f60445c6145a753",
+        "b": "paper-4b9e4aa65fc97291f8c0d217",
+        "state": {
+          "paper_a": {
+            "title": "Memory-efficient Patch-based Inference for Tiny Deep Learning",
+            "year": 2021,
+            "venue": "NeurIPS",
+            "abstract": "Tiny deep learning on microcontroller units (MCUs) is challenging due to the limited memory size. We find that the memory bottleneck is due to the imbalanced memory distribution in convolutional neural network (CNN) designs: the first several blocks have an order of magnitude larger memory usage than the rest of the network. To alleviate this issue, we propose a generic patch-by-patch inference scheduling, which operates only on a small spatial region of the feature map and significantly cuts down the peak memory. However, naive implementation brings overlapping patches and computation overhead. We further propose receptive field redistribution to shift the receptive field and FLOPs to the later stage and reduce the computation overhead. Manually redistributing the receptive field is difficult. We automate the process with neural architecture search to jointly optimize the neural architecture and inference scheduling, leading to MCUNetV2. Patch-based inference effectively reduces the peak memory usage of existing networks by4-8×. Co-designed with neural networks, MCUNetV2 sets a record ImageNetaccuracy on MCU (71.8%) and achieves >90% accuracy on the visual wake words dataset under only 32kB SRAM. MCUNetV2 also unblocks object detection on tiny devices, achieving 16.9% higher mAP on Pascal VOC compared to the state-of-the-art result. Our study largely addressed the memory bottleneck in tinyML and paved the way for various vision applications beyond image classification."
+          },
+          "paper_b": {
+            "title": "msf-CNN: Patch-based Multi-Stage Fusion with Convolutional Neural Networks for TinyML",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "AI spans from large language models to tiny models running on microcontrollers (MCUs). Extremely memory-efficient model architectures are decisive to fit within an MCU's tiny memory budget e.g., 128kB of RAM. However, inference latency must remain small to fit real-time constraints. An approach to tackle this is patch-based fusion , which aims to optimize data flows across neural network layers. In this paper, we introduce msf-CNN , a novel technique that efficiently finds optimal fusion settings for convolutional neural networks (CNNs) by walking through the fusion solution space represented as a directed acyclic graph. Compared to previous work on CNN fusion for MCUs, msf-CNN identifies a wider set of solutions. We published an implementation of msf-CNN running on various microcontrollers (ARM Cortex-M, RISC-V, ESP32). We show that msf-CNN can achieve inference using 50% less RAM compared to the prior art (MCUNetV2 and StreamNet). We thus demonstrate how msf-CNN offers additional flexibility for system designers."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ea3e2b155f60445c6145a753",
+            "url": "https://papers.nips.cc/paper_files/paper/2021/hash/1371bccec2447b5aa6d96d2a540fb401-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-4b9e4aa65fc97291f8c0d217",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/6801fa3fd290229efc490ee0cf1c5687-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "b65a2ae80b1f11dac5441061b9f3d9fbdfc2c198c125730d8b8fe17d5dcab86d"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-ae8c3e6de37f39e4bf91074e",
+        "task_sha256": "b65a2ae80b1f11dac5441061b9f3d9fbdfc2c198c125730d8b8fe17d5dcab86d",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper searches the space of patch-based fusion settings for CNNs on microcontrollers and reports that the MCUNetV2 heuristic of fusing only the early layers yields suboptimal fusion configurations.",
+          "inherited": "Patch-based fusion of CNN layers to cut peak RAM usage on microcontrollers.",
+          "changed": "Fusion settings are found by searching a graph of the solution space instead of fusing only the early layers.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We find that the memory bottleneck is due to the imbalanced memory distribution in convolutional neural network (CNN) designs"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Work on MCUNetV2 [26] has applied fusion on MobileNetV2 to reduce the peak RAM usage."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We also conducted a preliminary analysis of the heuristic strategy used in MCUNetV2, which fuses only the early layers to minimize RAM usage. While this approach is simple and straightforward, it tends to yield suboptimal fusion configurations."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "In this paper, we introduce msf-CNN, a novel technique that efficiently finds optimal fusion settings for convolutional neural networks (CNNs) by walking through the fusion solution space represented as a directed acyclic graph."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Memory-efficient Patch-based Inference for Tiny Deep Learning"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ea3e2b155f60445c6145a753",
+              "paper_title": "Memory-efficient Patch-based Inference for Tiny Deep Learning",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2021/hash/1371bccec2447b5aa6d96d2a540fb401-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2021/file/1371bccec2447b5aa6d96d2a540fb401-Paper.pdf",
+              "document_sha256": "a028866c93f9a6e4dd8ba6564a1793ba2a1cbb0de7a633768099e032b9c17573",
+              "retrieved_at": "2026-12-14T02:28:19.810397+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We find that the memory bottleneck is due to the imbalanced memory distribution in convolutional neural network (CNN) designs",
+              "text_sha256": "958d9a8cc9695ae007adda35f8f4b74d3fbbb9a2d287865ea12c1a2afa4c5f25",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4b9e4aa65fc97291f8c0d217",
+              "paper_title": "msf-CNN: Patch-based Multi-Stage Fusion with Convolutional Neural Networks for TinyML",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/6801fa3fd290229efc490ee0cf1c5687-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/6801fa3fd290229efc490ee0cf1c5687-Paper-Conference.pdf",
+              "document_sha256": "cf2a4de5d447f3342155b4a33970a7546b659e89b3b7258b7c94dc1a755539e8",
+              "retrieved_at": "2026-12-14T02:28:20.550989+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Work on MCUNetV2 [26] has applied fusion on MobileNetV2 to reduce the peak RAM usage.",
+              "text_sha256": "f7b6878566adbed679e06be195d2ce2fcbebdf2d0fb62b99083504205a66e33a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4b9e4aa65fc97291f8c0d217",
+              "paper_title": "msf-CNN: Patch-based Multi-Stage Fusion with Convolutional Neural Networks for TinyML",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/6801fa3fd290229efc490ee0cf1c5687-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/6801fa3fd290229efc490ee0cf1c5687-Paper-Conference.pdf",
+              "document_sha256": "cf2a4de5d447f3342155b4a33970a7546b659e89b3b7258b7c94dc1a755539e8",
+              "retrieved_at": "2026-12-14T02:28:20.550989+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 6,
+              "text": "We also conducted a preliminary analysis of the heuristic strategy used in MCUNetV2, which fuses only the early layers to minimize RAM usage. While this approach is simple and straightforward, it tends to yield suboptimal fusion configurations.",
+              "text_sha256": "4f3a37ff5e6e3e0394a614b60d799252972621c8d03f04ad81d91aaa99b62d8e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4b9e4aa65fc97291f8c0d217",
+              "paper_title": "msf-CNN: Patch-based Multi-Stage Fusion with Convolutional Neural Networks for TinyML",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/6801fa3fd290229efc490ee0cf1c5687-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/6801fa3fd290229efc490ee0cf1c5687-Paper-Conference.pdf",
+              "document_sha256": "cf2a4de5d447f3342155b4a33970a7546b659e89b3b7258b7c94dc1a755539e8",
+              "retrieved_at": "2026-12-14T02:28:20.550989+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "In this paper, we introduce msf-CNN, a novel technique that efficiently finds optimal fusion settings for convolutional neural networks (CNNs) by walking through the fusion solution space represented as a directed acyclic graph.",
+              "text_sha256": "6d2664ae3584f711ccfb9c7d1cf29bb7c14487357954040c8e0c5652c0271f65",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-4b9e4aa65fc97291f8c0d217",
+              "paper_title": "msf-CNN: Patch-based Multi-Stage Fusion with Convolutional Neural Networks for TinyML",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/6801fa3fd290229efc490ee0cf1c5687-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/6801fa3fd290229efc490ee0cf1c5687-Paper-Conference.pdf",
+              "document_sha256": "cf2a4de5d447f3342155b4a33970a7546b659e89b3b7258b7c94dc1a755539e8",
+              "retrieved_at": "2026-12-14T02:28:20.550989+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_4",
+              "page": 12,
+              "text": "Memory-efficient Patch-based Inference for Tiny Deep Learning",
+              "text_sha256": "1e7376dfc287e6cd3ae563fc268d3dbebfd5c0799ea124a9b665265840f6f1bb",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "b9fd85ceca7aa3c86b6f77157ea96b216a33ba04e75eb3ff0618a29da195df6b"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "d225c892558c8199680d4499a692b58172aed87460b6d02025e084f5ae965be5",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:13.185042+00:00"
+  }
+}

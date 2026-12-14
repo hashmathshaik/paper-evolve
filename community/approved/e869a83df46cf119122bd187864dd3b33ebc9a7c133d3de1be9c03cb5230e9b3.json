@@ -1,0 +1,209 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-2965594a8353027a10050385",
+        "a": "paper-f9c2f543a97bfe546a2d7544",
+        "b": "paper-01d47675c00d09bc09474d72",
+        "state": {
+          "paper_a": {
+            "title": "KV Cache is 1 Bit Per Channel: Efficient Large Language Model Inference with Coupled Quantization",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "Efficient deployment of Large Language Models (LLMs) requires batching multiple requests together to improve throughput. As batch size, context length, or model size increases, the size of key and value (KV) cache quickly becomes the main contributor to GPU memory usage and the bottleneck of inference latency and throughput. Quantization has emerged as an effective technique for KV cache compression, but existing methods still fail at very low bit widths. Currently, KV cache quantization is performed per-channel or per-token independently. Our analysis shows that distinct channels of a key/value activation embedding are highly interdependent, and the joint entropy of multiple channels grows at a slower rate than the sum of their marginal entropy, which implies that per-channel independent quantization is sub-optimal. To mitigate this sub-optimality, we propose Coupled Quantization (CQ), which couples multiple key/value channels together for quantization to exploit their interdependence and encode the activations in a more information-efficient manner. Extensive experiments reveal that CQ compares favorably with existing baselines in preserving model quality, and improves inference throughput by 1.4–3.5$\\times$ relative to the uncompressed baseline. Furthermore, we demonstrate that CQ can preserve model quality reasonably with KV cache quantized down to 1 bit."
+          },
+          "paper_b": {
+            "title": "NSNQuant: A Double Normalization Approach for Calibration-Free Low-Bit Vector Quantization of KV Cache",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Large Language Model (LLM) inference is typically memory-intensive, especially when processing large batch sizes and long sequences, due to the large size of key-value (KV) cache. Vector Quantization (VQ) is recently adopted to alleviate this issue, but we find that the existing approach is susceptible to distribution shift due to its reliance on calibration datasets. To address this limitation, we introduce $\\textbf{NSNQuant}$, a calibration-free Vector Quantization (VQ) technique designed for low-bit compression of the KV cache. By applying a three-step transformation—$\\textbf{1)}$ a token-wise normalization ($\\textbf{N}$ormalize), $\\textbf{2)}$ a channel-wise centering ($\\textbf{S}$hift), and $\\textbf{3)}$ a second token-wise normalization ($\\textbf{N}$ormalize)—with Hadamard transform, NSNQuant effectively aligns the token distribution with the standard normal distribution. This alignment enables robust, calibration-free vector quantization using a single reusable codebook. Extensive experiments show that NSNQuant consistently outperforms prior methods in both 1-bit and 2-bit settings, offering strong generalization and up to 3$\\times$ throughput gains over full-precision baselines."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f9c2f543a97bfe546a2d7544",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/05d6b5b6901fb57d2c287e1d3ce6d63c-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-01d47675c00d09bc09474d72",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/3d8ee933c215fbb7b4d1948ff4906299-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "bc65a052fb22e51383c7c3827ab7fa3b276d72d1d825a0a3ed45fb7e8437e635"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-2965594a8353027a10050385",
+        "task_sha256": "bc65a052fb22e51383c7c3827ab7fa3b276d72d1d825a0a3ed45fb7e8437e635",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "NSNQuant addresses the severe out-of-distribution degradation observed in coupled quantization.",
+          "inherited": "Joint quantization of multiple KV-cache channels.",
+          "changed": "NSNQuant compresses the KV cache with calibration-free vector quantization.",
+          "evidence": [
+            {
+              "source": "a_passage_research_2",
+              "quote": "To mitigate this sub-optimality, we propose Coupled Quantization (CQ), which couples multiple key/value channels together for quantization to exploit their interdependence and encode the activations in a more information-efficient manner."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "As shown in Figure 1a, we observe several cases where the existing VQ method, coupled quantization (CQ) [43], suffers from severe performance degradation when tested on OOD datasets."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "To address this limitation, we introduce NSNQuant, a calibration-free Vector Quantization (VQ) technique designed for low-bit compression of the KV cache."
+            },
+            {
+              "source": "b_citation_research_5",
+              "quote": "Kv cache is 1 bit per channel: Efficient large language model inference with coupled"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f9c2f543a97bfe546a2d7544",
+              "paper_title": "KV Cache is 1 Bit Per Channel: Efficient Large Language Model Inference with Coupled Quantization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/05d6b5b6901fb57d2c287e1d3ce6d63c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/05d6b5b6901fb57d2c287e1d3ce6d63c-Paper-Conference.pdf",
+              "document_sha256": "b172067120cf7bec3d2b94548ec4e9eb849e844ae5f67df0c4f7435d573abecb",
+              "retrieved_at": "2026-12-14T01:10:06.996879+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To mitigate this sub-optimality, we propose Coupled Quantization (CQ), which couples multiple key/value channels together for quantization to exploit their interdependence and encode the activations in a more information-efficient manner.",
+              "text_sha256": "15dec76fa998e1ea0e9aed20a7283ac2fe4491a8e9ffd0c12d1c4b14121599bd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-01d47675c00d09bc09474d72",
+              "paper_title": "NSNQuant: A Double Normalization Approach for Calibration-Free Low-Bit Vector Quantization of KV Cache",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/3d8ee933c215fbb7b4d1948ff4906299-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/3d8ee933c215fbb7b4d1948ff4906299-Paper-Conference.pdf",
+              "document_sha256": "aa403e9c04a048b0997868fa914a94831025ca45323ca4435ea8d846eeea95d9",
+              "retrieved_at": "2026-12-14T01:10:10.615752+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "As shown in Figure 1a, we observe several cases where the existing VQ method, coupled quantization (CQ) [43], suffers from severe performance degradation when tested on OOD datasets.",
+              "text_sha256": "0e9c617f2307bb2efbf8766393197814afa861dbdf03e81484b7529cac8b481f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-01d47675c00d09bc09474d72",
+              "paper_title": "NSNQuant: A Double Normalization Approach for Calibration-Free Low-Bit Vector Quantization of KV Cache",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/3d8ee933c215fbb7b4d1948ff4906299-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/3d8ee933c215fbb7b4d1948ff4906299-Paper-Conference.pdf",
+              "document_sha256": "aa403e9c04a048b0997868fa914a94831025ca45323ca4435ea8d846eeea95d9",
+              "retrieved_at": "2026-12-14T01:10:10.615752+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 13,
+              "text": "Kv cache is 1 bit per channel: Efficient large language model inference with coupled",
+              "text_sha256": "25e811d6b0f7a2e453e133020197f83f32fc78414a6fc9ef5f63985f604c3144",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-f9c2f543a97bfe546a2d7544",
+              "paper_title": "KV Cache is 1 Bit Per Channel: Efficient Large Language Model Inference with Coupled Quantization",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/05d6b5b6901fb57d2c287e1d3ce6d63c-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/05d6b5b6901fb57d2c287e1d3ce6d63c-Paper-Conference.pdf",
+              "document_sha256": "b172067120cf7bec3d2b94548ec4e9eb849e844ae5f67df0c4f7435d573abecb",
+              "retrieved_at": "2026-12-14T01:10:06.996879+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_2",
+              "page": 1,
+              "text": "To mitigate this sub-optimality, we propose Coupled Quantization (CQ), which couples multiple key/value channels together for quantization to exploit their interdependence and encode the activations in a more information-efficient manner.",
+              "text_sha256": "15dec76fa998e1ea0e9aed20a7283ac2fe4491a8e9ffd0c12d1c4b14121599bd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-01d47675c00d09bc09474d72",
+              "paper_title": "NSNQuant: A Double Normalization Approach for Calibration-Free Low-Bit Vector Quantization of KV Cache",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/3d8ee933c215fbb7b4d1948ff4906299-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/3d8ee933c215fbb7b4d1948ff4906299-Paper-Conference.pdf",
+              "document_sha256": "aa403e9c04a048b0997868fa914a94831025ca45323ca4435ea8d846eeea95d9",
+              "retrieved_at": "2026-12-14T01:10:10.615752+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 3,
+              "text": "As shown in Figure 1a, we observe several cases where the existing VQ method, coupled quantization (CQ) [43], suffers from severe performance degradation when tested on OOD datasets.",
+              "text_sha256": "0e9c617f2307bb2efbf8766393197814afa861dbdf03e81484b7529cac8b481f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-01d47675c00d09bc09474d72",
+              "paper_title": "NSNQuant: A Double Normalization Approach for Calibration-Free Low-Bit Vector Quantization of KV Cache",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/3d8ee933c215fbb7b4d1948ff4906299-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/3d8ee933c215fbb7b4d1948ff4906299-Paper-Conference.pdf",
+              "document_sha256": "aa403e9c04a048b0997868fa914a94831025ca45323ca4435ea8d846eeea95d9",
+              "retrieved_at": "2026-12-14T01:10:10.615752+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 1,
+              "text": "To address this limitation, we introduce NSNQuant, a calibration-free Vector Quantization (VQ) technique designed for low-bit compression of the KV cache.",
+              "text_sha256": "fb0bc4b9e18b8a9ad77eae2d36e8d1e9adc68b28357fede882d96816a74a6e5b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-01d47675c00d09bc09474d72",
+              "paper_title": "NSNQuant: A Double Normalization Approach for Calibration-Free Low-Bit Vector Quantization of KV Cache",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/3d8ee933c215fbb7b4d1948ff4906299-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/3d8ee933c215fbb7b4d1948ff4906299-Paper-Conference.pdf",
+              "document_sha256": "aa403e9c04a048b0997868fa914a94831025ca45323ca4435ea8d846eeea95d9",
+              "retrieved_at": "2026-12-14T01:10:10.615752+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_5",
+              "page": 13,
+              "text": "Kv cache is 1 bit per channel: Efficient large language model inference with coupled",
+              "text_sha256": "25e811d6b0f7a2e453e133020197f83f32fc78414a6fc9ef5f63985f604c3144",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "774f1b559c3b959356cbb37c9e4fe3f5dd0c3b56663250b3c947f97dee5f222c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "e869a83df46cf119122bd187864dd3b33ebc9a7c133d3de1be9c03cb5230e9b3",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:09.772555+00:00"
+  }
+}

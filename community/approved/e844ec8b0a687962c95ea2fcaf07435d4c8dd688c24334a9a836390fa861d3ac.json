@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Detecting and Mitigating Harmful Language in AI Systems",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-d256efee6022961af9f1518b",
+        "a": "paper-9e163f4e1b5856aecafeaf9b",
+        "b": "paper-6bdf59d2a169a94c7749db6a",
+        "state": {
+          "paper_a": {
+            "title": "Model Editing as a Robust and Denoised variant of DPO: A Case Study on Toxicity",
+            "year": 2025,
+            "venue": "ICLR",
+            "abstract": "Recent alignment algorithms such as direct preference optimization (DPO) have been developed to improve the safety of large language models (LLMs) by training these models to match human behaviors exemplified by preference data. However, these methods are both computationally intensive and lacking in controllability and transparency, inhibiting their widespread use. Furthermore, these tuning-based methods require large-scale preference data for training and are susceptible to noisy preference data. In this paper, we introduce a tuning-free alignment alternative, ProFS (Projection Filter for Subspaces), and demonstrate its effectiveness under the use case of toxicity reduction. Grounded on theory from factor analysis, ProFS is a sample-efficient model editing approach that identifies a toxic subspace in the model parameter space and reduces model toxicity by projecting away the detected subspace. The toxic subspace is identified by extracting preference data embeddings from the language model, and removing non-toxic information from these embeddings. We show that ProFS is more sample-efficient than DPO, further showcasing greater robustness to noisy data. Finally, we attempt to connect tuning based alignment with editing, by establishing both theoretical and empirical connections between ProFS and DPO, showing that ProFS can be interpreted as a denoised version of a single DPO step."
+          },
+          "paper_b": {
+            "title": "Projecting Out the Malice: A Global Subspace Approach to LLM Detoxification",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "Large language models (LLMs) exhibit exceptional performance but pose inherent risks of generating toxic content, restricting their safe deployment. While traditional methods (e.g., alignment) adjust output preferences, they fail to eliminate underlying toxic regions in parameters, leaving models vulnerable to adversarial attacks. Prior mechanistic studies characterize toxic regions as “toxic vectors” or “layer-wise subspaces”, yet our analysis identifies critical limitations: i) Removed toxic vectors can be reconstructed via linear combinations of non-toxic vectors, demanding targeting of entire toxic subspace; ii) Contrastive objective over limited samples inject noise into layer-wise subspaces, hindering stable extraction. These highlight the challenge of identifying robust toxic subspace and removing them. Therefore, we propose GLOSS (GLobal tOxic Subspace Suppression), a lightweight method that mitigates toxicity by identifying and eliminating this global subspace from FFN parameters. Experiments on LLMs (e.g., Qwen3) show GLOSS achieves SOTA detoxification while preserving general capabilities without requiring large-scale retraining."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-9e163f4e1b5856aecafeaf9b",
+            "url": "https://openreview.net/forum?id=lOi6FtIwR8"
+          },
+          "b": {
+            "paper_id": "paper-6bdf59d2a169a94c7749db6a",
+            "url": "https://aclanthology.org/2026.acl-long.1652/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Detecting and Mitigating Harmful Language in AI Systems"
+        },
+        "sha256": "31501aa7a20fdf38c38d4d67a8ed166c79c4454b101b144ac89bd732b215c038"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-d256efee6022961af9f1518b",
+        "task_sha256": "31501aa7a20fdf38c38d4d67a8ed166c79c4454b101b144ac89bd732b215c038",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper argues that ProFS's layer-wise toxic subspaces are poorly identified in most layers and proposes removing a global toxic subspace instead.",
+          "inherited": "Detoxification by identifying and removing toxic subspaces.",
+          "changed": "One global toxic subspace is removed from FFN parameters instead of layer-specific subspaces.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we introduce a tuning-free alignment alternative, ProFS (Projection Filter for Subspaces), and demonstrate its effectiveness under the use case of toxicity reduction."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "ProFS (Uppaal et al., 2025) recognizes the importance of subspace, and proposes layer-specific toxic subspaces formed by orthogonally combining multiple toxic directions within each layer. However, we argue that such layer-wise extraction fails to effectively identify toxic subspaces in most layers."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "a lightweight method that mitigates toxicity by identifying and eliminating this global subspace from FFN parameters."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Model editing as a robust and denoised variant of DPO: A case study on"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-9e163f4e1b5856aecafeaf9b",
+              "paper_title": "Model Editing as a Robust and Denoised variant of DPO: A Case Study on Toxicity",
+              "origin_url": "https://openreview.net/forum?id=lOi6FtIwR8",
+              "url": "https://arxiv.org/pdf/2405.13967",
+              "document_sha256": "cf4f8638c4c4f7f909fe901ccfb827903fd22d95f8d8615846da2a3e3a0c1218",
+              "retrieved_at": "2026-12-14T07:35:59.427340+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we introduce a tuning-free alignment alternative, ProFS (Projection Filter for Subspaces), and demonstrate its effectiveness under the use case of toxicity reduction.",
+              "text_sha256": "d1ff7aa5650431e78e2470d98e1d39ce868a2911fbac667ce065d4e2d3fa1ab4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6bdf59d2a169a94c7749db6a",
+              "paper_title": "Projecting Out the Malice: A Global Subspace Approach to LLM Detoxification",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1652/",
+              "url": "https://aclanthology.org/2026.acl-long.1652.pdf",
+              "document_sha256": "b732b7dc91293c3c20f3ddcecfc77752cf7d79f049e2cbe94552bf7f2df6180e",
+              "retrieved_at": "2026-12-14T07:36:01.705083+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "ProFS (Uppaal et al., 2025) recognizes the importance of subspace, and proposes layer-specific toxic subspaces formed by orthogonally combining multiple toxic directions within each layer. However, we argue that such layer-wise extraction fails to effectively identify toxic subspaces in most layers.",
+              "text_sha256": "40c1f92edab9b849b261df23d301ded5434920725873e0ad9fbecfa21ddfa09a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6bdf59d2a169a94c7749db6a",
+              "paper_title": "Projecting Out the Malice: A Global Subspace Approach to LLM Detoxification",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1652/",
+              "url": "https://aclanthology.org/2026.acl-long.1652.pdf",
+              "document_sha256": "b732b7dc91293c3c20f3ddcecfc77752cf7d79f049e2cbe94552bf7f2df6180e",
+              "retrieved_at": "2026-12-14T07:36:01.705083+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "a lightweight method that mitigates toxicity by identifying and eliminating this global subspace from FFN parameters.",
+              "text_sha256": "dece9c725937662b66808c80bcd77bcbe8c7eaffda357af0017b005212a72106",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6bdf59d2a169a94c7749db6a",
+              "paper_title": "Projecting Out the Malice: A Global Subspace Approach to LLM Detoxification",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1652/",
+              "url": "https://aclanthology.org/2026.acl-long.1652.pdf",
+              "document_sha256": "b732b7dc91293c3c20f3ddcecfc77752cf7d79f049e2cbe94552bf7f2df6180e",
+              "retrieved_at": "2026-12-14T07:36:01.705083+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Model editing as a robust and denoised variant of DPO: A case study on",
+              "text_sha256": "2f0e65a56205529390fc41766bbcd5f501f6c76ac80bf45d4c7cfe8be584252a",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "4a285bdf133732284bee084911051352d94191f427a49f009cfd21f9d5d01042"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "e844ec8b0a687962c95ea2fcaf07435d4c8dd688c24334a9a836390fa861d3ac",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:30.399428+00:00"
+  }
+}

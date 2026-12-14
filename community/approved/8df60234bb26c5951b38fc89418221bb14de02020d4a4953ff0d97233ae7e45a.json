@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-447f714e8de1c44731b6ab6a",
+        "a": "paper-e5e9a89f380172a8b524b48d",
+        "b": "paper-7a0bcdd5edcf3d42f52c1a6d",
+        "state": {
+          "paper_a": {
+            "title": "FIRST: Teach A Reliable Large Language Model Through Efficient Trustworthy Distillation",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "Large language models (LLMs) have become increasingly prevalent in our daily lives, leading to an expectation for LLMs to be trustworthy —- both accurate and well-calibrated (the prediction confidence should align with its ground truth correctness likelihood). Nowadays, fine-tuning has become the most popular method for adapting a model to practical usage by significantly increasing accuracy on downstream tasks. Despite the great accuracy it achieves, we found fine-tuning is still far away from satisfactory trustworthiness due to “tuning-induced mis-calibration”. In this paper, we delve deeply into why and how mis-calibration exists in fine-tuned models, and how distillation can alleviate the issue. Then we further propose a brand new method named Efficient Trustworthy Distillation (FIRST), which utilizes a small portion of teacher’s knowledge to obtain a reliable language model in a cost-efficient way. Specifically, we identify the “concentrated knowledge” phenomenon during distillation, which can significantly reduce the computational burden. Then we apply a “trustworthy maximization” process to optimize the utilization of this small portion of concentrated knowledge before transferring it to the student. Experimental results demonstrate the effectiveness of our method, where better accuracy (+2.3%) and less mis-calibration (-10%) are achieved on average across both in-domain and out-of-domain scenarios, indicating better trustworthiness."
+          },
+          "paper_b": {
+            "title": "Sparse Logit Sampling: Accelerating Knowledge Distillation in LLMs",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Knowledge distillation can be a cost-effective technique to distill knowledge in Large Language Models, if the teacher output logits can be pre-computed and cached. However, successfully applying this to pre-training remains largely unexplored. In this work, we prove that naive approaches for sparse knowledge distillation such as caching Top-K probabilities, while intuitive, provide biased estimates of teacher probability distribution to the student, resulting in suboptimal performance and calibration. We propose an importance-sampling-based method ‘Random Sampling Knowledge Distillation’, which provides unbiased estimates, preserves the gradient in expectation, and requires storing significantly sparser logits. Our method enables faster training of student models with marginal overhead (<10%) compared to cross-entropy based training, while maintaining competitive performance compared to full distillation, across a range of model sizes from 300M to 3B."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-e5e9a89f380172a8b524b48d",
+            "url": "https://aclanthology.org/2024.emnlp-main.703/"
+          },
+          "b": {
+            "paper_id": "paper-7a0bcdd5edcf3d42f52c1a6d",
+            "url": "https://aclanthology.org/2025.acl-long.885/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "c105ce970016b9e429f8a9d0b3812e2d6643238e00949ca93c176e7af4f49b14"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-447f714e8de1c44731b6ab6a",
+        "task_sha256": "c105ce970016b9e429f8a9d0b3812e2d6643238e00949ca93c176e7af4f49b14",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper argues that caching Top-K teacher probabilities, as Shum et al. do with the Top-5, gives biased estimates of the teacher distribution, and samples from the teacher distribution instead to obtain a calibrated student.",
+          "inherited": "Training smaller students from stored sparse teacher probabilities rather than the full teacher distribution.",
+          "changed": "The stored probabilities come from sampling the teacher distribution rather than keeping the Top-K, which the paper shows gives biased estimates.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Then we further propose a brand new method named EFfIcient TRustworthy DiSTillation (FIRST), which utilizes a small portion of teacher"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Similar to our work, Shum et al. (2024) stores the Top-5 teacher probabilities from an LLM for training smaller students. They also observe that distillation with Top-K tokens leads to over-confident students"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we prove that naive approaches for sparse knowledge distillation such as caching Top-K probabilities, while intuitive, provide biased estimates of teacher probability distribution to the student, resulting in suboptimal performance and calibration"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "FIRST: Teach A Reliable Large Language Model Through Efficient Trustworthy Distillation"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "By sampling from the teacher distribution, our method offers a principled approach of achieving a calibrated student"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-e5e9a89f380172a8b524b48d",
+              "paper_title": "FIRST: Teach A Reliable Large Language Model Through Efficient Trustworthy Distillation",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.703/",
+              "url": "https://aclanthology.org/2024.emnlp-main.703.pdf",
+              "document_sha256": "1ceebc91069fc4d9cbceb553b77938c54ffe6b5bee6accdb743bf366273e80ab",
+              "retrieved_at": "2026-12-06T09:48:16.899442+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Then we further propose a brand new method named EFfIcient TRustworthy DiSTillation (FIRST), which utilizes a small portion of teacher",
+              "text_sha256": "aec52cb373bba0469bcd6914af0aaa41eaefd3a0fe2ee0ed8595f080ad302f0e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7a0bcdd5edcf3d42f52c1a6d",
+              "paper_title": "Sparse Logit Sampling: Accelerating Knowledge Distillation in LLMs",
+              "origin_url": "https://aclanthology.org/2025.acl-long.885/",
+              "url": "https://aclanthology.org/2025.acl-long.885.pdf",
+              "document_sha256": "e922daa82e2df40512559d7dee649ed9e725eb75d8ada5fe2b49828da0b3735c",
+              "retrieved_at": "2026-12-06T09:48:17.573390+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 9,
+              "text": "Similar to our work, Shum et al. (2024) stores the Top-5 teacher probabilities from an LLM for training smaller students. They also observe that distillation with Top-K tokens leads to over-confident students",
+              "text_sha256": "9793b6ce45b8f3627fce7d71c4abce82be6dc1a811e5c423ded3e81a8c6897a4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7a0bcdd5edcf3d42f52c1a6d",
+              "paper_title": "Sparse Logit Sampling: Accelerating Knowledge Distillation in LLMs",
+              "origin_url": "https://aclanthology.org/2025.acl-long.885/",
+              "url": "https://aclanthology.org/2025.acl-long.885.pdf",
+              "document_sha256": "e922daa82e2df40512559d7dee649ed9e725eb75d8ada5fe2b49828da0b3735c",
+              "retrieved_at": "2026-12-06T09:48:17.573390+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we prove that naive approaches for sparse knowledge distillation such as caching Top-K probabilities, while intuitive, provide biased estimates of teacher probability distribution to the student, resulting in suboptimal performance and calibration",
+              "text_sha256": "b6e241c55366f53a88f52644faf6a0752479d57c3c2636f0173455ac07d26e7d",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7a0bcdd5edcf3d42f52c1a6d",
+              "paper_title": "Sparse Logit Sampling: Accelerating Knowledge Distillation in LLMs",
+              "origin_url": "https://aclanthology.org/2025.acl-long.885/",
+              "url": "https://aclanthology.org/2025.acl-long.885.pdf",
+              "document_sha256": "e922daa82e2df40512559d7dee649ed9e725eb75d8ada5fe2b49828da0b3735c",
+              "retrieved_at": "2026-12-06T09:48:17.573390+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "FIRST: Teach A Reliable Large Language Model Through Efficient Trustworthy Distillation",
+              "text_sha256": "6645f7c91763d79aee8ba39b78ec36ad6001381052ea42257e1e8caf3f1433f0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-7a0bcdd5edcf3d42f52c1a6d",
+              "paper_title": "Sparse Logit Sampling: Accelerating Knowledge Distillation in LLMs",
+              "origin_url": "https://aclanthology.org/2025.acl-long.885/",
+              "url": "https://aclanthology.org/2025.acl-long.885.pdf",
+              "document_sha256": "e922daa82e2df40512559d7dee649ed9e725eb75d8ada5fe2b49828da0b3735c",
+              "retrieved_at": "2026-12-06T09:48:17.573390+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 9,
+              "text": "By sampling from the teacher distribution, our method offers a principled approach of achieving a calibrated student",
+              "text_sha256": "1d900d6f48f49f60615097b5a0eb1118e38e92267e50f8381eb8866472888793",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "72dfcfe267425b46db47ca34a24f382648c5bc63401931364de7d1b9a9eeeeaf"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "8df60234bb26c5951b38fc89418221bb14de02020d4a4953ff0d97233ae7e45a",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:21.998097+00:00"
+  }
+}

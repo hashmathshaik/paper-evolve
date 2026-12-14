@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Multilingual Neural Language Modeling and Embedding",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e242335196c0d4e99fa7644d",
+        "a": "paper-899034b596dbc5a94d7cb6a5",
+        "b": "paper-8ab84bdb44ce1a46b1449f2a",
+        "state": {
+          "paper_a": {
+            "title": "DOGE: Domain Reweighting with Generalization Estimation",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "The coverage and composition of the pretraining data significantly impacts the generalization ability of Large Language Models (LLMs). Despite its importance, recent LLMs still rely on heuristics and trial and error to increase or reduce the influence of data-domains. We propose DOmain reweighting with Generalization Estimation (DoGE), which optimizes the probability of sampling from each domain (domain weights) in a principled way. Our approach is a two stage process consisting (i) training a proxy model to obtain domain weights using a bi-level optimization algorithm; (ii) training a larger base model by sampling training domains according to the learnt domain weights. In our experiments, we extensively show how DoGE improves the generalization of the base model to any target data mixture. On the SlimPajama dataset, our base model gets a better perplexity and few-shot reasoning accuracies across 6 tasks compared to baseline methods. Moreover, aiming to generalize to out-of-domain target tasks, which is unseen in the pretraining corpus (OOD domain), DoGE can effectively identify inter-domain dependencies, consistently achieves better test perplexity on the target domain."
+          },
+          "paper_b": {
+            "title": "Upsample or Upweight? Balanced Training on Heavily Imbalanced Datasets",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "Data abundance across different domains exhibits a long-tailed distribution: few domains have abundant data, while most face data scarcity. Our work focuses on a multilingual setting, where available data is heavily skewed toward high-resource languages, creating significant imbalances in training data sizes across languages. This disparity challenges training language models to perform uniformly well in all languages. Two common strategies to address this issue are upsampling low-resource languages (Temperature Sampling) and upweighting their loss functions (Scalarization). These methods are often assumed to be equivalent, but this equivalence has not been rigorously established, prompting our investigation.Through theoretical and empirical analysis, we identify when these two methods are equivalent and when they diverge. We prove that they are equivalent under full gradient descent but differ under stochastic gradient descent due to differences in gradient variance. Specifically, Temperature Sampling exhibits lower variance in gradient estimation, leading to faster convergence but a higher risk of overfitting. Based on these insights, we propose Cooldown, a strategy that starts by heavily upsampling low-resource languages to accelerate convergence and gradually reduces the upsampling to prevent overfitting—achieving the best of both worlds. Our method competes effectively with existing data re-weighting techniques while offering computational efficiency."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-899034b596dbc5a94d7cb6a5",
+            "url": "https://proceedings.mlr.press/v235/fan24e.html"
+          },
+          "b": {
+            "paper_id": "paper-8ab84bdb44ce1a46b1449f2a",
+            "url": "https://aclanthology.org/2025.naacl-long.171/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Multilingual Neural Language Modeling and Embedding"
+        },
+        "sha256": "e642d3bc7f8cf65b3a755d34fdb444871bf290fcf5cef87ee047f6277af18a75"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e242335196c0d4e99fa7644d",
+        "task_sha256": "e642d3bc7f8cf65b3a755d34fdb444871bf290fcf5cef87ee047f6277af18a75",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper questions the earlier paper's practice of implementing domain sampling probabilities as per-domain loss weights, proving that the two are not equivalent under stochastic gradient descent.",
+          "inherited": "Per-domain weights for balancing training data across domains.",
+          "changed": "Proves that loss weighting and temperature sampling differ under stochastic gradient descent because of gradient variance.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose DOmain reweighting with Generalization Estimation"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Xie et al. (2023) and Fan et al. (2024) implement sampling probabilities by multiplying losses with per-domain renormalized weights. The underlying assumption is that Temperature Sampling and Scalarization are equivalent"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We prove that they are equivalent under full gradient descent but differ under stochastic gradient descent due to differences in gradient variance."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Doge: Domain reweighting with generalization estimation"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-899034b596dbc5a94d7cb6a5",
+              "paper_title": "DOGE: Domain Reweighting with Generalization Estimation",
+              "origin_url": "https://proceedings.mlr.press/v235/fan24e.html",
+              "url": "https://proceedings.mlr.press/v235/fan24e/fan24e.pdf",
+              "document_sha256": "b7a4908767450adfdb7f92cad3836d5cc42ba7cfeb0cd0ff6a8a18bacb978d21",
+              "retrieved_at": "2026-12-14T00:54:09.699492+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose DOmain reweighting with Generalization Estimation",
+              "text_sha256": "cecd2bcc83d2d71f35836504fbcca6e724234660c431c3e2f932b3eb44123959",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8ab84bdb44ce1a46b1449f2a",
+              "paper_title": "Upsample or Upweight? Balanced Training on Heavily Imbalanced Datasets",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.171/",
+              "url": "https://aclanthology.org/2025.naacl-long.171.pdf",
+              "document_sha256": "fc5eade016ec12864ae782f6eb7e6ffea027b8c95408a31fb8d6bc7245a526f5",
+              "retrieved_at": "2026-12-14T00:54:10.255919+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Xie et al. (2023) and Fan et al. (2024) implement sampling probabilities by multiplying losses with per-domain renormalized weights. The underlying assumption is that Temperature Sampling and Scalarization are equivalent",
+              "text_sha256": "bf41dae48115b940d114fa9b1355e8c5ee31fecff916c7251054810634dc18a4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8ab84bdb44ce1a46b1449f2a",
+              "paper_title": "Upsample or Upweight? Balanced Training on Heavily Imbalanced Datasets",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.171/",
+              "url": "https://aclanthology.org/2025.naacl-long.171.pdf",
+              "document_sha256": "fc5eade016ec12864ae782f6eb7e6ffea027b8c95408a31fb8d6bc7245a526f5",
+              "retrieved_at": "2026-12-14T00:54:10.255919+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We prove that they are equivalent under full gradient descent but differ under stochastic gradient descent due to differences in gradient variance.",
+              "text_sha256": "86b209d9ceb83c6590bf832380e862d1bc97945d7941f0860e898f607a92dd5e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-8ab84bdb44ce1a46b1449f2a",
+              "paper_title": "Upsample or Upweight? Balanced Training on Heavily Imbalanced Datasets",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.171/",
+              "url": "https://aclanthology.org/2025.naacl-long.171.pdf",
+              "document_sha256": "fc5eade016ec12864ae782f6eb7e6ffea027b8c95408a31fb8d6bc7245a526f5",
+              "retrieved_at": "2026-12-14T00:54:10.255919+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 12,
+              "text": "Doge: Domain reweighting with generalization estimation",
+              "text_sha256": "f3aa821eee0c866221515f6841cde9368029c0697e04a71286cb08e091f32ae3",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "2be5f28d5060c4ceb1c2180754d3ecf0dae3171338336e079a154b9f68442a28"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "a3210aeb3f444cd282c5bbf37f5026cf9472a40e38233643da4009dff8f1fd76",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:37.890292+00:00"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-b5569f007edd47104f11f48b",
+        "a": "paper-a8f7d00d08ff5392ce7c2744",
+        "b": "paper-9127089fb349f111510e405f",
+        "state": {
+          "paper_a": {
+            "title": "Structured Prediction as Translation between Augmented Natural Languages",
+            "year": 2021,
+            "venue": "ICLR",
+            "abstract": "We propose a new framework, Translation between Augmented Natural Languages (TANL), to solve many structured prediction language tasks including joint entity and relation extraction, nested named entity recognition, relation classification, semantic role labeling, event extraction, coreference resolution, and dialogue state tracking. Instead of tackling the problem by training task-specific discriminative classifiers, we frame it as a translation task between augmented natural languages, from which the task-relevant information can be easily extracted. Our approach can match or outperform task-specific models on all tasks, and in particular, achieves new state-of-the-art results on joint entity and relation extraction (CoNLL04, ADE, NYT, and ACE2005 datasets), relation classification (FewRel and TACRED), and semantic role labeling (CoNLL-2005 and CoNLL-2012). We accomplish this while using the same architecture and hyperparameters for all tasks and even when training a single model to solve all tasks at the same time (multi-task learning). Finally, we show that our framework can also significantly improve the performance in a low-resource regime, thanks to better use of label semantics."
+          },
+          "paper_b": {
+            "title": "Seq2seq is All You Need for Coreference Resolution",
+            "year": 2023,
+            "venue": "ACL Anthology",
+            "abstract": "Existing works on coreference resolution suggest that task-specific models are necessary to achieve state-of-the-art performance. In this work, we present compelling evidence that such models are not necessary. We finetune a pretrained seq2seq transformer to map an input document to a tagged sequence encoding the coreference annotation. Despite the extreme simplicity, our model outperforms or closely matches the best coreference systems in the literature on an array of datasets. We consider an even simpler version of seq2seq that generates only the tagged spans and find it highly performant. Our analysis shows that the model size, the amount of supervision, and the choice of sequence representations are key factors in performance."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-a8f7d00d08ff5392ce7c2744",
+            "url": "https://openreview.net/forum?id=US-TP-xnXI"
+          },
+          "b": {
+            "paper_id": "paper-9127089fb349f111510e405f",
+            "url": "https://aclanthology.org/2023.emnlp-main.704/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "c69613fe98e48457034d766c02110ceda6e90b4ea3217537030ef9a64fa225c8"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-b5569f007edd47104f11f48b",
+        "task_sha256": "c69613fe98e48457034d766c02110ceda6e90b4ea3217537030ef9a64fa225c8",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper revisits the seq2seq formulation of coreference resolution tried by TANL, which underperformed task-specific models, with a different tagged target sequence, and its ablation finds that linking mentions by antecedent strings as TANL does lowers performance.",
+          "inherited": "Casting coreference resolution as mapping the input text to a tagged output sequence with a pretrained seq2seq model.",
+          "changed": "Encodes cluster identity with integers instead of antecedent mention strings in the target sequence.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We propose a new framework, Translation between Augmented Natural Languages (TANL), to solve many structured prediction language tasks"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "There have been previous efforts to reduce coreference resolution as a seq2seq problem (Urbizu et al., 2020; Paolini et al., 2021), but they underperform task-specific models, suggesting that task-specific models are perhaps necessary."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Moreover, using the antecedent mention string to link coreferent mentions (similar to TANL (Paolini et al., 2021)) significantly decreases performance (79.5 vs 82.6)."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "This demonstrates the superiority of using integers to represent cluster identity over using antecedent mention strings for linking coreferent mentions."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "We finetune a pretrained seq2seq transformer to map an input document to a tagged sequence encoding the coreference annotation."
+            },
+            {
+              "source": "b_citation_research_5",
+              "quote": "Structured prediction as translation between augmented natural languages"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-a8f7d00d08ff5392ce7c2744",
+              "paper_title": "Structured Prediction as Translation between Augmented Natural Languages",
+              "origin_url": "https://openreview.net/forum?id=US-TP-xnXI",
+              "url": "https://arxiv.org/pdf/2101.05779",
+              "document_sha256": "75a40ccccbedb16163efa78a46b75057899659ee820e891e7fa28bd768d2615f",
+              "retrieved_at": "2026-12-06T09:39:29.365383+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We propose a new framework, Translation between Augmented Natural Languages (TANL), to solve many structured prediction language tasks",
+              "text_sha256": "177e1a0f3e8a844d83da3f19a71c853904be15368ffa7920de57a04ab3ec5aa3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9127089fb349f111510e405f",
+              "paper_title": "Seq2seq is All You Need for Coreference Resolution",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.704/",
+              "url": "https://aclanthology.org/2023.emnlp-main.704.pdf",
+              "document_sha256": "8e369c68045fbd724173e182f84113bb8c88a12640be86cf02d34f7d8e0b7cf2",
+              "retrieved_at": "2026-12-06T09:39:29.592424+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "There have been previous efforts to reduce coreference resolution as a seq2seq problem (Urbizu et al., 2020; Paolini et al., 2021), but they underperform task-specific models, suggesting that task-specific models are perhaps necessary.",
+              "text_sha256": "2a471788506daf063e2b38c689922758416b7435860dacfda95bde8239f3e4b6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9127089fb349f111510e405f",
+              "paper_title": "Seq2seq is All You Need for Coreference Resolution",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.704/",
+              "url": "https://aclanthology.org/2023.emnlp-main.704.pdf",
+              "document_sha256": "8e369c68045fbd724173e182f84113bb8c88a12640be86cf02d34f7d8e0b7cf2",
+              "retrieved_at": "2026-12-06T09:39:29.592424+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 8,
+              "text": "Moreover, using the antecedent mention string to link coreferent mentions (similar to TANL (Paolini et al., 2021)) significantly decreases performance (79.5 vs 82.6).",
+              "text_sha256": "ef04762219d6ca61c79dfe54a50eac0ec4066de9974583d912a36af13cb612e9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9127089fb349f111510e405f",
+              "paper_title": "Seq2seq is All You Need for Coreference Resolution",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.704/",
+              "url": "https://aclanthology.org/2023.emnlp-main.704.pdf",
+              "document_sha256": "8e369c68045fbd724173e182f84113bb8c88a12640be86cf02d34f7d8e0b7cf2",
+              "retrieved_at": "2026-12-06T09:39:29.592424+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 8,
+              "text": "This demonstrates the superiority of using integers to represent cluster identity over using antecedent mention strings for linking coreferent mentions.",
+              "text_sha256": "a193f62ec06471e1e31390ee9747cf39cb7b071e61318416363f537c487ae993",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9127089fb349f111510e405f",
+              "paper_title": "Seq2seq is All You Need for Coreference Resolution",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.704/",
+              "url": "https://aclanthology.org/2023.emnlp-main.704.pdf",
+              "document_sha256": "8e369c68045fbd724173e182f84113bb8c88a12640be86cf02d34f7d8e0b7cf2",
+              "retrieved_at": "2026-12-06T09:39:29.592424+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 1,
+              "text": "We finetune a pretrained seq2seq transformer to map an input document to a tagged sequence encoding the coreference annotation.",
+              "text_sha256": "bb0dda3f24b605a39fdad19a566a76adb296cf63069dfe2ebbfaa4d4e3564c4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9127089fb349f111510e405f",
+              "paper_title": "Seq2seq is All You Need for Coreference Resolution",
+              "origin_url": "https://aclanthology.org/2023.emnlp-main.704/",
+              "url": "https://aclanthology.org/2023.emnlp-main.704.pdf",
+              "document_sha256": "8e369c68045fbd724173e182f84113bb8c88a12640be86cf02d34f7d8e0b7cf2",
+              "retrieved_at": "2026-12-06T09:39:29.592424+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_5",
+              "page": 10,
+              "text": "Structured prediction as translation between augmented natural languages",
+              "text_sha256": "1fa2b0be49bfc67520d2c2694ad6fb2c1f4f5a87018a1c0e5abe70481e511135",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d71b9ad4128bacdd23325e0e464e2e4ca96cb036543c58577debc341ca2951c8"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "448eea8b883847f897915858566e2dca272f7fa0a2e8927bc6a987d410bb2506",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:16.669832+00:00"
+  }
+}

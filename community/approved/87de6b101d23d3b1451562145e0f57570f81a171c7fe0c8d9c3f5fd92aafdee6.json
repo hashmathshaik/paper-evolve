@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-8dd4b18c88a3695394759151",
+        "a": "paper-176eba9b1d20904daf0e12f3",
+        "b": "paper-3b9db057051e8f71726513b5",
+        "state": {
+          "paper_a": {
+            "title": "Efficient Streaming Language Models with Attention Sinks",
+            "year": 2024,
+            "venue": "ICLR",
+            "abstract": "Deploying Large Language Models (LLMs) in streaming applications such as multi-round dialogue, where long interactions are expected, is urgently needed but poses two major challenges. Firstly, during the decoding stage, caching previous tokens' Key and Value states (KV) consumes extensive memory. Secondly, popular LLMs cannot generalize to longer texts than the training sequence length. Window attention, where only the most recent KVs are cached, is a natural approach -- but we show that it fails when the text length surpasses the cache size. We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention. In this paper, we first demonstrate that the emergence of attention sink is due to the strong attention scores towards initial tokens as a\"sink\"even if they are not semantically important. Based on the above analysis, we introduce StreamingLLM, an efficient framework that enables LLMs trained with a finite length attention window to generalize to infinite sequence lengths without any fine-tuning. We show that StreamingLLM can enable Llama-2, MPT, Falcon, and Pythia to perform stable and efficient language modeling with up to 4 million tokens and more. In addition, we discover that adding a placeholder token as a dedicated attention sink during pre-training can further improve streaming deployment. In streaming settings, StreamingLLM outperforms the sliding window recomputation baseline by up to 22.2x speedup. Code and datasets are provided at https://github.com/mit-han-lab/streaming-llm."
+          },
+          "paper_b": {
+            "title": "EPIC: Efficient Position-Independent Caching for Serving Large Language Models",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Large Language Models (LLMs) show great capabilities in a wide range of applications, but serving them efficiently becomes increasingly challenging as requests (prompts) become more complex. Context caching improves serving performance by reusing Key-Value (KV) vectors, the intermediate representations of tokens that are repeated across requests. However, existing context caching requires exact prefix matches across requests, limiting reuse cases in settings such as few-shot learning and retrieval-augmented generation, where immutable content (e.g., documents) remains unchanged across requests but is preceded by varying prefixes. Position-Independent Caching (PIC) addresses this issue by enabling modular reuse of the KV vectors regardless of prefixes. We formalize PIC and advance prior work by introducing EPIC, a serving system incorporating our new LegoLink algorithm, which mitigates the inappropriate “attention sink” effect at every document beginning, to maintain accuracy with minimal computation. Experiments show that EPIC achieves up to 8$\\times$ improvements in Time-To-First-Token (TTFT) and 7$\\times$ throughput gains over existing systems, with negligible or no accuracy loss."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-176eba9b1d20904daf0e12f3",
+            "url": "https://openreview.net/forum?id=NG7sS51zVF"
+          },
+          "b": {
+            "paper_id": "paper-3b9db057051e8f71726513b5",
+            "url": "https://proceedings.mlr.press/v267/hu25j.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "614d40f0542ec7b116c3f7a0e73df832a158c04747beae5955ee6561a32ce446"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-8dd4b18c88a3695394759151",
+        "task_sha256": "614d40f0542ec7b116c3f7a0e73df832a158c04747beae5955ee6561a32ce446",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper bases its LegoLink token selection on the attention sink phenomenon, which it observes at the initial tokens of each immutable chunk.",
+          "inherited": "The attention sink observation that initial tokens absorb a disproportionate share of attention.",
+          "changed": "It uses the observation to design LegoLink for settings where the initial tokens of every immutable chunk absorb attention.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "The static token selection is based on our key insight: the initial tokens of each immutable chunk disproportionately absorb attention, impeding subsequent tokens from attending to relevant context—a phenomenon known as “attention sink” (Xiao et al., 2024)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "based on which we propose a new LegoLink algorithm"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Efficient streaming language models with attention sinks"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-176eba9b1d20904daf0e12f3",
+              "paper_title": "Efficient Streaming Language Models with Attention Sinks",
+              "origin_url": "https://openreview.net/forum?id=NG7sS51zVF",
+              "url": "https://arxiv.org/pdf/2309.17453",
+              "document_sha256": "e8a7de67c7c57642648362651b4cf64fd852467e18865a298916a36098314819",
+              "retrieved_at": "2026-12-14T06:49:38.773948+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention.",
+              "text_sha256": "44c05b15ed0f95346f225e800b5653d7c90c8f1972121e5a0a5e85fa78280de9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3b9db057051e8f71726513b5",
+              "paper_title": "EPIC: Efficient Position-Independent Caching for Serving Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/hu25j.html",
+              "url": "https://arxiv.org/pdf/2410.15332",
+              "document_sha256": "a241790cb7c2c852f1a88b421ec8700a73bbe559a8a728b2fbf5c3e13977f2b0",
+              "retrieved_at": "2026-12-14T06:49:40.838127+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "The static token selection is based on our key insight: the initial tokens of each immutable chunk disproportionately absorb attention, impeding subsequent tokens from attending to relevant context—a phenomenon known as “attention sink” (Xiao et al., 2024).",
+              "text_sha256": "948b7b6064c44bb112972f914c95bb9820646f138c9cbb26cde3034668352a82",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3b9db057051e8f71726513b5",
+              "paper_title": "EPIC: Efficient Position-Independent Caching for Serving Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/hu25j.html",
+              "url": "https://arxiv.org/pdf/2410.15332",
+              "document_sha256": "a241790cb7c2c852f1a88b421ec8700a73bbe559a8a728b2fbf5c3e13977f2b0",
+              "retrieved_at": "2026-12-14T06:49:40.838127+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "based on which we propose a new LegoLink algorithm",
+              "text_sha256": "1949ad237ef74f2a84f1b8fd67b22d3c8a2267ccd415afcca7366941e92cd829",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-3b9db057051e8f71726513b5",
+              "paper_title": "EPIC: Efficient Position-Independent Caching for Serving Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/hu25j.html",
+              "url": "https://arxiv.org/pdf/2410.15332",
+              "document_sha256": "a241790cb7c2c852f1a88b421ec8700a73bbe559a8a728b2fbf5c3e13977f2b0",
+              "retrieved_at": "2026-12-14T06:49:40.838127+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 15,
+              "text": "Efficient streaming language models with attention sinks",
+              "text_sha256": "2cc88f13e96aa879b2f27203f9804a91f68414fe2576878e2ae3a3464b035fff",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "cada549f5f56c2180b89c68deb16b92d9004229bc5e4298568516046f5a5e696"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "87de6b101d23d3b1451562145e0f57570f81a171c7fe0c8d9c3f5fd92aafdee6",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:56.151357+00:00"
+  }
+}

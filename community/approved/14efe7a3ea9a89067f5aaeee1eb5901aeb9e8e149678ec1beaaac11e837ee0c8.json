@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-015dcd93ff061197da82034d",
+        "a": "paper-9c76f30c6d2e3a2638f0c4b7",
+        "b": "paper-135e78e0792cb642802c08ad",
+        "state": {
+          "paper_a": {
+            "title": "Parameter-Efficient Transfer Learning for NLP",
+            "year": 2019,
+            "venue": "ICML",
+            "abstract": "Fine-tuning large pretrained models is an effective transfer mechanism in NLP. However, in the presence of many downstream tasks, fine-tuning is parameter inefficient: an entire new model is required for every task. As an alternative, we propose transfer with adapter modules. Adapter modules yield a compact and extensible model; they add only a few trainable parameters per task, and new tasks can be added without revisiting previous ones. The parameters of the original network remain fixed, yielding a high degree of parameter sharing. To demonstrate adapter’s effectiveness, we transfer the recently proposed BERT Transformer model to $26$ diverse text classification tasks, including the GLUE benchmark. Adapters attain near state-of-the-art performance, whilst adding only a few parameters per task. On GLUE, we attain within $0.8%$ of the performance of full fine-tuning, adding only $3.6%$ parameters per task. By contrast, fine-tuning trains $100%$ of the parameters per task."
+          },
+          "paper_b": {
+            "title": "Parameter-Efficient Sparsity Crafting from Dense to Mixture-of-Experts for Instruction Tuning on General Tasks",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "Large language models (LLMs) have demonstrated considerable proficiency in general natural language processing (NLP) tasks. Instruction tuning, a successful paradigm, enhances the ability of LLMs to follow natural language instructions and exhibit robust generalization across general tasks. However, these models often encounter performance limitations across multiple tasks due to constrained model capacity. Expanding this capacity during the instruction tuning phase poses significant challenges. To address this issue, we introduce parameter-efficient sparsity crafting (PESC), which crafts dense models into sparse models using the mixture-of-experts (MoE) architecture. PESC integrates adapters into the MoE layers of sparse models, differentiating experts without altering the individual weights within these layers. This method significantly reduces computational costs and GPU memory requirements, facilitating model capacity expansion through a minimal parameter increase when guaranteeing the quality of approximation in function space compared to original sparse upcycling. Our empirical evaluation demonstrates the effectiveness of the PESC method. Using PESC during instruction tuning, our best sparse model outperforms other sparse and dense models and exhibits superior general capabilities compared to GPT-3.5.Our code is available at https://github.com/wuhy68/Parameter-Efficient-MoE."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-9c76f30c6d2e3a2638f0c4b7",
+            "url": "https://proceedings.mlr.press/v97/houlsby19a.html"
+          },
+          "b": {
+            "paper_id": "paper-135e78e0792cb642802c08ad",
+            "url": "https://aclanthology.org/2024.emnlp-main.43/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "53a14ee3cc7af805c592faa3ab624e6de6e3ffb633a96a4605ed08432e7f1b3f"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-015dcd93ff061197da82034d",
+        "task_sha256": "53a14ee3cc7af805c592faa3ab624e6de6e3ffb633a96a4605ed08432e7f1b3f",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper inserts adapters into the mixture-of-experts layers of a sparse model crafted from a dense one, so that experts differ through their adapters while the copied expert weights stay unchanged.",
+          "inherited": "Small trainable adapter modules inserted into a pretrained Transformer whose original weights are left unchanged.",
+          "changed": "Uses adapters inside MoE layers to differentiate experts instead of fine-tuning full copies of each expert.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "As an alternative, we propose transfer with adapter modules."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "PESC involves inserting adapters (Houlsby et al., 2019) into the MoE layers of sparse models, allowing differentiation between experts without altering each expert"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "PESC builds on the adapter-based model framework, fine-tuning multiple adapters inserted after the copied FFN layers instead of all the copied FFN layers in corresponding experts."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "PESC integrates adapters into the MoE layers of sparse models, differentiating experts without altering the individual weights within these layers."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Parameter-efficient transfer learning for NLP"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-9c76f30c6d2e3a2638f0c4b7",
+              "paper_title": "Parameter-Efficient Transfer Learning for NLP",
+              "origin_url": "https://proceedings.mlr.press/v97/houlsby19a.html",
+              "url": "https://proceedings.mlr.press/v97/houlsby19a/houlsby19a.pdf",
+              "document_sha256": "fc1e0f0d643dd116049b6d42d562b7c7203121db89cc2110e79714d57dda8021",
+              "retrieved_at": "2026-12-06T09:37:58.992157+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "As an alternative, we propose transfer with adapter modules.",
+              "text_sha256": "fde2559133ddb94521c6869b82433e1e627e2fcd39efd66e6fd9bd3bf36a889a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-135e78e0792cb642802c08ad",
+              "paper_title": "Parameter-Efficient Sparsity Crafting from Dense to Mixture-of-Experts for Instruction Tuning on General Tasks",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.43/",
+              "url": "https://aclanthology.org/2024.emnlp-main.43.pdf",
+              "document_sha256": "3978c35a44f04990fb4b6b69fce1eda2b8149a504ae64fa71aa96b111b8e1ddd",
+              "retrieved_at": "2026-12-06T09:37:59.255162+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "PESC involves inserting adapters (Houlsby et al., 2019) into the MoE layers of sparse models, allowing differentiation between experts without altering each expert",
+              "text_sha256": "a8d4fd367e7bd9418fb8b4914896ccdb7ff0aacaf4cc3f9bf2054b483359e349",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-135e78e0792cb642802c08ad",
+              "paper_title": "Parameter-Efficient Sparsity Crafting from Dense to Mixture-of-Experts for Instruction Tuning on General Tasks",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.43/",
+              "url": "https://aclanthology.org/2024.emnlp-main.43.pdf",
+              "document_sha256": "3978c35a44f04990fb4b6b69fce1eda2b8149a504ae64fa71aa96b111b8e1ddd",
+              "retrieved_at": "2026-12-06T09:37:59.255162+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 8,
+              "text": "PESC builds on the adapter-based model framework, fine-tuning multiple adapters inserted after the copied FFN layers instead of all the copied FFN layers in corresponding experts.",
+              "text_sha256": "93a90b94fa185ee7f30904201b58b7ab4625e4cb5e70b26a212ee5d055933801",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-135e78e0792cb642802c08ad",
+              "paper_title": "Parameter-Efficient Sparsity Crafting from Dense to Mixture-of-Experts for Instruction Tuning on General Tasks",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.43/",
+              "url": "https://aclanthology.org/2024.emnlp-main.43.pdf",
+              "document_sha256": "3978c35a44f04990fb4b6b69fce1eda2b8149a504ae64fa71aa96b111b8e1ddd",
+              "retrieved_at": "2026-12-06T09:37:59.255162+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "PESC integrates adapters into the MoE layers of sparse models, differentiating experts without altering the individual weights within these layers.",
+              "text_sha256": "62c2fee36a939f54c58a7232f0a6964163ac9df0800aeaa7bb66c8346889f54f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-135e78e0792cb642802c08ad",
+              "paper_title": "Parameter-Efficient Sparsity Crafting from Dense to Mixture-of-Experts for Instruction Tuning on General Tasks",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.43/",
+              "url": "https://aclanthology.org/2024.emnlp-main.43.pdf",
+              "document_sha256": "3978c35a44f04990fb4b6b69fce1eda2b8149a504ae64fa71aa96b111b8e1ddd",
+              "retrieved_at": "2026-12-06T09:37:59.255162+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 10,
+              "text": "Parameter-efficient transfer learning for NLP",
+              "text_sha256": "01267c275352331a4e8f0191193293baacfac984dd6f874325472a9b31df81d3",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "14f7d8e778fd886cde39dc416de09aa5a83492ae9adfbbfa00bbd7a900673729"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "14efe7a3ea9a89067f5aaeee1eb5901aeb9e8e149678ec1beaaac11e837ee0c8",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:53:51.121692+00:00"
+  }
+}

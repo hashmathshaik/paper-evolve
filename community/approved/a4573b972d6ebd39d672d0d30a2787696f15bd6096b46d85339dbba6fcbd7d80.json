@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Retrieval-Augmented Language Understanding and Generation",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-aa1453e44123123e6504332e",
+        "a": "paper-c2d7c9fa3b8e55be299ac159",
+        "b": "paper-51414ac18cfe7ad85dbdc85d",
+        "state": {
+          "paper_a": {
+            "title": "RocketQA: An Optimized Training Approach to Dense Passage Retrieval for Open-Domain Question Answering",
+            "year": 2021,
+            "venue": "ACL Anthology",
+            "abstract": "In open-domain question answering, dense passage retrieval has become a new paradigm to retrieve relevant passages for finding answers. Typically, the dual-encoder architecture is adopted to learn dense representations of questions and passages for semantic matching. However, it is difficult to effectively train a dual-encoder due to the challenges including the discrepancy between training and inference, the existence of unlabeled positives and limited training data. To address these challenges, we propose an optimized training approach, called RocketQA, to improving dense passage retrieval. We make three major technical contributions in RocketQA, namely cross-batch negatives, denoised hard negatives and data augmentation. The experiment results show that RocketQA significantly outperforms previous state-of-the-art models on both MSMARCO and Natural Questions. We also conduct extensive experiments to examine the effectiveness of the three strategies in RocketQA. Besides, we demonstrate that the performance of end-to-end QA can be improved based on our RocketQA retriever."
+          },
+          "paper_b": {
+            "title": "Recovering Gold from Black Sand: Multilingual Dense Passage Retrieval with Hard and False Negative Samples",
+            "year": 2022,
+            "venue": "ACL Anthology",
+            "abstract": "Negative samples have not been efficiently explored in multilingual dense passage retrieval. In this paper, we propose a novel multilingual dense passage retrieval framework, mHFN, to recover and utilize hard and false negative samples. mHFN consists of three key components: 1) a multilingual hard negative sample augmentation module that allows knowledge of indistinguishable passages to be shared across multiple languages and synthesizes new hard negative samples by interpolating representations of queries and existing hard negative samples, 2) a multilingual negative sample cache queue that stores negative samples from previous batches in each language to increase the number of multilingual negative samples used in training beyond the batch size limit, and 3) a lightweight adaptive false negative sample filter that uses generated pseudo labels to separate unlabeled false negative samples and converts them into positive passages in training. We evaluate mHFN on Mr. TyDi, a high-quality multilingual dense passage retrieval dataset covering eleven typologically diverse languages, and experimental results show that mHFN outperforms strong sparse, dense and hybrid baselines and achieves new state-of-the-art performance on all languages. Our source code is available at https://github.com/Magnetic2014/mHFN."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-c2d7c9fa3b8e55be299ac159",
+            "url": "https://aclanthology.org/2021.naacl-main.466/"
+          },
+          "b": {
+            "paper_id": "paper-51414ac18cfe7ad85dbdc85d",
+            "url": "https://aclanthology.org/2022.emnlp-main.730/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Retrieval-Augmented Language Understanding and Generation"
+        },
+        "sha256": "39e078e33d1498fdc127fa56a2ccc081a6390d6d660591b1a40c8cbd3fbda152"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-aa1453e44123123e6504332e",
+        "task_sha256": "39e078e33d1498fdc127fa56a2ccc081a6390d6d660591b1a40c8cbd3fbda152",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.85
+            }
+          ],
+          "reason": "The later paper replaces the cross-encoder-based false negative filter that RocketQA requires with a lightweight adaptive filter, because cross-encoders are inefficient for multilingual retrieval.",
+          "inherited": "Filtering false negative samples with pseudo labels when training a dense passage retriever.",
+          "changed": "The filter is lightweight and adaptive rather than a cross-encoder, and it turns detected false negatives into positive passages.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "To address these challenges, we propose an optimized training approach, called RocketQA, to improving dense passage retrieval."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Current approaches in monolingual retrieval, such as RocketQA (Qu et al., 2021), still require a crossencoder-based false negative sample filter to generate pseudo labels for unlabeled data and then filter out the false negative samples."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "However, cross-encoders are quite inefficient in both training and inference, especially for multilingual retrieval datasets at a potentially larger scale. In order to efficiently filter out false negative samples, we propose an adaptive false negative sample filter."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "a lightweight adaptive false negative sample filter that uses generated pseudo labels to separate unlabeled false negative samples and converts them into positive passages in training."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "RocketQA: an optimized training approach to dense passage retrieval for opendomain question answering"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-c2d7c9fa3b8e55be299ac159",
+              "paper_title": "RocketQA: An Optimized Training Approach to Dense Passage Retrieval for Open-Domain Question Answering",
+              "origin_url": "https://aclanthology.org/2021.naacl-main.466/",
+              "url": "https://aclanthology.org/2021.naacl-main.466.pdf",
+              "document_sha256": "41cb8b3dd810a37625eb61abeedd49f1151131c5f1c56287167b41c8866eebb6",
+              "retrieved_at": "2026-12-06T09:44:01.834230+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To address these challenges, we propose an optimized training approach, called RocketQA, to improving dense passage retrieval.",
+              "text_sha256": "8ce1023fefdf75c7a63d461dcb139b1f5374d5769e7896436a53f798d07c0406",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-51414ac18cfe7ad85dbdc85d",
+              "paper_title": "Recovering Gold from Black Sand: Multilingual Dense Passage Retrieval with Hard and False Negative Samples",
+              "origin_url": "https://aclanthology.org/2022.emnlp-main.730/",
+              "url": "https://aclanthology.org/2022.emnlp-main.730.pdf",
+              "document_sha256": "71e95a6964a2e85b6b3364963c369c7cf2d4505d76b35716d12acdf9a6eabbef",
+              "retrieved_at": "2026-12-06T09:44:02.098663+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 5,
+              "text": "Current approaches in monolingual retrieval, such as RocketQA (Qu et al., 2021), still require a crossencoder-based false negative sample filter to generate pseudo labels for unlabeled data and then filter out the false negative samples.",
+              "text_sha256": "ac1d5c4862ee313e879ba181e86d8d453b8e2413958f3482a4e993da4aa15588",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-51414ac18cfe7ad85dbdc85d",
+              "paper_title": "Recovering Gold from Black Sand: Multilingual Dense Passage Retrieval with Hard and False Negative Samples",
+              "origin_url": "https://aclanthology.org/2022.emnlp-main.730/",
+              "url": "https://aclanthology.org/2022.emnlp-main.730.pdf",
+              "document_sha256": "71e95a6964a2e85b6b3364963c369c7cf2d4505d76b35716d12acdf9a6eabbef",
+              "retrieved_at": "2026-12-06T09:44:02.098663+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 5,
+              "text": "However, cross-encoders are quite inefficient in both training and inference, especially for multilingual retrieval datasets at a potentially larger scale. In order to efficiently filter out false negative samples, we propose an adaptive false negative sample filter.",
+              "text_sha256": "29bef9d89237dc87c041afabc358c16f8fb8b027034957e1cf21b949bb6df9a0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-51414ac18cfe7ad85dbdc85d",
+              "paper_title": "Recovering Gold from Black Sand: Multilingual Dense Passage Retrieval with Hard and False Negative Samples",
+              "origin_url": "https://aclanthology.org/2022.emnlp-main.730/",
+              "url": "https://aclanthology.org/2022.emnlp-main.730.pdf",
+              "document_sha256": "71e95a6964a2e85b6b3364963c369c7cf2d4505d76b35716d12acdf9a6eabbef",
+              "retrieved_at": "2026-12-06T09:44:02.098663+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "a lightweight adaptive false negative sample filter that uses generated pseudo labels to separate unlabeled false negative samples and converts them into positive passages in training.",
+              "text_sha256": "0e7aceb267b78070702b999aafc5b9fe5e5d29e1a80b4412ecd67c5e8f36c795",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-51414ac18cfe7ad85dbdc85d",
+              "paper_title": "Recovering Gold from Black Sand: Multilingual Dense Passage Retrieval with Hard and False Negative Samples",
+              "origin_url": "https://aclanthology.org/2022.emnlp-main.730/",
+              "url": "https://aclanthology.org/2022.emnlp-main.730.pdf",
+              "document_sha256": "71e95a6964a2e85b6b3364963c369c7cf2d4505d76b35716d12acdf9a6eabbef",
+              "retrieved_at": "2026-12-06T09:44:02.098663+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_4",
+              "page": 11,
+              "text": "RocketQA: an optimized training approach to dense passage retrieval for opendomain question answering",
+              "text_sha256": "1d8201de4b1c4a12a09302472ab214e7ef67ef3e7120b94df173c682126c7a81",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "5bb4ef564e7c393ccef318113ab46936f0144a3d06d61cbaecde97bd67eefec4"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "a4573b972d6ebd39d672d0d30a2787696f15bd6096b46d85339dbba6fcbd7d80",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:10.661866+00:00"
+  }
+}

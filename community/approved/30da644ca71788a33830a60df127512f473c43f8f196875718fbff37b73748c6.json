@@ -1,0 +1,185 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-e3c8d783014b3d1662196eef",
+        "a": "paper-58ec5fe220a2e1c8cc4b4267",
+        "b": "paper-02bddcd3bc97cb0192d9d0a0",
+        "state": {
+          "paper_a": {
+            "title": "Outlier Weighed Layerwise Sparsity (OWL): A Missing Secret Sauce for Pruning LLMs to High Sparsity",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Large Language Models (LLMs), renowned for their remarkable performance across diverse domains, present a challenge due to their colossal model size when it comes to practical deployment. In response to this challenge, efforts have been directed toward the application of traditional network pruning techniques to LLMs, uncovering a massive number of parameters can be pruned in one-shot without hurting performance. Building upon insights gained from pre-LLM models, particularly BERT-level language models, prevailing LLM pruning strategies have consistently adhered to the practice of uniformly pruning all layers at equivalent sparsity levels, resulting in robust performance. However, this observation stands in contrast to the prevailing trends observed in the field of vision models, where non-uniform layerwise sparsity typically yields substantially improved results. To elucidate the underlying reasons for this disparity, we conduct a comprehensive analysis of the distribution of token features within LLMs. In doing so, we discover a strong correlation with the emergence of outliers, defined as features exhibiting significantly greater magnitudes compared to their counterparts in feature dimensions. Inspired by this finding, we introduce a novel LLM pruning methodology that incorporates a tailored set of non-uniform layerwise sparsity ratios specifically designed for LLM pruning, termed as O utlier W eighed L ayerwise sparsity ( OWL ). The sparsity ratio of OWL is directly proportional to the outlier ratio observed within each layer, facilitating a more effective alignment between layerwise weight sparsity and outlier ratios. Our empirical evaluation, conducted across the LLaMA-V1/V2, Vicuna, OPT, and Mistral, spanning various benchmarks, demonstrates the distinct advantages offered by OWL over previous methods. For instance, OWL exhibits a remarkable performance gain, surpassing the state-of-the-art Wanda and SparseGPT by 61.22 and 6.80 perplexity at a high sparsity level of 70%, respectively, while delivering 2.6$\\times$ end-to-end inference speed-up in the DeepSparse inference engine. Code is available at https://github.com/luuyin/OWL.git."
+          },
+          "paper_b": {
+            "title": "DLP: Dynamic Layerwise Pruning in Large Language Models",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Pruning has recently been widely adopted to reduce the parameter scale and improve the inference efficiency of Large Language Models (LLMs). Mainstream pruning techniques often rely on uniform layerwise pruning strategies, which can lead to severe performance degradation at high sparsity levels. Recognizing the varying contributions of different layers in LLMs, recent studies have shifted their focus toward non-uniform layerwise pruning. However, these approaches often rely on pre-defined values, which can result in suboptimal performance. To overcome these limitations, we propose a novel method called Dynamic Layerwise Pruning (DLP). This approach adaptively determines the relative importance of each layer by integrating model weights with input activation information, assigning pruning rates accordingly. Experimental results show that DLP effectively preserves model performance at high sparsity levels across multiple LLMs. Specifically, at 70% sparsity, DLP reduces the perplexity of LLaMA2-7B by 7.79 and improves the average accuracy by 2.7% compared to state-of-the-art methods. Moreover, DLP is compatible with various existing LLM compression techniques and can be seamlessly integrated into Parameter-Efficient Fine-Tuning (PEFT). We release the code[The code is available at: https://github.com/ironartisan/DLP.] to facilitate future research."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-58ec5fe220a2e1c8cc4b4267",
+            "url": "https://proceedings.mlr.press/v235/yin24e.html"
+          },
+          "b": {
+            "paper_id": "paper-02bddcd3bc97cb0192d9d0a0",
+            "url": "https://proceedings.mlr.press/v267/chen25l.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "6957383832f3b2338dd7dd01326e724fe57e3f53ed1e7b9a17be488279b8fd43"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-e3c8d783014b3d1662196eef",
+        "task_sha256": "6957383832f3b2338dd7dd01326e724fe57e3f53ed1e7b9a17be488279b8fd43",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper addresses limitations of OWL's outlier-based layerwise sparsity allocation with an adaptive layerwise pruning rate.",
+          "inherited": "Assigning non-uniform pruning rates to LLM layers according to layer importance.",
+          "changed": "Layer importance is set adaptively from model weights and input activations instead of predefined outlier criteria.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we introduce a novel LLM pruning methodology that incorporates a tailored set of non-uniform layerwise sparsity ratios, termed as Outlier Weighed Layerwise sparsity (OWL)."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Outlier Weighed Layerwise Sparsity (OWL) (Yin et al., 2024) introduces a novel pruning paradigm that leverages the criticality of layers with a higher proportion of outliers."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "However, OWL still has certain limitations in practical applications. Its reliance on predefined criteria for outlier selection not only limits its adaptability to the dynamic needs of the model"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "To overcome these limitations, we propose a novel method called Dynamic Layerwise Pruning (DLP)."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "Outlier weighed layerwise sparsity (OWL): A missing secret sauce for pruning llms to high"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-58ec5fe220a2e1c8cc4b4267",
+              "paper_title": "Outlier Weighed Layerwise Sparsity (OWL): A Missing Secret Sauce for Pruning LLMs to High Sparsity",
+              "origin_url": "https://proceedings.mlr.press/v235/yin24e.html",
+              "url": "https://proceedings.mlr.press/v235/yin24e/yin24e.pdf",
+              "document_sha256": "33fb0dfc98da333d3cb8e11aad38288bf3d1c614a76a030bce427cf4b3c4ecf5",
+              "retrieved_at": "2026-12-14T05:47:39.645693+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we introduce a novel LLM pruning methodology that incorporates a tailored set of non-uniform layerwise sparsity ratios, termed as Outlier Weighed Layerwise sparsity (OWL).",
+              "text_sha256": "86229c14be648fca1234c2672ee99301dba1532efd9d123bd9e912e3218bbcf6",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-02bddcd3bc97cb0192d9d0a0",
+              "paper_title": "DLP: Dynamic Layerwise Pruning in Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/chen25l.html",
+              "url": "https://arxiv.org/pdf/2505.23807",
+              "document_sha256": "f53070bc50664d932e232ef6403b3b4e5f9a034e0fd483644a0b07155b62e13b",
+              "retrieved_at": "2026-12-14T05:47:40.354855+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 1,
+              "text": "Outlier Weighed Layerwise Sparsity (OWL) (Yin et al., 2024) introduces a novel pruning paradigm that leverages the criticality of layers with a higher proportion of outliers.",
+              "text_sha256": "1e340fc8673f91208dc3e304237574b529e202ea7ffa9245325602c029c483cd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-02bddcd3bc97cb0192d9d0a0",
+              "paper_title": "DLP: Dynamic Layerwise Pruning in Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/chen25l.html",
+              "url": "https://arxiv.org/pdf/2505.23807",
+              "document_sha256": "f53070bc50664d932e232ef6403b3b4e5f9a034e0fd483644a0b07155b62e13b",
+              "retrieved_at": "2026-12-14T05:47:40.354855+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "However, OWL still has certain limitations in practical applications. Its reliance on predefined criteria for outlier selection not only limits its adaptability to the dynamic needs of the model",
+              "text_sha256": "110758a2bc92882f8a3f00b14ba3c6cb6ee47fd3eb57d3639b50510bc46f9780",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-02bddcd3bc97cb0192d9d0a0",
+              "paper_title": "DLP: Dynamic Layerwise Pruning in Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/chen25l.html",
+              "url": "https://arxiv.org/pdf/2505.23807",
+              "document_sha256": "f53070bc50664d932e232ef6403b3b4e5f9a034e0fd483644a0b07155b62e13b",
+              "retrieved_at": "2026-12-14T05:47:40.354855+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 1,
+              "text": "To overcome these limitations, we propose a novel method called Dynamic Layerwise Pruning (DLP).",
+              "text_sha256": "8138ecd1e338168534abbc1beb92fa92dd78c0bce82d750f3940aafd6d25bc08",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-02bddcd3bc97cb0192d9d0a0",
+              "paper_title": "DLP: Dynamic Layerwise Pruning in Large Language Models",
+              "origin_url": "https://proceedings.mlr.press/v267/chen25l.html",
+              "url": "https://arxiv.org/pdf/2505.23807",
+              "document_sha256": "f53070bc50664d932e232ef6403b3b4e5f9a034e0fd483644a0b07155b62e13b",
+              "retrieved_at": "2026-12-14T05:47:40.354855+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 13,
+              "text": "Outlier weighed layerwise sparsity (OWL): A missing secret sauce for pruning llms to high",
+              "text_sha256": "9ff72d6617f32fde93b43b2fc9cca23467d270210d0fc3ca1be2e177427d337d",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "6049d8c9418f811e1150419bad69bb778f6aff0e50c28a837c5dbd4a6a832bf1"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "30da644ca71788a33830a60df127512f473c43f8f196875718fbff37b73748c6",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:38.610911+00:00"
+  }
+}

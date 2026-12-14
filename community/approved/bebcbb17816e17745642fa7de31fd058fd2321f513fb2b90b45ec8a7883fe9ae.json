@@ -1,0 +1,221 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-207c235fcc9bf060f977f934",
+        "a": "paper-58708e91159a6c3bd767373b",
+        "b": "paper-d360ab7f7deff807dc6d1816",
+        "state": {
+          "paper_a": {
+            "title": "Merging Models with Fisher-Weighted Averaging",
+            "year": 2022,
+            "venue": "NeurIPS",
+            "abstract": "Averaging the parameters of models that have the same architecture and initialization can provide a means of combining their respective capabilities. In this paper, we take the perspective that this \"merging\" operation can be seen as choosing parameters that approximately maximize the joint likelihood of the posteriors of the models' parameters. Computing a simple average of the models' parameters therefore corresponds to making an isotropic Gaussian approximation to their posteriors. We develop an alternative merging procedure based on the Laplace approximation where we approximate each model's posterior as a Gaussian distribution whose precision matrix corresponds to its Fisher information. We first show that our \"Fisher merging\" technique provides a performance boost in settings where simple parameter averaging is currently used -- specifically, robust fine-tuning and model ensembling. Then, we compare merging to standard gradient-based transfer learning and demonstrate that merging enables a fundamentally different method for transferring capabilities across models. Specifically, we show that Fisher merging is competitive with gradient-based transfer learning approaches (while being significantly cheaper) in intermediate-task training and domain-adaptive pre-training. We also show that our merging procedure makes it possible to combine models in previously unexplored ways. We release our code to facilitate future research into methods for merging models."
+          },
+          "paper_b": {
+            "title": "Dynamic Fisher-weighted Model Merging via Bayesian Optimization",
+            "year": 2025,
+            "venue": "ACL Anthology",
+            "abstract": "The fine-tuning of pre-trained language models has resulted in the widespread availability of task-specific models. Model merging offers an efficient way to create multi-task models by combining these fine-tuned models at the parameter level, without the need for training data or joint training on multiple datasets. Existing merging approaches typically involve scaling the parameters model-wise or integrating parameter importance parameter-wise. Both approaches exhibit their own weaknesses, leading to a notable performance gap compared to multi-task fine-tuning. In this paper, we unify these seemingly distinct strategies into a more general merging framework, and introduce Dynamic Fisher-weighted Merging (DF-Merge). Specifically, candidate models are associated with a set of coefficients that linearly scale their fine-tuned parameters. Bayesian optimization is applied to dynamically adjust these coefficients, aiming to maximize overall performance on validation sets. Each iteration of this process integrates parameter importance based on the Fisher information conditioned by the coefficients. Experimental results show that DF-Merge outperforms strong baselines across models of different sizes and a variety of tasks. Our analysis shows that the effectiveness of DF-Merge arises from the unified view of merging and that near-optimal performance is achievable in a few iterations, even with minimal validation data."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-58708e91159a6c3bd767373b",
+            "url": "https://papers.nips.cc/paper_files/paper/2022/hash/70c26937fbf3d4600b69a129031b66ec-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-d360ab7f7deff807dc6d1816",
+            "url": "https://aclanthology.org/2025.naacl-long.254/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "ed9ebe1c484626634acb9acee01dc8ed00ac9861db7f817ad15139dd679b301a"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-207c235fcc9bf060f977f934",
+        "task_sha256": "ed9ebe1c484626634acb9acee01dc8ed00ac9861db7f817ad15139dd679b301a",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper shows Fisher Merging and task arithmetic are restricted cases of one merging function and uses Bayesian optimization to find coefficients that scale each model before Fisher Merging is applied.",
+          "inherited": "Merging fine-tuned models with Fisher Merging.",
+          "changed": "Per-model scaling coefficients are tuned by Bayesian optimization on validation sets, within a framework that also covers task arithmetic.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Empirically, we demonstrate that merging models with Fisher merging outperforms isotropic merging in a variety of settings."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Our pilot study (Figure 2) shows that linearly interpolating between a pre-trained model and a fine-tuned model reveals numerous alternative local minima, motivating us to search for a set of coefficients such that applying Fisher Merging on the models"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We show that Fisher Merging (parameter-wise) and Task Arithmetic (model-wise) both falls under the restricted cases of a more generic form of model merging."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Fisher Merging (Matena and Raffel, 2022) frames merging as a maximization of joint posterior of models"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "In this paper, we unify these seemingly distinct strategies into a more general merging framework, and introduce Dynamic Fisher-weighted Merging (DFMerge)"
+            },
+            {
+              "source": "b_citation_research_5",
+              "quote": "Specifically, candidate models are associated with a set of coefficients that linearly scale their fine-tuned parameters. Bayesian optimization is applied to dynamically adjust these coefficients, aiming to maximize overall performance on validation sets."
+            },
+            {
+              "source": "b_citation_research_6",
+              "quote": "Merging models with fisher-weighted averaging"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-58708e91159a6c3bd767373b",
+              "paper_title": "Merging Models with Fisher-Weighted Averaging",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2022/hash/70c26937fbf3d4600b69a129031b66ec-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2022/file/70c26937fbf3d4600b69a129031b66ec-Paper-Conference.pdf",
+              "document_sha256": "798f95a60677926e731793552b4a1af7b3ba6ec6fccb271d350e8b5ea1af2215",
+              "retrieved_at": "2026-12-06T09:41:21.357498+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 2,
+              "text": "Empirically, we demonstrate that merging models with Fisher merging outperforms isotropic merging in a variety of settings.",
+              "text_sha256": "87402be3e94f91967ea7fdba3873d65760784f2efd00606931e3c2d85e5298ba",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d360ab7f7deff807dc6d1816",
+              "paper_title": "Dynamic Fisher-weighted Model Merging via Bayesian Optimization",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.254/",
+              "url": "https://aclanthology.org/2025.naacl-long.254.pdf",
+              "document_sha256": "c44d5c85700dc9a855d3928a4bc12ef4f2465dd55648b0221a27c6549a1fafca",
+              "retrieved_at": "2026-12-06T09:41:21.643636+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "Our pilot study (Figure 2) shows that linearly interpolating between a pre-trained model and a fine-tuned model reveals numerous alternative local minima, motivating us to search for a set of coefficients such that applying Fisher Merging on the models",
+              "text_sha256": "31ed636fb377089112a9977fd30225a2cbbb79247800ddc888ac8e0e85301403",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d360ab7f7deff807dc6d1816",
+              "paper_title": "Dynamic Fisher-weighted Model Merging via Bayesian Optimization",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.254/",
+              "url": "https://aclanthology.org/2025.naacl-long.254.pdf",
+              "document_sha256": "c44d5c85700dc9a855d3928a4bc12ef4f2465dd55648b0221a27c6549a1fafca",
+              "retrieved_at": "2026-12-06T09:41:21.643636+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 4,
+              "text": "We show that Fisher Merging (parameter-wise) and Task Arithmetic (model-wise) both falls under the restricted cases of a more generic form of model merging.",
+              "text_sha256": "31867379372a727760f53a3ba36e2cfb2912a124c0989627d06c1c34d0135e1f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d360ab7f7deff807dc6d1816",
+              "paper_title": "Dynamic Fisher-weighted Model Merging via Bayesian Optimization",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.254/",
+              "url": "https://aclanthology.org/2025.naacl-long.254.pdf",
+              "document_sha256": "c44d5c85700dc9a855d3928a4bc12ef4f2465dd55648b0221a27c6549a1fafca",
+              "retrieved_at": "2026-12-06T09:41:21.643636+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 8,
+              "text": "Fisher Merging (Matena and Raffel, 2022) frames merging as a maximization of joint posterior of models",
+              "text_sha256": "98e11ea5a4d151f23b6b973eda98ecb9c1e312989d93d40cc6d874e41c4e8b6f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d360ab7f7deff807dc6d1816",
+              "paper_title": "Dynamic Fisher-weighted Model Merging via Bayesian Optimization",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.254/",
+              "url": "https://aclanthology.org/2025.naacl-long.254.pdf",
+              "document_sha256": "c44d5c85700dc9a855d3928a4bc12ef4f2465dd55648b0221a27c6549a1fafca",
+              "retrieved_at": "2026-12-06T09:41:21.643636+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 1,
+              "text": "In this paper, we unify these seemingly distinct strategies into a more general merging framework, and introduce Dynamic Fisher-weighted Merging (DFMerge)",
+              "text_sha256": "f833f8e6f374d1eee479483f01854923550b182c548b6be7c7bdb3f7eb538b53",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d360ab7f7deff807dc6d1816",
+              "paper_title": "Dynamic Fisher-weighted Model Merging via Bayesian Optimization",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.254/",
+              "url": "https://aclanthology.org/2025.naacl-long.254.pdf",
+              "document_sha256": "c44d5c85700dc9a855d3928a4bc12ef4f2465dd55648b0221a27c6549a1fafca",
+              "retrieved_at": "2026-12-06T09:41:21.643636+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_5",
+              "page": 1,
+              "text": "Specifically, candidate models are associated with a set of coefficients that linearly scale their fine-tuned parameters. Bayesian optimization is applied to dynamically adjust these coefficients, aiming to maximize overall performance on validation sets.",
+              "text_sha256": "ffcea91b6c0be086298b32b60f5e901fb13f82a4f94867cdc79004d5848c295b",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d360ab7f7deff807dc6d1816",
+              "paper_title": "Dynamic Fisher-weighted Model Merging via Bayesian Optimization",
+              "origin_url": "https://aclanthology.org/2025.naacl-long.254/",
+              "url": "https://aclanthology.org/2025.naacl-long.254.pdf",
+              "document_sha256": "c44d5c85700dc9a855d3928a4bc12ef4f2465dd55648b0221a27c6549a1fafca",
+              "retrieved_at": "2026-12-06T09:41:21.643636+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_6",
+              "page": 10,
+              "text": "Merging models with fisher-weighted averaging",
+              "text_sha256": "5ec4ed4c8c7e9dfe8b28ff0ab557f3c4085cb553636ceac6ee09f4275e616e97",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "2bf4053d7d1a27555ed51028a152a928989020f961b16b2fe84ba7d19e732a92"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "bebcbb17816e17745642fa7de31fd058fd2321f513fb2b90b45ec8a7883fe9ae",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:05.382546+00:00"
+  }
+}

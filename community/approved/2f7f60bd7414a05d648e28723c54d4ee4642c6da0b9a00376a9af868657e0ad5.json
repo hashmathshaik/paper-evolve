@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Specialized / Niche Topics",
+    "area": "Unclustered",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-58d8042e1bf22a3f12a445cc",
+        "a": "paper-64cac60d73a529898ed4349c",
+        "b": "paper-96d6c1b3ec484b16ed0f008f",
+        "state": {
+          "paper_a": {
+            "title": "SpecTr: Fast Speculative Decoding via Optimal Transport",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Autoregressive sampling from large language models has led to state-of-the-art results in several natural language tasks.However, autoregressive sampling generates tokens one at a time making it slow, and even prohibitive in certain tasks. One way to speed up sampling is *speculative decoding*: use a small model to sample a *draft* (block or sequence of tokens), and then score all tokens in the draft by the large language model in parallel. A subset of the tokens in the draft are accepted (and the rest rejected) based on a statistical method to guarantee that the final output follows the distribution of the large model. In this work, we provide a principled understanding of speculative decoding through the lens of optimal transport (OT) with *membership cost*. This framework can be viewed as an extension of the well-known *maximal-coupling* problem. This new formulation enables us to generalize the speculative decoding method to allow for a set of $k$ candidates at the token-level, which leads to an improved optimal membership cost. We show that the optimal draft selection algorithm (transport plan) can be computed via linear programming, whose best-known runtime is exponential in $k$. We then propose a valid draft selection algorithm whose acceptance probability is $(1-1/e)$-optimal multiplicatively. Moreover, it can be computed in time almost linear with size of domain of a single token.Using this new draft selection algorithm, we develop a new autoregressive sampling algorithm called *SpecTr*, which provides speedup in decoding while ensuring that there is no quality degradation in the decoded output.We experimentally demonstrate that for state-of-the-art large language models, the proposed approach achieves a wall clock speedup of 2.13X, a further 1.37X speedup over speculative decoding on standard benchmarks."
+          },
+          "paper_b": {
+            "title": "SpecHub: Provable Acceleration to Multi-Draft Speculative Decoding",
+            "year": 2024,
+            "venue": "ACL Anthology",
+            "abstract": "Large Language Models (LLMs) have become essential in advancing natural language processing (NLP) tasks, but their sequential token generation limits inference speed. Multi-Draft Speculative Decoding (MDSD) offers a promising solution by using a smaller draft model to generate multiple token sequences, which the target LLM verifies in parallel.However, current heuristic approaches, such as Recursive Rejection Sampling (RRS), suffer from low acceptance rates in subsequent drafts, limiting the advantages of using multiple drafts. Meanwhile, Optimal Transport with Membership Cost (OTM) can theoretically improve acceptance rates, but its computational cost is too high for real-time use.We present SpecHub, a novel, efficient sampling-verification method for MDSD that improves acceptance rates with only linear computational overhead. By simplifying the OTM problem into a compact Linear Programming model, SpecHub significantly reduces computational complexity. It further accelerates sampling by leveraging a sparse joint distribution, focusing computation on high-probability token sequences.%It integrates seamlessly into existing MDSD frameworks.In extensive experiments, Spechub consistently generates 0.05-0.27 and 0.02-0.16 more tokens per step than RRS and RRS without replacement. We attach our code at https://github.com/MasterGodzilla/Speculative_decoding_OT."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-64cac60d73a529898ed4349c",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/6034a661584af6c28fd97a6f23e56c0a-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-96d6c1b3ec484b16ed0f008f",
+            "url": "https://aclanthology.org/2024.emnlp-main.1148/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Specialized / Niche Topics"
+        },
+        "sha256": "d4db772db25b9cf10d65ee3478606b7c8334c696337e9e4a2c47de94719415c3"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-58d8042e1bf22a3f12a445cc",
+        "task_sha256": "d4db772db25b9cf10d65ee3478606b7c8334c696337e9e4a2c47de94719415c3",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper takes the earlier paper's optimal transport with membership cost framework for multi-draft speculative decoding and simplifies it into an equivalent linear program.",
+          "inherited": "Framing the sampling and verification of multiple drafts as an optimal transport problem with membership cost.",
+          "changed": "An equivalent, compact linear programming formulation that greatly reduces the computation of that problem.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we provide a principled understanding of speculative decoding through the lens of optimal transport (OT) with membership cost."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "We start by reviewing the Optimal Transport with Membership Cost framework by Sun et al. (2024) in Section 3.1. We show that it can simplified and propose an equivalent LP formulation that greatly reduces computation complex"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "By simplifying the OTM problem into a compact Linear Programming model, SpecHub significantly reduces computational comple"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Spectr: Fast speculative decoding via optimal transport"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-64cac60d73a529898ed4349c",
+              "paper_title": "SpecTr: Fast Speculative Decoding via Optimal Transport",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/6034a661584af6c28fd97a6f23e56c0a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/6034a661584af6c28fd97a6f23e56c0a-Paper-Conference.pdf",
+              "document_sha256": "ef7298a5c0145b554a99e043e285eec1385feb139949998c663e42ca7947b2cd",
+              "retrieved_at": "2026-12-07T02:42:27.376801+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we provide a principled understanding of speculative decoding through the lens of optimal transport (OT) with membership cost.",
+              "text_sha256": "fa5555a83dd31fa92042f08b9cebe4c4ff23c51f6f68a46e79e9d862e487e440",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-96d6c1b3ec484b16ed0f008f",
+              "paper_title": "SpecHub: Provable Acceleration to Multi-Draft Speculative Decoding",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.1148/",
+              "url": "https://aclanthology.org/2024.emnlp-main.1148.pdf",
+              "document_sha256": "522e8c1d09ab02c961e00e0ad75f0b1b0208af02b417e179620b07e220f70651",
+              "retrieved_at": "2026-12-07T02:42:27.800972+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_1",
+              "page": 4,
+              "text": "We start by reviewing the Optimal Transport with Membership Cost framework by Sun et al. (2024) in Section 3.1. We show that it can simplified and propose an equivalent LP formulation that greatly reduces computation complex",
+              "text_sha256": "4a144fb11fcbbb036f7c243e2d42069b78b31e64019e8263dd13a42fdf8fab14",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-96d6c1b3ec484b16ed0f008f",
+              "paper_title": "SpecHub: Provable Acceleration to Multi-Draft Speculative Decoding",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.1148/",
+              "url": "https://aclanthology.org/2024.emnlp-main.1148.pdf",
+              "document_sha256": "522e8c1d09ab02c961e00e0ad75f0b1b0208af02b417e179620b07e220f70651",
+              "retrieved_at": "2026-12-07T02:42:27.800972+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "By simplifying the OTM problem into a compact Linear Programming model, SpecHub significantly reduces computational comple",
+              "text_sha256": "eded90f685ac470ab93cc6e7651add5cd539022148c74e1f3c3a6f63a34ae8c0",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-96d6c1b3ec484b16ed0f008f",
+              "paper_title": "SpecHub: Provable Acceleration to Multi-Draft Speculative Decoding",
+              "origin_url": "https://aclanthology.org/2024.emnlp-main.1148/",
+              "url": "https://aclanthology.org/2024.emnlp-main.1148.pdf",
+              "document_sha256": "522e8c1d09ab02c961e00e0ad75f0b1b0208af02b417e179620b07e220f70651",
+              "retrieved_at": "2026-12-07T02:42:27.800972+00:00",
+              "acquired_via": "local_pdf",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Spectr: Fast speculative decoding via optimal transport",
+              "text_sha256": "33aeb94bdb5ff78657508a01eb50994d451004da29caf14c95bfa2658b6a35d7",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "fce101544b68e3bfeeb4f62bd08168ef626bb0ce66cacb2453b59a0970e93592"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "2f7f60bd7414a05d648e28723c54d4ee4642c6da0b9a00376a9af868657e0ad5",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:31.077681+00:00"
+  }
+}

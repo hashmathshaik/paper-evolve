@@ -1,0 +1,223 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reasoning and Reward in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-af934e4f9646f43e8ceb230c",
+        "a": "paper-d0020645732dd8452e9d29e0",
+        "b": "paper-a438bac6244d6988aa401e29",
+        "state": {
+          "paper_a": {
+            "title": "Segment Policy Optimization: Effective Segment-Level Credit Assignment in RL for Large Language Models",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Enhancing the reasoning capabilities of large language models effectively using reinforcement learning (RL) remains a crucial challenge. Existing approaches primarily adopt two contrasting advantage estimation granularities: token-level methods (e.g., PPO) aim to provide fine-grained advantage signals but suffer from inaccurate estimation due to difficulties in training an accurate critic model. On the other extreme, trajectory-level methods (e.g., GRPO) solely rely on a coarse-grained advantage signal from the final reward, leading to imprecise credit assignment. To address these limitations, we propose Segment Policy Optimization (SPO), a novel RL framework that leverages segment-level advantage estimation at an intermediate granularity, achieving a better balance by offering more precise credit assignment than trajectory-level methods and requiring fewer estimation points than token-level methods, enabling accurate advantage estimation based on Monte Carlo (MC) without a critic model. SPO features three components with novel strategies: (1) flexible segment partition; (2) accurate segment advantage estimation; and (3) policy optimization using segment advantages, including a novel probability-mask strategy. We further instantiate SPO for two specific scenarios: (1) SPO-chain for short chain-of-thought (CoT), featuring novel cutpoint-based partition and chain-based advantage estimation, achieving $6$-$12$ percentage point improvements in accuracy over PPO and GRPO on GSM8K. (2) SPO-tree for long CoT, featuring novel tree-based advantage estimation, which significantly reduces the cost of MC estimation, achieving $7$-$11$ percentage point improvements over GRPO on MATH500 under 2K and 4K context evaluation. We make our code publicly available at https://github.com/AIFrameResearch/SPO."
+          },
+          "paper_b": {
+            "title": "SHAPE: Stage-aware Hierarchical Advantage via Potential Estimation for LLM Reasoning",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "Process supervision has emerged as a promising approach for enhancing LLM reasoning, yet existing methods fail to distinguish meaningful progress from mere verbosity, leading to limited reasoning capabilities and unresolved token inefficiency. To address this, we propose Stage-aware Hierarchical Advantage via Potential Estimation (SHAPE), a framework that formalizes reasoning as a trajectory through a state space of empirical solvability. SHAPE introduces a hierarchical credit assignment mechanism: at the segment level, it employs a stage-aware advantage function to prioritize efficient breakthroughs in low-potential states; at the token level, it utilizes entropy-driven redistribution to sharpen execution signals. Extensive experiments in math reasoning across three base models and five benchmarks demonstrate that SHAPE achieves an average accuracy gain of 3% with 30% reduced token consumption."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-d0020645732dd8452e9d29e0",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/a6536243037d1e32c20de85137d478da-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-a438bac6244d6988aa401e29",
+            "url": "https://aclanthology.org/2026.acl-long.1114/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reasoning and Reward in Large Language Models"
+        },
+        "sha256": "1e106caab5694a75daeec518266e889fcb1368bf11a3d1a1f3be8d8324524fad"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-af934e4f9646f43e8ceb230c",
+        "task_sha256": "1e106caab5694a75daeec518266e889fcb1368bf11a3d1a1f3be8d8324524fad",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper adopts the adaptive cutpoint-based partition from SPO and changes its cutpoint criterion from low-probability tokens to high information uncertainty.",
+          "inherited": "Segmenting reasoning trajectories at adaptive cutpoints for segment-level credit assignment.",
+          "changed": "Chooses cutpoints by high information uncertainty instead of low-probability tokens.",
+          "evidence": [
+            {
+              "source": "a_passage_research_2",
+              "quote": "To address these limitations, we propose Segment Policy Optimization (SPO), a novel RL framework that leverages segment-level advantage estimation at an intermediate granularity"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "we adopt the Adaptive Cutpoint-based Partition strategy from SPO (Guo et al., 2025b). However, while SPO relies on low-probability tokens to identify cutpoints, we argue that high information uncertainty is a more robust indicator of logical branching"
+            },
+            {
+              "source": "b_citation_research_5",
+              "quote": "we propose Stage-aware Hierarchical Advantage via Potential Estimation (SHAPE)"
+            },
+            {
+              "source": "b_citation_research_6",
+              "quote": "Segment policy optimization: Effective segment-level credit assignment in rl for large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-d0020645732dd8452e9d29e0",
+              "paper_title": "Segment Policy Optimization: Effective Segment-Level Credit Assignment in RL for Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/a6536243037d1e32c20de85137d478da-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/a6536243037d1e32c20de85137d478da-Paper-Conference.pdf",
+              "document_sha256": "fcb1a2670bfd72cebb663e697c165949c0530998270442cc31419ca0d2193219",
+              "retrieved_at": "2026-12-14T03:00:20.672317+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "To address these limitations, we propose Segment Policy Optimization (SPO), a novel RL framework that leverages segment-level advantage estimation at an intermediate granularity",
+              "text_sha256": "66fe7f6703b416570b12dee75412fbadf8fce245d45fc723560a67e2d4435413",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a438bac6244d6988aa401e29",
+              "paper_title": "SHAPE: Stage-aware Hierarchical Advantage via Potential Estimation for LLM Reasoning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1114/",
+              "url": "https://aclanthology.org/2026.acl-long.1114.pdf",
+              "document_sha256": "89160e1ea65e53dddaf6ee0704afc809649075be6551576b6b2e54b3596726d7",
+              "retrieved_at": "2026-12-14T03:00:22.039065+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "we adopt the Adaptive Cutpoint-based Partition strategy from SPO (Guo et al., 2025b). However, while SPO relies on low-probability tokens to identify cutpoints, we argue that high information uncertainty is a more robust indicator of logical branching",
+              "text_sha256": "6cdb57675e8eeeb58eb46a09bb1f410ee6c03723f21e22f50dfd42260d684dea",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a438bac6244d6988aa401e29",
+              "paper_title": "SHAPE: Stage-aware Hierarchical Advantage via Potential Estimation for LLM Reasoning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1114/",
+              "url": "https://aclanthology.org/2026.acl-long.1114.pdf",
+              "document_sha256": "89160e1ea65e53dddaf6ee0704afc809649075be6551576b6b2e54b3596726d7",
+              "retrieved_at": "2026-12-14T03:00:22.039065+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose Stage-aware Hierarchical Advantage via Potential Estimation (SHAPE)",
+              "text_sha256": "a4e072d605f50f484db80b41cd47101f5e85517e2ab8315b45f3b999973a5b94",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a438bac6244d6988aa401e29",
+              "paper_title": "SHAPE: Stage-aware Hierarchical Advantage via Potential Estimation for LLM Reasoning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1114/",
+              "url": "https://aclanthology.org/2026.acl-long.1114.pdf",
+              "document_sha256": "89160e1ea65e53dddaf6ee0704afc809649075be6551576b6b2e54b3596726d7",
+              "retrieved_at": "2026-12-14T03:00:22.039065+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Segment policy optimization: Effective segment-level credit assignment in rl for large language models",
+              "text_sha256": "d906c9b327bc64a1d01558a546d013785c4d6fba9c735b75169747cfbed28df3",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d0020645732dd8452e9d29e0",
+              "paper_title": "Segment Policy Optimization: Effective Segment-Level Credit Assignment in RL for Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/a6536243037d1e32c20de85137d478da-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/a6536243037d1e32c20de85137d478da-Paper-Conference.pdf",
+              "document_sha256": "fcb1a2670bfd72cebb663e697c165949c0530998270442cc31419ca0d2193219",
+              "retrieved_at": "2026-12-14T03:00:20.672317+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_2",
+              "page": 1,
+              "text": "To address these limitations, we propose Segment Policy Optimization (SPO), a novel RL framework that leverages segment-level advantage estimation at an intermediate granularity",
+              "text_sha256": "66fe7f6703b416570b12dee75412fbadf8fce245d45fc723560a67e2d4435413",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a438bac6244d6988aa401e29",
+              "paper_title": "SHAPE: Stage-aware Hierarchical Advantage via Potential Estimation for LLM Reasoning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1114/",
+              "url": "https://aclanthology.org/2026.acl-long.1114.pdf",
+              "document_sha256": "89160e1ea65e53dddaf6ee0704afc809649075be6551576b6b2e54b3596726d7",
+              "retrieved_at": "2026-12-14T03:00:22.039065+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 3,
+              "text": "we adopt the Adaptive Cutpoint-based Partition strategy from SPO (Guo et al., 2025b). However, while SPO relies on low-probability tokens to identify cutpoints, we argue that high information uncertainty is a more robust indicator of logical branching",
+              "text_sha256": "6cdb57675e8eeeb58eb46a09bb1f410ee6c03723f21e22f50dfd42260d684dea",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a438bac6244d6988aa401e29",
+              "paper_title": "SHAPE: Stage-aware Hierarchical Advantage via Potential Estimation for LLM Reasoning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1114/",
+              "url": "https://aclanthology.org/2026.acl-long.1114.pdf",
+              "document_sha256": "89160e1ea65e53dddaf6ee0704afc809649075be6551576b6b2e54b3596726d7",
+              "retrieved_at": "2026-12-14T03:00:22.039065+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_5",
+              "page": 1,
+              "text": "we propose Stage-aware Hierarchical Advantage via Potential Estimation (SHAPE)",
+              "text_sha256": "a4e072d605f50f484db80b41cd47101f5e85517e2ab8315b45f3b999973a5b94",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-a438bac6244d6988aa401e29",
+              "paper_title": "SHAPE: Stage-aware Hierarchical Advantage via Potential Estimation for LLM Reasoning",
+              "origin_url": "https://aclanthology.org/2026.acl-long.1114/",
+              "url": "https://aclanthology.org/2026.acl-long.1114.pdf",
+              "document_sha256": "89160e1ea65e53dddaf6ee0704afc809649075be6551576b6b2e54b3596726d7",
+              "retrieved_at": "2026-12-14T03:00:22.039065+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_6",
+              "page": 10,
+              "text": "Segment policy optimization: Effective segment-level credit assignment in rl for large language models",
+              "text_sha256": "d906c9b327bc64a1d01558a546d013785c4d6fba9c735b75169747cfbed28df3",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "dfc84266e9d2c36e2d1f25c0b5572a7b2cec27c899b0a939ebb70e30e55d1050"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "bd920fe6fddc38731c269c082c8a51f0d0ef79e9dae37b5f84eb891b2dcd61c8",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:13.803106+00:00"
+  }
+}

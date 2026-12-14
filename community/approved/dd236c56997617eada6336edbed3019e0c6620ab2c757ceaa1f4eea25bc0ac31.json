@@ -1,0 +1,203 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Attention and Context in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-34b09dd9d97dbe086e91fa68",
+        "a": "paper-25925bd575636167d71bebc1",
+        "b": "paper-d441d7f7f2b671cedf97ad7f",
+        "state": {
+          "paper_a": {
+            "title": "KVzip: Query-Agnostic KV Cache Compression with Context Reconstruction",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Transformer-based large language models (LLMs) cache context as key-value (KV) pairs during inference. As context length grows, KV cache sizes expand, leading to substantial memory overhead and increased attention latency. This paper introduces \\textit{KVzip}, a query-agnostic KV cache eviction method enabling effective reuse of compressed KV caches across diverse queries. KVzip quantifies the importance of a KV pair using the underlying LLM to reconstruct original contexts from cached KV pairs, subsequently evicting pairs with lower importance. Extensive empirical evaluations demonstrate that KVzip reduces KV cache size by $3$-$4\\times$ and FlashAttention decoding latency by approximately $2\\times$, with negligible performance loss in question-answering, retrieval, reasoning, and code comprehension tasks. Evaluations include various models such as LLaMA3.1, Qwen2.5, and Gemma3, with context lengths reaching up to 170K tokens. KVzip significantly outperforms existing query-aware KV eviction methods, which suffer from performance degradation even at a 90\\% cache budget ratio under multi-query scenarios."
+          },
+          "paper_b": {
+            "title": "ContrastKV: Robust KV Cache Eviction via Contrastive Signal Fusion for Multi-Query Generalization",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "Large Language Models (LLMs) face significant memory and latency overheads during long-context inference due to the growing KV cache, especially in Knowledge Base Question Answering (KBQA) settings that require support for multiple downstream queries. Query-aware eviction methods do not generalize across queries, while existing query-agnostic approaches rely on a single proxy query, leading to fragile eviction decisions under high eviction ratios. We propose ContrastKV, a robust query-agnostic KV cache eviction algorithm for multi-query generalization. ContrastKV introduces a contrastive signal fusion mechanism that jointly exploits complementary semantic and non-semantic signals. By contrasting semantic consistency with structural robustness, the method constructs a more reliable eviction criterion that alleviates the blind spots of single-query proxies. The framework integrates efficient signal generation, parallel importance scoring, and multi-level fusion across heads and layers. Experiments show that ContrastKV outperforms state-of-the-art methods, retaining up to 92% accuracy with only 20% of the KV cache budget, while reducing decoding latency by approximately 50% and significantly lowering GPU memory usage."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-25925bd575636167d71bebc1",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/f4eaa4b8f2d08edb3f0af990d56134ea-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-d441d7f7f2b671cedf97ad7f",
+            "url": "https://aclanthology.org/2026.acl-long.417/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Attention and Context in Large Language Models"
+        },
+        "sha256": "51ee4d574d2ee0da2e9d17848effac57b3a55395175889f100e1a16156e02f47"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-34b09dd9d97dbe086e91fa68",
+        "task_sha256": "51ee4d574d2ee0da2e9d17848effac57b3a55395175889f100e1a16156e02f47",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper builds on KVzip's query-agnostic eviction, keeping its knowledge base reconstruction prompt as the positive signal and adding a contrastive signal to address KVzip's failure at low cache retention.",
+          "inherited": "Query-agnostic KV cache eviction that scores entries with a knowledge base reconstruction prompt.",
+          "changed": "A contrastive fusion of semantic and structural signals, aimed at the case where KVzip fails below 30% retention.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we introduce KVzip, a novel query-agnostic KV cache eviction algorithm."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Current state-of-the-art query-agnostic methods like KVzip (Kim et al., 2025) effectively compress KV caches across multi-task scenarios by employing knowledge base reconstruction as a universal query."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "Specifically, when the KV cache retention ratio drops below 30% (see Figure 2), KVzip fails to maintain generalization stability."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "For the positive signal, we follow the KVzip approach and adopt the knowledge base reconstruction prompt"
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "We propose ContrastKV, a robust query-agnostic KV cache eviction algorithm for multi-query generalization. ContrastKV introduces a contrastive signal fusion mechanism that jointly exploits complementary semantic and structural signals."
+            },
+            {
+              "source": "b_citation_research_5",
+              "quote": "Kvzip: Query-agnostic kv cache compression with context reconstruction"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-25925bd575636167d71bebc1",
+              "paper_title": "KVzip: Query-Agnostic KV Cache Compression with Context Reconstruction",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/f4eaa4b8f2d08edb3f0af990d56134ea-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/f4eaa4b8f2d08edb3f0af990d56134ea-Paper-Conference.pdf",
+              "document_sha256": "d0488b72e41b370d8298dc34e6aecff3197de53340a9264c9d2ff4dbdfdcded5",
+              "retrieved_at": "2026-12-06T09:41:48.247440+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we introduce KVzip, a novel query-agnostic KV cache eviction algorithm.",
+              "text_sha256": "8244a1b47ebb5864cacad0eb24d31c8df512eba71f9ca1424f28c1656605c9a7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d441d7f7f2b671cedf97ad7f",
+              "paper_title": "ContrastKV: Robust KV Cache Eviction via Contrastive Signal Fusion for Multi-Query Generalization",
+              "origin_url": "https://aclanthology.org/2026.acl-long.417/",
+              "url": "https://aclanthology.org/2026.acl-long.417.pdf",
+              "document_sha256": "8f8ae8e5ffb58d3d658f15d3352a2eb49860502b71f762dfd1c3dcb083e02771",
+              "retrieved_at": "2026-12-06T09:41:48.914299+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "Current state-of-the-art query-agnostic methods like KVzip (Kim et al., 2025) effectively compress KV caches across multi-task scenarios by employing knowledge base reconstruction as a universal query.",
+              "text_sha256": "de39e3b409d38a7ab00bc2c5861c772b3e2080500708c63f1a18b6d58500db9e",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d441d7f7f2b671cedf97ad7f",
+              "paper_title": "ContrastKV: Robust KV Cache Eviction via Contrastive Signal Fusion for Multi-Query Generalization",
+              "origin_url": "https://aclanthology.org/2026.acl-long.417/",
+              "url": "https://aclanthology.org/2026.acl-long.417.pdf",
+              "document_sha256": "8f8ae8e5ffb58d3d658f15d3352a2eb49860502b71f762dfd1c3dcb083e02771",
+              "retrieved_at": "2026-12-06T09:41:48.914299+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "Specifically, when the KV cache retention ratio drops below 30% (see Figure 2), KVzip fails to maintain generalization stability.",
+              "text_sha256": "fcf6199d1fd98bd5266887fe1ffbc3cf1ad28839d3f486de567ace5246d0a3e4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d441d7f7f2b671cedf97ad7f",
+              "paper_title": "ContrastKV: Robust KV Cache Eviction via Contrastive Signal Fusion for Multi-Query Generalization",
+              "origin_url": "https://aclanthology.org/2026.acl-long.417/",
+              "url": "https://aclanthology.org/2026.acl-long.417.pdf",
+              "document_sha256": "8f8ae8e5ffb58d3d658f15d3352a2eb49860502b71f762dfd1c3dcb083e02771",
+              "retrieved_at": "2026-12-06T09:41:48.914299+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 5,
+              "text": "For the positive signal, we follow the KVzip approach and adopt the knowledge base reconstruction prompt",
+              "text_sha256": "c5454613efb86cdb7039eb33734ad78c4d908437aabcdc83c6c2a4228199e786",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d441d7f7f2b671cedf97ad7f",
+              "paper_title": "ContrastKV: Robust KV Cache Eviction via Contrastive Signal Fusion for Multi-Query Generalization",
+              "origin_url": "https://aclanthology.org/2026.acl-long.417/",
+              "url": "https://aclanthology.org/2026.acl-long.417.pdf",
+              "document_sha256": "8f8ae8e5ffb58d3d658f15d3352a2eb49860502b71f762dfd1c3dcb083e02771",
+              "retrieved_at": "2026-12-06T09:41:48.914299+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 1,
+              "text": "We propose ContrastKV, a robust query-agnostic KV cache eviction algorithm for multi-query generalization. ContrastKV introduces a contrastive signal fusion mechanism that jointly exploits complementary semantic and structural signals.",
+              "text_sha256": "2cbeb09b87ba494e451187fe817c5d73fc9d03cddacf79a7ac17e2c938a85d5f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-d441d7f7f2b671cedf97ad7f",
+              "paper_title": "ContrastKV: Robust KV Cache Eviction via Contrastive Signal Fusion for Multi-Query Generalization",
+              "origin_url": "https://aclanthology.org/2026.acl-long.417/",
+              "url": "https://aclanthology.org/2026.acl-long.417.pdf",
+              "document_sha256": "8f8ae8e5ffb58d3d658f15d3352a2eb49860502b71f762dfd1c3dcb083e02771",
+              "retrieved_at": "2026-12-06T09:41:48.914299+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_5",
+              "page": 10,
+              "text": "Kvzip: Query-agnostic kv cache compression with context reconstruction",
+              "text_sha256": "f58b1f884f9598c458d8da445d3bd0237aeb29e18f14cafc2f4ba02665dfb68c",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "92d74f7391985a95636edada9b35ff74f0f573432671e0fba53bcb43d57ab115"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "dd236c56997617eada6336edbed3019e0c6620ab2c757ceaa1f4eea25bc0ac31",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:14.574400+00:00"
+  }
+}

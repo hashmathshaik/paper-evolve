@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Generative Modeling and Inference Methods",
+    "area": "Generative Modeling and Inference",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-c4517554a95bf4df9c4c11d0",
+        "a": "paper-3ac4d220277b336a0f996732",
+        "b": "paper-6fe961132d7e2971dfe1bed0",
+        "state": {
+          "paper_a": {
+            "title": "DeepPCR: Parallelizing Sequential Operations in Neural Networks",
+            "year": 2023,
+            "venue": "NeurIPS",
+            "abstract": "Parallelization techniques have become ubiquitous for accelerating inference and training of deep neural networks. Despite this, several operations are still performed in a sequential manner. For instance, the forward and backward passes are executed layer-by-layer, and the output of diffusion models is produced by applying a sequence of denoising steps. This sequential approach results in a computational cost proportional to the number of steps involved, presenting a potential bottleneck as the number of steps increases. In this work, we introduce DeepPCR, a novel algorithm which parallelizes typically sequential operations in order to speed up inference and training of neural networks. DeepPCR is based on interpreting a sequence of $L$ steps as the solution of a specific system of equations, which we recover using the Parallel Cyclic Reduction algorithm. This reduces the complexity of computing the sequential operations from $\\mathcal{O}(L)$ to $\\mathcal{O}(\\log_2L)$, thus yielding a speedup for large $L$. To verify the theoretical lower complexity of the algorithm, and to identify regimes for speedup, we test the effectiveness of DeepPCR in parallelizing the forward and backward pass in multi-layer perceptrons, and reach speedups of up to $30\\times$ for the forward and $200\\times$ for the backward pass. We additionally showcase the flexibility of DeepPCR by parallelizing training of ResNets with as many as 1024 layers, and generation in diffusion models, enabling up to $7\\times$ faster training and $11\\times$ faster generation, respectively, when compared to the sequential approach."
+          },
+          "paper_b": {
+            "title": "Parallelizing MCMC Across the Sequence Length",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Markov chain Monte Carlo (MCMC) methods are foundational algorithms for Bayesian inference and probabilistic modeling. However, most MCMC algorithms are inherently sequential and their time complexity scales linearly with the sequence length. Previous work on adapting MCMC to modern hardware has therefore focused on running many independent chains in parallel. Here, we take an alternative approach: we propose algorithms to evaluate MCMC samplers in parallel across the chain length. To do this, we build on recent methods for parallel evaluation of nonlinear recursions that formulate the state sequence as a solution to a fixed-point problem and solve for the fixed-point using a parallel form of Newton's method. We show how this approach can be used to parallelize Gibbs, Metropolis-adjusted Langevin, and Hamiltonian Monte Carlo sampling across the sequence length. In several examples, we demonstrate the simulation of up to hundreds of thousands of MCMC samples with only tens of parallel Newton iterations. Additionally, we develop two new parallel quasi-Newton methods to evaluate nonlinear recursions with lower memory costs and reduced runtime. We find that the proposed parallel algorithms accelerate MCMC sampling across multiple examples, in some cases by more than an order of magnitude compared to sequential evaluation."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-3ac4d220277b336a0f996732",
+            "url": "https://papers.nips.cc/paper_files/paper/2023/hash/948d8ba4e30c8c3a800cf436b31f376e-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-6fe961132d7e2971dfe1bed0",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/202886ee1c9ca735cb5bff3a00a69883-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Generative Modeling and Inference Methods"
+        },
+        "sha256": "64b067a3217befdc6b62ab82c53c30eadbcc8a119bbe41a3c985176e758b7f90"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-c4517554a95bf4df9c4c11d0",
+        "task_sha256": "64b067a3217befdc6b62ab82c53c30eadbcc8a119bbe41a3c985176e758b7f90",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Transfers",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper builds on the earlier paper's fixed-point view of sequential computation, solved with parallel Newton steps, to evaluate MCMC samplers in parallel across the chain length.",
+          "inherited": "Treating a sequence of states as the solution of a fixed-point problem solved in parallel.",
+          "changed": "Applies this parallel evaluation to MCMC samplers instead of neural network operations.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this work, we introduce DeepPCR, a novel algorithm which parallelizes typically sequential operations in order to speed up inference and training of neural networks."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Danieli et al. [6] and Lim et al. [7] showed that we can view the states of a nonlinear recursion as the solution of a fixed-point equation, and that a parallelized form of Newton"
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "To do this, we build on recent methods for parallel evaluation of nonlinear recursions that formulate the state sequence as a solution to a fixed-point problem and solve for the fixed-point using a parallel form of Newton"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Deeppcr: Parallelizing sequential operations in neural networks"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-3ac4d220277b336a0f996732",
+              "paper_title": "DeepPCR: Parallelizing Sequential Operations in Neural Networks",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2023/hash/948d8ba4e30c8c3a800cf436b31f376e-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2023/file/948d8ba4e30c8c3a800cf436b31f376e-Paper-Conference.pdf",
+              "document_sha256": "bdb529add1057ba5f24a12e5469f91ac53975a1dab7a80c7e688d2047b8d1026",
+              "retrieved_at": "2026-12-14T02:44:08.143363+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this work, we introduce DeepPCR, a novel algorithm which parallelizes typically sequential operations in order to speed up inference and training of neural networks.",
+              "text_sha256": "97a6bf1f1157ccf37a51a03f351072b754684e81468c03e28bc4168f3277893c",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6fe961132d7e2971dfe1bed0",
+              "paper_title": "Parallelizing MCMC Across the Sequence Length",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/202886ee1c9ca735cb5bff3a00a69883-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/202886ee1c9ca735cb5bff3a00a69883-Paper-Conference.pdf",
+              "document_sha256": "1e179e8b3b9e4d568f9674a1320aaff3d4a2668a03202b052c4e26b3c5e5991a",
+              "retrieved_at": "2026-12-14T02:44:10.996994+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Danieli et al. [6] and Lim et al. [7] showed that we can view the states of a nonlinear recursion as the solution of a fixed-point equation, and that a parallelized form of Newton",
+              "text_sha256": "d04db726857ee3625ab08b6f9b9d325e612e15b2a55f1d719eab45cf65a639ca",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6fe961132d7e2971dfe1bed0",
+              "paper_title": "Parallelizing MCMC Across the Sequence Length",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/202886ee1c9ca735cb5bff3a00a69883-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/202886ee1c9ca735cb5bff3a00a69883-Paper-Conference.pdf",
+              "document_sha256": "1e179e8b3b9e4d568f9674a1320aaff3d4a2668a03202b052c4e26b3c5e5991a",
+              "retrieved_at": "2026-12-14T02:44:10.996994+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "To do this, we build on recent methods for parallel evaluation of nonlinear recursions that formulate the state sequence as a solution to a fixed-point problem and solve for the fixed-point using a parallel form of Newton",
+              "text_sha256": "ba4c547aca72738585d0786fa37b574bf2109b1390c4554143445089cfa2b4a7",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-6fe961132d7e2971dfe1bed0",
+              "paper_title": "Parallelizing MCMC Across the Sequence Length",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/202886ee1c9ca735cb5bff3a00a69883-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/202886ee1c9ca735cb5bff3a00a69883-Paper-Conference.pdf",
+              "document_sha256": "1e179e8b3b9e4d568f9674a1320aaff3d4a2668a03202b052c4e26b3c5e5991a",
+              "retrieved_at": "2026-12-14T02:44:10.996994+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Deeppcr: Parallelizing sequential operations in neural networks",
+              "text_sha256": "79c535802fb156070a46588720e4909a99e9792ff94f1edd49594e7f8dc1157d",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "d8d6362ac58e406cd408fb87d73766a32d32cf39d8ef1f67cc7caa31c82252a2"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "4e33982f9c0584361caa8e34ccfaf62abe54bf55f5e1320727a1f3feb8bc92b9",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:23.607210+00:00"
+  }
+}

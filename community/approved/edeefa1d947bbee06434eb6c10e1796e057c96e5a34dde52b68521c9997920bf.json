@@ -1,0 +1,203 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-f876eb9b3ed9c6d15c1cc6c9",
+        "a": "paper-ec522d926a8d0a49dbcf1b3b",
+        "b": "paper-c94035bf3d9f14b8379eb188",
+        "state": {
+          "paper_a": {
+            "title": "Basis Sharing: Cross-Layer Parameter Sharing for Large Language Model Compression",
+            "year": 2025,
+            "venue": "ICLR",
+            "abstract": "Large Language Models (LLMs) have achieved remarkable breakthroughs. However, the huge number of parameters in LLMs require significant amount of memory storage in inference, which prevents their practical deployment in many applications. To reduce memory storage of LLMs, singular value decomposition (SVD) provides a promising solution to approximate weight matrices for compressing LLMs. In this paper, we take a step further to explore parameter sharing across different layers with SVD to achieve more effective compression for LLMs. Specifically, weight matrices in different layers are decomposed and represented as a linear combination of a set of shared basis vectors and unique coefficients. The types of weight matrices and the layer selection for basis sharing are examined when compressing LLMs to maintain the performance. Comprehensive experiments demonstrate that Basis Sharing outperforms state-of-the-art SVD-based compression approaches and parameter sharing techniques, especially under large compression ratios. Code is available at: https://github.com/TUDa-HWAI/Basis_Sharing"
+          },
+          "paper_b": {
+            "title": "SharVeT: Similarity-aware Parameter Sharing with Vector-based Tuning for Efficient LLM Compression",
+            "year": 2026,
+            "venue": "ACL Anthology",
+            "abstract": "How can we share parameters within large language models to significantly reduce memory costs while preserving accuracy? While parameter sharing is a promising solution to the memory overhead of large language models, existing methods rely on naive grouping and fail to correct sharing-induced discrepancies. We propose an accurate and efficient parameter sharing framework, SharVeT (Similarity-aware sharing with Vector-based Tuning), which performs similarity-based grouping to ensure accurate sharing, allocates parameters adaptively to preserve diversity within each group, and applies lightweight refinement with knowledge distillation to correct sharing-induced discrepancies. Experiments show that SharVeT outperforms existing sharing methods, achieving up to 32.1% lower perplexity and 23.3% higher few-shot reasoning accuracy."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-ec522d926a8d0a49dbcf1b3b",
+            "url": "https://openreview.net/forum?id=gp32jvUquq"
+          },
+          "b": {
+            "paper_id": "paper-c94035bf3d9f14b8379eb188",
+            "url": "https://aclanthology.org/2026.acl-long.2213/"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "5c02813f3ea6e40ad9d9ad0d7e8683e2a238a2eae55381aaa6aeee603393031b"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-f876eb9b3ed9c6d15c1cc6c9",
+        "task_sha256": "5c02813f3ea6e40ad9d9ad0d7e8683e2a238a2eae55381aaa6aeee603393031b",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "The later paper applies the SVD-based cross-layer weight sharing of Basis Sharing within groups, and replaces its grouping by reconstruction error with similarity-based grouping.",
+          "inherited": "Cross-layer weight sharing in which weight matrices of several layers are jointly factorized with SVD to reuse a common basis.",
+          "changed": "Groups are formed by similarity rather than reconstruction error, with adaptive parameter allocation within each group.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we take a step further to explore parameter sharing across different layers with SVD to achieve more effective compression for LLMs"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Singular value decomposition (SVD) offers an efficient mechanism for weight sharing (Wang et al., 2025a)."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we apply SVD-based cross-layer weight sharing within each group, as described in Section 2.3."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Wang et al. (2025a) group layers based on reconstruction error rather than precise structural or functional similarity."
+            },
+            {
+              "source": "b_citation_research_4",
+              "quote": "which performs similarity-based grouping to ensure accurate sharing, allocates parameters adaptively to preserve diversity within each group"
+            },
+            {
+              "source": "b_citation_research_5",
+              "quote": "Basis sharing: Crosslayer parameter sharing for large language model compression"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-ec522d926a8d0a49dbcf1b3b",
+              "paper_title": "Basis Sharing: Cross-Layer Parameter Sharing for Large Language Model Compression",
+              "origin_url": "https://openreview.net/forum?id=gp32jvUquq",
+              "url": "https://arxiv.org/pdf/2410.03765",
+              "document_sha256": "2e4044589bbcae784062d1ce80aaf1bba7c022ace9c4deab2b6a421a16e20c97",
+              "retrieved_at": "2026-12-14T07:07:06.158424+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we take a step further to explore parameter sharing across different layers with SVD to achieve more effective compression for LLMs",
+              "text_sha256": "41d40cc3cc3f1309311602f352f26233acee7d44f362e4efc5b7db2fb43a2414",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c94035bf3d9f14b8379eb188",
+              "paper_title": "SharVeT: Similarity-aware Parameter Sharing with Vector-based Tuning for Efficient LLM Compression",
+              "origin_url": "https://aclanthology.org/2026.acl-long.2213/",
+              "url": "https://aclanthology.org/2026.acl-long.2213.pdf",
+              "document_sha256": "3ab85f256a7c60301713448efd21fdd79573bb79605b22613f56e9b1445fd3e6",
+              "retrieved_at": "2026-12-14T07:07:07.299108+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Singular value decomposition (SVD) offers an efficient mechanism for weight sharing (Wang et al., 2025a).",
+              "text_sha256": "a4bd5ba03f9393a85125713eea5eddc7af78f81ef7aed8e7c1851be0194ba281",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c94035bf3d9f14b8379eb188",
+              "paper_title": "SharVeT: Similarity-aware Parameter Sharing with Vector-based Tuning for Efficient LLM Compression",
+              "origin_url": "https://aclanthology.org/2026.acl-long.2213/",
+              "url": "https://aclanthology.org/2026.acl-long.2213.pdf",
+              "document_sha256": "3ab85f256a7c60301713448efd21fdd79573bb79605b22613f56e9b1445fd3e6",
+              "retrieved_at": "2026-12-14T07:07:07.299108+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 3,
+              "text": "we apply SVD-based cross-layer weight sharing within each group, as described in Section 2.3.",
+              "text_sha256": "d4169af55ced324a60d6f755738ab114e5c8ef9543e8661dfb7397aedd12a283",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c94035bf3d9f14b8379eb188",
+              "paper_title": "SharVeT: Similarity-aware Parameter Sharing with Vector-based Tuning for Efficient LLM Compression",
+              "origin_url": "https://aclanthology.org/2026.acl-long.2213/",
+              "url": "https://aclanthology.org/2026.acl-long.2213.pdf",
+              "document_sha256": "3ab85f256a7c60301713448efd21fdd79573bb79605b22613f56e9b1445fd3e6",
+              "retrieved_at": "2026-12-14T07:07:07.299108+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 9,
+              "text": "Wang et al. (2025a) group layers based on reconstruction error rather than precise structural or functional similarity.",
+              "text_sha256": "a8c69a739d18f9a811ac40c9b87f5d3cf432749d3320665a4fc0d55eaa3aad4f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c94035bf3d9f14b8379eb188",
+              "paper_title": "SharVeT: Similarity-aware Parameter Sharing with Vector-based Tuning for Efficient LLM Compression",
+              "origin_url": "https://aclanthology.org/2026.acl-long.2213/",
+              "url": "https://aclanthology.org/2026.acl-long.2213.pdf",
+              "document_sha256": "3ab85f256a7c60301713448efd21fdd79573bb79605b22613f56e9b1445fd3e6",
+              "retrieved_at": "2026-12-14T07:07:07.299108+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_4",
+              "page": 1,
+              "text": "which performs similarity-based grouping to ensure accurate sharing, allocates parameters adaptively to preserve diversity within each group",
+              "text_sha256": "f7e3b958ad1276ee199bd204bdabe7cf23427b2355e2d8f1f62980f5f677c9fd",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-c94035bf3d9f14b8379eb188",
+              "paper_title": "SharVeT: Similarity-aware Parameter Sharing with Vector-based Tuning for Efficient LLM Compression",
+              "origin_url": "https://aclanthology.org/2026.acl-long.2213/",
+              "url": "https://aclanthology.org/2026.acl-long.2213.pdf",
+              "document_sha256": "3ab85f256a7c60301713448efd21fdd79573bb79605b22613f56e9b1445fd3e6",
+              "retrieved_at": "2026-12-14T07:07:07.299108+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_5",
+              "page": 12,
+              "text": "Basis sharing: Crosslayer parameter sharing for large language model compression",
+              "text_sha256": "ad88dc2e57d45e659aab48e2754a5bb50cb767c4dad0cea790286b550d16e151",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "e3e4dcad7365ea06c8eb9850307cee112ca4a9c75662001cf2ae25731a7a8406"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "edeefa1d947bbee06434eb6c10e1796e057c96e5a34dde52b68521c9997920bf",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:47.067759+00:00"
+  }
+}

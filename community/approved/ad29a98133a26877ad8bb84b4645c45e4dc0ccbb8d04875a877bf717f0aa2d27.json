@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Gradient-Based Learning and Optimization in Neural Networks",
+    "area": "Optimization & Federated Learning",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-db00d819111f9dccfd9d98ab",
+        "a": "paper-f48991cae12425d31df099fa",
+        "b": "paper-9a18e7b81417675376828292",
+        "state": {
+          "paper_a": {
+            "title": "Momentum-Based Variance Reduction in Non-Convex SGD",
+            "year": 2019,
+            "venue": "NeurIPS",
+            "abstract": "Variance reduction has emerged in recent years as a strong competitor to stochastic gradient descent in non-convex problems, providing the first algorithms to improve upon the converge rate of stochastic gradient descent for finding first-order critical points. However, variance reduction techniques typically require carefully tuned learning rates and willingness to use excessively large \"mega-batches\" in order to achieve their improved results. We present a new algorithm, STORM, that does not require any batches and makes use of adaptive learning rates, enabling simpler implementation and less hyperparameter tuning. Our technique for removing the batches uses a variant of momentum to achieve variance reduction in non-convex optimization. On smooth losses $F$, STORM finds a point $x$ with $\\mathbb{E}[\\|\\nabla F(x)\\|]\\le O(1/\\sqrt{T}+\\sigma^{1/3}/T^{1/3})$ in $T$ iterations with $\\sigma^2$ variance in the gradients, matching the best-known rate but without requiring knowledge of $\\sigma$."
+          },
+          "paper_b": {
+            "title": "MARS: Unleashing the Power of Variance Reduction for Training Large Models",
+            "year": 2025,
+            "venue": "ICML",
+            "abstract": "Training deep neural networks–and more recently, large models–demands efficient and scalable optimizers. Adaptive gradient algorithms like Adam, AdamW, and their variants have been central to this task. Despite the development of numerous variance reduction algorithms in the past decade aimed at accelerating stochastic optimization in both convex and nonconvex settings, variance reduction has not found widespread success in training deep neural networks or large language models. Consequently, it has remained a less favored approach in modern AI. In this paper, to unleash the power of variance reduction for efficient training of large models, we propose a unified optimization framework, MARS ( M ake v A riance R eduction S hine), which reconciles preconditioned gradient methods with variance reduction via a scaled stochastic recursive momentum technique. Within our framework, we introduce three instances of MARS that leverage preconditioned gradient updates based on AdamW, Lion, and Shampoo, respectively. We also draw a connection between our algorithms and existing optimizers. Experimental results on training GPT-2 models indicate that MARS consistently outperforms AdamW by a large margin."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-f48991cae12425d31df099fa",
+            "url": "https://papers.nips.cc/paper_files/paper/2019/hash/b8002139cdde66b87638f7f91d169d96-Abstract.html"
+          },
+          "b": {
+            "paper_id": "paper-9a18e7b81417675376828292",
+            "url": "https://proceedings.mlr.press/v267/yuan25f.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Gradient-Based Learning and Optimization in Neural Networks"
+        },
+        "sha256": "2d729bde1a3cd0a3d896cb7c62e5eb4b752d5bd71f19b5c61acea9f146f845b0"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-db00d819111f9dccfd9d98ab",
+        "task_sha256": "2d729bde1a3cd0a3d896cb7c62e5eb4b752d5bd71f19b5c61acea9f146f845b0",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.88
+            }
+          ],
+          "reason": "The later paper adds a scaling parameter to the earlier paper's STORM momentum to build the gradient estimator of its MARS optimizer.",
+          "inherited": "Variance reduction through stochastic recursive momentum (STORM).",
+          "changed": "A scaling parameter controls the strength of variance reduction, and the estimator is combined with preconditioned gradient methods for training large models.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "Our technique for removing the batches uses a variant of momentum"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Notably, we introduce a scaling parameter into the stochastic recursive momentum (STORM) (Cutkosky & Orabona, 2019) to adjust the strength of variance reduction and define a new gradient estimator."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "we propose a unified optimization framework, MARS (Make vAriance Reduction Shine), which reconciles preconditioned gradient methods with variance reduction via a scaled stocha"
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Momentum-based variance reduction in non-convex sgd"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-f48991cae12425d31df099fa",
+              "paper_title": "Momentum-Based Variance Reduction in Non-Convex SGD",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2019/hash/b8002139cdde66b87638f7f91d169d96-Abstract.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2019/file/b8002139cdde66b87638f7f91d169d96-Paper.pdf",
+              "document_sha256": "e0e5369c03870adbdd7c9df52d97e4299c2859e64c06f1e2a6fb39b3bf3068d1",
+              "retrieved_at": "2026-12-14T06:38:17.217637+00:00",
+              "acquired_via": "local_pdf",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "Our technique for removing the batches uses a variant of momentum",
+              "text_sha256": "29f1bd580318cdeb78c109c825619b0974ae23ff36bb9ba35bc61e505846ea69",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9a18e7b81417675376828292",
+              "paper_title": "MARS: Unleashing the Power of Variance Reduction for Training Large Models",
+              "origin_url": "https://proceedings.mlr.press/v267/yuan25f.html",
+              "url": "https://arxiv.org/pdf/2411.10438",
+              "document_sha256": "921b00e1d0e8f97b9f9e03c52072860fd7c46edbe97a56723be1b8ca89c706f9",
+              "retrieved_at": "2026-12-14T06:38:18.045527+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "Notably, we introduce a scaling parameter into the stochastic recursive momentum (STORM) (Cutkosky & Orabona, 2019) to adjust the strength of variance reduction and define a new gradient estimator.",
+              "text_sha256": "80252b93571a259e15228498dda18fc56725c79603b07fd4eb410a682855ef21",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9a18e7b81417675376828292",
+              "paper_title": "MARS: Unleashing the Power of Variance Reduction for Training Large Models",
+              "origin_url": "https://proceedings.mlr.press/v267/yuan25f.html",
+              "url": "https://arxiv.org/pdf/2411.10438",
+              "document_sha256": "921b00e1d0e8f97b9f9e03c52072860fd7c46edbe97a56723be1b8ca89c706f9",
+              "retrieved_at": "2026-12-14T06:38:18.045527+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "we propose a unified optimization framework, MARS (Make vAriance Reduction Shine), which reconciles preconditioned gradient methods with variance reduction via a scaled stocha",
+              "text_sha256": "84ae0e87ca138a2c6df85d4d803df43fe18de7b61a86da32d435cc5c4ac44bf4",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-9a18e7b81417675376828292",
+              "paper_title": "MARS: Unleashing the Power of Variance Reduction for Training Large Models",
+              "origin_url": "https://proceedings.mlr.press/v267/yuan25f.html",
+              "url": "https://arxiv.org/pdf/2411.10438",
+              "document_sha256": "921b00e1d0e8f97b9f9e03c52072860fd7c46edbe97a56723be1b8ca89c706f9",
+              "retrieved_at": "2026-12-14T06:38:18.045527+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 10,
+              "text": "Momentum-based variance reduction in non-convex sgd",
+              "text_sha256": "d67b541171e46499ac203522ef3c4225cb05bf527c55214612d23d0ede7a60dc",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "aa640c34c7c545f2167d964b4e5032d969c4e1f40fd552f44c6e53c8f7c3b183"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "ad29a98133a26877ad8bb84b4645c45e4dc0ccbb8d04875a877bf717f0aa2d27",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:55:34.565885+00:00"
+  }
+}

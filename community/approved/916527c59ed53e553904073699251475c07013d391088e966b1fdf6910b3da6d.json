@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Reasoning and Reward in Large Language Models",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-751b4d014f38ca5aedfd2cb4",
+        "a": "paper-aa752b5a7b8c286e3973def5",
+        "b": "paper-01572085936b94cd70996e1e",
+        "state": {
+          "paper_a": {
+            "title": "Decoding-time Realignment of Language Models",
+            "year": 2024,
+            "venue": "ICML",
+            "abstract": "Aligning language models with human preferences is crucial for reducing errors and biases in these models. Alignment techniques, such as reinforcement learning from human feedback (RLHF), are typically cast as optimizing a tradeoff between human preference rewards and a proximity regularization term that encourages staying close to the unaligned model. Selecting an appropriate level of regularization is critical: insufficient regularization can lead to reduced model capabilities due to reward hacking, whereas excessive regularization hinders alignment. Traditional methods for finding the optimal regularization level require retraining multiple models with varying regularization strengths. This process, however, is resource-intensive, especially for large models. To address this challenge, we propose decoding-time realignment (DeRa), a simple method to explore and evaluate different regularization strengths in aligned models without retraining. DeRa enables control over the degree of alignment, allowing users to smoothly transition between unaligned and aligned models. It also enhances the efficiency of hyperparameter tuning by enabling the identification of effective regularization strengths using a validation dataset."
+          },
+          "paper_b": {
+            "title": "Flexible Realignment of Language Models",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Realignment becomes necessary when a language model (LM) fails to meet expected performance. We propose a flexible realignment framework that supports quantitative control of alignment degree during training and inference. This framework incorporates Training-time Realignment (TrRa) , which efficiently realigns the reference model by leveraging the controllable fusion of logits from both the reference and already aligned models. For example, TrRa reduces token usage by 54.63% on DeepSeek-R1-Distill-Qwen-1.5B without any performance degradation, outperforming DeepScaleR-1.5B’s 33.86% . To complement TrRa during inference, we introduce a layer adapter that enables smooth Inference-time Realignment (InRa) . This adapter is initialized to perform an identity transformation at the bottom layer and is inserted preceding the original layers. During inference, input embeddings are simultaneously processed by the adapter and the original layer, followed by the remaining layers, and then controllably interpolated at the logit level. We upgraded DeepSeek-R1-Distill-Qwen-7B from a slow-thinking model to one that supports both fast and slow thinking, allowing flexible alignment control even during inference . By encouraging deeper reasoning, it even surpassed its original performance."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-aa752b5a7b8c286e3973def5",
+            "url": "https://proceedings.mlr.press/v235/liu24r.html"
+          },
+          "b": {
+            "paper_id": "paper-01572085936b94cd70996e1e",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/60797b42c939569deb573d8d4b5cc888-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Reasoning and Reward in Large Language Models"
+        },
+        "sha256": "4d4fdc29716867c39e1c85680cae6c76e5aea3e91528940f884915e40a85d05d"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-751b4d014f38ca5aedfd2cb4",
+        "task_sha256": "4d4fdc29716867c39e1c85680cae6c76e5aea3e91528940f884915e40a85d05d",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Extends",
+              "confidence": 0.87
+            }
+          ],
+          "reason": "The later paper builds its realignment framework on DeRa's finding that reference and aligned models can be interpolated at the logit level.",
+          "inherited": "Controlling the degree of alignment by interpolating between a reference model and an aligned model at the logit level.",
+          "changed": "Brings realignment control into training as well as inference, where DeRa works at decoding time and roughly doubles its time and memory.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "we propose decoding-time realignment (DeRa), a simple method to explore and evaluate different regularization strengths in aligned models without retraining"
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "Based on the previous description, DeRa [18] approximately doubles the decoding time and memory consumption. However, it reveals an appealing property: the reference and aligned models can be interpolated at the logit level."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "We propose a flexible realignment framework that supports quantitative control of alignment degree during training and inference."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Decoding-time realignment of language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-aa752b5a7b8c286e3973def5",
+              "paper_title": "Decoding-time Realignment of Language Models",
+              "origin_url": "https://proceedings.mlr.press/v235/liu24r.html",
+              "url": "https://arxiv.org/pdf/2402.02992",
+              "document_sha256": "0a69b7c084df1ce6ee956be6114c4a89b3d9a8140554c6f43e0c43e6313d7f1d",
+              "retrieved_at": "2026-12-14T01:14:21.382068+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "we propose decoding-time realignment (DeRa), a simple method to explore and evaluate different regularization strengths in aligned models without retraining",
+              "text_sha256": "115d10c0c02ce9035e9f2299bdf7ebf63d33ee12d9960582cdcf18b17ba44d1f",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-01572085936b94cd70996e1e",
+              "paper_title": "Flexible Realignment of Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/60797b42c939569deb573d8d4b5cc888-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/60797b42c939569deb573d8d4b5cc888-Paper-Conference.pdf",
+              "document_sha256": "ea612da5000b74037b6071b8a4be9272dc204d30938032ca5d778404a60ded77",
+              "retrieved_at": "2026-12-14T01:14:23.910786+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 3,
+              "text": "Based on the previous description, DeRa [18] approximately doubles the decoding time and memory consumption. However, it reveals an appealing property: the reference and aligned models can be interpolated at the logit level.",
+              "text_sha256": "d64de0fa4559a60b4d72c0ec831a88e36f412e2399b691a23b981238fb0dbc19",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-01572085936b94cd70996e1e",
+              "paper_title": "Flexible Realignment of Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/60797b42c939569deb573d8d4b5cc888-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/60797b42c939569deb573d8d4b5cc888-Paper-Conference.pdf",
+              "document_sha256": "ea612da5000b74037b6071b8a4be9272dc204d30938032ca5d778404a60ded77",
+              "retrieved_at": "2026-12-14T01:14:23.910786+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 1,
+              "text": "We propose a flexible realignment framework that supports quantitative control of alignment degree during training and inference.",
+              "text_sha256": "1df162e23bdef27155089970268799b14764d37fe17ecec29ace78798fc323b9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-01572085936b94cd70996e1e",
+              "paper_title": "Flexible Realignment of Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/60797b42c939569deb573d8d4b5cc888-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/60797b42c939569deb573d8d4b5cc888-Paper-Conference.pdf",
+              "document_sha256": "ea612da5000b74037b6071b8a4be9272dc204d30938032ca5d778404a60ded77",
+              "retrieved_at": "2026-12-14T01:14:23.910786+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 11,
+              "text": "Decoding-time realignment of language models",
+              "text_sha256": "7148950b62b1b6346cf40aa1f4de43b21499c836086381cd9a9d3efb4a4db41b",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "34feec24fc7c28dad481a389151161fee65cfdcb57fdc4ae77d8f3417ce8968c"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "916527c59ed53e553904073699251475c07013d391088e966b1fdf6910b3da6d",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:43.769911+00:00"
+  }
+}

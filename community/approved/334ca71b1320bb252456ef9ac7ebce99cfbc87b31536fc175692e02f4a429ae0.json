@@ -1,0 +1,167 @@
+{
+  "version": "paper-evolve-review-v1",
+  "pack": {
+    "version": "paper-evolve-review-v1",
+    "topic": "Efficient Neural Network Compression and Training Optimization",
+    "area": "Natural Language Processing & LLMs",
+    "origin": "contributor_proposal",
+    "description": "A contributor proposed this pair. All evidence must come from the full papers.",
+    "tasks": [
+      {
+        "id": "edge-6a16ad3dcc4b754763bfb238",
+        "a": "paper-8e5c8a9d1519419db7112f2e",
+        "b": "paper-357ce3d50f8df0af6186d60c",
+        "state": {
+          "paper_a": {
+            "title": "Discovering Sparsity Allocation for Layer-wise Pruning of Large Language Models",
+            "year": 2024,
+            "venue": "NeurIPS",
+            "abstract": "In this paper, we present DSA, the first automated framework for discovering sparsity allocation schemes for layer-wise pruning in Large Language Models (LLMs). LLMs have become increasingly powerful, but their large parameter counts make them computationally expensive. Existing pruning methods for compressing LLMs primarily focus on evaluating redundancies and removing element-wise weights. However, these methods fail to allocate adaptive layer-wise sparsities, leading to performance degradation in challenging tasks. We observe that per-layer importance statistics can serve as allocation indications, but their effectiveness depends on the allocation function between layers. To address this issue, we develop an expression discovery framework to explore potential allocation strategies. Our allocation functions involve two steps: reducing element-wise metrics to per-layer importance scores, and modelling layer importance to sparsity ratios. To search for the most effective allocation function, we construct a search space consisting of pre-process, reduction, transform, and post-process operations. We leverage an evolutionary algorithm to perform crossover and mutation on superior candidates within the population, guided by performance evaluation. Finally, we seamlessly integrate our discovered functions into various uniform methods, resulting in significant performance improvements. We conduct extensive experiments on multiple challenging tasks such as arithmetic, knowledge reasoning, and multimodal benchmarks spanning GSM8K, MMLU, SQA, and VQA, demonstrating that our DSA method achieves significant performance gains on the LLaMA-1|2|3, Mistral, and OPT models. Notably, the LLaMA-1|2|3 model pruned by our DSA reaches 4.73\\%|6.18\\%|10.65\\% gain over the state-of-the-art techniques (e.g., Wanda and SparseGPT)."
+          },
+          "paper_b": {
+            "title": "Lua-LLM: Learning Unstructured-Sparsity Allocation for Large Language Models",
+            "year": 2025,
+            "venue": "NeurIPS",
+            "abstract": "Large Language Models (LLMs) have demonstrated remarkable capabilities, yet their extensive parameter scales pose significant challenges for practical deployment. Unstructured pruning has emerged as an effective model compression strategy with minimal performance loss, which introduces fine-grained sparsity for weight parameters. While existing methods employ a layer-wise pruning strategy to avoid the complexity of global pruning for billion-scale LLMs, they require appropriate sparsity allocation for the layer-wise pruning objectives and often lead to suboptimal solutions for the overall model. In this paper, we propose Lua-LLM ($\\textbf{L}$earning $\\textbf{u}$nstructured-sparsity $\\textbf{a}$llocation in LLMs), a learning-based global pruning framework that explores the optimal unstructured sparsity allocation. Unlike existing pruning methods, which primarily focus on allocating per-layer sparsity, Lua-LLM achieves flexible allocation for both layer-wise and intra-layer sparsity. Furthermore, Lua-LLM leverages a soft Top-K operator to approximate the importance-based mask selection mechanism, enabling efficient binary mask learning. Experimental results on LLaMA and OPT families demonstrate significant performance improvements over existing methods."
+          },
+          "reference_list_contains_a": null,
+          "citing_sentence": "",
+          "source_evidence": {
+            "status": "needs_context",
+            "passages": [],
+            "documents": {}
+          }
+        },
+        "sources": {
+          "a": {
+            "paper_id": "paper-8e5c8a9d1519419db7112f2e",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/ff997469ac66cf893c4183efeb22212a-Abstract-Conference.html"
+          },
+          "b": {
+            "paper_id": "paper-357ce3d50f8df0af6186d60c",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/hash/b2c39fe6ce838440faf03a0f780e7a63-Abstract-Conference.html"
+          }
+        },
+        "priority": {
+          "queue": "contributor_proposal",
+          "later_paper_topic": "Efficient Neural Network Compression and Training Optimization"
+        },
+        "sha256": "438e97452acefe1525dbe07e5cdf5bb4cdeb78e289ae1b502df13393bf83c6b7"
+      }
+    ]
+  },
+  "submission": {
+    "version": "paper-evolve-review-v1",
+    "contributor": {
+      "name": "Hashmath Shaik",
+      "tool": "Claude Code / claude-opus-5-5",
+      "method": "assistant"
+    },
+    "decisions": [
+      {
+        "task_id": "edge-6a16ad3dcc4b754763bfb238",
+        "task_sha256": "438e97452acefe1525dbe07e5cdf5bb4cdeb78e289ae1b502df13393bf83c6b7",
+        "decision": {
+          "related": true,
+          "basis": "explicit_statement",
+          "relations": [
+            {
+              "type": "Challenges",
+              "confidence": 0.86
+            }
+          ],
+          "reason": "Lua-LLM addresses the search cost and allocation generalization issues stated for DSA with gradient-based global pruning.",
+          "inherited": "Allocating sparsity for pruning large language models.",
+          "changed": "Lua-LLM learns fine-grained sparsity allocation using the overall model performance loss.",
+          "evidence": [
+            {
+              "source": "a_passage_research_1",
+              "quote": "In this paper, we present DSA, the first automated framework for discovering sparsity allocation schemes for layer-wise pruning in Large Language Models (LLMs)."
+            },
+            {
+              "source": "b_citation_research_1",
+              "quote": "DSA [37] conducts an evolutionary algorithm to find the optimal allocation function based on importance scores, yet the search process takes at least 12 hours for LLaMA-7B model, and the searched allocation function faces generalization issues for other models."
+            },
+            {
+              "source": "b_citation_research_2",
+              "quote": "To address these challenges, we propose Lua-LLM, a gradient-based global pruning framework that learns fine-grained sparsity allocation to minimize the overall model performance loss."
+            },
+            {
+              "source": "b_citation_research_3",
+              "quote": "Discovering sparsity allocation for layer-wise pruning of large language models"
+            }
+          ]
+        },
+        "source_material": {
+          "version": "paper-evolve-research-v1",
+          "passages": [
+            {
+              "paper_id": "paper-8e5c8a9d1519419db7112f2e",
+              "paper_title": "Discovering Sparsity Allocation for Layer-wise Pruning of Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2024/hash/ff997469ac66cf893c4183efeb22212a-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2024/file/ff997469ac66cf893c4183efeb22212a-Paper-Conference.pdf",
+              "document_sha256": "c2dd042a68b14b8fd232d745eb06424fca9346bf23cb4502ff162f088c39a6cc",
+              "retrieved_at": "2026-12-14T01:50:41.600203+00:00",
+              "acquired_via": "public_download",
+              "id": "a_passage_research_1",
+              "page": 1,
+              "text": "In this paper, we present DSA, the first automated framework for discovering sparsity allocation schemes for layer-wise pruning in Large Language Models (LLMs).",
+              "text_sha256": "50c8e0e8a5de4348cdf1d6a12f295b24e8e5378eea063c909667f501f64f46d8",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-357ce3d50f8df0af6186d60c",
+              "paper_title": "Lua-LLM: Learning Unstructured-Sparsity Allocation for Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/b2c39fe6ce838440faf03a0f780e7a63-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/b2c39fe6ce838440faf03a0f780e7a63-Paper-Conference.pdf",
+              "document_sha256": "e21be437aaf3e6c709b161cbdcbce80f4f5ab6d7706c87b57e1baf02595ea778",
+              "retrieved_at": "2026-12-14T01:50:45.283850+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_1",
+              "page": 2,
+              "text": "DSA [37] conducts an evolutionary algorithm to find the optimal allocation function based on importance scores, yet the search process takes at least 12 hours for LLaMA-7B model, and the searched allocation function faces generalization issues for other models.",
+              "text_sha256": "cb14e891c41d20cf5c6ec1ad645a837eacd20697a9f354326c77cb50ad4a32a9",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-357ce3d50f8df0af6186d60c",
+              "paper_title": "Lua-LLM: Learning Unstructured-Sparsity Allocation for Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/b2c39fe6ce838440faf03a0f780e7a63-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/b2c39fe6ce838440faf03a0f780e7a63-Paper-Conference.pdf",
+              "document_sha256": "e21be437aaf3e6c709b161cbdcbce80f4f5ab6d7706c87b57e1baf02595ea778",
+              "retrieved_at": "2026-12-14T01:50:45.283850+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_2",
+              "page": 2,
+              "text": "To address these challenges, we propose Lua-LLM, a gradient-based global pruning framework that learns fine-grained sparsity allocation to minimize the overall model performance loss.",
+              "text_sha256": "b50988c7a59e5a6ff011df1350bb9da6f3810e1e9114316f0356ef584aa4869a",
+              "extraction": "pdftotext (reading order)"
+            },
+            {
+              "paper_id": "paper-357ce3d50f8df0af6186d60c",
+              "paper_title": "Lua-LLM: Learning Unstructured-Sparsity Allocation for Large Language Models",
+              "origin_url": "https://papers.nips.cc/paper_files/paper/2025/hash/b2c39fe6ce838440faf03a0f780e7a63-Abstract-Conference.html",
+              "url": "https://papers.nips.cc/paper_files/paper/2025/file/b2c39fe6ce838440faf03a0f780e7a63-Paper-Conference.pdf",
+              "document_sha256": "e21be437aaf3e6c709b161cbdcbce80f4f5ab6d7706c87b57e1baf02595ea778",
+              "retrieved_at": "2026-12-14T01:50:45.283850+00:00",
+              "acquired_via": "public_download",
+              "id": "b_citation_research_3",
+              "page": 13,
+              "text": "Discovering sparsity allocation for layer-wise pruning of large language models",
+              "text_sha256": "2f8ae005a16aec182d9dad6c515e7266d0d9007c1d7f3b1bc39df7878096b7d4",
+              "extraction": "pdftotext (reading order)"
+            }
+          ],
+          "sha256": "a945e1ce74f83f90a8e5fb5884b40641cbb2a44851d2103992e00e11f9f52413"
+        }
+      }
+    ]
+  },
+  "submission_sha256": "334ca71b1320bb252456ef9ac7ebce99cfbc87b31536fc175692e02f4a429ae0",
+  "review": {
+    "reviewer": "Claude Code (claude-fable-5-2), on the maintainer's instruction",
+    "kind": "assistant",
+    "note": "Accepted on the maintainer's explicit instruction. Assistant-checked only, by the same assistant that built the submission: the later paper states the link explicitly and every quote was registered by exact match against the downloaded PDFs. Not human verified.",
+    "reviewed_at": "2026-12-14T09:54:39.122684+00:00"
+  }
+}
